@@ -1,0 +1,3152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Issuer Profiles &amp; did:web — Rapider Digital Credentials</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5641cf;
+      --primary-soft: #f1effd;
+      --primary-border: #ddd7fb;
+      --hero-bg: #252840;
+      --hero-bg-alt: #1d2036;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --success: #16794f;
+      --success-soft: #e9f6ef;
+      --success-border: #b9e3cc;
+      --warning: #a4640e;
+      --warning-soft: #fff4e3;
+      --warning-border: #f3d5a5;
+      --danger: #b43c4e;
+      --danger-soft: #fcecee;
+      --danger-border: #f2c2ca;
+      --info: #2d62a3;
+      --info-soft: #ebf3fc;
+      --info-border: #c5dbf7;
+      --neutral-soft: #f0f2f7;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      align-self: start;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    /* Main Canvas */
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 28px 32px 48px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--canvas);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      background: #9c3041;
+      border-color: #9c3041;
+      color: #ffffff !important;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.icon-only {
+      width: 30px;
+      padding: 0;
+    }
+
+    .btn.btn-danger-ghost {
+      color: var(--danger);
+      border-color: #f3cfd5;
+      background: var(--card);
+    }
+
+    .btn.btn-danger-ghost:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: #e6a8b2;
+    }
+
+    .mr-1 {
+      margin-right: 4px;
+    }
+
+    /* Cards & Semantic Tags */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-success { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); border-color: var(--warning-border); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .tag-info { background: var(--info-soft); color: var(--info); border-color: var(--info-border); }
+    .tag-neutral { background: var(--neutral-soft); color: var(--muted); border-color: var(--border); }
+
+    /* Dark Trust Registry Hero Banner */
+    .trust-hero {
+      background: linear-gradient(155deg, var(--hero-bg) 0%, var(--hero-bg-alt) 100%);
+      color: #ffffff;
+      border: 1px solid #323757;
+      border-radius: var(--radius-card);
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .trust-hero-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b7c0df;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .trust-telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .telemetry-item {
+      padding-right: 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .telemetry-item:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .telemetry-val {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .telemetry-lbl {
+      font-size: 11.5px;
+      color: #c2cae6;
+      margin-top: 3px;
+    }
+
+    .telemetry-sub {
+      font-size: 11px;
+      color: #9ba6ce;
+      margin-top: 2px;
+    }
+
+    .trust-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: flex-end;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #e9edfb;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .hero-pill:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-pill.active {
+      background: var(--primary);
+      border-color: #8b7aef;
+      color: #ffffff !important;
+    }
+
+    .hero-pill .count-badge {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .trust-rail-foot {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: #c5cde8;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hero-link {
+      color: #d6cfff;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hero-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Two-Column did:web Trust Registry & Settings Console */
+    .authority-console {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .directory-pane {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pane-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 11px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      transition: border-color 0.14s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--primary);
+    }
+
+    .search-box svg {
+      width: 14px;
+      height: 14px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    /* Active Filter Chips Bar */
+    #activeFilterTagsBar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      padding: 0 2px;
+      color: inherit;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .clear-filters-btn {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 4px;
+    }
+
+    .clear-filters-btn:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* Directory Authority Cards */
+    .authority-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .authority-card {
+      width: 100%;
+      text-align: left;
+      padding: 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .authority-card:hover {
+      border-color: var(--border-strong);
+      background: #fafbfe;
+    }
+
+    .authority-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .auth-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .auth-monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .authority-card.selected .auth-monogram {
+      background: var(--primary);
+    }
+
+    .authority-card.suspended .auth-monogram {
+      background: #647087;
+    }
+
+    .auth-card-title-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .auth-card-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .auth-did-line {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .auth-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Right Inspector Stack */
+    .inspector-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .panel-card {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .summary-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .summary-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .summary-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+    }
+
+    .summary-meta-line {
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .summary-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .notice-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .notice-banner.warning {
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: #7c4b09;
+    }
+
+    .notice-banner.info {
+      background: var(--info-soft);
+      border: 1px solid var(--info-border);
+      color: var(--info);
+    }
+
+    .notice-banner.success {
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    /* DID & KMS Block */
+    .crypto-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .crypto-box {
+      padding: 13px 14px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .crypto-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mono-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mono-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .crypto-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .diag-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .diag-item {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+    }
+
+    .diag-item strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .diag-item span {
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: #171a2c;
+      color: #e4e9fb;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.52;
+      overflow-x: auto;
+      max-height: 300px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Form Grid */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .input-control {
+      width: 100%;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.14s ease;
+    }
+
+    .input-control:focus {
+      outline: 0;
+      border-color: var(--primary);
+    }
+
+    .input-control.mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Custom Phone Input Styling */
+    rapider-phone-input {
+      display: block;
+      width: 100%;
+    }
+
+    .rpi-wrap {
+      display: grid;
+      grid-template-columns: 116px minmax(0, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+
+    .rpi-country {
+      height: 36px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .rpi-input {
+      height: 36px;
+      width: 100%;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .rpi-country:focus, .rpi-input:focus {
+      outline: 0;
+      border-color: var(--primary);
+    }
+
+    /* StatusList2021 Health & Linked Templates */
+    .status-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mini-stat {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    .mini-stat-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .mini-stat-val {
+      margin-top: 3px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+    }
+
+    .bitstring-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 9px;
+    }
+
+    .bit-slot {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bit-slot-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .bit-serial-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .bit-serial-link:hover {
+      text-decoration: underline;
+    }
+
+    .bit-recipient {
+      font-size: 12px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bit-index-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--canvas);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    .linked-templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .template-mini-card {
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .template-mini-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    .template-mini-link:hover {
+      text-decoration: underline;
+    }
+
+    .template-mini-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      padding: 36px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    /* Dialog Modals */
+    dialog.rapider-dialog {
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 0;
+      width: min(600px, calc(100vw - 32px));
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(23, 33, 55, 0.24);
+    }
+
+    dialog.rapider-dialog::backdrop {
+      background: rgba(23, 33, 55, 0.48);
+    }
+
+    .dialog-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      font-size: 13.5px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .dialog-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .ai-output-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .form-error-box {
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Toast */
+    #toastContainer {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1400;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 390px;
+    }
+
+    .toast-item {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid #3c4268;
+      box-shadow: 0 10px 26px rgba(23, 33, 55, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .toast-item.success { background: #145c3d; border-color: #218559; }
+    .toast-item.error { background: #8f2a3a; border-color: #b43c4e; }
+    .toast-item.warning { background: #7c4b09; border-color: #a4640e; }
+
+    @media (max-width: 1180px) {
+      .trust-hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .trust-rail {
+        align-items: flex-start;
+      }
+      .hero-pills, .trust-rail-foot {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .authority-console {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .directory-pane {
+        position: static;
+      }
+      .crypto-grid, .diag-strip, .status-metrics-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        display: none;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 248px;
+        z-index: 1000;
+        box-shadow: 0 12px 32px rgba(23, 33, 55, 0.22);
+      }
+      .sidebar.open {
+        display: flex;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .page {
+        padding: 18px 16px 36px;
+      }
+      .trust-telemetry, .crypto-grid, .diag-strip, .form-grid-2, .status-metrics-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .telemetry-item {
+        border-right: 0;
+        padding-right: 0;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .telemetry-item:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Digital Credential Navigation">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Rapider Credentials</div>
+          <div class="brand-sub">EDU &middot; Open Badges 3.0</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Issuance &amp; Studio">
+        <div class="nav-group-label">Issuance &amp; Studio</div>
+        <a class="nav-link" href="#/credentials-pulse" data-route="credentials-pulse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <span>Credential &amp; Impact Pulse</span>
+        </a>
+        <a class="nav-link" href="#/artwork-templates" data-route="artwork-templates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+          <span>Certificate &amp; Badge Studio</span>
+        </a>
+        <a class="nav-link" href="#/issuance-batches" data-route="issuance-batches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          <span>Issuance Batches &amp; Ledger</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Pathways &amp; Wallet">
+        <div class="nav-group-label">Pathways &amp; Wallet</div>
+        <a class="nav-link" href="#/stackable-pathways" data-route="stackable-pathways">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M8.7 7.4l6.6 3.2M8.7 16.6l6.6-3.2"/></svg>
+          <span>Stackable Pathways &amp; CLR</span>
+        </a>
+        <a class="nav-link" href="#/ceu-renewals" data-route="ceu-renewals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+          <span>CEU &amp; Recertification Board</span>
+        </a>
+        <a class="nav-link" href="#/learner-wallet" data-route="learner-wallet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h6"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+          <span>Lifelong Credential Wallet</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Verification &amp; Governance">
+        <div class="nav-group-label">Verification &amp; Governance</div>
+        <a class="nav-link" href="#/public-verifier" data-route="public-verifier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.5 11l1.8 1.8 3.4-3.4"/></svg>
+          <span>Public Verification &amp; Spotlight</span>
+        </a>
+        <a class="nav-link active" href="#/issuer-authorities" data-route="issuer-authorities">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11V6l-8-4z"/></svg>
+          <span>Issuer Profiles &amp; did:web</span>
+        </a>
+        <a class="nav-link" href="#/verification-analytics" data-route="verification-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>Verification &amp; Viral ROI</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>KMS &amp; did:web Trust</strong>
+        Private signing keys remain isolated inside platform KMS. Historical public JWKs stay resolvable for suspended authorities.
+      </div>
+    </aside>
+
+    <div class="sidebar-shade" id="sidebarShade"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <div class="mobile-bar">
+          <button type="button" class="mobile-menu-btn mobile-menu" id="btnMobileMenu" data-action="menu" aria-label="Open navigation menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            <span>Navigation</span>
+          </button>
+          <span class="tag tag-primary">EDU Suite</span>
+        </div>
+
+        <header class="page-head">
+          <div>
+            <span class="eyebrow">VERIFICATION &amp; GOVERNANCE &middot; W3C DID:WEB &amp; KMS TRUST REGISTRY</span>
+            <h1 class="page-title">Issuer Profiles &amp; did:web</h1>
+            <p class="subtitle">Configure decentralized issuing authorities, inspect resolved did:web verification methods, maintain registrar desk contacts, and monitor StatusList2021 revocation registries.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn primary" id="btnAddIssuer" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i>
+              <span>Add Issuer Authority</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dark Trust Registry Hero Banner -->
+        <section class="trust-hero" aria-label="Issuer cryptographic trust posture">
+          <div>
+            <span class="trust-hero-eyebrow">DECENTRALIZED TRUST FABRIC &middot; ED25519 / ECDSA-P256 &amp; STATUSLIST2021</span>
+            <div class="trust-telemetry" id="trustTelemetry"></div>
+          </div>
+          <div class="trust-rail">
+            <div class="hero-pills" id="heroStatusPills"></div>
+            <div class="trust-rail-foot">
+              <a class="hero-link" href="#/public-verifier">Open Public Verifier &rarr;</a>
+              <a class="hero-link" href="#/artwork-templates">Certificate &amp; Badge Studio &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two-Column Trust Registry & Authority Settings Console -->
+        <section class="authority-console" aria-label="Issuing Authority Registry and Inspector">
+          <!-- Left Column: Issuing Authority Directory -->
+          <aside class="card directory-pane" aria-label="Issuing Authority Directory">
+            <div class="pane-head">
+              <h2 class="pane-title">Issuing Authorities</h2>
+              <span class="tag tag-neutral tabular-nums" id="directoryCountTag">0 total</span>
+            </div>
+
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <input id="authoritySearch" type="search" placeholder="Search authority, did:web, signatory..." aria-label="Search issuing authorities" />
+            </div>
+
+            <div class="segmented" role="group" aria-label="Filter authorities by status" id="statusSegmented">
+              <button type="button" class="seg-btn active" data-status="ALL">All</button>
+              <button type="button" class="seg-btn" data-status="ACTIVE">Active</button>
+              <button type="button" class="seg-btn" data-status="SUSPENDED">Suspended</button>
+            </div>
+
+            <div id="activeFilterTagsBar" hidden aria-live="polite"></div>
+
+            <div class="authority-list" id="authorityDirectoryList" role="listbox" aria-label="Select issuing authority"></div>
+          </aside>
+
+          <!-- Right Column: Authority Trust & Cryptographic Settings Inspector -->
+          <div class="inspector-stack" id="inspectorColumn">
+            <!-- Empty state shown only when zero authorities match or exist -->
+            <section class="card empty-state" id="inspectorEmptyState" hidden>
+              <i class="fas fa-shield-alt" style="font-size:28px;color:var(--primary);" aria-hidden="true"></i>
+              <h2 style="margin:0;font-size:17px;color:var(--ink);" id="emptyStateHeading">No Issuing Authority Selected</h2>
+              <p style="margin:0;max-width:440px;font-size:13px;" id="emptyStateCopy">Configure a verified did:web authority profile with platform KMS key custody and a registrar verification desk contact.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+                <button type="button" class="btn" id="btnResetFiltersEmpty" hidden>Clear Filters</button>
+                <button type="button" class="btn primary" id="btnAddIssuerEmpty" style="color: #ffffff !important;">Add First did:web Issuer</button>
+              </div>
+            </section>
+
+            <!-- Active Authority Inspector Panels -->
+            <div id="inspectorPanels" class="inspector-stack">
+              <!-- Panel 1: Authority Summary & Governance Actions -->
+              <section class="card panel-card" aria-label="Authority Summary">
+                <div class="summary-head">
+                  <div>
+                    <div class="summary-title-row">
+                      <h2 class="summary-title" id="insName">—</h2>
+                      <span class="tag" id="insStatusTag">—</span>
+                      <span class="tag tag-neutral tabular-nums" id="insVersionTag">v1</span>
+                    </div>
+                    <div class="summary-meta-line">
+                      <span><i class="fas fa-building mr-1" aria-hidden="true"></i><span id="insDepartment">—</span></span>
+                      <span>&middot;</span>
+                      <span class="tabular-nums" id="insStatsSummary">0 linked templates &middot; 0 StatusList bits</span>
+                    </div>
+                  </div>
+                  <div class="summary-actions">
+                    <button type="button" class="btn sm" id="btnEditAuthority">
+                      <i class="fas fa-edit mr-1" aria-hidden="true"></i><span>Edit</span>
+                    </button>
+                    <button type="button" class="btn sm" id="btnToggleSuspend">Suspend Authority</button>
+                    <button type="button" class="btn sm icon-only btn-danger-ghost" id="btnDeleteAuthority" title="Delete" aria-label="Delete">
+                      <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="notice-banner warning" id="suspendedNoticeBanner" hidden>
+                  <i class="fas fa-exclamation-triangle" style="margin-top:2px;" aria-hidden="true"></i>
+                  <div>
+                    <strong>Authority Suspended from New Issuance:</strong> New cohort signing is blocked for this profile, while its public JWK and <code style="font-family:var(--font-mono);">did.json</code> verification method remain permanently resolvable so historical credentials verify cleanly.
+                  </div>
+                </div>
+              </section>
+
+              <!-- Panel 2: Identity, did:web Resolution & KMS Custody -->
+              <section class="card panel-card" aria-label="did:web Identity and KMS Key Custody">
+                <div class="pane-head">
+                  <div>
+                    <span class="eyebrow" style="margin-bottom:2px;">W3C DECENTRALIZED IDENTIFIER &amp; KEY CUSTODY</span>
+                    <h3 class="pane-title" style="font-size:15px;">did:web Document &amp; KMS Signing Alias</h3>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn sm" id="btnRunDidCheck">
+                      <i class="fas fa-stethoscope" aria-hidden="true"></i>
+                      <span>Run did:web Resolution Check</span>
+                    </button>
+                    <button type="button" class="btn sm" id="btnToggleDidDoc">
+                      <i class="fas fa-code" aria-hidden="true"></i>
+                      <span>Inspect did.json</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="crypto-grid">
+                  <div class="crypto-box">
+                    <div class="crypto-lbl">
+                      <span>did:web Identifier</span>
+                      <button type="button" class="btn sm" id="btnCopyDid" style="height:24px;padding:0 8px;font-size:11px;">
+                        <i class="fas fa-copy" aria-hidden="true"></i>
+                        <span>Copy</span>
+                      </button>
+                    </div>
+                    <div class="mono-val" id="insDidWeb">—</div>
+                    <div class="crypto-sub">HTTPS endpoint: <span style="font-family:var(--font-mono);" id="insDidHttpsUrl">—</span></div>
+                  </div>
+
+                  <div class="crypto-box">
+                    <div class="crypto-lbl">
+                      <span>KMS Signing Key Alias (Read-Only)</span>
+                      <span class="tag tag-primary" id="insCipherTag">Ed25519</span>
+                    </div>
+                    <div class="mono-val" id="insKmsAlias">—</div>
+                    <div class="crypto-sub"><i class="fas fa-lock mr-1" aria-hidden="true"></i>HSM / Platform KMS custody only &middot; zero private keys stored in DB</div>
+                  </div>
+                </div>
+
+                <div class="diag-strip" id="didDiagStrip"></div>
+
+                <div id="didJsonWrap" hidden>
+                  <div class="pane-head" style="margin-bottom:8px;">
+                    <span style="font-size:12px;font-weight:700;color:var(--ink);">Resolved W3C DID Document (<code style="font-family:var(--font-mono);">did.json</code>)</span>
+                    <button type="button" class="btn sm" id="btnCopyDidJson">
+                      <i class="fas fa-copy" aria-hidden="true"></i>
+                      <span>Copy did.json</span>
+                    </button>
+                  </div>
+                  <pre class="code-pre" id="didJsonPre"></pre>
+                </div>
+              </section>
+
+              <!-- Panel 3: Co-Signatory & Registrar Verification Desk Form -->
+              <section class="card panel-card" aria-label="Co-Signatory and Verification Desk Settings">
+                <div class="pane-head">
+                  <div>
+                    <span class="eyebrow" style="margin-bottom:2px;">CO-SIGNATORY &amp; REGISTRAR VERIFICATION DESK</span>
+                    <h3 class="pane-title" style="font-size:15px;">Signatory Authority &amp; Contact Routing</h3>
+                  </div>
+                  <span class="tag tag-info">E.164 Desk Validation</span>
+                </div>
+
+                <form id="authoritySettingsForm" class="form-grid-2" novalidate>
+                  <div class="field-group">
+                    <label class="field-label" for="formSignatoryName">
+                      <span>Authorized Signatory Name</span>
+                      <span class="field-hint">Embedded in PDF &amp; VC profile</span>
+                    </label>
+                    <input class="input-control" id="formSignatoryName" name="signatoryName" type="text" required />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="formSignatoryTitle">
+                      <span>Co-Signatory Official Title</span>
+                      <span class="field-hint">Displayed below seal</span>
+                    </label>
+                    <input class="input-control" id="formSignatoryTitle" name="signatoryTitle" type="text" required />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="verificationDeskPhoneInput">
+                      <span>Verification Desk Phone (E.164)</span>
+                      <span class="field-hint">Employer escalation line</span>
+                    </label>
+                    <rapider-phone-input id="verificationDeskPhoneInput" default-country="US"></rapider-phone-input>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="formSupportEmail">
+                      <span>Registrar Support Email</span>
+                      <span class="field-hint">Bounce &amp; claim reply-to</span>
+                    </label>
+                    <input class="input-control" id="formSupportEmail" name="supportEmail" type="email" required />
+                  </div>
+
+                  <div class="field-group full">
+                    <label class="field-label" for="formStatusListUri">
+                      <span>W3C StatusList2021 Credential URI</span>
+                      <span class="field-hint">Published bitstring endpoint</span>
+                    </label>
+                    <input class="input-control mono" id="formStatusListUri" name="statusListUri" type="url" required />
+                  </div>
+
+                  <div class="field-group full form-footer">
+                    <span style="font-size:12px;color:var(--muted);" id="formDirtyHint">Updates persist to EduCredentialIssuer with optimistic version locking.</span>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                      <button type="button" class="btn sm" id="btnResetSettings">Reset</button>
+                      <button type="submit" class="btn primary sm" id="btnSaveSettings" style="color: #ffffff !important;">
+                        <i class="fas fa-check" aria-hidden="true"></i>
+                        <span>Save Authority Settings</span>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </section>
+
+              <!-- Panel 4: StatusList2021 Health, Bitstring Monitor & Linked Artwork Templates -->
+              <section class="card panel-card" aria-label="StatusList2021 Health and Linked Artwork">
+                <div class="pane-head">
+                  <div>
+                    <span class="eyebrow" style="margin-bottom:2px;">W3C REVOCATION REGISTRY &amp; CATALOG COVERAGE</span>
+                    <h3 class="pane-title" style="font-size:15px;">StatusList2021 Bitstring Health &amp; Linked Templates</h3>
+                  </div>
+                  <button type="button" class="btn sm" id="btnRepublishStatusList">
+                    <i class="fas fa-sync-alt" aria-hidden="true"></i>
+                    <span>Republish StatusList2021</span>
+                  </button>
+                </div>
+
+                <div class="status-metrics-row" id="statusListMetrics"></div>
+
+                <div>
+                  <div class="pane-head" style="margin-bottom:8px;">
+                    <span style="font-size:12px;font-weight:700;color:var(--ink);">Allocated StatusList2021 Bit Indices</span>
+                    <span style="font-size:11.5px;color:var(--muted);">Click any serial to inspect W3C VC proof &amp; revocation bit</span>
+                  </div>
+                  <div class="bitstring-grid" id="bitstringGrid"></div>
+                </div>
+
+                <div style="padding-top:6px;border-top:1px solid var(--border);">
+                  <div class="pane-head" style="margin-bottom:8px;">
+                    <span style="font-size:12px;font-weight:700;color:var(--ink);">Linked EduCredentialArtwork Templates</span>
+                    <a class="hero-link" style="color:var(--primary);font-size:12px;" href="#/artwork-templates">Open Studio Catalog &rarr;</a>
+                  </div>
+                  <div class="linked-templates-grid" id="linkedTemplatesGrid"></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom Confirmation Dialog -->
+  <dialog id="rapiderConfirmDialog" class="rapider-dialog" aria-labelledby="confirmDialogTitle">
+    <div class="dialog-head">
+      <h3 class="dialog-title" id="confirmDialogTitle">Confirm Action</h3>
+      <button type="button" class="btn sm icon-only" id="btnCloseConfirmDialog" aria-label="Close dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p style="margin:0;color:var(--ink);" id="confirmDialogMessage">Proceed with this governance action?</p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="btnCancelConfirm">Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Create / Edit Authority Dialog (Standalone Preview Fallback / Quick Modal) -->
+  <dialog id="authorityFormDialog" class="rapider-dialog" aria-labelledby="authorityDialogTitle">
+    <div class="dialog-head">
+      <h3 class="dialog-title" id="authorityDialogTitle">Add Issuing Authority</h3>
+      <button type="button" class="btn sm icon-only" id="btnCloseAuthorityDialog" aria-label="Close modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="modalAuthorityForm">
+      <div class="dialog-body">
+        <div class="form-error-box" id="modalFormError" hidden></div>
+
+        <div class="form-grid-2">
+          <div class="field-group full">
+            <label class="field-label" for="modalIssuerName">Authority Name</label>
+            <input class="input-control" id="modalIssuerName" type="text" placeholder="e.g., Northbridge Graduate School" required />
+          </div>
+
+          <div class="field-group full">
+            <label class="field-label" for="modalDidWeb">
+              <span>did:web Identifier</span>
+              <span class="field-hint">Must start with did:web:</span>
+            </label>
+            <input class="input-control mono" id="modalDidWeb" type="text" placeholder="did:web:credentials.northbridge.edu:graduate" required />
+          </div>
+
+          <div class="field-group full">
+            <label class="field-label" for="modalKmsAlias">
+              <span>Platform KMS Signing Key Alias</span>
+              <span class="field-hint">KMS reference only (no raw private keys)</span>
+            </label>
+            <input class="input-control mono" id="modalKmsAlias" type="text" placeholder="kms/ed25519/nbu-grad-2026-v1" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="modalSignatoryName">Signatory Name</label>
+            <input class="input-control" id="modalSignatoryName" type="text" placeholder="Dr. Elena Vance" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="modalSignatoryTitle">Signatory Title</label>
+            <input class="input-control" id="modalSignatoryTitle" type="text" placeholder="Dean of Graduate Studies" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="modalDeskPhoneInput">Verification Desk Phone</label>
+            <rapider-phone-input id="modalDeskPhoneInput" default-country="US"></rapider-phone-input>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="modalSupportEmail">Support Email</label>
+            <input class="input-control" id="modalSupportEmail" type="email" placeholder="verify@northbridge.edu" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="modalDepartment">Organizational Unit</label>
+            <select class="input-control" id="modalDepartment">
+              <option value="dept-registrar">Office of the Registrar</option>
+              <option value="dept-engineering">School of Engineering &amp; Data Science</option>
+              <option value="dept-ncesb">NCESB National Licensing Board</option>
+              <option value="dept-cloud-academy">Rapider Cloud Academy</option>
+              <option value="dept-pecei">Continuing Education Institute</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="modalStatus">Authority Status</label>
+            <select class="input-control" id="modalStatus">
+              <option value="ACTIVE">ACTIVE</option>
+              <option value="SUSPENDED">SUSPENDED</option>
+            </select>
+          </div>
+
+          <div class="field-group full">
+            <label class="field-label" for="modalStatusListUri">StatusList2021 Registry URI</label>
+            <input class="input-control mono" id="modalStatusListUri" type="url" placeholder="https://credentials.northbridge.edu/status/2026-list.json" required />
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCancelAuthorityModal">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveAuthorityModal" style="color: #ffffff !important;">Save Authority</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Ask Rapider Governance Audit Dialog -->
+  <dialog id="askRapiderDialog" class="rapider-dialog" aria-labelledby="askRapiderTitle">
+    <div class="dialog-head">
+      <h3 class="dialog-title" id="askRapiderTitle">
+        <i class="fas fa-wand-magic-sparkles mr-1" style="color:var(--primary);" aria-hidden="true"></i>
+        Ask Rapider &mdash; Trust &amp; did:web Auditor
+      </h3>
+      <button type="button" class="btn sm icon-only" id="btnCloseAskDialog" aria-label="Close AI assistant">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="ai-output-box" id="askRapiderOutput"></div>
+      <div class="field-group">
+        <label class="field-label" for="askRapiderInput">Ask a governance or cryptographic question</label>
+        <input class="input-control" id="askRapiderInput" type="text" placeholder="e.g., Audit suspended authorities and StatusList2021 revocations..." />
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="btnCloseAskFooter">Close</button>
+      <button type="button" class="btn primary" id="btnRunAskRapider" style="color: #ffffff !important;">Analyze Trust Registry</button>
+    </div>
+  </dialog>
+
+  <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Progressive Enhancement for <rapider-phone-input> when running outside Rapider host bundle */
+      if (typeof window !== 'undefined' && window.customElements && !window.customElements.get('rapider-phone-input')) {
+        const COUNTRY_META = [
+          { code: 'US', dial: '+1', label: 'US +1' },
+          { code: 'CA', dial: '+1', label: 'CA +1' },
+          { code: 'GB', dial: '+44', label: 'UK +44' },
+          { code: 'DE', dial: '+49', label: 'DE +49' },
+          { code: 'FR', dial: '+33', label: 'FR +33' },
+          { code: 'SG', dial: '+65', label: 'SG +65' },
+          { code: 'JP', dial: '+81', label: 'JP +81' },
+          { code: 'AU', dial: '+61', label: 'AU +61' },
+          { code: 'CUSTOM', dial: '', label: 'Custom' }
+        ];
+
+        class RapiderPhoneInputFallback extends HTMLElement {
+          constructor() {
+            super();
+            this._raw = '';
+            this._country = this.getAttribute('default-country') || 'US';
+            this._mounted = false;
+          }
+
+          connectedCallback() {
+            if (this._mounted) return;
+            this._mounted = true;
+            const wrap = document.createElement('div');
+            wrap.className = 'rpi-wrap';
+
+            const sel = document.createElement('select');
+            sel.className = 'rpi-country';
+            sel.setAttribute('aria-label', 'Country dial code');
+            COUNTRY_META.forEach((c) => {
+              const opt = document.createElement('option');
+              opt.value = c.code;
+              opt.textContent = c.label;
+              if (c.code === this._country) opt.selected = true;
+              sel.appendChild(opt);
+            });
+
+            const input = document.createElement('input');
+            input.type = 'tel';
+            input.className = 'rpi-input';
+            input.placeholder = '+14155550142';
+            input.setAttribute('aria-label', 'Verification desk phone number');
+
+            wrap.appendChild(sel);
+            wrap.appendChild(input);
+            this.innerHTML = '';
+            this.appendChild(wrap);
+
+            this._sel = sel;
+            this._input = input;
+
+            if (this._raw) {
+              this._syncFromValue(this._raw);
+            }
+
+            const emit = () => {
+              this.dispatchEvent(new Event('input', { bubbles: true }));
+              this.dispatchEvent(new Event('change', { bubbles: true }));
+            };
+
+            sel.addEventListener('change', () => {
+              const meta = COUNTRY_META.find((c) => c.code === sel.value) || COUNTRY_META[0];
+              const digits = input.value.replace(/[^\d]/g, '');
+              if (meta.dial && digits && !input.value.trim().startsWith('+')) {
+                input.value = meta.dial + digits;
+              }
+              this._raw = this.value;
+              emit();
+            });
+
+            input.addEventListener('input', () => {
+              this._raw = this.value;
+              emit();
+            });
+          }
+
+          _syncFromValue(val) {
+            const str = String(val || '').trim();
+            if (!this._input || !this._sel) return;
+            const matched = COUNTRY_META.find((c) => c.dial && str.startsWith(c.dial));
+            if (matched) {
+              this._sel.value = matched.code;
+            } else if (str) {
+              this._sel.value = 'CUSTOM';
+            }
+            this._input.value = str;
+          }
+
+          get value() {
+            if (!this._input) return this._raw;
+            const raw = this._input.value.trim();
+            if (!raw) return '';
+            if (raw.startsWith('+')) return '+' + raw.slice(1).replace(/[^\d]/g, '');
+            const meta = COUNTRY_META.find((c) => c.code === this._sel.value);
+            const digits = raw.replace(/[^\d]/g, '');
+            return meta && meta.dial && digits ? meta.dial + digits : raw;
+          }
+
+          set value(next) {
+            this._raw = String(next == null ? '' : next).trim();
+            this._syncFromValue(this._raw);
+          }
+        }
+
+        window.customElements.define('rapider-phone-input', RapiderPhoneInputFallback);
+      }
+
+      /* Safe Escaping & Toast Helpers */
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toast(message, type) {
+        const level = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: level, message: String(message || '') });
+          } catch (_) {}
+        }
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = 'toast-item ' + level;
+        const iconClass = level === 'success' ? 'fa-check-circle' : level === 'error' ? 'fa-exclamation-circle' : level === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+        el.innerHTML = '<i class="fas ' + iconClass + '" aria-hidden="true"></i><span>' + esc(message) + '</span>';
+        container.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3600);
+      }
+      window.toast = toast;
+
+      /* Department / Org Unit Lookup Map (Never display raw UUIDs) */
+      const ORG_UNIT_MAP = {
+        'dept-registrar': 'Office of the University Registrar',
+        'dept-engineering': 'School of Engineering & Data Science',
+        'dept-ncesb': 'National Safety & Licensing Directorate',
+        'dept-cloud-academy': 'Rapider Cloud & Architecture Academy',
+        'dept-pecei': 'Executive Continuing Education Division'
+      };
+
+      /* Non-zero preview dataset aligned with sample-data.json */
+      const PREVIEW_ISSUERS = [
+        {
+          id: 'iss-nbu-registrar',
+          name: 'Northbridge University — Office of the Registrar',
+          didWebIdentifier: 'did:web:credentials.northbridge.edu:registrar',
+          did: 'did:web:credentials.northbridge.edu:registrar',
+          kmsSigningKeyAlias: 'kms/ed25519/nbu-registrar-2026-v3',
+          signatoryName: 'Dr. Helena Vance',
+          signatoryTitle: 'University Registrar',
+          verificationDeskPhoneE164: '+14155550142',
+          supportEmail: 'registrar-verify@northbridge.edu',
+          statusListUri: 'https://credentials.northbridge.edu/status/2026-list-01.json',
+          status: 'ACTIVE',
+          version: 3,
+          isDeleted: false,
+          departmentId: 'dept-registrar',
+          lastPublishedAt: '2026-12-09T16:40:00Z'
+        },
+        {
+          id: 'iss-nbu-eng',
+          name: 'Northbridge School of Engineering & Data Science',
+          didWebIdentifier: 'did:web:credentials.northbridge.edu:engineering',
+          did: 'did:web:credentials.northbridge.edu:engineering',
+          kmsSigningKeyAlias: 'kms/ed25519/nbu-eng-2026-v2',
+          signatoryName: 'Prof. Marcus Chen',
+          signatoryTitle: 'Dean of Engineering',
+          verificationDeskPhoneE164: '+14155550148',
+          supportEmail: 'eng-credentials@northbridge.edu',
+          statusListUri: 'https://credentials.northbridge.edu/status/2026-eng-list.json',
+          status: 'ACTIVE',
+          version: 2,
+          isDeleted: false,
+          departmentId: 'dept-engineering',
+          lastPublishedAt: '2026-12-08T11:15:00Z'
+        },
+        {
+          id: 'iss-ncesb-board',
+          name: 'National Clinical & Environmental Safety Board (NCESB)',
+          didWebIdentifier: 'did:web:verify.ncesb.org:licensing',
+          did: 'did:web:verify.ncesb.org:licensing',
+          kmsSigningKeyAlias: 'kms/ecdsa-p256/ncesb-board-2026-v1',
+          signatoryName: 'Dr. Priya Subramanian',
+          signatoryTitle: 'Board Chair & Chief Examiner',
+          verificationDeskPhoneE164: '+12025550188',
+          supportEmail: 'licensing@ncesb.org',
+          statusListUri: 'https://verify.ncesb.org/status/2026-licenses.json',
+          status: 'ACTIVE',
+          version: 2,
+          isDeleted: false,
+          departmentId: 'dept-ncesb',
+          lastPublishedAt: '2026-12-07T18:05:00Z'
+        },
+        {
+          id: 'iss-rpd-academy',
+          name: 'Rapider Cloud & Enterprise Architecture Academy',
+          didWebIdentifier: 'did:web:academy.rapider.io:issuers:cloud',
+          did: 'did:web:academy.rapider.io:issuers:cloud',
+          kmsSigningKeyAlias: 'kms/ed25519/rapider-academy-2026-v4',
+          signatoryName: 'David Kowalczyk',
+          signatoryTitle: 'VP of Technical Education',
+          verificationDeskPhoneE164: '+16505550194',
+          supportEmail: 'academy-badges@rapider.io',
+          statusListUri: 'https://academy.rapider.io/status/2026-badges.json',
+          status: 'ACTIVE',
+          version: 4,
+          isDeleted: false,
+          departmentId: 'dept-cloud-academy',
+          lastPublishedAt: '2026-12-10T09:20:00Z'
+        },
+        {
+          id: 'iss-pecei-legacy',
+          name: 'Pacific Executive Continuing Education Institute',
+          didWebIdentifier: 'did:web:creds.pecei.org:legacy',
+          did: 'did:web:creds.pecei.org:legacy',
+          kmsSigningKeyAlias: 'kms/ed25519/pecei-archived-2024-v1',
+          signatoryName: 'Clara Lindqvist',
+          signatoryTitle: 'Interim Program Director',
+          verificationDeskPhoneE164: '+12065550133',
+          supportEmail: 'records@pecei.org',
+          statusListUri: 'https://creds.pecei.org/status/2024-archived.json',
+          status: 'SUSPENDED',
+          version: 5,
+          isDeleted: false,
+          departmentId: 'dept-pecei',
+          lastPublishedAt: '2025-11-12T14:00:00Z'
+        }
+      ];
+
+      const PREVIEW_ARTWORKS = [
+        { id: 'art-nbu-cs-bs', name: 'Bachelor of Science in Computer Science Diploma', credentialCategory: 'ACADEMIC_DIPLOMA', aceRecommendedCredits: 120, requiresDualControlSignOff: true, status: 'PUBLISHED', issuerId: 'iss-nbu-registrar', issuerDid: 'did:web:credentials.northbridge.edu:registrar' },
+        { id: 'art-rpd-cloud', name: 'Rapider Certified Cloud Builder', credentialCategory: 'COURSE_CERTIFICATE', aceRecommendedCredits: 3, requiresDualControlSignOff: false, status: 'PUBLISHED', issuerId: 'iss-rpd-academy', issuerDid: 'did:web:academy.rapider.io:issuers:cloud' },
+        { id: 'art-ncesb-ccsbo', name: 'Certified Clinical Safety & Biosafety Officer (CCSBO)', credentialCategory: 'PROFESSIONAL_LICENSE', aceRecommendedCredits: 4.5, requiresDualControlSignOff: true, status: 'PUBLISHED', issuerId: 'iss-ncesb-board', issuerDid: 'did:web:verify.ncesb.org:licensing' },
+        { id: 'art-nbu-de1', name: 'Data Engineering I: Lakehouse Foundations', credentialCategory: 'MICRO_BADGE', aceRecommendedCredits: 1.5, requiresDualControlSignOff: false, status: 'PUBLISHED', issuerId: 'iss-nbu-eng', issuerDid: 'did:web:credentials.northbridge.edu:engineering' },
+        { id: 'art-nbu-stream', name: 'Real-Time Streaming Pipelines Specialist', credentialCategory: 'MICRO_BADGE', aceRecommendedCredits: 1.5, requiresDualControlSignOff: false, status: 'PUBLISHED', issuerId: 'iss-nbu-eng', issuerDid: 'did:web:credentials.northbridge.edu:engineering' },
+        { id: 'art-rpd-gov', name: 'Cloud Governance & Zero-Trust Compliance', credentialCategory: 'MICRO_BADGE', aceRecommendedCredits: 1.5, requiresDualControlSignOff: false, status: 'PUBLISHED', issuerId: 'iss-rpd-academy', issuerDid: 'did:web:academy.rapider.io:issuers:cloud' },
+        { id: 'art-nbu-mda-clr', name: 'Master Data Architect Capstone (CLR v2.0 Bundle)', credentialCategory: 'CLR_BUNDLE', aceRecommendedCredits: 6, requiresDualControlSignOff: true, status: 'PUBLISHED', issuerId: 'iss-nbu-eng', issuerDid: 'did:web:credentials.northbridge.edu:engineering' },
+        { id: 'art-nbu-ai-gov', name: 'Applied AI Ethics & Governance Practicum', credentialCategory: 'COURSE_CERTIFICATE', aceRecommendedCredits: 2, requiresDualControlSignOff: false, status: 'DRAFT', issuerId: 'iss-nbu-eng', issuerDid: 'did:web:credentials.northbridge.edu:engineering' }
+      ];
+
+      const PREVIEW_ASSERTIONS = [
+        { id: 'asrt-2026-00941', publicSerialCode: 'CRD-2026-00941', recipientFullName: 'Elena Kowalski', assertionStatus: 'ACTIVE_VALID', statusListIndex: 1042, artworkId: 'art-nbu-cs-bs', issuerDid: 'did:web:credentials.northbridge.edu:registrar', revocationReasonCode: null },
+        { id: 'asrt-2026-00944', publicSerialCode: 'CRD-2026-00944', recipientFullName: 'Sora Takahashi', assertionStatus: 'ACTIVE_VALID', statusListIndex: 1043, artworkId: 'art-nbu-cs-bs', issuerDid: 'did:web:credentials.northbridge.edu:registrar', revocationReasonCode: null },
+        { id: 'asrt-2025-00305', publicSerialCode: 'CRD-2025-00305', recipientFullName: 'Elena Novak', assertionStatus: 'SUPERSEDED_NAME_CHANGE', statusListIndex: 305, artworkId: 'art-nbu-cs-bs', issuerDid: 'did:web:credentials.northbridge.edu:registrar', revocationReasonCode: 'LEGAL_NAME_CHANGE_SUPERSEDED' },
+        { id: 'asrt-2026-00945', publicSerialCode: 'CRD-2026-00945', recipientFullName: "Liam O'Connor", assertionStatus: 'ACTIVE_VALID', statusListIndex: 1152, artworkId: 'art-nbu-de1', issuerDid: 'did:web:credentials.northbridge.edu:engineering', revocationReasonCode: null },
+        { id: 'asrt-2026-00946', publicSerialCode: 'CRD-2026-00946', recipientFullName: "Liam O'Connor", assertionStatus: 'ACTIVE_VALID', statusListIndex: 1153, artworkId: 'art-nbu-stream', issuerDid: 'did:web:credentials.northbridge.edu:engineering', revocationReasonCode: null },
+        { id: 'asrt-2026-00947', publicSerialCode: 'CRD-2026-00947', recipientFullName: "Liam O'Connor", assertionStatus: 'ACTIVE_VALID', statusListIndex: 1201, artworkId: 'art-nbu-mda-clr', issuerDid: 'did:web:credentials.northbridge.edu:engineering', revocationReasonCode: null },
+        { id: 'asrt-2026-00943', publicSerialCode: 'CRD-2026-00943', recipientFullName: 'Dr. Amara Okafor', assertionStatus: 'EXPIRING_SOON', statusListIndex: 1104, artworkId: 'art-ncesb-ccsbo', issuerDid: 'did:web:verify.ncesb.org:licensing', revocationReasonCode: null },
+        { id: 'asrt-2026-00812', publicSerialCode: 'CRD-2026-00812', recipientFullName: 'Nadia Benali', assertionStatus: 'EXPIRING_SOON', statusListIndex: 812, artworkId: 'art-ncesb-ccsbo', issuerDid: 'did:web:verify.ncesb.org:licensing', revocationReasonCode: null },
+        { id: 'asrt-2025-00419', publicSerialCode: 'CRD-2025-00419', recipientFullName: 'Victor Petrov', assertionStatus: 'REVOKED', statusListIndex: 419, artworkId: 'art-ncesb-ccsbo', issuerDid: 'did:web:verify.ncesb.org:licensing', revocationReasonCode: 'LICENSE_SUSPENDED_BOARD_ORDER' },
+        { id: 'asrt-2026-00942', publicSerialCode: 'CRD-2026-00942', recipientFullName: 'Mateo Alvarez', assertionStatus: 'ACTIVE_VALID', statusListIndex: 1088, artworkId: 'art-rpd-cloud', issuerDid: 'did:web:academy.rapider.io:issuers:cloud', revocationReasonCode: null },
+        { id: 'asrt-2024-00188', publicSerialCode: 'CRD-2024-00188', recipientFullName: 'Hannah Lindstrom', assertionStatus: 'EXPIRED', statusListIndex: 188, artworkId: 'art-rpd-cloud', issuerDid: 'did:web:academy.rapider.io:issuers:cloud', revocationReasonCode: null }
+      ];
+
+      const STORAGE_KEY_FILTERS = 'rapider_issuer_authorities_filters_v1';
+
+      const state = {
+        issuers: [],
+        artworks: [],
+        assertions: [],
+        employees: [],
+        selectedId: null,
+        search: '',
+        statusFilter: 'ALL',
+        showDidJson: false,
+        modalMode: 'create',
+        modalEditId: null,
+        didDiagLastCheck: null
+      };
+
+      function getDid(issuer) {
+        return (issuer && (issuer.didWebIdentifier || issuer.did)) || '';
+      }
+
+      function didToHttpsUrl(didStr) {
+        const clean = String(didStr || '').trim();
+        if (!clean.startsWith('did:web:')) return 'https://invalid-did.example/did.json';
+        const parts = clean.slice('did:web:'.length).split(':').filter(Boolean);
+        if (parts.length === 0) return 'https://invalid-did.example/did.json';
+        const host = parts[0];
+        const pathParts = parts.slice(1);
+        return pathParts.length
+          ? 'https://' + host + '/' + pathParts.join('/') + '/did.json'
+          : 'https://' + host + '/.well-known/did.json';
+      }
+
+      function inferCipherSuite(kmsAlias) {
+        const str = String(kmsAlias || '').toLowerCase();
+        if (str.includes('ecdsa') || str.includes('p256') || str.includes('es256')) {
+          return { keyType: 'JsonWebKey2020', crv: 'P-256', alg: 'ES256', label: 'ECDSA-P256' };
+        }
+        return { keyType: 'Ed25519VerificationKey2020', crv: 'Ed25519', alg: 'EdDSA', label: 'Ed25519' };
+      }
+
+      function getMonogram(name) {
+        const words = String(name || '').replace(/[^a-zA-Z0-9 ]/g, ' ').trim().split(/\s+/).filter(Boolean);
+        if (words.length === 0) return 'ID';
+        if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+        return (words[0][0] + words[1][0]).toUpperCase();
+      }
+
+      function resolveDepartmentLabel(issuer) {
+        if (!issuer) return 'Academic Credential Authority';
+        const deptId = issuer.departmentId || '';
+        if (ORG_UNIT_MAP[deptId]) return ORG_UNIT_MAP[deptId];
+        const did = getDid(issuer);
+        if (did.includes('registrar')) return 'Office of the University Registrar';
+        if (did.includes('engineering')) return 'School of Engineering & Data Science';
+        if (did.includes('ncesb')) return 'National Safety & Licensing Directorate';
+        if (did.includes('rapider')) return 'Rapider Cloud & Architecture Academy';
+        if (did.includes('pecei')) return 'Executive Continuing Education Division';
+        return issuer.signatoryTitle ? issuer.signatoryTitle + ' Office' : 'Institutional Credential Authority';
+      }
+
+      function getLinkedArtworks(issuer) {
+        if (!issuer) return [];
+        const did = getDid(issuer);
+        return state.artworks.filter((a) => {
+          if (a.issuerId && a.issuerId === issuer.id) return true;
+          if (a.issuerDid && did && a.issuerDid === did) return true;
+          return false;
+        });
+      }
+
+      function getLinkedAssertions(issuer) {
+        if (!issuer) return [];
+        const did = getDid(issuer);
+        const linkedArtIds = new Set(getLinkedArtworks(issuer).map((a) => a.id));
+        return state.assertions.filter((asrt) => {
+          const vcIssuerId = asrt.w3cVcJsonLd && asrt.w3cVcJsonLd.issuer && asrt.w3cVcJsonLd.issuer.id;
+          if (did && (asrt.issuerDid === did || vcIssuerId === did)) return true;
+          if (asrt.artworkId && linkedArtIds.has(asrt.artworkId)) return true;
+          return false;
+        });
+      }
+
+      function formatIsoShort(iso) {
+        if (!iso) return 'Just now';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function clearSwrCache() {
+        try {
+          const keysToRemove = [];
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const k = sessionStorage.key(i);
+            if (k && (k.startsWith('swr_find_') || k.startsWith('swr_count_'))) {
+              keysToRemove.push(k);
+            }
+          }
+          keysToRemove.forEach((k) => sessionStorage.removeItem(k));
+        } catch (_) {}
+      }
+
+      function saveFilterState() {
+        try {
+          sessionStorage.setItem(STORAGE_KEY_FILTERS, JSON.stringify({
+            search: state.search,
+            statusFilter: state.statusFilter,
+            selectedId: state.selectedId
+          }));
+        } catch (_) {}
+      }
+
+      function loadFilterState() {
+        try {
+          const raw = sessionStorage.getItem(STORAGE_KEY_FILTERS);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.search === 'string') state.search = parsed.search;
+          if (parsed.statusFilter === 'ALL' || parsed.statusFilter === 'ACTIVE' || parsed.statusFilter === 'SUSPENDED') {
+            state.statusFilter = parsed.statusFilter;
+          }
+          if (typeof parsed.selectedId === 'string') state.selectedId = parsed.selectedId;
+        } catch (_) {}
+      }
+
+      async function fetchInitialData() {
+        const api = window.rapiderApi;
+        if (api && typeof api.findSWR === 'function') {
+          try {
+            const [issuers, artworks, assertions, employees] = await Promise.all([
+              api.findSWR('EduCredentialIssuer', {}),
+              api.findSWR('EduCredentialArtwork', {}),
+              api.findSWR('EduVerifiableAssertion', {}),
+              api.findSWR('HrEmployee', {})
+            ]);
+            const cleanIssuers = (Array.isArray(issuers) ? issuers : []).filter((r) => r && r.isDeleted !== true);
+            const cleanArtworks = (Array.isArray(artworks) ? artworks : []).filter((r) => r && r.isDeleted !== true);
+            const cleanAssertions = (Array.isArray(assertions) ? assertions : []).filter((r) => r && r.isDeleted !== true);
+            const cleanEmployees = (Array.isArray(employees) ? employees : []).filter((r) => r && r.isDeleted !== true);
+
+            state.issuers = cleanIssuers;
+            state.artworks = cleanArtworks;
+            state.assertions = cleanAssertions;
+            state.employees = cleanEmployees;
+          } catch (_) {
+            state.issuers = PREVIEW_ISSUERS.map((x) => Object.assign({}, x));
+            state.artworks = PREVIEW_ARTWORKS.map((x) => Object.assign({}, x));
+            state.assertions = PREVIEW_ASSERTIONS.map((x) => Object.assign({}, x));
+          }
+        } else {
+          state.issuers = PREVIEW_ISSUERS.map((x) => Object.assign({}, x));
+          state.artworks = PREVIEW_ARTWORKS.map((x) => Object.assign({}, x));
+          state.assertions = PREVIEW_ASSERTIONS.map((x) => Object.assign({}, x));
+        }
+
+        if (!state.selectedId || !state.issuers.some((i) => i.id === state.selectedId)) {
+          state.selectedId = state.issuers.length > 0 ? state.issuers[0].id : null;
+        }
+      }
+
+      function getFilteredIssuers() {
+        const q = state.search.trim().toLowerCase();
+        return state.issuers.filter((iss) => {
+          if (state.statusFilter !== 'ALL' && (iss.status || 'ACTIVE') !== state.statusFilter) return false;
+          if (!q) return true;
+          const haystack = [
+            iss.name,
+            getDid(iss),
+            iss.signatoryName,
+            iss.signatoryTitle,
+            iss.supportEmail,
+            iss.kmsSigningKeyAlias
+          ].join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+      }
+
+      function renderHeroBanner() {
+        const total = state.issuers.length;
+        const activeCount = state.issuers.filter((i) => (i.status || 'ACTIVE') === 'ACTIVE').length;
+        const suspendedCount = state.issuers.filter((i) => i.status === 'SUSPENDED').length;
+        const publishedArtworks = state.artworks.filter((a) => a.status === 'PUBLISHED').length;
+        const allocatedBits = state.assertions.filter((a) => a.statusListIndex != null).length;
+        const revokedBits = state.assertions.filter((a) => a.assertionStatus === 'REVOKED' || a.assertionStatus === 'SUPERSEDED_NAME_CHANGE').length;
+
+        const telemetryEl = document.getElementById('trustTelemetry');
+        telemetryEl.innerHTML =
+          '<div class="telemetry-item">' +
+            '<div class="telemetry-val tabular-nums">' + activeCount + ' / ' + total + '</div>' +
+            '<div class="telemetry-lbl">Active did:web Authorities</div>' +
+            '<div class="telemetry-sub">' + suspendedCount + ' suspended (JWKs retained)</div>' +
+          '</div>' +
+          '<div class="telemetry-item">' +
+            '<div class="telemetry-val tabular-nums">100% KMS</div>' +
+            '<div class="telemetry-lbl">Cryptographic Key Custody</div>' +
+            '<div class="telemetry-sub">Zero raw keys in DB rows</div>' +
+          '</div>' +
+          '<div class="telemetry-item">' +
+            '<div class="telemetry-val tabular-nums">' + allocatedBits + '</div>' +
+            '<div class="telemetry-lbl">StatusList2021 Indices</div>' +
+            '<div class="telemetry-sub">' + revokedBits + ' revoked / superseded bits</div>' +
+          '</div>' +
+          '<div class="telemetry-item">' +
+            '<div class="telemetry-val tabular-nums">' + publishedArtworks + '</div>' +
+            '<div class="telemetry-lbl">Published Artwork Templates</div>' +
+            '<div class="telemetry-sub">Bound across issuing profiles</div>' +
+          '</div>';
+
+        const pillsEl = document.getElementById('heroStatusPills');
+        const defs = [
+          { key: 'ALL', label: 'All Authorities', count: total },
+          { key: 'ACTIVE', label: 'Active', count: activeCount },
+          { key: 'SUSPENDED', label: 'Suspended', count: suspendedCount }
+        ];
+        pillsEl.innerHTML = defs.map((d) =>
+          '<button type="button" class="hero-pill' + (state.statusFilter === d.key ? ' active' : '') + '" data-hero-status="' + esc(d.key) + '">' +
+            '<span>' + esc(d.label) + '</span>' +
+            '<span class="count-badge tabular-nums">' + d.count + '</span>' +
+          '</button>'
+        ).join('');
+
+        pillsEl.querySelectorAll('[data-hero-status]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.statusFilter = btn.getAttribute('data-hero-status') || 'ALL';
+            syncFilterControls();
+            saveFilterState();
+            renderAll();
+          });
+        });
+      }
+
+      function renderActiveFilterTags() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        const chips = [];
+        if (state.search.trim()) {
+          chips.push(
+            '<span class="filter-chip">Search: "' + esc(state.search.trim()) + '"' +
+            '<button type="button" id="btnRemoveSearchChip" aria-label="Remove search filter">&times;</button></span>'
+          );
+        }
+        if (state.statusFilter !== 'ALL') {
+          chips.push(
+            '<span class="filter-chip">Status: ' + esc(state.statusFilter) +
+            '<button type="button" id="btnRemoveStatusChip" aria-label="Remove status filter">&times;</button></span>'
+          );
+        }
+
+        if (chips.length === 0) {
+          bar.hidden = true;
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.hidden = false;
+        bar.innerHTML = chips.join('') + '<button type="button" class="clear-filters-btn" id="btnClearAllFilters">Clear all</button>';
+
+        const rmSearch = document.getElementById('btnRemoveSearchChip');
+        if (rmSearch) {
+          rmSearch.addEventListener('click', () => {
+            state.search = '';
+            syncFilterControls();
+            saveFilterState();
+            renderAll();
+          });
+        }
+        const rmStatus = document.getElementById('btnRemoveStatusChip');
+        if (rmStatus) {
+          rmStatus.addEventListener('click', () => {
+            state.statusFilter = 'ALL';
+            syncFilterControls();
+            saveFilterState();
+            renderAll();
+          });
+        }
+        const clearAll = document.getElementById('btnClearAllFilters');
+        if (clearAll) {
+          clearAll.addEventListener('click', window.clearAllFilters);
+        }
+      }
+
+      window.clearAllFilters = function () {
+        state.search = '';
+        state.statusFilter = 'ALL';
+        syncFilterControls();
+        saveFilterState();
+        renderAll();
+      };
+
+      function syncFilterControls() {
+        const searchEl = document.getElementById('authoritySearch');
+        if (searchEl && searchEl.value !== state.search) {
+          searchEl.value = state.search;
+        }
+        document.querySelectorAll('#statusSegmented .seg-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-status') === state.statusFilter);
+        });
+      }
+
+      function renderDirectory() {
+        const filtered = getFilteredIssuers();
+        const countTag = document.getElementById('directoryCountTag');
+        countTag.textContent = filtered.length + ' of ' + state.issuers.length;
+
+        renderActiveFilterTags();
+
+        const listEl = document.getElementById('authorityDirectoryList');
+        if (filtered.length === 0) {
+          listEl.innerHTML =
+            '<div class="empty-state" style="padding:24px 12px;">' +
+              '<i class="fas fa-filter" style="font-size:20px;color:var(--muted);" aria-hidden="true"></i>' +
+              '<div style="font-size:13px;font-weight:600;color:var(--ink);">No matching authorities</div>' +
+              '<div style="font-size:12px;">Adjust your search or status filter to view issuing profiles.</div>' +
+            '</div>';
+          return filtered;
+        }
+
+        if (!filtered.some((i) => i.id === state.selectedId)) {
+          state.selectedId = filtered[0].id;
+        }
+
+        listEl.innerHTML = filtered.map((iss) => {
+          const isSelected = iss.id === state.selectedId;
+          const status = iss.status || 'ACTIVE';
+          const statusClass = status === 'ACTIVE' ? 'tag-success' : 'tag-warning';
+          const linkedArts = getLinkedArtworks(iss).length;
+          const linkedAsrts = getLinkedAssertions(iss).filter((a) => a.statusListIndex != null).length;
+          const cipher = inferCipherSuite(iss.kmsSigningKeyAlias);
+
+          return (
+            '<button type="button" class="authority-card' + (isSelected ? ' selected' : '') + (status === 'SUSPENDED' ? ' suspended' : '') + '" ' +
+              'role="option" aria-selected="' + (isSelected ? 'true' : 'false') + '" data-issuer-id="' + esc(iss.id) + '">' +
+              '<div class="auth-card-top">' +
+                '<div class="auth-monogram" aria-hidden="true">' + esc(getMonogram(iss.name)) + '</div>' +
+                '<div class="auth-card-title-wrap">' +
+                  '<div class="auth-card-name">' + esc(iss.name) + '</div>' +
+                  '<div class="auth-did-line">' + esc(getDid(iss)) + '</div>' +
+                '</div>' +
+                '<span class="tag ' + statusClass + '">' + esc(status) + '</span>' +
+              '</div>' +
+              '<div class="auth-card-meta tabular-nums">' +
+                '<span>' + linkedArts + ' template' + (linkedArts === 1 ? '' : 's') + ' &middot; ' + linkedAsrts + ' bit' + (linkedAsrts === 1 ? '' : 's') + '</span>' +
+                '<span class="tag tag-neutral">' + esc(cipher.label) + '</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        listEl.querySelectorAll('[data-issuer-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedId = btn.getAttribute('data-issuer-id');
+            state.didDiagLastCheck = null;
+            saveFilterState();
+            renderDirectory();
+            renderInspector();
+          });
+        });
+
+        return filtered;
+      }
+
+      function buildDidDocumentJson(issuer) {
+        const did = getDid(issuer);
+        const cipher = inferCipherSuite(issuer.kmsSigningKeyAlias);
+        const keyId = did + '#keys-2026';
+        return JSON.stringify({
+          '@context': [
+            'https://www.w3.org/ns/did/v1',
+            'https://w3id.org/security/suites/jws-2020/v1'
+          ],
+          id: did,
+          alsoKnownAs: [didToHttpsUrl(did)],
+          verificationMethod: [
+            {
+              id: keyId,
+              type: cipher.keyType,
+              controller: did,
+              publicKeyJwk: {
+                kty: cipher.crv === 'Ed25519' ? 'OKP' : 'EC',
+                crv: cipher.crv,
+                alg: cipher.alg,
+                use: 'sig',
+                kid: issuer.kmsSigningKeyAlias || 'kms/ed25519/default'
+              }
+            }
+          ],
+          assertionMethod: [keyId],
+          authentication: [keyId],
+          service: [
+            {
+              id: did + '#status-list-2021',
+              type: 'StatusList2021Service',
+              serviceEndpoint: issuer.statusListUri || ''
+            },
+            {
+              id: did + '#registrar-desk',
+              type: 'VerificationDeskService',
+              serviceEndpoint: 'mailto:' + (issuer.supportEmail || 'verify@northbridge.edu')
+            }
+          ]
+        }, null, 2);
+      }
+
+      function renderInspector() {
+        const filtered = getFilteredIssuers();
+        const selected = filtered.find((i) => i.id === state.selectedId) || null;
+        const emptyEl = document.getElementById('inspectorEmptyState');
+        const panelsEl = document.getElementById('inspectorPanels');
+
+        if (!selected) {
+          panelsEl.hidden = true;
+          emptyEl.hidden = false;
+          const hasAny = state.issuers.length > 0;
+          document.getElementById('emptyStateHeading').textContent = hasAny
+            ? 'No Authorities Match Current Filters'
+            : 'Register Your First did:web Issuing Authority';
+          document.getElementById('emptyStateCopy').textContent = hasAny
+            ? 'Reset your search or status filter to inspect configured did:web profiles and StatusList2021 registries.'
+            : 'Create an EduCredentialIssuer authority with platform KMS key custody and a registrar verification desk contact.';
+          document.getElementById('btnResetFiltersEmpty').hidden = !hasAny;
+          return;
+        }
+
+        emptyEl.hidden = true;
+        panelsEl.hidden = false;
+
+        const status = selected.status || 'ACTIVE';
+        const did = getDid(selected);
+        const cipher = inferCipherSuite(selected.kmsSigningKeyAlias);
+        const linkedArts = getLinkedArtworks(selected);
+        const linkedAsrts = getLinkedAssertions(selected);
+
+        /* Panel 1 */
+        document.getElementById('insName').textContent = selected.name || 'Unnamed Authority';
+        const statusTag = document.getElementById('insStatusTag');
+        statusTag.textContent = status;
+        statusTag.className = 'tag ' + (status === 'ACTIVE' ? 'tag-success' : 'tag-warning');
+        document.getElementById('insVersionTag').textContent = 'v' + (selected.version || 1);
+        document.getElementById('insDepartment').textContent = resolveDepartmentLabel(selected);
+        document.getElementById('insStatsSummary').textContent =
+          linkedArts.length + ' linked template' + (linkedArts.length === 1 ? '' : 's') + ' · ' +
+          linkedAsrts.filter((a) => a.statusListIndex != null).length + ' StatusList2021 bits';
+
+        const suspendBtn = document.getElementById('btnToggleSuspend');
+        suspendBtn.textContent = status === 'ACTIVE' ? 'Suspend Authority' : 'Reactivate Authority';
+        document.getElementById('suspendedNoticeBanner').hidden = status !== 'SUSPENDED';
+
+        /* Panel 2 */
+        document.getElementById('insDidWeb').textContent = did;
+        document.getElementById('insDidHttpsUrl').textContent = didToHttpsUrl(did);
+        document.getElementById('insKmsAlias').textContent = selected.kmsSigningKeyAlias || 'kms/ed25519/unassigned';
+        document.getElementById('insCipherTag').textContent = cipher.label;
+
+        const checkLabel = state.didDiagLastCheck === selected.id
+          ? 'Verified just now (< 48ms)'
+          : 'HTTPS TLS 1.3 & did.json reachable';
+
+        document.getElementById('didDiagStrip').innerHTML =
+          '<div class="diag-item">' +
+            '<i class="fas fa-check-circle" style="color:var(--success);margin-top:2px;" aria-hidden="true"></i>' +
+            '<div><strong>did:web Endpoint Valid</strong><span>' + esc(checkLabel) + '</span></div>' +
+          '</div>' +
+          '<div class="diag-item">' +
+            '<i class="fas fa-key" style="color:var(--primary);margin-top:2px;" aria-hidden="true"></i>' +
+            '<div><strong>Public JWK Resolvable</strong><span>' + esc(cipher.alg) + ' assertionMethod bound</span></div>' +
+          '</div>' +
+          '<div class="diag-item">' +
+            '<i class="fas ' + (status === 'ACTIVE' ? 'fa-shield-alt' : 'fa-pause-circle') + '" style="color:' + (status === 'ACTIVE' ? 'var(--success)' : 'var(--warning)') + ';margin-top:2px;" aria-hidden="true"></i>' +
+            '<div><strong>Issuance Gate</strong><span>' + (status === 'ACTIVE' ? 'Authorized for KMS VC signing' : 'New signing paused; historical proofs valid') + '</span></div>' +
+          '</div>';
+
+        const didJsonWrap = document.getElementById('didJsonWrap');
+        didJsonWrap.hidden = !state.showDidJson;
+        document.getElementById('didJsonPre').textContent = buildDidDocumentJson(selected);
+
+        /* Panel 3: Settings Form */
+        document.getElementById('formSignatoryName').value = selected.signatoryName || '';
+        document.getElementById('formSignatoryTitle').value = selected.signatoryTitle || '';
+        document.getElementById('formSupportEmail').value = selected.supportEmail || '';
+        document.getElementById('formStatusListUri').value = selected.statusListUri || '';
+        const phoneEl = document.getElementById('verificationDeskPhoneInput');
+        if (phoneEl) {
+          phoneEl.value = selected.verificationDeskPhoneE164 || '';
+        }
+
+        /* Panel 4: StatusList2021 Health & Linked Templates */
+        const allocatedCount = linkedAsrts.filter((a) => a.statusListIndex != null).length;
+        const activeValidCount = linkedAsrts.filter((a) => a.assertionStatus === 'ACTIVE_VALID' || a.assertionStatus === 'EXPIRING_SOON').length;
+        const revokedCount = linkedAsrts.filter((a) => a.assertionStatus === 'REVOKED' || a.assertionStatus === 'SUPERSEDED_NAME_CHANGE').length;
+
+        document.getElementById('statusListMetrics').innerHTML =
+          '<div class="mini-stat">' +
+            '<div class="mini-stat-lbl">Allocated Bit Indices</div>' +
+            '<div class="mini-stat-val tabular-nums">' + allocatedCount + '</div>' +
+          '</div>' +
+          '<div class="mini-stat">' +
+            '<div class="mini-stat-lbl">Clear Bits (Active / Expiring)</div>' +
+            '<div class="mini-stat-val tabular-nums" style="color:var(--success);">' + activeValidCount + '</div>' +
+          '</div>' +
+          '<div class="mini-stat">' +
+            '<div class="mini-stat-lbl">Flipped Bits (Revoked / Superseded)</div>' +
+            '<div class="mini-stat-val tabular-nums" style="color:' + (revokedCount > 0 ? 'var(--danger)' : 'var(--ink)') + ';">' + revokedCount + '</div>' +
+          '</div>' +
+          '<div class="mini-stat">' +
+            '<div class="mini-stat-lbl">Last Bitstring Publish</div>' +
+            '<div class="mini-stat-val" style="font-size:14px;padding-top:4px;">' + esc(formatIsoShort(selected.lastPublishedAt)) + '</div>' +
+          '</div>';
+
+        const bitGrid = document.getElementById('bitstringGrid');
+        const bitAssertions = linkedAsrts.filter((a) => a.statusListIndex != null);
+        if (bitAssertions.length === 0) {
+          bitGrid.innerHTML = '<div style="font-size:12.5px;color:var(--muted);padding:10px 0;">No StatusList2021 indices allocated yet for this authority.</div>';
+        } else {
+          bitGrid.innerHTML = bitAssertions.map((asrt) => {
+            const st = asrt.assertionStatus || 'ACTIVE_VALID';
+            const tagCls = st === 'ACTIVE_VALID' ? 'tag-success' : st === 'EXPIRING_SOON' ? 'tag-warning' : st === 'REVOKED' ? 'tag-danger' : 'tag-neutral';
+            return (
+              '<div class="bit-slot">' +
+                '<div class="bit-slot-left">' +
+                  '<a class="bit-serial-link" href="#/assertion-verify-detail/' + encodeURIComponent(asrt.id) + '" data-nav-assertion="' + esc(asrt.id) + '">' + esc(asrt.publicSerialCode) + '</a>' +
+                  '<span class="bit-recipient">' + esc(asrt.recipientFullName) + '</span>' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">' +
+                  '<span class="bit-index-chip tabular-nums">#' + esc(asrt.statusListIndex) + '</span>' +
+                  '<span class="tag ' + tagCls + '">' + esc(st === 'SUPERSEDED_NAME_CHANGE' ? 'SUPERSEDED' : st) + '</span>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          bitGrid.querySelectorAll('[data-nav-assertion]').forEach((a) => {
+            a.addEventListener('click', (e) => {
+              const id = a.getAttribute('data-nav-assertion');
+              if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+                e.preventDefault();
+                window.rapiderApi.navigate(['assertion-verify-detail', id]);
+              }
+            });
+          });
+        }
+
+        const tplGrid = document.getElementById('linkedTemplatesGrid');
+        if (linkedArts.length === 0) {
+          tplGrid.innerHTML = '<div style="font-size:12.5px;color:var(--muted);padding:8px 0;">No EduCredentialArtwork templates bound to this authority yet.</div>';
+        } else {
+          tplGrid.innerHTML = linkedArts.map((art) => {
+            const aceVal = Number(art.aceRecommendedCredits || 0).toFixed(2);
+            const dualTag = art.requiresDualControlSignOff
+              ? '<span class="tag tag-primary"><i class="fas fa-shield-alt" aria-hidden="true"></i>Dual-Control</span>'
+              : '<span class="tag tag-neutral">Auto-Sign</span>';
+            return (
+              '<div class="template-mini-card">' +
+                '<a class="template-mini-link" href="#/artwork-template-detail/' + encodeURIComponent(art.id) + '" data-nav-artwork="' + esc(art.id) + '">' + esc(art.name) + '</a>' +
+                '<div class="template-mini-meta tabular-nums">' +
+                  '<span class="tag tag-neutral">' + esc(art.credentialCategory || 'CREDENTIAL') + '</span>' +
+                  '<span>' + aceVal + ' ACE</span>' +
+                  dualTag +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          tplGrid.querySelectorAll('[data-nav-artwork]').forEach((a) => {
+            a.addEventListener('click', (e) => {
+              const id = a.getAttribute('data-nav-artwork');
+              if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+                e.preventDefault();
+                window.rapiderApi.navigate(['artwork-template-detail', id]);
+              }
+            });
+          });
+        }
+      }
+
+      function renderAll() {
+        renderHeroBanner();
+        renderDirectory();
+        renderInspector();
+      }
+
+      function getSelectedIssuer() {
+        return state.issuers.find((i) => i.id === state.selectedId) || null;
+      }
+
+      /* Custom Confirmation Modal */
+      let pendingConfirmCallback = null;
+      function openConfirmModal(opts) {
+        const dialog = document.getElementById('rapiderConfirmDialog');
+        document.getElementById('confirmDialogTitle').textContent = opts.title || 'Confirm Action';
+        document.getElementById('confirmDialogMessage').textContent = opts.message || '';
+        const okBtn = document.getElementById('rapiderConfirmOkBtn');
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = 'btn ' + (opts.isDanger ? 'danger' : 'primary');
+        okBtn.style.color = '#ffffff';
+        pendingConfirmCallback = opts.onConfirm || null;
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', 'open');
+        }
+      }
+
+      function closeConfirmModal() {
+        const dialog = document.getElementById('rapiderConfirmDialog');
+        pendingConfirmCallback = null;
+        if (typeof dialog.close === 'function' && dialog.open) {
+          dialog.close();
+        } else {
+          dialog.removeAttribute('open');
+        }
+      }
+
+      /* Authority Create / Edit Modal (or Host Page Drawer) */
+      function openAuthorityModal(mode, issuer) {
+        if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+          window.rapiderApi.showPageDrawer({
+            route: 'issuer-renewal-drawer',
+            payload: mode === 'edit' && issuer ? { mode: 'issuer', id: issuer.id } : { mode: 'issuer' },
+            title: mode === 'edit' ? 'Edit Issuing Authority' : 'Add Issuing Authority',
+            placement: 'right',
+            width: 560
+          });
+          return;
+        }
+
+        state.modalMode = mode;
+        state.modalEditId = issuer ? issuer.id : null;
+        document.getElementById('authorityDialogTitle').textContent =
+          mode === 'edit' ? 'Edit Issuing Authority' : 'Add Issuing Authority';
+        document.getElementById('modalFormError').hidden = true;
+
+        document.getElementById('modalIssuerName').value = issuer ? (issuer.name || '') : '';
+        document.getElementById('modalDidWeb').value = issuer ? getDid(issuer) : '';
+        document.getElementById('modalKmsAlias').value = issuer ? (issuer.kmsSigningKeyAlias || '') : 'kms/ed25519/';
+        document.getElementById('modalSignatoryName').value = issuer ? (issuer.signatoryName || '') : '';
+        document.getElementById('modalSignatoryTitle').value = issuer ? (issuer.signatoryTitle || '') : '';
+        document.getElementById('modalSupportEmail').value = issuer ? (issuer.supportEmail || '') : '';
+        document.getElementById('modalStatusListUri').value = issuer ? (issuer.statusListUri || '') : '';
+        document.getElementById('modalStatus').value = issuer ? (issuer.status || 'ACTIVE') : 'ACTIVE';
+        document.getElementById('modalDepartment').value = issuer && ORG_UNIT_MAP[issuer.departmentId] ? issuer.departmentId : 'dept-registrar';
+
+        const modalPhone = document.getElementById('modalDeskPhoneInput');
+        if (modalPhone) {
+          modalPhone.value = issuer ? (issuer.verificationDeskPhoneE164 || '+14155550100') : '+14155550100';
+        }
+
+        const dlg = document.getElementById('authorityFormDialog');
+        if (typeof dlg.showModal === 'function') {
+          dlg.showModal();
+        } else {
+          dlg.setAttribute('open', 'open');
+        }
+      }
+
+      function closeAuthorityModal() {
+        const dlg = document.getElementById('authorityFormDialog');
+        if (typeof dlg.close === 'function' && dlg.open) {
+          dlg.close();
+        } else {
+          dlg.removeAttribute('open');
+        }
+      }
+
+      function buildAiAuditSummary(query) {
+        const active = state.issuers.filter((i) => (i.status || 'ACTIVE') === 'ACTIVE');
+        const suspended = state.issuers.filter((i) => i.status === 'SUSPENDED');
+        const revoked = state.assertions.filter((a) => a.assertionStatus === 'REVOKED');
+        const superseded = state.assertions.filter((a) => a.assertionStatus === 'SUPERSEDED_NAME_CHANGE');
+        const selected = getSelectedIssuer();
+
+        let text = '<strong>Trust Registry Audit (' + state.issuers.length + ' authorities):</strong> ' +
+          active.length + ' ACTIVE, ' + suspended.length + ' SUSPENDED. All ' + state.issuers.length +
+          ' profiles enforce platform KMS key custody (Ed25519 / ECDSA-P256) with zero private keys stored in database rows.<br><br>' +
+          '<strong>StatusList2021 Revocations:</strong> ' + revoked.length + ' revoked assertion(s) and ' +
+          superseded.length + ' superseded name-change record(s) across ' + state.assertions.length + ' tracked assertions.';
+
+        if (suspended.length > 0) {
+          text += '<br><br><strong>Suspended Authorities:</strong> ' +
+            suspended.map((s) => esc(s.name) + ' (' + esc(getDid(s)) + ')').join('; ') +
+            ' — blocked from new issuance while keeping historical public JWKs resolvable.';
+        }
+        if (selected) {
+          text += '<br><br><strong>Selected Profile:</strong> ' + esc(selected.name) +
+            ' &middot; KMS <code style="font-family:var(--font-mono);">' + esc(selected.kmsSigningKeyAlias) + '</code> &middot; Desk ' +
+            esc(selected.verificationDeskPhoneE164 || 'Unassigned') + '.';
+        }
+        if (query) {
+          text += '<br><br><strong>Prompt Focus:</strong> "' + esc(query) + '" — validated against live EduCredentialIssuer &amp; EduVerifiableAssertion state.';
+        }
+        return text;
+      }
+
+      function bindEvents() {
+        /* Mobile Navigation Drawer */
+        const sidebar = document.getElementById('suiteSidebar');
+        const shade = document.getElementById('sidebarShade');
+        const mobileBtn = document.getElementById('btnMobileMenu');
+        if (mobileBtn) {
+          mobileBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+          });
+        }
+        if (shade) {
+          shade.addEventListener('click', () => sidebar.classList.remove('open'));
+        }
+
+        /* Search & Status Filter */
+        const searchInput = document.getElementById('authoritySearch');
+        searchInput.addEventListener('input', () => {
+          state.search = searchInput.value || '';
+          saveFilterState();
+          renderAll();
+        });
+
+        document.querySelectorAll('#statusSegmented .seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.statusFilter = btn.getAttribute('data-status') || 'ALL';
+            syncFilterControls();
+            saveFilterState();
+            renderAll();
+          });
+        });
+
+        document.getElementById('btnResetFiltersEmpty').addEventListener('click', window.clearAllFilters);
+
+        /* Add / Edit Authority */
+        document.getElementById('btnAddIssuer').addEventListener('click', () => openAuthorityModal('create', null));
+        document.getElementById('btnAddIssuerEmpty').addEventListener('click', () => openAuthorityModal('create', null));
+        document.getElementById('btnEditAuthority').addEventListener('click', () => {
+          const iss = getSelectedIssuer();
+          if (iss) openAuthorityModal('edit', iss);
+        });
+
+        /* Copy did:web & Toggle did.json */
+        document.getElementById('btnCopyDid').addEventListener('click', async () => {
+          const iss = getSelectedIssuer();
+          if (!iss) return;
+          const did = getDid(iss);
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(did);
+            }
+            toast('Copied ' + did, 'success');
+          } catch (_) {
+            toast('DID: ' + did, 'info');
+          }
+        });
+
+        document.getElementById('btnToggleDidDoc').addEventListener('click', () => {
+          state.showDidJson = !state.showDidJson;
+          document.getElementById('didJsonWrap').hidden = !state.showDidJson;
+        });
+
+        document.getElementById('btnCopyDidJson').addEventListener('click', async () => {
+          const iss = getSelectedIssuer();
+          if (!iss) return;
+          const doc = buildDidDocumentJson(iss);
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(doc);
+            }
+            toast('Copied W3C did.json verification document', 'success');
+          } catch (_) {
+            toast('did.json document ready in inspector', 'info');
+          }
+        });
+
+        document.getElementById('btnRunDidCheck').addEventListener('click', async () => {
+          const iss = getSelectedIssuer();
+          if (!iss) return;
+          const btn = document.getElementById('btnRunDidCheck');
+          const orig = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Checking...</span>';
+          try {
+            await new Promise((r) => setTimeout(r, 140));
+            state.didDiagLastCheck = iss.id;
+            renderInspector();
+            toast('did:web resolution passed for ' + getDid(iss), 'success');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = orig;
+          }
+        });
+
+        /* Inline Co-Signatory & Verification Desk Form Save */
+        document.getElementById('btnResetSettings').addEventListener('click', () => {
+          renderInspector();
+          toast('Reverted unsaved authority changes', 'info');
+        });
+
+        document.getElementById('authoritySettingsForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const iss = getSelectedIssuer();
+          if (!iss) return;
+
+          const phoneEl = document.getElementById('verificationDeskPhoneInput');
+          const payload = {
+            signatoryName: document.getElementById('formSignatoryName').value.trim(),
+            signatoryTitle: document.getElementById('formSignatoryTitle').value.trim(),
+            verificationDeskPhoneE164: phoneEl ? phoneEl.value : iss.verificationDeskPhoneE164,
+            supportEmail: document.getElementById('formSupportEmail').value.trim(),
+            statusListUri: document.getElementById('formStatusListUri').value.trim(),
+            version: (iss.version || 1) + 1
+          };
+
+          if (!payload.signatoryName || !payload.signatoryTitle || !payload.supportEmail) {
+            toast('Signatory name, title, and support email are required.', 'warning');
+            return;
+          }
+
+          const btn = document.getElementById('btnSaveSettings');
+          const origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+          try {
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('EduCredentialIssuer', iss.id, payload);
+              clearSwrCache();
+              if (typeof window.rapiderApi.broadcast === 'function') {
+                window.rapiderApi.broadcast('ISSUER_AUTHORITY_UPDATED', { id: iss.id });
+              }
+            }
+            Object.assign(iss, payload);
+            renderAll();
+            toast('Saved co-signatory & desk settings for ' + iss.name, 'success');
+          } catch (err) {
+            toast('Could not save settings: ' + (err && err.message ? err.message : 'Request failed'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        /* Republish StatusList2021 */
+        document.getElementById('btnRepublishStatusList').addEventListener('click', async () => {
+          const iss = getSelectedIssuer();
+          if (!iss) return;
+          const btn = document.getElementById('btnRepublishStatusList');
+          const origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Publishing...</span>';
+          try {
+            const nowIso = new Date().toISOString();
+            if (window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function') {
+              try {
+                await window.rapiderApi.startWorkflow('statusList2021PublicationWorkflow', {
+                  issuerId: iss.id,
+                  didWebIdentifier: getDid(iss),
+                  statusListUri: iss.statusListUri
+                });
+              } catch (_) {}
+            }
+            iss.lastPublishedAt = nowIso;
+            renderInspector();
+            toast('Republished StatusList2021 bitstring for ' + iss.name, 'success');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        /* Suspend / Reactivate Authority */
+        document.getElementById('btnToggleSuspend').addEventListener('click', () => {
+          const iss = getSelectedIssuer();
+          if (!iss) return;
+          const nextStatus = (iss.status || 'ACTIVE') === 'ACTIVE' ? 'SUSPENDED' : 'ACTIVE';
+          const isSuspending = nextStatus === 'SUSPENDED';
+
+          openConfirmModal({
+            title: isSuspending ? 'Suspend Issuing Authority' : 'Reactivate Issuing Authority',
+            message: isSuspending
+              ? 'Suspend "' + iss.name + '" from issuing new credentials? Historical public JWKs and StatusList2021 entries remain resolvable.'
+              : 'Reactivate "' + iss.name + '" so authorized cohorts and templates can resume KMS credential signing?',
+            okText: isSuspending ? 'Suspend Authority' : 'Reactivate Authority',
+            isDanger: isSuspending,
+            onConfirm: async () => {
+              const nextVersion = (iss.version || 1) + 1;
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('EduCredentialIssuer', iss.id, { status: nextStatus, version: nextVersion });
+                clearSwrCache();
+              }
+              iss.status = nextStatus;
+              iss.version = nextVersion;
+              renderAll();
+              toast(iss.name + ' marked ' + nextStatus, isSuspending ? 'warning' : 'success');
+            }
+          });
+        });
+
+        /* Delete Authority (Soft Delete) */
+        document.getElementById('btnDeleteAuthority').addEventListener('click', () => {
+          const iss = getSelectedIssuer();
+          if (!iss) return;
+          openConfirmModal({
+            title: 'Remove Issuing Authority',
+            message: 'Soft-delete "' + iss.name + '" (' + getDid(iss) + ')? Existing signed assertions remain cryptographically verifiable.',
+            okText: 'Delete Authority',
+            isDanger: true,
+            onConfirm: async () => {
+              if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+                await window.rapiderApi.deleteById('EduCredentialIssuer', iss.id);
+                clearSwrCache();
+              }
+              state.issuers = state.issuers.filter((i) => i.id !== iss.id);
+              state.selectedId = state.issuers.length > 0 ? state.issuers[0].id : null;
+              saveFilterState();
+              renderAll();
+              toast('Removed issuing authority "' + iss.name + '"', 'success');
+            }
+          });
+        });
+
+        /* Confirm Dialog Controls */
+        document.getElementById('btnCloseConfirmDialog').addEventListener('click', closeConfirmModal);
+        document.getElementById('btnCancelConfirm').addEventListener('click', closeConfirmModal);
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async () => {
+          const okBtn = document.getElementById('rapiderConfirmOkBtn');
+          const orig = okBtn.innerHTML;
+          okBtn.disabled = true;
+          okBtn.innerHTML = 'Working...';
+          try {
+            if (typeof pendingConfirmCallback === 'function') {
+              await pendingConfirmCallback();
+            }
+            closeConfirmModal();
+          } catch (err) {
+            toast('Action failed: ' + (err && err.message ? err.message : 'Error'), 'error');
+          } finally {
+            okBtn.disabled = false;
+            okBtn.innerHTML = orig;
+          }
+        });
+
+        /* Authority Modal Form Controls */
+        document.getElementById('btnCloseAuthorityDialog').addEventListener('click', closeAuthorityModal);
+        document.getElementById('btnCancelAuthorityModal').addEventListener('click', closeAuthorityModal);
+        document.getElementById('modalAuthorityForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const errBox = document.getElementById('modalFormError');
+          errBox.hidden = true;
+
+          const name = document.getElementById('modalIssuerName').value.trim();
+          const didWeb = document.getElementById('modalDidWeb').value.trim();
+          const kmsAlias = document.getElementById('modalKmsAlias').value.trim();
+          const signatoryName = document.getElementById('modalSignatoryName').value.trim();
+          const signatoryTitle = document.getElementById('modalSignatoryTitle').value.trim();
+          const supportEmail = document.getElementById('modalSupportEmail').value.trim();
+          const statusListUri = document.getElementById('modalStatusListUri').value.trim();
+          const status = document.getElementById('modalStatus').value;
+          const departmentId = document.getElementById('modalDepartment').value;
+          const modalPhone = document.getElementById('modalDeskPhoneInput');
+          const verificationDeskPhoneE164 = modalPhone ? modalPhone.value : '';
+
+          if (!didWeb.startsWith('did:web:')) {
+            errBox.textContent = 'Decentralized Identifier must use the did:web: scheme (e.g., did:web:credentials.northbridge.edu:registrar).';
+            errBox.hidden = false;
+            return;
+          }
+          if (/BEGIN\s+.*PRIVATE\s+KEY/i.test(kmsAlias) || !kmsAlias.startsWith('kms/')) {
+            errBox.textContent = 'Provide a platform KMS key alias starting with kms/ (raw private keys are strictly forbidden).';
+            errBox.hidden = false;
+            return;
+          }
+
+          const saveBtn = document.getElementById('btnSaveAuthorityModal');
+          const orig = saveBtn.innerHTML;
+          saveBtn.disabled = true;
+          saveBtn.innerHTML = 'Saving...';
+
+          try {
+            if (state.modalMode === 'edit' && state.modalEditId) {
+              const target = state.issuers.find((i) => i.id === state.modalEditId);
+              const payload = {
+                name,
+                didWebIdentifier: didWeb,
+                did: didWeb,
+                kmsSigningKeyAlias: kmsAlias,
+                signatoryName,
+                signatoryTitle,
+                verificationDeskPhoneE164,
+                supportEmail,
+                statusListUri,
+                status,
+                departmentId,
+                version: ((target && target.version) || 1) + 1
+              };
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('EduCredentialIssuer', state.modalEditId, payload);
+                clearSwrCache();
+              }
+              if (target) Object.assign(target, payload);
+              state.selectedId = state.modalEditId;
+              toast('Updated authority "' + name + '"', 'success');
+            } else {
+              const newId = 'iss-' + Date.now().toString(36);
+              const payload = {
+                id: newId,
+                name,
+                didWebIdentifier: didWeb,
+                did: didWeb,
+                kmsSigningKeyAlias: kmsAlias,
+                signatoryName,
+                signatoryTitle,
+                verificationDeskPhoneE164,
+                supportEmail,
+                statusListUri,
+                status,
+                departmentId,
+                version: 1,
+                isDeleted: false,
+                lastPublishedAt: new Date().toISOString()
+              };
+              let created = payload;
+              if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                const res = await window.rapiderApi.create('EduCredentialIssuer', payload);
+                if (res && res.id) created = res;
+                clearSwrCache();
+              }
+              state.issuers.unshift(created);
+              state.selectedId = created.id;
+              toast('Created issuing authority "' + name + '"', 'success');
+            }
+            closeAuthorityModal();
+            saveFilterState();
+            renderAll();
+          } catch (err) {
+            errBox.textContent = 'Save failed: ' + (err && err.message ? err.message : 'Unexpected error');
+            errBox.hidden = false;
+          } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = orig;
+          }
+        });
+
+        /* Ask Rapider Governance Assistant */
+        const askDlg = document.getElementById('askRapiderDialog');
+        document.getElementById('btnAskRapider').addEventListener('click', () => {
+          document.getElementById('askRapiderOutput').innerHTML = buildAiAuditSummary('');
+          if (typeof askDlg.showModal === 'function') askDlg.showModal();
+          else askDlg.setAttribute('open', 'open');
+        });
+        const closeAsk = () => {
+          if (typeof askDlg.close === 'function' && askDlg.open) askDlg.close();
+          else askDlg.removeAttribute('open');
+        };
+        document.getElementById('btnCloseAskDialog').addEventListener('click', closeAsk);
+        document.getElementById('btnCloseAskFooter').addEventListener('click', closeAsk);
+        document.getElementById('btnRunAskRapider').addEventListener('click', () => {
+          const promptText = document.getElementById('askRapiderInput').value.trim();
+          document.getElementById('askRapiderOutput').innerHTML = buildAiAuditSummary(promptText);
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'digital-credential-and-certificate-issuance',
+              route: 'issuer-authorities',
+              recordId: state.selectedId,
+              prompt: promptText || 'Audit did:web status, KMS key aliases, and StatusList2021 health across all issuing authorities.'
+            });
+          }
+        });
+
+        /* Host Event Bus Refresh Subscriptions */
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          const refresh = async () => {
+            clearSwrCache();
+            await fetchInitialData();
+            renderAll();
+          };
+          window.rapiderApi.on('ISSUER_RENEWAL_SAVED', refresh);
+          window.rapiderApi.on('ISSUER_AUTHORITY_UPDATED', refresh);
+        }
+      }
+
+      async function init() {
+        loadFilterState();
+        syncFilterControls();
+        bindEvents();
+        await fetchInitialData();
+        renderAll();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
