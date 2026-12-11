@@ -1,0 +1,3279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Certificate &amp; Badge Studio — Rapider Digital Credentials</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5641cf;
+      --primary-soft: #f1effd;
+      --primary-border: #ddd7fb;
+      --hero-bg: #252840;
+      --hero-bg-alt: #1d2036;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --success: #16794f;
+      --success-soft: #e9f6ef;
+      --warning: #a4640e;
+      --warning-soft: #fff4e3;
+      --danger: #b43c4e;
+      --danger-soft: #fcecee;
+      --info: #2d62a3;
+      --info-soft: #ebf3fc;
+      --neutral-soft: #f0f2f7;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      align-self: start;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    /* Main Canvas */
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 28px 32px 48px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--canvas);
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: #9c3041;
+      border-color: #9c3041;
+      color: #ffffff !important;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.icon-only {
+      width: 30px;
+      padding: 0;
+    }
+
+    .btn.btn-danger-ghost {
+      color: var(--danger);
+      border-color: #f3cfd5;
+      background: var(--card);
+    }
+
+    .btn.btn-danger-ghost:hover {
+      background: var(--danger-soft);
+      border-color: #e6a8b2;
+    }
+
+    .mr-1 {
+      margin-right: 4px;
+    }
+
+    /* Tags & Semantic Pills */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-success { background: var(--success-soft); color: var(--success); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: var(--neutral-soft); color: var(--muted); }
+    .tag-hero { background: rgba(255, 255, 255, 0.12); color: #eef1fb; border-color: rgba(255, 255, 255, 0.18); }
+
+    /* Dark Studio Readiness & Format Distribution Banner */
+    .studio-hero {
+      background: linear-gradient(155deg, var(--hero-bg) 0%, var(--hero-bg-alt) 100%);
+      color: #ffffff;
+      border: 1px solid #323757;
+      border-radius: var(--radius-card);
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.35fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .studio-hero-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b7c0df;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .studio-telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .telemetry-item {
+      padding-right: 10px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .telemetry-item:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .telemetry-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .telemetry-lbl {
+      font-size: 11.5px;
+      color: #c2cae6;
+      margin-top: 3px;
+    }
+
+    .studio-format-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .format-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: flex-end;
+    }
+
+    .format-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #e9edfb;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .format-pill:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .format-pill.active {
+      background: var(--primary);
+      border-color: #8b7aef;
+      color: #ffffff !important;
+    }
+
+    .format-pill .count-badge {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .studio-rail-foot {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: #c5cde8;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hero-link {
+      color: #d6cfff;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hero-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Filter Toolbar & Active Filter Bar */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+    }
+
+    .studio-toolbar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    .studio-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 11px;
+      background: var(--canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .search-box:focus-within {
+      background: var(--card);
+      border-color: var(--primary);
+    }
+
+    .search-box svg {
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+      max-width: 220px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+      margin-left: auto;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    /* Active Filter Tags Bar */
+    #activeFilterTagsBar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    #activeFilterTagsBar[hidden] {
+      display: none;
+    }
+
+    .filter-bar-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip-x {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .filter-chip-x:hover {
+      color: var(--ink);
+    }
+
+    .clear-all-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 6px;
+      text-decoration: underline;
+    }
+
+    .clear-all-btn:hover {
+      color: var(--ink);
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Visual Gallery Grid */
+    .studio-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .artwork-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+
+    .artwork-card:hover {
+      border-color: var(--primary-border);
+    }
+
+    /* Dual-Format Visual Preview Stage */
+    .artwork-stage {
+      background: #f8f9fd;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stage-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stage-badges-left,
+    .stage-badges-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dual-visual-pair {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+
+    .svg-emblem-wrap {
+      width: 112px;
+      height: 112px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    .svg-emblem-wrap svg {
+      width: 96px;
+      height: 96px;
+      display: block;
+    }
+
+    .pdf-mini-sheet {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 11px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pdf-accent-bar {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+    }
+
+    .pdf-mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-left: 6px;
+    }
+
+    .pdf-format-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+    }
+
+    .pdf-style-label {
+      font-size: 11px;
+      color: var(--muted);
+      padding-left: 6px;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pdf-mini-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-left: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .qr-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--neutral-soft);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Card Body */
+    .artwork-body {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .template-link {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+      line-height: 1.3;
+      color: var(--ink);
+      display: inline-block;
+    }
+
+    .template-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .issuer-lrn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .issuer-caption {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lrn-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--info);
+      background: var(--info-soft);
+      padding: 2px 7px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 11px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .spec-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .spec-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .spec-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .skill-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--neutral-soft);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      max-width: 100%;
+    }
+
+    .skill-pill code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--primary);
+    }
+
+    .artwork-foot {
+      padding: 11px 16px;
+      border-top: 1px solid var(--border);
+      background: #fcfcfe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .foot-left,
+    .foot-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Compact Studio Index Table View */
+    .table-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.studio-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      text-align: left;
+    }
+
+    .studio-table th {
+      background: #f8f9fc;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .studio-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .studio-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .studio-table tbody tr:hover {
+      background: #fafbfe;
+    }
+
+    .tbl-template-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 240px;
+    }
+
+    .tbl-mini-svg {
+      width: 40px;
+      height: 40px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      padding: 2px;
+    }
+
+    .tbl-mini-svg svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    /* Empty States */
+    .empty-panel {
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .empty-panel[hidden] {
+      display: none;
+    }
+
+    .starter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .starter-card {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .starter-card:hover {
+      background: var(--card);
+      border-color: var(--primary);
+    }
+
+    .starter-card strong {
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .starter-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Dialogs */
+    dialog {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 0;
+      width: min(740px, 94vw);
+      max-height: 90vh;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 22px 50px rgba(23, 33, 55, 0.24);
+    }
+
+    dialog.narrow-dlg {
+      width: min(500px, 94vw);
+    }
+
+    dialog::backdrop {
+      background: rgba(23, 33, 55, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .dlg-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 2;
+    }
+
+    .dlg-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .dlg-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      max-height: calc(90vh - 130px);
+    }
+
+    .dlg-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #fafbfe;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--card);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      padding: 0;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--ink);
+      outline: 2px solid var(--primary-soft);
+    }
+
+    .governance-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .skill-mapper-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: var(--canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skill-mapper-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .skill-checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .skill-chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .skill-chk-item.suggested {
+      border-color: var(--primary-border);
+      background: #f9f8fe;
+    }
+
+    /* Quick Preview Parchment & Tabs */
+    .preview-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--canvas);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      width: fit-content;
+    }
+
+    .preview-tab {
+      border: 0;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .preview-tab.active {
+      background: var(--card);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .parchment-preview {
+      border: 2px solid var(--hero-bg);
+      border-radius: 10px;
+      padding: 22px 24px;
+      background: #fdfcf8;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    .parchment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .parchment-recipient {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: #171a2c;
+      color: #e4e9fb;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .ai-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* Toast */
+    .toast-host {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-pill {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(23, 33, 55, 0.22);
+      pointer-events: auto;
+    }
+
+    @media (max-width: 1240px) {
+      .studio-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .studio-hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .studio-format-rail,
+      .format-pills,
+      .studio-rail-foot {
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        display: none;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 248px;
+        z-index: 900;
+        box-shadow: 0 12px 32px rgba(23, 33, 55, 0.2);
+      }
+      .sidebar.open {
+        display: flex;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .page {
+        padding: 18px 16px 36px;
+      }
+      .studio-gallery,
+      .starter-grid,
+      .form-grid-2,
+      .form-grid-3,
+      .skill-checkbox-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .studio-telemetry {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .segmented {
+        margin-left: 0;
+      }
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Digital Credential Navigation">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Rapider Credentials</div>
+          <div class="brand-sub">EDU · Open Badges 3.0</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Issuance &amp; Studio">
+        <div class="nav-group-label">Issuance &amp; Studio</div>
+        <a class="nav-link" href="#/credentials-pulse" data-route="credentials-pulse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <span>Credential &amp; Impact Pulse</span>
+        </a>
+        <a class="nav-link active" href="#/artwork-templates" data-route="artwork-templates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+          <span>Certificate &amp; Badge Studio</span>
+        </a>
+        <a class="nav-link" href="#/issuance-batches" data-route="issuance-batches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          <span>Issuance Batches &amp; Ledger</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Pathways &amp; Wallet">
+        <div class="nav-group-label">Pathways &amp; Wallet</div>
+        <a class="nav-link" href="#/stackable-pathways" data-route="stackable-pathways">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M8.7 7.4l6.6 3.2M8.7 16.6l6.6-3.2"/></svg>
+          <span>Stackable Pathways &amp; CLR</span>
+        </a>
+        <a class="nav-link" href="#/ceu-renewals" data-route="ceu-renewals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+          <span>CEU &amp; Recertification Board</span>
+        </a>
+        <a class="nav-link" href="#/learner-wallet" data-route="learner-wallet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h6"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+          <span>Lifelong Credential Wallet</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Verification &amp; Governance">
+        <div class="nav-group-label">Verification &amp; Governance</div>
+        <a class="nav-link" href="#/public-verifier" data-route="public-verifier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.5 11l1.8 1.8 3.4-3.4"/></svg>
+          <span>Public Verification &amp; Spotlight</span>
+        </a>
+        <a class="nav-link" href="#/issuer-authorities" data-route="issuer-authorities">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11V6l-8-4z"/></svg>
+          <span>Issuer Profiles &amp; did:web</span>
+        </a>
+        <a class="nav-link" href="#/verification-analytics" data-route="verification-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>Verification &amp; Viral ROI</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>KMS Trust Boundary</strong>
+        Signing keys stay isolated in platform KMS; zero private keys stored in records.
+      </div>
+    </aside>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <div class="mobile-bar">
+          <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            <span>Navigation</span>
+          </button>
+          <span class="tag tag-primary">EDU Suite</span>
+        </div>
+
+        <header class="page-head">
+          <div>
+            <span class="eyebrow">EDU SUITE &middot; DUAL-FORMAT PDF &amp; OPEN BADGES 3.0 STUDIO</span>
+            <h1 class="page-title">Certificate &amp; Badge Studio</h1>
+            <p class="subtitle">Design dual-format PDF diplomas and Open Badges 3.0 vector emblems linked to canonical LrnCredential records, ACE credits, and verified skills.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 10.7l-4.9 3.6L17 20l-5-3.5L7 20l1.9-5.7L4 10.7l6.1-1.9L12 3z"/></svg>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn primary" id="btnNewTemplate" style="color: #ffffff !important;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              <span>New Certificate / Badge Template</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Studio Readiness & Format Distribution Banner -->
+        <section class="studio-hero" aria-label="Studio catalog readiness and format filters">
+          <div>
+            <span class="studio-hero-eyebrow">DUAL-FORMAT ARTWORK CATALOG &middot; PDF + VECTOR SVG</span>
+            <div class="studio-telemetry" id="studioTelemetry"></div>
+          </div>
+          <div class="studio-format-rail">
+            <div class="format-pills" id="formatQuickPills"></div>
+            <div class="studio-rail-foot">
+              <button type="button" class="format-pill" id="btnQuickDualControl">
+                <i class="fas fa-shield-alt"></i>
+                <span>Dual-Control Only</span>
+              </button>
+              <a class="hero-link" href="#/stackable-pathways">Stackable Pathways &amp; CLR &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Studio Filter Toolbar & Active Filter Chips -->
+        <section class="card studio-toolbar-wrap" aria-label="Studio catalog filters">
+          <div class="studio-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <input id="studioSearch" type="search" placeholder="Search template title, LrnCredential code, issuer, or skill..." aria-label="Search artwork templates" />
+            </div>
+
+            <select id="filterIssuer" class="filter-select" aria-label="Filter by Issuing Authority">
+              <option value="ALL">All Issuers</option>
+            </select>
+
+            <select id="filterCategory" class="filter-select" aria-label="Filter by Credential Format">
+              <option value="ALL">All Formats</option>
+              <option value="ACADEMIC_DIPLOMA">Academic Diploma</option>
+              <option value="COURSE_CERTIFICATE">Course Certificate</option>
+              <option value="PROFESSIONAL_LICENSE">Professional License</option>
+              <option value="MICRO_BADGE">Micro-Badge</option>
+              <option value="CLR_BUNDLE">CLR v2.0 Bundle</option>
+            </select>
+
+            <select id="filterAce" class="filter-select" aria-label="Filter by ACE Credits or Governance">
+              <option value="ALL">All ACE &amp; Governance</option>
+              <option value="0_2">0.00 – 2.00 ACE</option>
+              <option value="GT_2">&gt; 2.00 ACE</option>
+              <option value="DUAL_CONTROL">Dual-Control Sign-Off Only</option>
+              <option value="PAID_PRINT">Paid Print / Apostille</option>
+              <option value="DRAFT">Drafts Only</option>
+            </select>
+
+            <div class="segmented" role="group" aria-label="Studio view mode">
+              <button type="button" class="seg-btn active" data-view="gallery">
+                <i class="fas fa-th-large"></i>
+                <span>Gallery</span>
+              </button>
+              <button type="button" class="seg-btn" data-view="table">
+                <i class="fas fa-list"></i>
+                <span>Studio Index</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="activeFilterTagsBar" hidden aria-live="polite"></div>
+        </section>
+
+        <div class="results-meta">
+          <span id="resultsCountLabel" class="tabular-nums">Showing 0 artwork templates</span>
+          <span>Click any template name to launch the interactive PDF/SVG merge &amp; AI skill workbench</span>
+        </div>
+
+        <!-- Empty Catalog Onboarding Starter Gallery (shown only when catalog has 0 records) -->
+        <section id="emptyCatalogState" class="empty-panel" hidden aria-label="Template starter gallery">
+          <div>
+            <span class="eyebrow">GETTING STARTED</span>
+            <h2 style="margin:0;font-size:18px;font-weight:700;">Start Your Certificate &amp; Badge Studio</h2>
+            <p class="subtitle" style="margin-top:4px;">No EduCredentialArtwork templates exist yet. Pick a starter layout to bind an LrnCredential and publish your first Open Badges 3.0 emblem.</p>
+          </div>
+          <div class="starter-grid">
+            <button type="button" class="starter-card" data-starter="ACADEMIC_DIPLOMA">
+              <span class="tag tag-primary">ACADEMIC_DIPLOMA</span>
+              <strong>Official Registrar Diploma</strong>
+              <p>Letter landscape engraved border, 120.00 ACE credits, dual-control Registrar sign-off, and $35.00 duplicate print option.</p>
+            </button>
+            <button type="button" class="starter-card" data-starter="COURSE_CERTIFICATE">
+              <span class="tag tag-info">COURSE_CERTIFICATE</span>
+              <strong>Academy Course Certificate</strong>
+              <p>A4 landscape certificate paired with a hexagonal SVG badge, 24-month validity, and automated LRN course issuance.</p>
+            </button>
+            <button type="button" class="starter-card" data-starter="MICRO_BADGE">
+              <span class="tag tag-success">MICRO_BADGE</span>
+              <strong>Stackable Micro-Badge</strong>
+              <p>Lightweight pathway milestone badge with 1.50 ACE credits, skill taxonomy links, and zero-fee digital wallet delivery.</p>
+            </button>
+          </div>
+        </section>
+
+        <!-- Empty Filter Match State -->
+        <section id="emptyFilterState" class="empty-panel" hidden aria-label="No matching templates">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0;font-size:17px;font-weight:700;">No artwork templates match these filters</h2>
+              <p class="subtitle" style="margin-top:4px;">Clear active issuer, format, or ACE credit filters to inspect the full studio catalog.</p>
+            </div>
+            <button type="button" class="btn primary" id="btnResetEmptyFilters" style="color: #ffffff !important;">Clear All Filters</button>
+          </div>
+        </section>
+
+        <!-- Primary View: Visual Certificate & Badge Gallery -->
+        <section id="studioGalleryGrid" class="studio-gallery" aria-label="Certificate and badge template gallery"></section>
+
+        <!-- Secondary View: Compact Studio Index Table -->
+        <section id="studioTableView" class="card table-card" hidden aria-label="Studio index table">
+          <div class="table-wrap">
+            <table class="studio-table">
+              <thead>
+                <tr>
+                  <th>Template &amp; Badge</th>
+                  <th>Canonical LRN &amp; Issuer</th>
+                  <th>Dual Format (PDF + QR)</th>
+                  <th>ACE Credits &amp; Validity</th>
+                  <th>Governance &amp; Print Fee</th>
+                  <th>Issued</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studioTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create / Edit Studio Template Dialog -->
+  <dialog id="templateComposerDialog" aria-labelledby="composerDialogTitle">
+    <form id="templateComposerForm">
+      <div class="dlg-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:2px;">EDUCREDENTIALARTWORK STUDIO</span>
+          <h3 class="dlg-title" id="composerDialogTitle">New Certificate &amp; Badge Template</h3>
+        </div>
+        <button type="button" class="btn sm" id="btnCloseComposer" aria-label="Close template composer">Close</button>
+      </div>
+
+      <div class="dlg-body">
+        <div class="form-grid-2">
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="fldTemplateName">Template Title</label>
+            <input id="fldTemplateName" type="text" required placeholder="e.g., Bachelor of Science in Computer Science Diploma" />
+          </div>
+
+          <div class="field">
+            <label for="fldCategory">Credential Format / Category</label>
+            <select id="fldCategory" required>
+              <option value="ACADEMIC_DIPLOMA">ACADEMIC_DIPLOMA</option>
+              <option value="COURSE_CERTIFICATE">COURSE_CERTIFICATE</option>
+              <option value="PROFESSIONAL_LICENSE">PROFESSIONAL_LICENSE</option>
+              <option value="MICRO_BADGE">MICRO_BADGE</option>
+              <option value="CLR_BUNDLE">CLR_BUNDLE</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fldStatus">Publication Status</label>
+            <select id="fldStatus">
+              <option value="PUBLISHED">PUBLISHED</option>
+              <option value="DRAFT">DRAFT</option>
+              <option value="RETIRED">RETIRED</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fldIssuer">Issuing Authority (did:web)</label>
+            <select id="fldIssuer" required></select>
+          </div>
+
+          <div class="field">
+            <label for="fldLrnCredential">Canonical LrnCredential Binding</label>
+            <select id="fldLrnCredential" required></select>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="fldPageSize">PDF Page Size</label>
+            <select id="fldPageSize">
+              <option value="LETTER">LETTER</option>
+              <option value="A4">A4</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fldOrientation">PDF Orientation</label>
+            <select id="fldOrientation">
+              <option value="LANDSCAPE">LANDSCAPE</option>
+              <option value="PORTRAIT">PORTRAIT</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fldBorderStyle">Border &amp; Seal Style</label>
+            <input id="fldBorderStyle" type="text" value="MODERN_LINEAR_VIOLET" />
+          </div>
+        </div>
+
+        <div class="form-grid-2" style="align-items:center;">
+          <div class="field">
+            <label>Badge &amp; Certificate Accent Palette</label>
+            <div class="swatch-row" id="composerSwatchRow">
+              <button type="button" class="swatch-btn active" data-accent="#6854df" style="background:#6854df;" aria-label="Violet accent"></button>
+              <button type="button" class="swatch-btn" data-accent="#252840" style="background:#252840;" aria-label="Registrar navy accent"></button>
+              <button type="button" class="swatch-btn" data-accent="#0f766e" style="background:#0f766e;" aria-label="Board teal accent"></button>
+              <button type="button" class="swatch-btn" data-accent="#2563eb" style="background:#2563eb;" aria-label="Engineering blue accent"></button>
+              <button type="button" class="swatch-btn" data-accent="#7c3aed" style="background:#7c3aed;" aria-label="Capstone purple accent"></button>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--canvas);">
+            <div id="composerSvgPreview" style="width:62px;height:62px;flex-shrink:0;"></div>
+            <div style="font-size:12px;color:var(--muted);">
+              <strong style="display:block;color:var(--ink);">Live Vector SVG Emblem</strong>
+              Updates automatically with format, title, and accent swatch.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="fldAceCredits">ACE Credits (Decimal128)</label>
+            <input id="fldAceCredits" type="number" step="0.5" min="0" value="3.00" />
+          </div>
+          <div class="field">
+            <label for="fldValidityMonths">Validity (Months, blank = Lifetime)</label>
+            <input id="fldValidityMonths" type="number" min="0" placeholder="Lifetime" />
+          </div>
+          <div class="field">
+            <label for="fldRenewalCeus">Required Renewal CEUs</label>
+            <input id="fldRenewalCeus" type="number" step="0.5" min="0" value="0" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="fldPrintFee">Duplicate Print / Apostille Fee (USD)</label>
+            <input id="fldPrintFee" type="number" step="0.01" min="0" value="25.00" />
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <label for="fldDualControl" style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--canvas);">
+              <input id="fldDualControl" type="checkbox" />
+              <span>Require Registrar Dual-Control Sign-Off</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="dualControlRuleNotice" class="governance-box" hidden>
+          <i class="fas fa-lock" style="color:var(--primary);margin-top:2px;"></i>
+          <div>
+            <strong>Mandatory Dual-Control Governance:</strong> Academic Diplomas and Professional Licenses enforce dual-control Registrar Home <code>WorkItem</code> approval before KMS batch signing.
+          </div>
+        </div>
+
+        <div class="skill-mapper-box">
+          <div class="skill-mapper-head">
+            <div>
+              <strong style="font-size:13px;">LrnSkillDefinition Alignments (Open Badges 3.0)</strong>
+              <div style="font-size:11.5px;color:var(--muted);">Select canonical skills or run Grounded AI Skill Mapper from linked LrnCourse syllabi.</div>
+            </div>
+            <button type="button" class="btn sm" id="btnSuggestSkills">
+              <i class="fas fa-wand-magic-sparkles"></i>
+              <span>AI Skill Mapper</span>
+            </button>
+          </div>
+          <div class="skill-checkbox-grid" id="composerSkillsGrid"></div>
+        </div>
+      </div>
+
+      <div class="dlg-foot">
+        <button type="button" class="btn" id="btnCancelComposer">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveTemplate" style="color: #ffffff !important;">Save Studio Template</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dual-Format Quick Preview Dialog -->
+  <dialog id="quickPreviewDialog" aria-labelledby="quickPreviewTitle">
+    <div class="dlg-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:2px;">DUAL-FORMAT MERGE PREVIEW</span>
+        <h3 class="dlg-title" id="quickPreviewTitle">Studio Template Preview</h3>
+      </div>
+      <button type="button" class="btn sm" id="btnClosePreview" aria-label="Close preview">Close</button>
+    </div>
+    <div class="dlg-body">
+      <div class="preview-tabs" role="tablist" aria-label="Preview format tabs">
+        <button type="button" class="preview-tab active" data-preview-tab="pdf">PDF Diploma / Certificate</button>
+        <button type="button" class="preview-tab" data-preview-tab="svg">SVG Vector Badge</button>
+        <button type="button" class="preview-tab" data-preview-tab="json">Merge Tokens &amp; OB 3.0</button>
+      </div>
+      <div id="quickPreviewBody"></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="btnClosePreviewFoot">Close</button>
+      <a class="btn primary" id="btnOpenFullWorkbench" href="#/artwork-templates" style="color: #ffffff !important;">Open Full Merge Workbench &rarr;</a>
+    </div>
+  </dialog>
+
+  <!-- Custom Soft-Delete Confirmation Dialog (#rapiderConfirmOkBtn) -->
+  <dialog id="confirmDeleteDialog" class="narrow-dlg" aria-labelledby="confirmDeleteTitle">
+    <div class="dlg-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:2px;color:var(--danger);">ARCHIVE ARTWORK TEMPLATE</span>
+        <h3 class="dlg-title" id="confirmDeleteTitle">Delete Template</h3>
+      </div>
+      <button type="button" class="btn sm" id="btnCloseDeleteDlg" aria-label="Close delete dialog">Close</button>
+    </div>
+    <div class="dlg-body">
+      <p id="confirmDeleteMessage" style="margin:0;font-size:13.5px;color:var(--ink);"></p>
+      <div class="governance-box" style="background:var(--warning-soft);border-color:#f3d49f;">
+        <i class="fas fa-info-circle" style="color:var(--warning);margin-top:2px;"></i>
+        <span>Existing signed <code>EduVerifiableAssertion</code> records remain cryptographically verifiable via their immutable <code>w3cVcJsonLd</code> proof.</span>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="btnCancelDelete">Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Delete Template</button>
+    </div>
+  </dialog>
+
+  <!-- Ask Rapider Grounded Studio Advisor Dialog -->
+  <dialog id="askRapiderDialog" aria-labelledby="askRapiderTitle">
+    <div class="dlg-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:2px;">GROUNDED RAPIDER AI</span>
+        <h3 class="dlg-title" id="askRapiderTitle">Studio Skill Taxonomy &amp; ACE Advisor</h3>
+      </div>
+      <button type="button" class="btn sm" id="btnCloseAskDialog" aria-label="Close AI advisor">Close</button>
+    </div>
+    <div class="dlg-body">
+      <div class="ai-box" id="askRapiderSummary"></div>
+      <div class="field">
+        <label for="askRapiderPrompt">Ask about LrnSkillDefinition tags, ACE credits, or dual-control rules</label>
+        <input id="askRapiderPrompt" type="text" value="Recommend LrnSkillDefinition tags and ACE credit values for our published EduCredentialArtwork catalog." />
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="btnCancelAsk">Cancel</button>
+      <button type="button" class="btn primary" id="btnRunAskPrompt" style="color: #ffffff !important;">Analyze Studio Catalog</button>
+    </div>
+  </dialog>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var FILTER_STORAGE_KEY = 'rapider_artwork_templates_filters_v1';
+
+      function escapeHtml(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = escapeHtml;
+
+      function toast(message, type) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: String(message) });
+          return;
+        }
+        var host = document.getElementById('toastHost');
+        if (!host) return;
+        var pill = document.createElement('div');
+        pill.className = 'toast-pill';
+        pill.textContent = String(message);
+        host.appendChild(pill);
+        setTimeout(function () {
+          if (pill.parentNode) pill.parentNode.removeChild(pill);
+        }, 3200);
+      }
+      window.toast = toast;
+
+      function formatDecimal(val) {
+        var n = Number(val || 0);
+        return isNaN(n) ? '0.00' : n.toFixed(2);
+      }
+
+      function purgeSwrCache() {
+        try {
+          for (var i = sessionStorage.length - 1; i >= 0; i--) {
+            var k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0)) {
+              sessionStorage.removeItem(k);
+            }
+          }
+        } catch (_) {}
+      }
+
+      function navigateToRoute(segments, fallbackHash) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(segments);
+          return;
+        }
+        window.location.hash = fallbackHash;
+      }
+
+      // Rewrite gradient id="g" / url(#g) per rendered SVG so cards never share the same gradient
+      function scopeSvgGradientIds(svgStr, uid) {
+        if (!svgStr || typeof svgStr !== 'string') return '';
+        var safeUid = String(uid || 'b').replace(/[^a-zA-Z0-9_-]/g, '');
+        var gradId = 'grad_' + safeUid;
+        return svgStr
+          .replace(/id="g"/g, 'id="' + gradId + '"')
+          .replace(/id='g'/g, "id='" + gradId + "'")
+          .replace(/url\(#g\)/g, 'url(#' + gradId + ')');
+      }
+
+      function buildDefaultSvgBadge(shortCode, title, subtitle, accentColor) {
+        var code = escapeHtml((shortCode || 'CRD').slice(0, 4).toUpperCase());
+        var mainLabel = escapeHtml((title || 'Credential').slice(0, 22));
+        var subLabel = escapeHtml((subtitle || 'Open Badges 3.0').slice(0, 24));
+        var color = /^#[0-9a-fA-F]{6}$/.test(String(accentColor || '')) ? accentColor : '#6854df';
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">' +
+          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + color + '"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs>' +
+          '<polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g)" stroke="#ffffff" stroke-width="4"/>' +
+          '<circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/>' +
+          '<text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">' + code + '</text>' +
+          '<text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">' + mainLabel + '</text>' +
+          '<text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">' + subLabel + '</text>' +
+          '</svg>';
+      }
+
+      // Authentic domain preview dataset aligned with sample-data.json (non-zero semantic preview IDs)
+      var PREVIEW_SEED = {
+        issuers: [
+          {
+            id: 'iss-nbu-registrar',
+            name: 'Northbridge University — Office of the Registrar',
+            didWebIdentifier: 'did:web:credentials.northbridge.edu:registrar',
+            signatoryName: 'Dr. Helena Vance',
+            signatoryTitle: 'University Registrar',
+            status: 'ACTIVE'
+          },
+          {
+            id: 'iss-nbu-eng',
+            name: 'Northbridge School of Engineering & Data Science',
+            didWebIdentifier: 'did:web:credentials.northbridge.edu:engineering',
+            signatoryName: 'Prof. Marcus Chen',
+            signatoryTitle: 'Dean of Engineering',
+            status: 'ACTIVE'
+          },
+          {
+            id: 'iss-ncesb',
+            name: 'National Clinical & Environmental Safety Board (NCESB)',
+            didWebIdentifier: 'did:web:verify.ncesb.org:licensing',
+            signatoryName: 'Dr. Priya Subramanian',
+            signatoryTitle: 'Board Chair & Chief Examiner',
+            status: 'ACTIVE'
+          },
+          {
+            id: 'iss-rapider-cloud',
+            name: 'Rapider Cloud & Enterprise Architecture Academy',
+            didWebIdentifier: 'did:web:academy.rapider.io:issuers:cloud',
+            signatoryName: 'David Kowalczyk',
+            signatoryTitle: 'VP of Technical Education',
+            status: 'ACTIVE'
+          },
+          {
+            id: 'iss-pecei-legacy',
+            name: 'Pacific Executive Continuing Education Institute',
+            didWebIdentifier: 'did:web:creds.pecei.org:legacy',
+            signatoryName: 'Clara Lindqvist',
+            signatoryTitle: 'Interim Program Director',
+            status: 'SUSPENDED'
+          }
+        ],
+        lrnCredentials: [
+          { id: 'lrn-nbu-cs-bs', verificationCode: 'LRN-NBU-CS-BS-2026', type: 'ACADEMIC_DIPLOMA', courseRef: 'crs-rpd-gov', status: 'EARNED' },
+          { id: 'lrn-rpd-cld', verificationCode: 'LRN-RPD-CLD-2026', type: 'COURSE_CERTIFICATE', courseRef: 'crs-rpd-cld', status: 'EARNED' },
+          { id: 'lrn-ncesb-ccsbo', verificationCode: 'LRN-NCESB-CCSBO-2025', type: 'PROFESSIONAL_LICENSE', courseRef: 'crs-rpd-gov', status: 'EARNED' },
+          { id: 'lrn-nb-de1', verificationCode: 'LRN-NB-DE1-2026', type: 'MICRO_BADGE', courseRef: 'crs-nb-de1', status: 'EARNED' },
+          { id: 'lrn-nb-str', verificationCode: 'LRN-NB-STR-2026', type: 'MICRO_BADGE', courseRef: 'crs-nb-str', status: 'EARNED' },
+          { id: 'lrn-nb-mda-clr', verificationCode: 'LRN-NB-MDA-CLR-2026', type: 'CLR_BUNDLE', courseRef: 'crs-nb-de1', status: 'EARNED' }
+        ],
+        courses: [
+          { id: 'crs-rpd-cld', courseCode: 'RPD-CLD-301', title: 'Cloud Infrastructure & Zero-Trust Deployment', tags: ['cloud', 'zero-trust', 'kubernetes'] },
+          { id: 'crs-nb-de1', courseCode: 'NB-DE-510', title: 'Data Engineering I: Lakehouse Foundations', tags: ['data-engineering', 'iceberg', 'lakehouse'] },
+          { id: 'crs-nb-str', courseCode: 'NB-DE-520', title: 'Real-Time Streaming Pipelines with Kafka', tags: ['kafka', 'streaming', 'event-driven'] },
+          { id: 'crs-rpd-gov', courseCode: 'RPD-GOV-340', title: 'Cloud Governance, FERPA & Cryptographic Compliance', tags: ['governance', 'ferpa', 'compliance'] },
+          { id: 'crs-nb-ai', courseCode: 'NB-AI-405', title: 'Applied AI Ethics & Governance Practicum', tags: ['ai-ethics', 'governance', 'audit'] }
+        ],
+        skills: [
+          { id: 'skl-dist-sys', code: 'SKL-DIST-SYS', label: 'Distributed Systems & Consensus', category: 'Computer Science' },
+          { id: 'skl-cloud-arch', code: 'SKL-CLOUD-ARCH', label: 'Multi-Region Cloud Architecture', category: 'Cloud Infrastructure' },
+          { id: 'skl-zero-trust', code: 'SKL-ZERO-TRUST', label: 'Zero-Trust IAM & Cryptography', category: 'Security & Governance' },
+          { id: 'skl-lakehouse', code: 'SKL-LAKEHOUSE', label: 'Apache Iceberg & Lakehouse Modeling', category: 'Data Engineering' },
+          { id: 'skl-stream-kafka', code: 'SKL-STREAM-KAFKA', label: 'Event Streaming & Kafka Pipelines', category: 'Data Engineering' },
+          { id: 'skl-biosafety', code: 'SKL-BIOSAFETY', label: 'Clinical & Laboratory Biosafety Compliance', category: 'Safety & Licensing' },
+          { id: 'skl-hazmat-aud', code: 'SKL-HAZMAT-AUD', label: 'Environmental Hazard Risk Auditing', category: 'Safety & Licensing' },
+          { id: 'skl-ai-gov', code: 'SKL-AI-GOV', label: 'Responsible AI & Algorithmic Governance', category: 'AI & Ethics' }
+        ],
+        artworks: [
+          {
+            id: 'art-nbu-cs-bs',
+            name: 'Bachelor of Science in Computer Science Diploma',
+            credentialCategory: 'ACADEMIC_DIPLOMA',
+            pdfLayoutJson: {
+              pageSize: 'LETTER',
+              orientation: 'LANDSCAPE',
+              borderStyle: 'CLASSIC_ENGRAVED_GOLD',
+              accentColor: '#252840',
+              mergeTokens: ['{{recipientName}}', '{{honors}}', '{{gpa}}', '{{issueDate}}', '{{verifyQrUrl}}'],
+              qrPlacement: { xMm: 238, yMm: 168, sizeMm: 26 }
+            },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#252840"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">CS</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">B.S. Computer Science</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Northbridge Registrar</text></svg>',
+            aceRecommendedCredits: 120,
+            validityMonths: null,
+            requiredRenewalCeus: 0,
+            requiresDualControlSignOff: true,
+            duplicatePrintFeeAmount: 35,
+            currency: 'USD',
+            status: 'PUBLISHED',
+            version: 3,
+            lrnCredentialId: 'lrn-nbu-cs-bs',
+            issuerId: 'iss-nbu-registrar',
+            skillIds: ['skl-dist-sys', 'skl-zero-trust']
+          },
+          {
+            id: 'art-rpd-cloud',
+            name: 'Rapider Certified Cloud Builder',
+            credentialCategory: 'COURSE_CERTIFICATE',
+            pdfLayoutJson: {
+              pageSize: 'A4',
+              orientation: 'LANDSCAPE',
+              borderStyle: 'MODERN_LINEAR_VIOLET',
+              accentColor: '#6854df',
+              mergeTokens: ['{{recipientName}}', '{{issueDate}}', '{{expiresAt}}', '{{verifyQrUrl}}'],
+              qrPlacement: { xMm: 252, yMm: 164, sizeMm: 24 }
+            },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6854df"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">CLD</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Certified Cloud Builder</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Rapider Academy</text></svg>',
+            aceRecommendedCredits: 3,
+            validityMonths: 24,
+            requiredRenewalCeus: 12,
+            requiresDualControlSignOff: false,
+            duplicatePrintFeeAmount: 25,
+            currency: 'USD',
+            status: 'PUBLISHED',
+            version: 2,
+            lrnCredentialId: 'lrn-rpd-cld',
+            issuerId: 'iss-rapider-cloud',
+            skillIds: ['skl-cloud-arch', 'skl-zero-trust']
+          },
+          {
+            id: 'art-ncesb-ccsbo',
+            name: 'Certified Clinical Safety & Biosafety Officer (CCSBO)',
+            credentialCategory: 'PROFESSIONAL_LICENSE',
+            pdfLayoutJson: {
+              pageSize: 'LETTER',
+              orientation: 'PORTRAIT',
+              borderStyle: 'OFFICIAL_BOARD_SEAL',
+              accentColor: '#0f766e',
+              mergeTokens: ['{{recipientName}}', '{{licenseSerial}}', '{{expiresAt}}', '{{verifyQrUrl}}'],
+              qrPlacement: { xMm: 170, yMm: 238, sizeMm: 25 }
+            },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">BIO</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">CCSBO Licensed Officer</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">NCESB National Board</text></svg>',
+            aceRecommendedCredits: 4.5,
+            validityMonths: 24,
+            requiredRenewalCeus: 20,
+            requiresDualControlSignOff: true,
+            duplicatePrintFeeAmount: 45,
+            currency: 'USD',
+            status: 'PUBLISHED',
+            version: 4,
+            lrnCredentialId: 'lrn-ncesb-ccsbo',
+            issuerId: 'iss-ncesb',
+            skillIds: ['skl-biosafety', 'skl-hazmat-aud']
+          },
+          {
+            id: 'art-nbu-de1',
+            name: 'Data Engineering I: Lakehouse Foundations',
+            credentialCategory: 'MICRO_BADGE',
+            pdfLayoutJson: {
+              pageSize: 'LETTER',
+              orientation: 'LANDSCAPE',
+              borderStyle: 'MINIMAL_TECH_GRID',
+              accentColor: '#2563eb',
+              mergeTokens: ['{{recipientName}}', '{{issueDate}}', '{{verifyQrUrl}}'],
+              qrPlacement: { xMm: 240, yMm: 165, sizeMm: 22 }
+            },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">DE1</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Data Engineering I</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Lakehouse Foundations</text></svg>',
+            aceRecommendedCredits: 1.5,
+            validityMonths: 36,
+            requiredRenewalCeus: 6,
+            requiresDualControlSignOff: false,
+            duplicatePrintFeeAmount: 0,
+            currency: 'USD',
+            status: 'PUBLISHED',
+            version: 2,
+            lrnCredentialId: 'lrn-nb-de1',
+            issuerId: 'iss-nbu-eng',
+            skillIds: ['skl-lakehouse']
+          },
+          {
+            id: 'art-nbu-stream',
+            name: 'Real-Time Streaming Pipelines Specialist',
+            credentialCategory: 'MICRO_BADGE',
+            pdfLayoutJson: {
+              pageSize: 'LETTER',
+              orientation: 'LANDSCAPE',
+              borderStyle: 'MINIMAL_TECH_GRID',
+              accentColor: '#4f46e5',
+              mergeTokens: ['{{recipientName}}', '{{issueDate}}', '{{verifyQrUrl}}'],
+              qrPlacement: { xMm: 240, yMm: 165, sizeMm: 22 }
+            },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">STR</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Streaming Pipelines</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Kafka &amp; Event Mesh</text></svg>',
+            aceRecommendedCredits: 1.5,
+            validityMonths: 36,
+            requiredRenewalCeus: 6,
+            requiresDualControlSignOff: false,
+            duplicatePrintFeeAmount: 0,
+            currency: 'USD',
+            status: 'PUBLISHED',
+            version: 2,
+            lrnCredentialId: 'lrn-nb-str',
+            issuerId: 'iss-nbu-eng',
+            skillIds: ['skl-stream-kafka', 'skl-dist-sys']
+          },
+          {
+            id: 'art-rpd-gov',
+            name: 'Cloud Governance & Zero-Trust Compliance',
+            credentialCategory: 'MICRO_BADGE',
+            pdfLayoutJson: {
+              pageSize: 'A4',
+              orientation: 'LANDSCAPE',
+              borderStyle: 'SECURITY_SHIELD',
+              accentColor: '#0284c7',
+              mergeTokens: ['{{recipientName}}', '{{issueDate}}', '{{verifyQrUrl}}'],
+              qrPlacement: { xMm: 250, yMm: 164, sizeMm: 22 }
+            },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">GOV</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Cloud Governance</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Zero-Trust Compliance</text></svg>',
+            aceRecommendedCredits: 1.5,
+            validityMonths: 24,
+            requiredRenewalCeus: 8,
+            requiresDualControlSignOff: false,
+            duplicatePrintFeeAmount: 0,
+            currency: 'USD',
+            status: 'PUBLISHED',
+            version: 1,
+            lrnCredentialId: 'lrn-rpd-cld',
+            issuerId: 'iss-rapider-cloud',
+            skillIds: ['skl-zero-trust', 'skl-ai-gov']
+          },
+          {
+            id: 'art-nbu-mda-clr',
+            name: 'Master Data Architect Capstone (CLR v2.0 Bundle)',
+            credentialCategory: 'CLR_BUNDLE',
+            pdfLayoutJson: {
+              pageSize: 'LETTER',
+              orientation: 'LANDSCAPE',
+              borderStyle: 'CAPSTONE_EXECUTIVE_FOIL',
+              accentColor: '#7c3aed',
+              mergeTokens: ['{{recipientName}}', '{{clrAchievementCount}}', '{{issueDate}}', '{{verifyQrUrl}}'],
+              qrPlacement: { xMm: 238, yMm: 168, sizeMm: 26 }
+            },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">MDA</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Master Data Architect</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">1EdTech CLR v2.0 Capstone</text></svg>',
+            aceRecommendedCredits: 6,
+            validityMonths: null,
+            requiredRenewalCeus: 0,
+            requiresDualControlSignOff: true,
+            duplicatePrintFeeAmount: 35,
+            currency: 'USD',
+            status: 'PUBLISHED',
+            version: 2,
+            lrnCredentialId: 'lrn-nb-mda-clr',
+            issuerId: 'iss-nbu-eng',
+            skillIds: ['skl-lakehouse', 'skl-stream-kafka', 'skl-dist-sys', 'skl-zero-trust']
+          },
+          {
+            id: 'art-nbu-ai-eth',
+            name: 'Applied AI Ethics & Governance Practicum',
+            credentialCategory: 'COURSE_CERTIFICATE',
+            pdfLayoutJson: {
+              pageSize: 'A4',
+              orientation: 'LANDSCAPE',
+              borderStyle: 'EDITORIAL_CLEAN',
+              accentColor: '#475569',
+              mergeTokens: ['{{recipientName}}', '{{issueDate}}', '{{verifyQrUrl}}'],
+              qrPlacement: { xMm: 250, yMm: 164, sizeMm: 24 }
+            },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">AI</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">AI Ethics &amp; Gov</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Practicum Draft</text></svg>',
+            aceRecommendedCredits: 2,
+            validityMonths: 24,
+            requiredRenewalCeus: 10,
+            requiresDualControlSignOff: false,
+            duplicatePrintFeeAmount: 20,
+            currency: 'USD',
+            status: 'DRAFT',
+            version: 1,
+            lrnCredentialId: 'lrn-nbu-cs-bs',
+            issuerId: 'iss-nbu-eng',
+            skillIds: ['skl-ai-gov', 'skl-zero-trust']
+          }
+        ],
+        assertions: [
+          { id: 'ast-01', artworkId: 'art-nbu-cs-bs', publicSerialCode: 'CRD-2026-00941', recipientFullName: 'Elena Kowalski' },
+          { id: 'ast-02', artworkId: 'art-rpd-cloud', publicSerialCode: 'CRD-2026-00942', recipientFullName: 'Mateo Alvarez' },
+          { id: 'ast-03', artworkId: 'art-ncesb-ccsbo', publicSerialCode: 'CRD-2026-00943', recipientFullName: 'Dr. Amara Okafor' },
+          { id: 'ast-04', artworkId: 'art-nbu-cs-bs', publicSerialCode: 'CRD-2026-00944', recipientFullName: 'Sora Takahashi' },
+          { id: 'ast-05', artworkId: 'art-nbu-de1', publicSerialCode: 'CRD-2026-00945', recipientFullName: "Liam O'Connor" },
+          { id: 'ast-06', artworkId: 'art-nbu-stream', publicSerialCode: 'CRD-2026-00946', recipientFullName: "Liam O'Connor" },
+          { id: 'ast-07', artworkId: 'art-nbu-mda-clr', publicSerialCode: 'CRD-2026-00947', recipientFullName: "Liam O'Connor" },
+          { id: 'ast-08', artworkId: 'art-ncesb-ccsbo', publicSerialCode: 'CRD-2026-00812', recipientFullName: 'Nadia Benali' },
+          { id: 'ast-09', artworkId: 'art-ncesb-ccsbo', publicSerialCode: 'CRD-2025-00419', recipientFullName: 'Victor Petrov' },
+          { id: 'ast-10', artworkId: 'art-nbu-cs-bs', publicSerialCode: 'CRD-2025-00305', recipientFullName: 'Elena Novak' },
+          { id: 'ast-11', artworkId: 'art-rpd-cloud', publicSerialCode: 'EXT-AWS-2026-7741', recipientFullName: 'Mateo Alvarez' },
+          { id: 'ast-12', artworkId: 'art-rpd-cloud', publicSerialCode: 'CRD-2024-00188', recipientFullName: 'Hannah Lindstrom' }
+        ]
+      };
+
+      var state = {
+        issuers: [],
+        lrnCredentials: [],
+        courses: [],
+        skills: [],
+        artworks: [],
+        assertions: [],
+        search: '',
+        issuerId: 'ALL',
+        category: 'ALL',
+        aceFilter: 'ALL',
+        viewMode: 'gallery',
+        editingId: null,
+        pendingDeleteId: null,
+        previewId: null,
+        previewTab: 'pdf',
+        selectedAccent: '#6854df',
+        suggestedSkillIds: []
+      };
+
+      function loadSavedFilters() {
+        try {
+          var raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (typeof parsed.search === 'string') state.search = parsed.search;
+            if (typeof parsed.issuerId === 'string') state.issuerId = parsed.issuerId;
+            if (typeof parsed.category === 'string') state.category = parsed.category;
+            if (typeof parsed.aceFilter === 'string') state.aceFilter = parsed.aceFilter;
+            if (parsed.viewMode === 'gallery' || parsed.viewMode === 'table') state.viewMode = parsed.viewMode;
+          }
+        } catch (_) {}
+      }
+
+      function saveFilters() {
+        try {
+          sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({
+            search: state.search,
+            issuerId: state.issuerId,
+            category: state.category,
+            aceFilter: state.aceFilter,
+            viewMode: state.viewMode
+          }));
+        } catch (_) {}
+      }
+
+      function syncControlsFromState() {
+        var searchEl = document.getElementById('studioSearch');
+        var issuerEl = document.getElementById('filterIssuer');
+        var catEl = document.getElementById('filterCategory');
+        var aceEl = document.getElementById('filterAce');
+        if (searchEl) searchEl.value = state.search;
+        if (issuerEl) {
+          var hasOpt = Array.prototype.some.call(issuerEl.options, function (o) { return o.value === state.issuerId; });
+          issuerEl.value = hasOpt ? state.issuerId : 'ALL';
+          if (!hasOpt) state.issuerId = 'ALL';
+        }
+        if (catEl) catEl.value = state.category;
+        if (aceEl) aceEl.value = state.aceFilter;
+
+        document.querySelectorAll('.seg-btn[data-view]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-view') === state.viewMode);
+        });
+      }
+
+      function buildLookupMaps() {
+        var issuerById = {};
+        state.issuers.forEach(function (i) { issuerById[i.id] = i; });
+        var lrnById = {};
+        state.lrnCredentials.forEach(function (c) { lrnById[c.id] = c; });
+        var skillById = {};
+        state.skills.forEach(function (s) { skillById[s.id] = s; });
+        var issuedCountByArtwork = {};
+        state.assertions.forEach(function (a) {
+          if (a && a.artworkId) {
+            issuedCountByArtwork[a.artworkId] = (issuedCountByArtwork[a.artworkId] || 0) + 1;
+          }
+        });
+        return {
+          issuerById: issuerById,
+          lrnById: lrnById,
+          skillById: skillById,
+          issuedCountByArtwork: issuedCountByArtwork
+        };
+      }
+
+      function categoryMeta(cat) {
+        if (cat === 'ACADEMIC_DIPLOMA') return { label: 'Academic Diploma', short: 'Diploma', tagClass: 'tag-primary' };
+        if (cat === 'COURSE_CERTIFICATE') return { label: 'Course Certificate', short: 'Certificate', tagClass: 'tag-info' };
+        if (cat === 'PROFESSIONAL_LICENSE') return { label: 'Professional License', short: 'License', tagClass: 'tag-warning' };
+        if (cat === 'MICRO_BADGE') return { label: 'Micro-Badge', short: 'Micro-Badge', tagClass: 'tag-success' };
+        if (cat === 'CLR_BUNDLE') return { label: 'CLR v2.0 Bundle', short: 'CLR Bundle', tagClass: 'tag-primary' };
+        return { label: cat || 'Credential', short: cat || 'Other', tagClass: 'tag-neutral' };
+      }
+
+      function statusTagClass(status) {
+        if (status === 'PUBLISHED') return 'tag-success';
+        if (status === 'DRAFT') return 'tag-warning';
+        return 'tag-neutral';
+      }
+
+      function populateIssuerFilter() {
+        var select = document.getElementById('filterIssuer');
+        if (!select) return;
+        var prev = state.issuerId;
+        var opts = ['<option value="ALL">All Issuers</option>'];
+        state.issuers.forEach(function (iss) {
+          opts.push('<option value="' + escapeHtml(iss.id) + '">' + escapeHtml(iss.name) + '</option>');
+        });
+        select.innerHTML = opts.join('');
+        select.value = Array.prototype.some.call(select.options, function (o) { return o.value === prev; }) ? prev : 'ALL';
+      }
+
+      function getFilteredArtworks(maps) {
+        var q = state.search.trim().toLowerCase();
+        return state.artworks.filter(function (art) {
+          if (state.issuerId !== 'ALL' && art.issuerId !== state.issuerId) return false;
+          if (state.category !== 'ALL' && art.credentialCategory !== state.category) return false;
+
+          var ace = Number(art.aceRecommendedCredits || 0);
+          if (state.aceFilter === '0_2' && !(ace >= 0 && ace <= 2)) return false;
+          if (state.aceFilter === 'GT_2' && !(ace > 2)) return false;
+          if (state.aceFilter === 'DUAL_CONTROL' && !art.requiresDualControlSignOff) return false;
+          if (state.aceFilter === 'PAID_PRINT' && !(Number(art.duplicatePrintFeeAmount || 0) > 0)) return false;
+          if (state.aceFilter === 'DRAFT' && art.status !== 'DRAFT') return false;
+
+          if (q) {
+            var issuer = maps.issuerById[art.issuerId];
+            var lrn = maps.lrnById[art.lrnCredentialId];
+            var skillText = (art.skillIds || []).map(function (sid) {
+              var sk = maps.skillById[sid];
+              return sk ? (sk.code + ' ' + sk.label) : '';
+            }).join(' ');
+            var haystack = [
+              art.name,
+              art.credentialCategory,
+              issuer ? issuer.name : '',
+              issuer ? issuer.didWebIdentifier : '',
+              lrn ? lrn.verificationCode : '',
+              skillText
+            ].join(' ').toLowerCase();
+            if (haystack.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderHeroTelemetry() {
+        var total = state.artworks.length;
+        var published = state.artworks.filter(function (a) { return a.status === 'PUBLISHED'; }).length;
+        var drafts = state.artworks.filter(function (a) { return a.status === 'DRAFT'; }).length;
+        var dualCount = state.artworks.filter(function (a) { return Boolean(a.requiresDualControlSignOff); }).length;
+        var totalAce = state.artworks.reduce(function (sum, a) { return sum + Number(a.aceRecommendedCredits || 0); }, 0);
+        var totalIssued = state.assertions.length;
+
+        var telemetryEl = document.getElementById('studioTelemetry');
+        if (telemetryEl) {
+          telemetryEl.innerHTML =
+            '<div class="telemetry-item">' +
+              '<div class="telemetry-val tabular-nums">' + total + '</div>' +
+              '<div class="telemetry-lbl tabular-nums">' + published + ' Published &middot; ' + drafts + ' Draft</div>' +
+            '</div>' +
+            '<div class="telemetry-item">' +
+              '<div class="telemetry-val tabular-nums">' + dualCount + '</div>' +
+              '<div class="telemetry-lbl">Dual-Control Locked</div>' +
+            '</div>' +
+            '<div class="telemetry-item">' +
+              '<div class="telemetry-val tabular-nums">' + formatDecimal(totalAce) + '</div>' +
+              '<div class="telemetry-lbl">Total ACE Credits</div>' +
+            '</div>' +
+            '<div class="telemetry-item">' +
+              '<div class="telemetry-val tabular-nums">' + totalIssued + '</div>' +
+              '<div class="telemetry-lbl">Assertions Issued</div>' +
+            '</div>';
+        }
+
+        var cats = ['ACADEMIC_DIPLOMA', 'COURSE_CERTIFICATE', 'PROFESSIONAL_LICENSE', 'MICRO_BADGE', 'CLR_BUNDLE'];
+        var pillsEl = document.getElementById('formatQuickPills');
+        if (pillsEl) {
+          pillsEl.innerHTML = cats.map(function (c) {
+            var cnt = state.artworks.filter(function (a) { return a.credentialCategory === c; }).length;
+            var meta = categoryMeta(c);
+            var active = state.category === c ? ' active' : '';
+            return '<button type="button" class="format-pill' + active + '" data-quick-cat="' + c + '">' +
+              '<span>' + escapeHtml(meta.label) + '</span>' +
+              '<span class="count-badge tabular-nums">' + cnt + '</span>' +
+              '</button>';
+          }).join('');
+        }
+
+        var dualBtn = document.getElementById('btnQuickDualControl');
+        if (dualBtn) {
+          dualBtn.classList.toggle('active', state.aceFilter === 'DUAL_CONTROL');
+        }
+      }
+
+      function renderActiveFilterTagsBar(maps) {
+        var bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+        var chips = [];
+
+        if (state.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.search.trim() + '"' });
+        }
+        if (state.issuerId !== 'ALL') {
+          var iss = maps.issuerById[state.issuerId];
+          chips.push({ key: 'issuerId', label: 'Issuer: ' + (iss ? iss.name : state.issuerId) });
+        }
+        if (state.category !== 'ALL') {
+          chips.push({ key: 'category', label: 'Format: ' + categoryMeta(state.category).label });
+        }
+        if (state.aceFilter !== 'ALL') {
+          var aceLabels = {
+            '0_2': 'ACE Credits: 0.00–2.00',
+            'GT_2': 'ACE Credits: > 2.00',
+            'DUAL_CONTROL': 'Governance: Dual-Control Only',
+            'PAID_PRINT': 'Print: Paid Apostille / Print',
+            'DRAFT': 'Status: Drafts Only'
+          };
+          chips.push({ key: 'aceFilter', label: aceLabels[state.aceFilter] || state.aceFilter });
+        }
+
+        if (chips.length === 0) {
+          bar.hidden = true;
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.hidden = false;
+        bar.innerHTML =
+          '<span class="filter-bar-label">Active Filters:</span>' +
+          chips.map(function (c) {
+            return '<span class="filter-chip">' +
+              '<span>' + escapeHtml(c.label) + '</span>' +
+              '<button type="button" class="filter-chip-x" data-clear-filter="' + escapeHtml(c.key) + '" aria-label="Remove filter ' + escapeHtml(c.label) + '">&times;</button>' +
+              '</span>';
+          }).join('') +
+          '<button type="button" class="clear-all-btn" id="btnClearAllFilters">Clear all</button>';
+      }
+
+      window.clearAllFilters = function () {
+        state.search = '';
+        state.issuerId = 'ALL';
+        state.category = 'ALL';
+        state.aceFilter = 'ALL';
+        saveFilters();
+        syncControlsFromState();
+        renderAll();
+      };
+
+      function renderGalleryCards(list, maps) {
+        var grid = document.getElementById('studioGalleryGrid');
+        if (!grid) return;
+        if (state.viewMode !== 'gallery' || list.length === 0) {
+          grid.style.display = 'none';
+          grid.innerHTML = '';
+          return;
+        }
+        grid.style.display = 'grid';
+
+        grid.innerHTML = list.map(function (art, idx) {
+          var issuer = maps.issuerById[art.issuerId];
+          var lrn = maps.lrnById[art.lrnCredentialId];
+          var issuedCount = maps.issuedCountByArtwork[art.id] || 0;
+          var cat = categoryMeta(art.credentialCategory);
+          var pdf = art.pdfLayoutJson || {};
+          var accent = /^#[0-9a-fA-F]{6}$/.test(String(pdf.accentColor || '')) ? pdf.accentColor : '#6854df';
+          var mergeCount = Array.isArray(pdf.mergeTokens) ? pdf.mergeTokens.length : 0;
+          var qrSize = pdf.qrPlacement && pdf.qrPlacement.sizeMm ? pdf.qrPlacement.sizeMm : 24;
+          var validityText = art.validityMonths ? (art.validityMonths + ' mo · ' + formatDecimal(art.requiredRenewalCeus) + ' CEUs') : 'Lifetime';
+          var feeAmt = Number(art.duplicatePrintFeeAmount || 0);
+          var feeText = feeAmt > 0 ? ('$' + formatDecimal(feeAmt)) : 'Digital Only';
+          var detailHash = '#/artwork-template-detail/' + encodeURIComponent(art.id);
+          var svgMarkup = scopeSvgGradientIds(art.svgBadgeTemplate || buildDefaultSvgBadge('CRD', art.name, issuer ? issuer.name : '', accent), idx + '_' + art.id);
+
+          var skillIds = Array.isArray(art.skillIds) ? art.skillIds : [];
+          var visibleSkills = skillIds.slice(0, 2).map(function (sid) {
+            var sk = maps.skillById[sid];
+            if (!sk) return '';
+            return '<span class="skill-pill"><code>' + escapeHtml(sk.code) + '</code><span>' + escapeHtml(sk.label) + '</span></span>';
+          }).filter(Boolean);
+          if (skillIds.length > 2) {
+            visibleSkills.push('<span class="skill-pill">+' + (skillIds.length - 2) + ' more</span>');
+          }
+
+          return '<article class="artwork-card" data-artwork-id="' + escapeHtml(art.id) + '">' +
+            '<div class="artwork-stage">' +
+              '<div class="stage-badges">' +
+                '<div class="stage-badges-left">' +
+                  '<span class="tag ' + cat.tagClass + '">' + escapeHtml(cat.label) + '</span>' +
+                  '<span class="tag ' + statusTagClass(art.status) + '">' + escapeHtml(art.status || 'PUBLISHED') + '</span>' +
+                '</div>' +
+                '<div class="stage-badges-right">' +
+                  (art.requiresDualControlSignOff
+                    ? '<span class="tag tag-neutral" title="Requires Registrar Dual-Control WorkItem Sign-Off"><i class="fas fa-lock"></i> Dual-Control</span>'
+                    : '<span class="tag tag-neutral">Fast-Path Auto</span>') +
+                '</div>' +
+              '</div>' +
+
+              '<div class="dual-visual-pair">' +
+                '<div class="svg-emblem-wrap" aria-label="Vector SVG badge emblem">' + svgMarkup + '</div>' +
+                '<div class="pdf-mini-sheet">' +
+                  '<div class="pdf-accent-bar" style="background:' + escapeHtml(accent) + ';"></div>' +
+                  '<div>' +
+                    '<div class="pdf-mini-head">' +
+                      '<span class="pdf-format-code">' + escapeHtml((pdf.pageSize || 'LETTER') + ' ' + (pdf.orientation || 'LANDSCAPE')) + '</span>' +
+                      '<span class="qr-chip"><i class="fas fa-qrcode"></i> ' + escapeHtml(qrSize) + 'mm</span>' +
+                    '</div>' +
+                    '<div class="pdf-style-label">' + escapeHtml(pdf.borderStyle || 'STANDARD_CERTIFICATE') + '</div>' +
+                  '</div>' +
+                  '<div class="pdf-mini-foot tabular-nums">' +
+                    '<span>' + mergeCount + ' merge tokens</span>' +
+                    '<span>v' + escapeHtml(art.version || 1) + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="artwork-body">' +
+              '<div>' +
+                '<a class="template-link" href="' + detailHash + '" data-detail-id="' + escapeHtml(art.id) + '" data-record-code="' + escapeHtml(lrn ? lrn.verificationCode : art.name) + '">' + escapeHtml(art.name) + '</a>' +
+              '</div>' +
+
+              '<div class="issuer-lrn-row">' +
+                '<div class="issuer-caption" title="' + escapeHtml(issuer ? issuer.name : '') + '">' + escapeHtml(issuer ? issuer.name : 'Unassigned Authority') + '</div>' +
+                '<span class="lrn-code-pill"><i class="fas fa-link"></i> ' + escapeHtml(lrn ? lrn.verificationCode : 'LRN-UNLINKED') + '</span>' +
+              '</div>' +
+
+              '<div class="spec-strip">' +
+                '<div class="spec-cell">' +
+                  '<span class="spec-lbl">ACE Credits</span>' +
+                  '<span class="spec-val tabular-nums">' + formatDecimal(art.aceRecommendedCredits) + ' ACE</span>' +
+                '</div>' +
+                '<div class="spec-cell">' +
+                  '<span class="spec-lbl">Validity / CEUs</span>' +
+                  '<span class="spec-val tabular-nums">' + escapeHtml(validityText) + '</span>' +
+                '</div>' +
+                '<div class="spec-cell">' +
+                  '<span class="spec-lbl">Print / Apostille</span>' +
+                  '<span class="spec-val tabular-nums">' + escapeHtml(feeText) + '</span>' +
+                '</div>' +
+                '<div class="spec-cell">' +
+                  '<span class="spec-lbl">Signed Assertions</span>' +
+                  '<span class="spec-val tabular-nums">' + issuedCount + ' issued</span>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="skill-row">' +
+                (visibleSkills.length > 0 ? visibleSkills.join('') : '<span class="tag tag-neutral">No LrnSkillDefinition tags</span>') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="artwork-foot">' +
+              '<div class="foot-left">' +
+                '<button type="button" class="btn sm" data-preview-id="' + escapeHtml(art.id) + '">' +
+                  '<i class="fas fa-expand-alt"></i><span>Preview</span>' +
+                '</button>' +
+                '<a class="btn sm" href="#/batch-issue-drawer">' +
+                  '<i class="fas fa-paper-plane"></i><span>Stage Cohort</span>' +
+                '</a>' +
+              '</div>' +
+              '<div class="foot-right">' +
+                '<button type="button" class="btn sm" data-edit-id="' + escapeHtml(art.id) + '">' +
+                  '<i class="fas fa-edit mr-1"></i><span>Edit</span>' +
+                '</button>' +
+                '<button type="button" class="btn sm icon-only btn-danger-ghost" data-delete-id="' + escapeHtml(art.id) + '" title="Delete" aria-label="Delete">' +
+                  '<i class="fas fa-trash-alt"></i>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function renderTableRows(list, maps) {
+        var tableView = document.getElementById('studioTableView');
+        var tbody = document.getElementById('studioTableBody');
+        if (!tableView || !tbody) return;
+        if (state.viewMode !== 'table' || list.length === 0) {
+          tableView.hidden = true;
+          tbody.innerHTML = '';
+          return;
+        }
+        tableView.hidden = false;
+
+        tbody.innerHTML = list.map(function (art, idx) {
+          var issuer = maps.issuerById[art.issuerId];
+          var lrn = maps.lrnById[art.lrnCredentialId];
+          var issuedCount = maps.issuedCountByArtwork[art.id] || 0;
+          var cat = categoryMeta(art.credentialCategory);
+          var pdf = art.pdfLayoutJson || {};
+          var accent = /^#[0-9a-fA-F]{6}$/.test(String(pdf.accentColor || '')) ? pdf.accentColor : '#6854df';
+          var mergeCount = Array.isArray(pdf.mergeTokens) ? pdf.mergeTokens.length : 0;
+          var qrSize = pdf.qrPlacement && pdf.qrPlacement.sizeMm ? pdf.qrPlacement.sizeMm : 24;
+          var validityText = art.validityMonths ? (art.validityMonths + ' mo · ' + formatDecimal(art.requiredRenewalCeus) + ' CEUs') : 'Lifetime';
+          var feeAmt = Number(art.duplicatePrintFeeAmount || 0);
+          var feeText = feeAmt > 0 ? ('$' + formatDecimal(feeAmt) + ' print') : 'Digital Only';
+          var detailHash = '#/artwork-template-detail/' + encodeURIComponent(art.id);
+          var miniSvg = scopeSvgGradientIds(art.svgBadgeTemplate || buildDefaultSvgBadge('CRD', art.name, issuer ? issuer.name : '', accent), 'tbl_' + idx + '_' + art.id);
+
+          return '<tr>' +
+            '<td>' +
+              '<div class="tbl-template-cell">' +
+                '<div class="tbl-mini-svg">' + miniSvg + '</div>' +
+                '<div>' +
+                  '<a class="template-link" style="font-size:13.5px;" href="' + detailHash + '" data-detail-id="' + escapeHtml(art.id) + '" data-record-code="' + escapeHtml(lrn ? lrn.verificationCode : art.name) + '">' + escapeHtml(art.name) + '</a>' +
+                  '<div style="display:flex;gap:5px;margin-top:4px;flex-wrap:wrap;">' +
+                    '<span class="tag ' + cat.tagClass + '">' + escapeHtml(cat.short) + '</span>' +
+                    '<span class="tag ' + statusTagClass(art.status) + '">' + escapeHtml(art.status || 'PUBLISHED') + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</td>' +
+            '<td>' +
+              '<span class="lrn-code-pill">' + escapeHtml(lrn ? lrn.verificationCode : 'LRN-UNLINKED') + '</span>' +
+              '<div class="issuer-caption" style="margin-top:4px;max-width:230px;">' + escapeHtml(issuer ? issuer.name : 'Unassigned') + '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div style="font-family:var(--font-mono);font-size:12px;font-weight:600;">' + escapeHtml((pdf.pageSize || 'LETTER') + ' ' + (pdf.orientation || 'LANDSCAPE')) + '</div>' +
+              '<div style="font-size:12px;color:var(--muted);" class="tabular-nums">QR ' + escapeHtml(qrSize) + 'mm &middot; ' + mergeCount + ' tokens</div>' +
+            '</td>' +
+            '<td class="tabular-nums">' +
+              '<div style="font-weight:700;">' + formatDecimal(art.aceRecommendedCredits) + ' ACE</div>' +
+              '<div style="font-size:12px;color:var(--muted);">' + escapeHtml(validityText) + '</div>' +
+            '</td>' +
+            '<td class="tabular-nums">' +
+              '<div>' + (art.requiresDualControlSignOff ? '<span class="tag tag-neutral"><i class="fas fa-lock"></i> Dual-Control</span>' : '<span class="tag tag-neutral">Fast-Path</span>') + '</div>' +
+              '<div style="font-size:12px;color:var(--muted);margin-top:4px;">' + escapeHtml(feeText) + '</div>' +
+            '</td>' +
+            '<td class="tabular-nums" style="font-weight:700;">' + issuedCount + '</td>' +
+            '<td>' +
+              '<div style="display:flex;align-items:center;gap:6px;">' +
+                '<button type="button" class="btn sm" data-edit-id="' + escapeHtml(art.id) + '">' +
+                  '<i class="fas fa-edit mr-1"></i><span>Edit</span>' +
+                '</button>' +
+                '<button type="button" class="btn sm icon-only btn-danger-ghost" data-delete-id="' + escapeHtml(art.id) + '" title="Delete" aria-label="Delete">' +
+                  '<i class="fas fa-trash-alt"></i>' +
+                '</button>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function renderAll() {
+        var maps = buildLookupMaps();
+        renderHeroTelemetry();
+        renderActiveFilterTagsBar(maps);
+
+        var filtered = getFilteredArtworks(maps);
+        var countLbl = document.getElementById('resultsCountLabel');
+        if (countLbl) {
+          countLbl.textContent = 'Showing ' + filtered.length + ' of ' + state.artworks.length + ' certificate & badge templates';
+        }
+
+        var emptyCat = document.getElementById('emptyCatalogState');
+        var emptyFilt = document.getElementById('emptyFilterState');
+
+        if (state.artworks.length === 0) {
+          if (emptyCat) emptyCat.hidden = false;
+          if (emptyFilt) emptyFilt.hidden = true;
+        } else if (filtered.length === 0) {
+          if (emptyCat) emptyCat.hidden = true;
+          if (emptyFilt) emptyFilt.hidden = false;
+        } else {
+          if (emptyCat) emptyCat.hidden = true;
+          if (emptyFilt) emptyFilt.hidden = true;
+        }
+
+        renderGalleryCards(filtered, maps);
+        renderTableRows(filtered, maps);
+      }
+
+      function updateDualControlRuleUI() {
+        var cat = document.getElementById('fldCategory').value;
+        var chk = document.getElementById('fldDualControl');
+        var notice = document.getElementById('dualControlRuleNotice');
+        var forced = (cat === 'ACADEMIC_DIPLOMA' || cat === 'PROFESSIONAL_LICENSE');
+        if (forced) {
+          chk.checked = true;
+          chk.disabled = true;
+          if (notice) notice.hidden = false;
+        } else {
+          chk.disabled = false;
+          if (notice) notice.hidden = true;
+        }
+      }
+
+      function refreshComposerSvgPreview() {
+        var previewEl = document.getElementById('composerSvgPreview');
+        if (!previewEl) return;
+        var title = document.getElementById('fldTemplateName').value || 'Certificate Template';
+        var cat = document.getElementById('fldCategory').value;
+        var shortMap = {
+          ACADEMIC_DIPLOMA: 'DIP',
+          COURSE_CERTIFICATE: 'CERT',
+          PROFESSIONAL_LICENSE: 'LIC',
+          MICRO_BADGE: 'BDG',
+          CLR_BUNDLE: 'CLR'
+        };
+        var issSel = document.getElementById('fldIssuer');
+        var issLabel = issSel && issSel.selectedIndex >= 0 ? issSel.options[issSel.selectedIndex].text : 'Rapider Credentials';
+        var svg = buildDefaultSvgBadge(shortMap[cat] || 'CRD', title, issLabel, state.selectedAccent);
+        previewEl.innerHTML = scopeSvgGradientIds(svg, 'composer_live').replace('width="240" height="240"', 'width="62" height="62"');
+      }
+
+      function renderComposerSkills(selectedIds) {
+        var grid = document.getElementById('composerSkillsGrid');
+        if (!grid) return;
+        var selSet = new Set(selectedIds || []);
+        var sugSet = new Set(state.suggestedSkillIds || []);
+        grid.innerHTML = state.skills.map(function (sk) {
+          var checked = selSet.has(sk.id) ? ' checked' : '';
+          var isSuggested = sugSet.has(sk.id);
+          return '<label class="skill-chk-item' + (isSuggested ? ' suggested' : '') + '">' +
+            '<input type="checkbox" name="composerSkill" value="' + escapeHtml(sk.id) + '"' + checked + ' />' +
+            '<div>' +
+              '<div style="font-weight:700;"><code>' + escapeHtml(sk.code) + '</code> ' +
+                (isSuggested ? '<span class="tag tag-primary" style="font-size:10px;padding:0 5px;">AI Suggested</span>' : '') +
+              '</div>' +
+              '<div style="color:var(--muted);">' + escapeHtml(sk.label) + '</div>' +
+            '</div>' +
+          '</label>';
+        }).join('');
+      }
+
+      function populateComposerSelects() {
+        var issEl = document.getElementById('fldIssuer');
+        var lrnEl = document.getElementById('fldLrnCredential');
+        if (issEl) {
+          issEl.innerHTML = state.issuers.map(function (i) {
+            return '<option value="' + escapeHtml(i.id) + '">' + escapeHtml(i.name) + '</option>';
+          }).join('');
+        }
+        if (lrnEl) {
+          lrnEl.innerHTML = state.lrnCredentials.map(function (c) {
+            return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.verificationCode + ' (' + c.type + ')') + '</option>';
+          }).join('');
+        }
+      }
+
+      function openComposerDialog(artworkId, starterCategory) {
+        populateComposerSelects();
+        state.editingId = artworkId || null;
+        state.suggestedSkillIds = [];
+
+        var dlg = document.getElementById('templateComposerDialog');
+        var titleEl = document.getElementById('composerDialogTitle');
+        var art = artworkId ? state.artworks.find(function (a) { return a.id === artworkId; }) : null;
+
+        if (art) {
+          titleEl.textContent = 'Edit Template: ' + art.name;
+          var pdf = art.pdfLayoutJson || {};
+          document.getElementById('fldTemplateName').value = art.name || '';
+          document.getElementById('fldCategory').value = art.credentialCategory || 'COURSE_CERTIFICATE';
+          document.getElementById('fldStatus').value = art.status || 'PUBLISHED';
+          if (art.issuerId) document.getElementById('fldIssuer').value = art.issuerId;
+          if (art.lrnCredentialId) document.getElementById('fldLrnCredential').value = art.lrnCredentialId;
+          document.getElementById('fldPageSize').value = pdf.pageSize || 'LETTER';
+          document.getElementById('fldOrientation').value = pdf.orientation || 'LANDSCAPE';
+          document.getElementById('fldBorderStyle').value = pdf.borderStyle || 'MODERN_LINEAR_VIOLET';
+          document.getElementById('fldAceCredits').value = formatDecimal(art.aceRecommendedCredits);
+          document.getElementById('fldValidityMonths').value = art.validityMonths != null ? String(art.validityMonths) : '';
+          document.getElementById('fldRenewalCeus').value = formatDecimal(art.requiredRenewalCeus);
+          document.getElementById('fldPrintFee').value = formatDecimal(art.duplicatePrintFeeAmount);
+          document.getElementById('fldDualControl').checked = Boolean(art.requiresDualControlSignOff);
+          state.selectedAccent = pdf.accentColor || '#6854df';
+          renderComposerSkills(art.skillIds || []);
+        } else {
+          titleEl.textContent = 'New Certificate & Badge Template';
+          var cat = starterCategory || 'COURSE_CERTIFICATE';
+          var starterPresets = {
+            ACADEMIC_DIPLOMA: { name: 'Master of Science in Distributed Computing Diploma', ace: '36.00', valid: '', ceu: '0.00', fee: '35.00', accent: '#252840', border: 'CLASSIC_ENGRAVED_GOLD', page: 'LETTER' },
+            COURSE_CERTIFICATE: { name: 'Enterprise Platform Security Certificate', ace: '3.00', valid: '24', ceu: '12.00', fee: '25.00', accent: '#6854df', border: 'MODERN_LINEAR_VIOLET', page: 'A4' },
+            MICRO_BADGE: { name: 'Apache Iceberg Partitioning Specialist', ace: '1.50', valid: '36', ceu: '6.00', fee: '0.00', accent: '#2563eb', border: 'MINIMAL_TECH_GRID', page: 'LETTER' }
+          };
+          var p = starterPresets[cat] || starterPresets.COURSE_CERTIFICATE;
+          document.getElementById('fldTemplateName').value = starterCategory ? p.name : '';
+          document.getElementById('fldCategory').value = cat;
+          document.getElementById('fldStatus').value = 'DRAFT';
+          document.getElementById('fldPageSize').value = p.page;
+          document.getElementById('fldOrientation').value = 'LANDSCAPE';
+          document.getElementById('fldBorderStyle').value = p.border;
+          document.getElementById('fldAceCredits').value = p.ace;
+          document.getElementById('fldValidityMonths').value = p.valid;
+          document.getElementById('fldRenewalCeus').value = p.ceu;
+          document.getElementById('fldPrintFee').value = p.fee;
+          document.getElementById('fldDualControl').checked = (cat === 'ACADEMIC_DIPLOMA' || cat === 'PROFESSIONAL_LICENSE');
+          state.selectedAccent = p.accent;
+          renderComposerSkills([]);
+        }
+
+        document.querySelectorAll('#composerSwatchRow .swatch-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-accent') === state.selectedAccent);
+        });
+        updateDualControlRuleUI();
+        refreshComposerSvgPreview();
+        if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+      }
+
+      function renderQuickPreviewBody() {
+        var body = document.getElementById('quickPreviewBody');
+        if (!body || !state.previewId) return;
+        var art = state.artworks.find(function (a) { return a.id === state.previewId; });
+        if (!art) return;
+        var maps = buildLookupMaps();
+        var issuer = maps.issuerById[art.issuerId];
+        var lrn = maps.lrnById[art.lrnCredentialId];
+        var pdf = art.pdfLayoutJson || {};
+        var accent = /^#[0-9a-fA-F]{6}$/.test(String(pdf.accentColor || '')) ? pdf.accentColor : '#6854df';
+
+        document.querySelectorAll('.preview-tab[data-preview-tab]').forEach(function (t) {
+          t.classList.toggle('active', t.getAttribute('data-preview-tab') === state.previewTab);
+        });
+
+        if (state.previewTab === 'pdf') {
+          body.innerHTML =
+            '<div class="parchment-preview" style="border-color:' + escapeHtml(accent) + ';">' +
+              '<div class="parchment-head">' +
+                '<div>' +
+                  '<div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:' + escapeHtml(accent) + ';">' + escapeHtml(issuer ? issuer.name : 'Issuing Authority') + '</div>' +
+                  '<div style="font-size:18px;font-weight:700;margin-top:3px;">' + escapeHtml(art.name) + '</div>' +
+                '</div>' +
+                '<span class="tag tag-success">' + escapeHtml(pdf.pageSize || 'LETTER') + ' ' + escapeHtml(pdf.orientation || 'LANDSCAPE') + '</span>' +
+              '</div>' +
+              '<div>' +
+                '<div style="font-size:12px;color:var(--muted);">Presented to (Live Sample Merge)</div>' +
+                '<div class="parchment-recipient">Elena Kowalski</div>' +
+                '<div style="font-size:12.5px;color:var(--muted);margin-top:4px;">Signatory: <strong>' + escapeHtml(issuer ? issuer.signatoryName : 'Dr. Helena Vance') + '</strong> (' + escapeHtml(issuer ? issuer.signatoryTitle : 'Registrar') + ')</div>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap;">' +
+                '<div style="font-size:12px;color:var(--muted);">Border: <code>' + escapeHtml(pdf.borderStyle || 'CLASSIC') + '</code> &middot; ACE: <strong>' + formatDecimal(art.aceRecommendedCredits) + '</strong></div>' +
+                '<span class="qr-chip"><i class="fas fa-qrcode"></i> QR (' + escapeHtml(pdf.qrPlacement ? pdf.qrPlacement.xMm : 238) + 'mm, ' + escapeHtml(pdf.qrPlacement ? pdf.qrPlacement.yMm : 168) + 'mm)</span>' +
+              '</div>' +
+            '</div>';
+        } else if (state.previewTab === 'svg') {
+          var svg = scopeSvgGradientIds(art.svgBadgeTemplate || buildDefaultSvgBadge('CRD', art.name, issuer ? issuer.name : '', accent), 'modal_' + art.id);
+          body.innerHTML =
+            '<div style="display:flex;align-items:center;gap:20px;padding:18px;background:var(--canvas);border:1px solid var(--border);border-radius:12px;flex-wrap:wrap;">' +
+              '<div style="width:168px;height:168px;display:grid;place-items:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;">' +
+                svg.replace('width="240" height="240"', 'width="148" height="148"') +
+              '</div>' +
+              '<div style="flex:1;min-width:220px;">' +
+                '<div style="font-weight:700;font-size:15px;">Open Badges 3.0 Vector Emblem</div>' +
+                '<p style="margin:6px 0 10px;font-size:13px;color:var(--muted);">Baked PNG/SVG asset paired with W3C Verifiable Credential proof and linked to <code>' + escapeHtml(lrn ? lrn.verificationCode : 'LRN-CREDENTIAL') + '</code>.</p>' +
+                '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                  '<span class="tag tag-primary">' + formatDecimal(art.aceRecommendedCredits) + ' ACE Credits</span>' +
+                  '<span class="tag tag-neutral">' + (art.requiresDualControlSignOff ? 'Dual-Control Lock' : 'Fast-Path Auto') + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        } else {
+          var tokens = Array.isArray(pdf.mergeTokens) ? pdf.mergeTokens : ['{{recipientName}}', '{{issueDate}}', '{{verifyQrUrl}}'];
+          var skills = (art.skillIds || []).map(function (sid) {
+            var s = maps.skillById[sid];
+            return s ? { targetCode: s.code, targetName: s.label, targetFramework: 'Rapider LrnSkillDefinition' } : null;
+          }).filter(Boolean);
+          var snippet = {
+            artworkName: art.name,
+            lrnCredentialCode: lrn ? lrn.verificationCode : null,
+            issuerDid: issuer ? issuer.didWebIdentifier : null,
+            aceRecommendedCredits: formatDecimal(art.aceRecommendedCredits),
+            mergeTokens: tokens,
+            alignment: skills
+          };
+          body.innerHTML = '<pre class="code-pre">' + escapeHtml(JSON.stringify(snippet, null, 2)) + '</pre>';
+        }
+      }
+
+      function openQuickPreview(artworkId) {
+        var art = state.artworks.find(function (a) { return a.id === artworkId; });
+        if (!art) return;
+        state.previewId = artworkId;
+        state.previewTab = 'pdf';
+        document.getElementById('quickPreviewTitle').textContent = art.name;
+        var wbLink = document.getElementById('btnOpenFullWorkbench');
+        if (wbLink) {
+          wbLink.setAttribute('href', '#/artwork-template-detail/' + encodeURIComponent(art.id));
+          wbLink.setAttribute('data-detail-id', art.id);
+        }
+        renderQuickPreviewBody();
+        var dlg = document.getElementById('quickPreviewDialog');
+        if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+      }
+
+      function openDeleteConfirm(artworkId) {
+        var art = state.artworks.find(function (a) { return a.id === artworkId; });
+        if (!art) return;
+        state.pendingDeleteId = artworkId;
+        var msg = document.getElementById('confirmDeleteMessage');
+        if (msg) {
+          msg.innerHTML = 'Archive template <strong>' + escapeHtml(art.name) + '</strong>? It will be soft-deleted from the active studio catalog.';
+        }
+        var dlg = document.getElementById('confirmDeleteDialog');
+        if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+      }
+
+      function buildAskRapiderBrief(promptText) {
+        var maps = buildLookupMaps();
+        var totalAce = state.artworks.reduce(function (s, a) { return s + Number(a.aceRecommendedCredits || 0); }, 0);
+        var drafts = state.artworks.filter(function (a) { return a.status === 'DRAFT'; });
+        var lowSkill = state.artworks.filter(function (a) { return (a.skillIds || []).length < 2; });
+        var draftNames = drafts.length ? drafts.map(function (d) { return escapeHtml(d.name); }).join(', ') : 'None';
+        var lowSkillNames = lowSkill.length ? lowSkill.map(function (d) { return escapeHtml(d.name); }).join(', ') : 'All templates have 2+ skills';
+
+        return '<strong>Catalog Readiness Digest (' + state.artworks.length + ' Templates &middot; ' + formatDecimal(totalAce) + ' Total ACE Credits):</strong>' +
+          '<ul style="margin:8px 0 6px 18px;padding:0;">' +
+            '<li><strong>Drafts Pending Publication:</strong> ' + draftNames + ' — verify <code>SKL-AI-GOV</code> and <code>SKL-ZERO-TRUST</code> alignments before publishing.</li>' +
+            '<li><strong>Skill Taxonomy Coverage:</strong> Templates with &lt;2 <code>LrnSkillDefinition</code> tags: ' + lowSkillNames + '.</li>' +
+            '<li><strong>Dual-Control Enforcement:</strong> All <code>ACADEMIC_DIPLOMA</code> and <code>PROFESSIONAL_LICENSE</code> templates enforce Registrar <code>WorkItem</code> sign-off.</li>' +
+          '</ul>' +
+          (promptText ? '<div style="margin-top:8px;font-size:12px;color:var(--muted);">Query context: <em>' + escapeHtml(promptText) + '</em></div>' : '');
+      }
+
+      function openAskRapider() {
+        var box = document.getElementById('askRapiderSummary');
+        var inp = document.getElementById('askRapiderPrompt');
+        if (box) box.innerHTML = buildAskRapiderBrief(inp ? inp.value : '');
+        var dlg = document.getElementById('askRapiderDialog');
+        if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+      }
+
+      async function loadData() {
+        var api = window.rapiderApi;
+        if (api && typeof api.findSWR === 'function') {
+          try {
+            var res = await Promise.all([
+              api.findSWR('EduCredentialArtwork', {}),
+              api.findSWR('EduCredentialIssuer', {}),
+              api.findSWR('LrnCredential', {}),
+              api.findSWR('LrnSkillDefinition', {}),
+              api.findSWR('LrnCourse', {}),
+              api.findSWR('EduVerifiableAssertion', {})
+            ]);
+            var clean = function (arr) {
+              return Array.isArray(arr) ? arr.filter(function (item) { return item && item.isDeleted !== true; }) : [];
+            };
+            state.artworks = clean(res[0]);
+            state.issuers = clean(res[1]);
+            state.lrnCredentials = clean(res[2]);
+            state.skills = clean(res[3]);
+            state.courses = clean(res[4]);
+            state.assertions = clean(res[5]);
+          } catch (_) {
+            hydratePreviewSeed();
+          }
+        } else {
+          hydratePreviewSeed();
+        }
+        populateIssuerFilter();
+        syncControlsFromState();
+        renderAll();
+      }
+
+      function hydratePreviewSeed() {
+        state.issuers = PREVIEW_SEED.issuers.slice();
+        state.lrnCredentials = PREVIEW_SEED.lrnCredentials.slice();
+        state.courses = PREVIEW_SEED.courses.slice();
+        state.skills = PREVIEW_SEED.skills.slice();
+        state.artworks = PREVIEW_SEED.artworks.slice();
+        state.assertions = PREVIEW_SEED.assertions.slice();
+      }
+
+      function bindEvents() {
+        var mobileBtn = document.getElementById('btnMobileMenu');
+        var sidebar = document.getElementById('suiteSidebar');
+        if (mobileBtn && sidebar) {
+          mobileBtn.addEventListener('click', function () {
+            sidebar.classList.toggle('open');
+          });
+        }
+
+        document.getElementById('btnAskRapider').addEventListener('click', openAskRapider);
+        document.getElementById('btnNewTemplate').addEventListener('click', function () { openComposerDialog(null, null); });
+
+        var searchEl = document.getElementById('studioSearch');
+        searchEl.addEventListener('input', function () {
+          state.search = searchEl.value;
+          saveFilters();
+          renderAll();
+        });
+
+        document.getElementById('filterIssuer').addEventListener('change', function (e) {
+          state.issuerId = e.target.value;
+          saveFilters();
+          renderAll();
+        });
+
+        document.getElementById('filterCategory').addEventListener('change', function (e) {
+          state.category = e.target.value;
+          saveFilters();
+          renderAll();
+        });
+
+        document.getElementById('filterAce').addEventListener('change', function (e) {
+          state.aceFilter = e.target.value;
+          saveFilters();
+          renderAll();
+        });
+
+        document.querySelectorAll('.seg-btn[data-view]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.viewMode = btn.getAttribute('data-view');
+            saveFilters();
+            syncControlsFromState();
+            renderAll();
+          });
+        });
+
+        document.getElementById('formatQuickPills').addEventListener('click', function (e) {
+          var pill = e.target.closest('[data-quick-cat]');
+          if (!pill) return;
+          var cat = pill.getAttribute('data-quick-cat');
+          state.category = (state.category === cat) ? 'ALL' : cat;
+          saveFilters();
+          syncControlsFromState();
+          renderAll();
+        });
+
+        document.getElementById('btnQuickDualControl').addEventListener('click', function () {
+          state.aceFilter = (state.aceFilter === 'DUAL_CONTROL') ? 'ALL' : 'DUAL_CONTROL';
+          saveFilters();
+          syncControlsFromState();
+          renderAll();
+        });
+
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (e) {
+          if (e.target.id === 'btnClearAllFilters') {
+            window.clearAllFilters();
+            return;
+          }
+          var xBtn = e.target.closest('[data-clear-filter]');
+          if (xBtn) {
+            var key = xBtn.getAttribute('data-clear-filter');
+            if (key === 'search') state.search = '';
+            else if (key in state) state[key] = 'ALL';
+            saveFilters();
+            syncControlsFromState();
+            renderAll();
+          }
+        });
+
+        document.getElementById('btnResetEmptyFilters').addEventListener('click', window.clearAllFilters);
+
+        document.querySelectorAll('.starter-card[data-starter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openComposerDialog(null, btn.getAttribute('data-starter'));
+          });
+        });
+
+        // Delegated gallery + table interactions
+        function handleCatalogClick(e) {
+          var detailLink = e.target.closest('a[data-detail-id]');
+          if (detailLink) {
+            var id = detailLink.getAttribute('data-detail-id');
+            if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              window.rapiderApi.navigate(['artwork-template-detail', id]);
+            }
+            return;
+          }
+          var previewBtn = e.target.closest('[data-preview-id]');
+          if (previewBtn) {
+            openQuickPreview(previewBtn.getAttribute('data-preview-id'));
+            return;
+          }
+          var editBtn = e.target.closest('[data-edit-id]');
+          if (editBtn) {
+            openComposerDialog(editBtn.getAttribute('data-edit-id'), null);
+            return;
+          }
+          var delBtn = e.target.closest('[data-delete-id]');
+          if (delBtn) {
+            openDeleteConfirm(delBtn.getAttribute('data-delete-id'));
+          }
+        }
+
+        document.getElementById('studioGalleryGrid').addEventListener('click', handleCatalogClick);
+        document.getElementById('studioTableBody').addEventListener('click', handleCatalogClick);
+
+        // Composer events
+        document.getElementById('fldCategory').addEventListener('change', function () {
+          updateDualControlRuleUI();
+          refreshComposerSvgPreview();
+        });
+        document.getElementById('fldTemplateName').addEventListener('input', refreshComposerSvgPreview);
+        document.getElementById('fldIssuer').addEventListener('change', refreshComposerSvgPreview);
+
+        document.getElementById('composerSwatchRow').addEventListener('click', function (e) {
+          var sw = e.target.closest('.swatch-btn[data-accent]');
+          if (!sw) return;
+          state.selectedAccent = sw.getAttribute('data-accent');
+          document.querySelectorAll('#composerSwatchRow .swatch-btn').forEach(function (b) {
+            b.classList.toggle('active', b === sw);
+          });
+          refreshComposerSvgPreview();
+        });
+
+        // CRD-019 Grounded AI Skill Mapper
+        document.getElementById('btnSuggestSkills').addEventListener('click', function () {
+          var title = (document.getElementById('fldTemplateName').value || '').toLowerCase();
+          var cat = document.getElementById('fldCategory').value;
+          var suggested = [];
+          if (title.indexOf('cloud') > -1) suggested.push('skl-cloud-arch', 'skl-zero-trust');
+          if (title.indexOf('data') > -1 || title.indexOf('lakehouse') > -1) suggested.push('skl-lakehouse', 'skl-stream-kafka');
+          if (title.indexOf('bio') > -1 || cat === 'PROFESSIONAL_LICENSE') suggested.push('skl-biosafety', 'skl-hazmat-aud');
+          if (title.indexOf('ai') > -1 || title.indexOf('ethic') > -1 || title.indexOf('gov') > -1) suggested.push('skl-ai-gov', 'skl-zero-trust');
+          if (suggested.length === 0) suggested.push('skl-dist-sys', 'skl-zero-trust');
+
+          var currentChecked = Array.prototype.map.call(
+            document.querySelectorAll('input[name="composerSkill"]:checked'),
+            function (el) { return el.value; }
+          );
+          var merged = Array.from(new Set(currentChecked.concat(suggested)));
+          state.suggestedSkillIds = suggested;
+          renderComposerSkills(merged);
+          toast('Grounded AI Skill Mapper highlighted ' + suggested.length + ' canonical LrnSkillDefinition matches for confirmation.', 'info');
+        });
+
+        document.getElementById('btnCloseComposer').addEventListener('click', function () { document.getElementById('templateComposerDialog').close(); });
+        document.getElementById('btnCancelComposer').addEventListener('click', function () { document.getElementById('templateComposerDialog').close(); });
+
+        document.getElementById('templateComposerForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var saveBtn = document.getElementById('btnSaveTemplate');
+          var origHtml = saveBtn.innerHTML;
+          saveBtn.disabled = true;
+          saveBtn.textContent = 'Saving...';
+
+          try {
+            var cat = document.getElementById('fldCategory').value;
+            var name = document.getElementById('fldTemplateName').value.trim();
+            var issId = document.getElementById('fldIssuer').value;
+            var lrnId = document.getElementById('fldLrnCredential').value;
+            var status = document.getElementById('fldStatus').value;
+            var pageSize = document.getElementById('fldPageSize').value;
+            var orientation = document.getElementById('fldOrientation').value;
+            var borderStyle = document.getElementById('fldBorderStyle').value.trim() || 'MODERN_LINEAR_VIOLET';
+            var ace = Number(document.getElementById('fldAceCredits').value || 0);
+            var validRaw = document.getElementById('fldValidityMonths').value.trim();
+            var validityMonths = validRaw === '' ? null : Number(validRaw);
+            var renewalCeus = Number(document.getElementById('fldRenewalCeus').value || 0);
+            var printFee = Number(document.getElementById('fldPrintFee').value || 0);
+            var dualControl = (cat === 'ACADEMIC_DIPLOMA' || cat === 'PROFESSIONAL_LICENSE') ? true : document.getElementById('fldDualControl').checked;
+            var skillIds = Array.prototype.map.call(document.querySelectorAll('input[name="composerSkill"]:checked'), function (c) { return c.value; });
+
+            var issObj = state.issuers.find(function (i) { return i.id === issId; });
+            var shortMap = { ACADEMIC_DIPLOMA: 'DIP', COURSE_CERTIFICATE: 'CERT', PROFESSIONAL_LICENSE: 'LIC', MICRO_BADGE: 'BDG', CLR_BUNDLE: 'CLR' };
+            var payload = {
+              name: name,
+              credentialCategory: cat,
+              pdfLayoutJson: {
+                pageSize: pageSize,
+                orientation: orientation,
+                borderStyle: borderStyle,
+                accentColor: state.selectedAccent,
+                mergeTokens: ['{{recipientName}}', '{{issueDate}}', '{{verifyQrUrl}}'],
+                qrPlacement: { xMm: pageSize === 'A4' ? 250 : 238, yMm: orientation === 'PORTRAIT' ? 238 : 166, sizeMm: 24 }
+              },
+              svgBadgeTemplate: buildDefaultSvgBadge(shortMap[cat] || 'CRD', name, issObj ? issObj.name : 'Rapider Credentials', state.selectedAccent),
+              aceRecommendedCredits: ace,
+              validityMonths: validityMonths,
+              requiredRenewalCeus: renewalCeus,
+              requiresDualControlSignOff: dualControl,
+              duplicatePrintFeeAmount: printFee,
+              currency: 'USD',
+              status: status,
+              lrnCredentialId: lrnId,
+              issuerId: issId,
+              skillIds: skillIds
+            };
+
+            if (state.editingId) {
+              var existing = state.artworks.find(function (a) { return a.id === state.editingId; });
+              payload.version = (existing && existing.version ? existing.version : 1) + 1;
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('EduCredentialArtwork', state.editingId, payload);
+                purgeSwrCache();
+                await loadData();
+              } else if (existing) {
+                Object.assign(existing, payload);
+                renderAll();
+              }
+              toast('Updated studio template "' + name + '".', 'success');
+            } else {
+              payload.version = 1;
+              if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                await window.rapiderApi.create('EduCredentialArtwork', payload);
+                purgeSwrCache();
+                await loadData();
+              } else {
+                payload.id = 'art-local-' + Date.now();
+                state.artworks.unshift(payload);
+                renderAll();
+              }
+              toast('Created studio template "' + name + '".', 'success');
+            }
+            document.getElementById('templateComposerDialog').close();
+          } catch (err) {
+            toast('Could not save template: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+          } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = origHtml;
+          }
+        });
+
+        // Quick Preview modal events
+        document.getElementById('btnClosePreview').addEventListener('click', function () { document.getElementById('quickPreviewDialog').close(); });
+        document.getElementById('btnClosePreviewFoot').addEventListener('click', function () { document.getElementById('quickPreviewDialog').close(); });
+        document.querySelectorAll('.preview-tab[data-preview-tab]').forEach(function (tabBtn) {
+          tabBtn.addEventListener('click', function () {
+            state.previewTab = tabBtn.getAttribute('data-preview-tab');
+            renderQuickPreviewBody();
+          });
+        });
+        document.getElementById('btnOpenFullWorkbench').addEventListener('click', function (e) {
+          var id = e.currentTarget.getAttribute('data-detail-id');
+          if (id && window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            e.preventDefault();
+            document.getElementById('quickPreviewDialog').close();
+            navigateToRoute(['artwork-template-detail', id], '#/artwork-template-detail/' + encodeURIComponent(id));
+          }
+        });
+
+        // Delete confirmation events
+        document.getElementById('btnCloseDeleteDlg').addEventListener('click', function () { document.getElementById('confirmDeleteDialog').close(); });
+        document.getElementById('btnCancelDelete').addEventListener('click', function () { document.getElementById('confirmDeleteDialog').close(); });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          var id = state.pendingDeleteId;
+          if (!id) return;
+          var btn = document.getElementById('rapiderConfirmOkBtn');
+          var origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.textContent = 'Deleting...';
+          try {
+            if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+              await window.rapiderApi.deleteById('EduCredentialArtwork', id);
+              purgeSwrCache();
+              await loadData();
+            } else {
+              state.artworks = state.artworks.filter(function (a) { return a.id !== id; });
+              renderAll();
+            }
+            document.getElementById('confirmDeleteDialog').close();
+            toast('Template archived from studio catalog.', 'success');
+          } catch (err) {
+            toast('Failed to delete template: ' + (err && err.message ? err.message : 'Error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+            state.pendingDeleteId = null;
+          }
+        });
+
+        // Ask Rapider dialog events
+        document.getElementById('btnCloseAskDialog').addEventListener('click', function () { document.getElementById('askRapiderDialog').close(); });
+        document.getElementById('btnCancelAsk').addEventListener('click', function () { document.getElementById('askRapiderDialog').close(); });
+        document.getElementById('btnRunAskPrompt').addEventListener('click', function () {
+          var q = document.getElementById('askRapiderPrompt').value;
+          document.getElementById('askRapiderSummary').innerHTML = buildAskRapiderBrief(q);
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'digital-credential-and-certificate-issuance',
+              route: 'artwork-templates',
+              prompt: q,
+              templateCount: state.artworks.length
+            });
+          }
+          toast('Studio catalog analyzed against canonical LrnSkillDefinition taxonomy.', 'success');
+        });
+      }
+
+      loadSavedFilters();
+      bindEvents();
+      loadData();
+    })();
+  </script>
+</body>
+</html>
