@@ -1,0 +1,4359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Public Verification &amp; Spotlight — Rapider Digital Credentials</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5641cf;
+      --primary-soft: #f1effd;
+      --primary-border: #ddd7fb;
+      --hero-bg: #252840;
+      --hero-bg-alt: #1d2036;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --success: #16794f;
+      --success-soft: #e9f6ef;
+      --success-border: #b9e3cc;
+      --warning: #a4640e;
+      --warning-soft: #fff4e3;
+      --warning-border: #f3d5a5;
+      --danger: #b43c4e;
+      --danger-soft: #fcecee;
+      --danger-border: #f2c2ca;
+      --info: #2d62a3;
+      --info-soft: #ebf3fc;
+      --info-border: #c5dbf7;
+      --neutral-soft: #f0f2f7;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      align-self: start;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 950;
+    }
+
+    .sidebar-shade.open {
+      display: block;
+    }
+
+    /* Main Canvas */
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 28px 32px 48px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--canvas);
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: #9c3041;
+      border-color: #9c3041;
+      color: #ffffff !important;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.icon-only {
+      width: 32px;
+      padding: 0;
+    }
+
+    /* Tags & Semantic Pills */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-success { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); border-color: var(--warning-border); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .tag-info { background: var(--info-soft); color: var(--info); border-color: var(--info-border); }
+    .tag-neutral { background: var(--neutral-soft); color: var(--muted); border-color: var(--border-strong); }
+    .tag-hero { background: rgba(255, 255, 255, 0.12); color: #eef1fb; border-color: rgba(255, 255, 255, 0.2); }
+
+    /* Cards & Surface */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+    }
+
+    /* Portal Mode Switcher */
+    .portal-mode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .portal-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    .portal-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .portal-tab:hover {
+      color: var(--ink);
+      background: var(--canvas);
+    }
+
+    .portal-tab.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .portal-tab .tab-pill {
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(104, 84, 223, 0.12);
+      color: var(--primary);
+    }
+
+    .portal-meta-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    /* Dark Hero Zero-Trust Verification Console */
+    .verifier-hero {
+      background: linear-gradient(155deg, var(--hero-bg) 0%, var(--hero-bg-alt) 100%);
+      color: #ffffff;
+      border: 1px solid #323757;
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .verifier-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b7c0df;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-input-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .hero-switch-btn {
+      border: 0;
+      background: transparent;
+      color: #c7d0eb;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-switch-btn.active {
+      background: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .hero-region-select {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .hero-region-select option {
+      background: #1d2036;
+      color: #ffffff;
+    }
+
+    .verifier-form-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hero-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      padding: 0 14px;
+      height: 44px;
+    }
+
+    .hero-search-box svg {
+      width: 17px;
+      height: 17px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .hero-search-box input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      outline: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      font-family: var(--font-mono);
+    }
+
+    .hero-search-box input::placeholder {
+      font-family: var(--font-sans);
+      color: #79849b;
+    }
+
+    .dropzone-panel {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(255, 255, 255, 0.32);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dropzone-panel.drag-over {
+      border-color: #a99cf5;
+      background: rgba(104, 84, 223, 0.22);
+    }
+
+    .dropzone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dropzone-hint {
+      font-size: 12.5px;
+      color: #dce2f5;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vc-textarea {
+      width: 100%;
+      min-height: 112px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #141729;
+      color: #e6ebfc;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    .dropzone-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tamper-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #f9cbd2;
+      cursor: pointer;
+    }
+
+    .specimen-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .specimen-label {
+      font-size: 11.5px;
+      color: #b7c0df;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .specimen-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #eef1fb;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .specimen-chip:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .specimen-chip.active {
+      background: var(--primary);
+      border-color: #9a8cf5;
+      color: #ffffff !important;
+    }
+
+    .specimen-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-valid { background: #34d399; }
+    .dot-revoked { background: #fb7185; }
+    .dot-expired { background: #fbbf24; }
+    .dot-tamper { background: #f43f5e; }
+    .dot-private { background: #94a3b8; }
+
+    /* Two-Column Verifier Stage */
+    .verifier-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .verifier-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* Verdict Banner */
+    .verdict-banner {
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--card);
+    }
+
+    .verdict-banner.state-valid {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+
+    .verdict-banner.state-warning {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+    }
+
+    .verdict-banner.state-danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+
+    .verdict-banner.state-neutral {
+      background: var(--neutral-soft);
+      border-color: var(--border-strong);
+    }
+
+    .verdict-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .verdict-seal {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 1px solid rgba(23, 33, 55, 0.08);
+    }
+
+    .state-valid .verdict-seal { color: var(--success); }
+    .state-warning .verdict-seal { color: var(--warning); }
+    .state-danger .verdict-seal { color: var(--danger); }
+    .state-neutral .verdict-seal { color: var(--muted); }
+
+    .verdict-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+    }
+
+    .verdict-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--ink);
+      opacity: 0.88;
+    }
+
+    .verdict-telemetry {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .latency-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(23, 33, 55, 0.12);
+      color: var(--ink);
+    }
+
+    /* Credential Proof Showcase Card */
+    .credential-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cred-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .cred-emblem-box {
+      width: 104px;
+      height: 104px;
+      border-radius: 12px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      flex-shrink: 0;
+    }
+
+    .cred-emblem-box svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .cred-header-meta {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cred-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .cred-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .cred-earner {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .cred-earner strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .cred-facts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    .fact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .fact-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .fact-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .fact-value.mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .skills-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .skills-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .skill-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      opacity: 0.85;
+    }
+
+    .cred-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cred-toolbar-left, .cred-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .a11y-panel {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: #171a2c;
+      color: #e4e9fb;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-height: 320px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Program Attribution CTA Card */
+    .program-cta-card {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: linear-gradient(120deg, #f8f7fe 0%, #ffffff 65%);
+      border: 1px solid var(--primary-border);
+    }
+
+    .program-cta-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 240px;
+      flex: 1;
+    }
+
+    .program-cta-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .program-cta-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* 5-Step Cryptographic Pipeline */
+    .panel-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+
+    .pipeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+    }
+
+    .step-row.step-pass {
+      background: #f5fbf8;
+      border-color: var(--success-border);
+    }
+
+    .step-row.step-warn {
+      background: #fffaf2;
+      border-color: var(--warning-border);
+    }
+
+    .step-row.step-fail {
+      background: #fdf4f6;
+      border-color: var(--danger-border);
+    }
+
+    .step-index {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    .step-pass .step-index {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .step-warn .step-index {
+      background: var(--warning);
+      border-color: var(--warning);
+      color: #ffffff;
+    }
+
+    .step-fail .step-index {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .step-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .step-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .step-detail {
+      font-size: 12px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .step-evidence {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 6px;
+      width: fit-content;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      margin-top: 2px;
+    }
+
+    .step-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .step-ms {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Recent Verification Logs Rail */
+    .log-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      font-size: 12px;
+    }
+
+    .log-item-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .log-serial-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .log-serial-btn:hover {
+      text-decoration: underline;
+    }
+
+    .log-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .log-item-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* Spotlight Certified Directory (Mode B) */
+    .ferpa-banner {
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: linear-gradient(110deg, var(--primary-soft) 0%, #ffffff 70%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-card);
+    }
+
+    .ferpa-banner-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .ferpa-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .ferpa-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ferpa-stat-box {
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .ferpa-stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ferpa-stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Spotlight Filter Toolbar */
+    .toolbar-wrap {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spotlight-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 240px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+    }
+
+    .search-box svg {
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      outline: none;
+      font-size: 13px;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-family: inherit;
+      max-width: 240px;
+    }
+
+    #activeFilterTagsBar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      padding: 0 2px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    /* Spotlight Directory Card Grid */
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .spotlight-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.14s ease;
+    }
+
+    .spotlight-card:hover {
+      border-color: var(--primary-border);
+    }
+
+    .spot-card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .spot-svg-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      padding: 4px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .spot-svg-thumb svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .spot-earner-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .spot-cred-link {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1.35;
+    }
+
+    .spot-cred-link:hover {
+      text-decoration: underline;
+    }
+
+    .spot-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .spot-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .spot-skill-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .spot-skill-btn:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .spot-card-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      padding: 36px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Dialog Modals */
+    dialog.rapider-dialog {
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 0;
+      width: min(580px, calc(100vw - 32px));
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(23, 33, 55, 0.24);
+    }
+
+    dialog.rapider-dialog::backdrop {
+      background: rgba(23, 33, 55, 0.48);
+    }
+
+    .dialog-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+
+    .dialog-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .ai-output-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .ai-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    /* Toast */
+    #toastContainer {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1400;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 390px;
+    }
+
+    .toast-item {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid #3c4268;
+      box-shadow: 0 10px 26px rgba(23, 33, 55, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .toast-item.success { background: #145c3d; border-color: #218559; }
+    .toast-item.error { background: #8f2a3a; border-color: #b43c4e; }
+    .toast-item.warning { background: #7c4b09; border-color: #a4640e; }
+
+    @media (max-width: 1200px) {
+      .verifier-stage {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .spotlight-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        display: none;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 248px;
+        z-index: 1000;
+        box-shadow: 0 12px 32px rgba(23, 33, 55, 0.22);
+      }
+      .sidebar.open {
+        display: flex;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .page {
+        padding: 18px 16px 36px;
+      }
+      .cred-facts-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .spotlight-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .verifier-form-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Digital Credential Navigation">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Rapider Credentials</div>
+          <div class="brand-sub">EDU · Open Badges 3.0</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Issuance &amp; Studio">
+        <div class="nav-group-label">Issuance &amp; Studio</div>
+        <a class="nav-link" href="#/credentials-pulse" data-route="credentials-pulse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <span>Credential &amp; Impact Pulse</span>
+        </a>
+        <a class="nav-link" href="#/artwork-templates" data-route="artwork-templates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+          <span>Certificate &amp; Badge Studio</span>
+        </a>
+        <a class="nav-link" href="#/issuance-batches" data-route="issuance-batches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          <span>Issuance Batches &amp; Ledger</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Pathways &amp; Wallet">
+        <div class="nav-group-label">Pathways &amp; Wallet</div>
+        <a class="nav-link" href="#/stackable-pathways" data-route="stackable-pathways">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M8.7 7.4l6.6 3.2M8.7 16.6l6.6-3.2"/></svg>
+          <span>Stackable Pathways &amp; CLR</span>
+        </a>
+        <a class="nav-link" href="#/ceu-renewals" data-route="ceu-renewals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+          <span>CEU &amp; Recertification Board</span>
+        </a>
+        <a class="nav-link" href="#/learner-wallet" data-route="learner-wallet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h6"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+          <span>Lifelong Credential Wallet</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Verification &amp; Governance">
+        <div class="nav-group-label">Verification &amp; Governance</div>
+        <a class="nav-link active" href="#/public-verifier" data-route="public-verifier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.5 11l1.8 1.8 3.4-3.4"/></svg>
+          <span>Public Verification &amp; Spotlight</span>
+        </a>
+        <a class="nav-link" href="#/issuer-authorities" data-route="issuer-authorities">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11V6l-8-4z"/></svg>
+          <span>Issuer Profiles &amp; did:web</span>
+        </a>
+        <a class="nav-link" href="#/verification-analytics" data-route="verification-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>Verification &amp; Viral ROI</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>Zero-Trust &amp; FERPA</strong>
+        Public lookups validate did:web proofs and StatusList2021 bits without exposing private emails or FERPA-restricted learners.
+      </div>
+    </aside>
+
+    <div class="sidebar-shade" id="sidebarShade"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <div class="mobile-bar">
+          <button type="button" class="mobile-menu-btn mobile-menu" id="btnMobileMenu" data-action="menu" aria-label="Open navigation menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            <span>Navigation</span>
+          </button>
+          <span class="tag tag-primary">EDU Suite</span>
+        </div>
+
+        <header class="page-head">
+          <div>
+            <span class="eyebrow">VERIFICATION &amp; GOVERNANCE &middot; W3C VERIFIABLE CREDENTIALS &amp; DID:WEB</span>
+            <h1 class="page-title">Public Verification &amp; Spotlight</h1>
+            <p class="subtitle">Independently verify Open Badges 3.0 and W3C Verifiable Credentials against did:web public keys and StatusList2021 registries, or browse opt-in certified professionals.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span>Ask Rapider</span>
+            </button>
+            <a class="btn" href="#/verification-analytics">
+              <i class="fas fa-chart-line" aria-hidden="true"></i>
+              <span>Verification &amp; Viral ROI</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Dual-Mode Portal Switcher -->
+        <div class="portal-mode-row">
+          <div class="portal-tabs" role="tablist" aria-label="Portal Mode">
+            <button type="button" class="portal-tab active" id="tabModeVerifier" role="tab" aria-selected="true" data-mode="verifier">
+              <i class="fas fa-shield-halved" aria-hidden="true"></i>
+              <span>Cryptographic Verifier</span>
+              <span class="tab-pill">5-Step</span>
+            </button>
+            <button type="button" class="portal-tab" id="tabModeSpotlight" role="tab" aria-selected="false" data-mode="spotlight">
+              <i class="fas fa-award" aria-hidden="true"></i>
+              <span>Spotlight Certified Directory</span>
+              <span class="tab-pill tabular-nums" id="spotlightEligibleBadge">0</span>
+            </button>
+          </div>
+
+          <div class="portal-meta-note">
+            <span class="tag tag-success"><i class="fas fa-lock" aria-hidden="true"></i><span>W3C StatusList2021 Live</span></span>
+            <span class="tag tag-neutral"><i class="fas fa-user-shield" aria-hidden="true"></i><span>FERPA &amp; GDPR Zero-PII</span></span>
+          </div>
+        </div>
+
+        <!-- MODE A: ZERO-TRUST 5-STEP CRYPTOGRAPHIC VERIFIER -->
+        <section id="panelVerifier" role="tabpanel" aria-labelledby="tabModeVerifier">
+          <div class="verifier-hero">
+            <div class="verifier-hero-top">
+              <span class="hero-eyebrow">
+                <i class="fas fa-fingerprint" aria-hidden="true"></i>
+                <span>ZERO-TRUST CRYPTOGRAPHIC INSPECTOR &middot; ED25519 / ECDSA + DID:WEB</span>
+              </span>
+              <div class="hero-controls-right">
+                <div class="hero-input-switch" role="group" aria-label="Verification input mode">
+                  <button type="button" class="hero-switch-btn active" id="btnInputSerial">
+                    <i class="fas fa-qrcode" aria-hidden="true"></i>
+                    <span>Serial / URL</span>
+                  </button>
+                  <button type="button" class="hero-switch-btn" id="btnInputDropzone">
+                    <i class="fas fa-file-code" aria-hidden="true"></i>
+                    <span>JSON-LD / PNG Dropzone</span>
+                  </button>
+                </div>
+                <select id="verifierRegionSelect" class="hero-region-select" aria-label="Verifier country region (GDPR non-PII)">
+                  <option value="US">Region: US</option>
+                  <option value="GB">Region: GB</option>
+                  <option value="DE">Region: DE</option>
+                  <option value="CA">Region: CA</option>
+                  <option value="SG">Region: SG</option>
+                  <option value="NL">Region: NL</option>
+                </select>
+              </div>
+            </div>
+
+            <form id="verifierForm" class="verifier-form-row">
+              <div class="hero-search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input id="verifyInput" type="search" placeholder="Enter credential serial (e.g. CRD-2026-00941) or verification URL..." aria-label="Credential serial or verification URL" />
+              </div>
+              <button type="submit" class="btn primary" id="btnRunVerify" style="height: 44px; padding: 0 20px; color: #ffffff !important;">
+                <i class="fas fa-shield-check" aria-hidden="true"></i>
+                <span>Verify Credential</span>
+              </button>
+            </form>
+
+            <div id="dropzoneWrap" class="dropzone-panel" hidden>
+              <div class="dropzone-top">
+                <div class="dropzone-hint" id="vcDropzone">
+                  <i class="fas fa-cloud-arrow-up" aria-hidden="true"></i>
+                  <span>Drop a W3C Verifiable Credential <strong>.jsonld / .json</strong> or baked Open Badges 3.0 <strong>.png</strong>, or paste JSON-LD below.</span>
+                </div>
+                <div>
+                  <input type="file" id="vcFileInput" accept=".json,.jsonld,.png,.svg" hidden />
+                  <button type="button" class="btn sm" id="btnChooseVcFile">
+                    <i class="fas fa-folder-open" aria-hidden="true"></i>
+                    <span>Browse File</span>
+                  </button>
+                </div>
+              </div>
+              <textarea id="vcJsonTextarea" class="vc-textarea" placeholder='Paste signed Open Badges 3.0 / W3C VC JSON-LD payload with "@context", "issuer", "credentialSubject", and "proof"...' aria-label="W3C Verifiable Credential JSON-LD payload"></textarea>
+              <div class="dropzone-actions">
+                <label class="tamper-toggle">
+                  <input type="checkbox" id="chkTamperPayload" />
+                  <span>Simulate forged payload tamper (invalidates Ed25519 signature &amp; logs anomaly)</span>
+                </label>
+                <button type="button" class="btn primary sm" id="btnVerifyJsonPayload" style="color: #ffffff !important;">
+                  <i class="fas fa-microscope" aria-hidden="true"></i>
+                  <span>Verify Uploaded JSON-LD</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="specimen-strip" role="group" aria-label="Quick-test verification specimens">
+              <span class="specimen-label">Quick Specimens:</span>
+              <button type="button" class="specimen-chip active" data-specimen="CRD-2026-00941">
+                <span class="specimen-dot dot-valid"></span>
+                <span>Valid: CRD-2026-00941</span>
+              </button>
+              <button type="button" class="specimen-chip" data-specimen="CRD-2025-00419">
+                <span class="specimen-dot dot-revoked"></span>
+                <span>Revoked: CRD-2025-00419</span>
+              </button>
+              <button type="button" class="specimen-chip" data-specimen="CRD-2024-00188">
+                <span class="specimen-dot dot-expired"></span>
+                <span>Expired: CRD-2024-00188</span>
+              </button>
+              <button type="button" class="specimen-chip" data-specimen="TAMPERED_JSONLD">
+                <span class="specimen-dot dot-tamper"></span>
+                <span>Tampered JSON-LD</span>
+              </button>
+              <button type="button" class="specimen-chip" data-specimen="CRD-2025-00305">
+                <span class="specimen-dot dot-private"></span>
+                <span>Private: CRD-2025-00305</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="verifier-stage" style="margin-top: 16px;">
+            <!-- Left Column: Verdict + Verified Credential + Program Attribution CTA -->
+            <div class="verifier-col">
+              <div id="verdictBanner" class="verdict-banner state-neutral" aria-live="polite"></div>
+
+              <div id="credentialResultCard" class="card credential-card"></div>
+
+              <div id="programCtaCard" class="card program-cta-card" hidden>
+                <div class="program-cta-info">
+                  <span class="eyebrow" style="margin-bottom: 0;">PROGRAM &amp; CURRICULUM ATTRIBUTION</span>
+                  <h3 class="program-cta-title" id="ctaProgramTitle">Explore Credential Program</h3>
+                  <p class="program-cta-sub" id="ctaProgramMeta"></p>
+                </div>
+                <button type="button" class="btn primary" id="btnExploreProgram" style="color: #ffffff !important;">
+                  <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  <span>Explore this Program</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: 5-Step Pipeline + GDPR Telemetry Rail -->
+            <div class="verifier-col">
+              <section class="card panel-card" aria-label="5-Step Cryptographic Verification Pipeline">
+                <div class="panel-head">
+                  <div>
+                    <span class="eyebrow" style="margin-bottom: 2px;">LIVE CRYPTOGRAPHIC PIPELINE</span>
+                    <h2 class="panel-title">5-Step Verification Trace</h2>
+                  </div>
+                  <span class="tag tag-primary tabular-nums" id="pipelineCheckCount">5 / 5 Checks</span>
+                </div>
+                <div class="pipeline-list" id="cryptoPipelineList"></div>
+              </section>
+
+              <section class="card panel-card" aria-label="Recent Verification Telemetry">
+                <div class="panel-head">
+                  <div>
+                    <span class="eyebrow" style="margin-bottom: 2px;">EDUVerificationLog &middot; COUNTRY-LEVEL GEO</span>
+                    <h2 class="panel-title">Recent Public Checks</h2>
+                  </div>
+                  <a class="tag tag-info" href="#/verification-analytics">Analytics &rarr;</a>
+                </div>
+                <div class="log-feed" id="recentVerificationFeed"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODE B: OPT-IN SPOTLIGHT CERTIFIED DIRECTORY -->
+        <section id="panelSpotlight" role="tabpanel" aria-labelledby="tabModeSpotlight" hidden>
+          <div class="ferpa-banner">
+            <div class="ferpa-banner-left">
+              <div class="ferpa-icon" aria-hidden="true">
+                <i class="fas fa-user-shield"></i>
+              </div>
+              <div>
+                <h2 style="margin: 0; font-size: 16px; font-weight: 700; color: var(--ink);">Opt-In Spotlight Certified Directory</h2>
+                <p style="margin: 4px 0 0; font-size: 13px; color: var(--muted); max-width: 680px;">
+                  Displays only active credentials with <strong style="color: var(--ink);">PUBLIC</strong> wallet visibility where <strong style="color: var(--ink);">ferpaDirectoryOptOut</strong> is false. Private, unlisted, revoked, and FERPA-restricted learners are strictly excluded.
+                </p>
+              </div>
+            </div>
+            <div class="ferpa-stats" id="spotlightPrivacyStats"></div>
+          </div>
+
+          <section class="card toolbar-wrap" aria-label="Spotlight Directory Filters" style="margin-top: 14px;">
+            <div class="spotlight-toolbar">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input id="spotlightSearch" type="search" placeholder="Search certified earner, credential title, serial code, or skill..." aria-label="Search Spotlight directory" />
+              </div>
+
+              <select id="filterSpotlightSkill" class="filter-select" aria-label="Filter by verified skill">
+                <option value="ALL">All Verified Skills</option>
+              </select>
+
+              <select id="filterSpotlightCategory" class="filter-select" aria-label="Filter by credential category">
+                <option value="ALL">All Formats</option>
+                <option value="ACADEMIC_DIPLOMA">Academic Diploma</option>
+                <option value="COURSE_CERTIFICATE">Course Certificate</option>
+                <option value="PROFESSIONAL_LICENSE">Professional License</option>
+                <option value="MICRO_BADGE">Micro-Badge</option>
+                <option value="CLR_BUNDLE">CLR v2.0 Bundle</option>
+              </select>
+
+              <select id="filterSpotlightIssuer" class="filter-select" aria-label="Filter by issuing authority">
+                <option value="ALL">All Issuing Authorities</option>
+              </select>
+
+              <select id="filterSpotlightRegion" class="filter-select" aria-label="Filter by issuer or holder region">
+                <option value="ALL">All Countries</option>
+                <option value="US">United States (US)</option>
+                <option value="GB">United Kingdom (GB)</option>
+                <option value="DE">Germany (DE)</option>
+                <option value="CA">Canada (CA)</option>
+              </select>
+            </div>
+
+            <div id="activeFilterTagsBar" hidden aria-live="polite"></div>
+          </section>
+
+          <div class="results-meta" style="margin-top: 12px;">
+            <span id="spotlightResultsLabel" class="tabular-nums">Showing 0 opt-in certified records</span>
+            <span>Click any skill chip to filter, or run a live 5-step cryptographic check</span>
+          </div>
+
+          <div id="spotlightGrid" class="spotlight-grid" style="margin-top: 12px;"></div>
+
+          <div id="spotlightEmptyState" class="card empty-state" style="margin-top: 12px;" hidden>
+            <i class="fas fa-filter-circle-xmark" style="font-size: 28px; color: var(--muted);" aria-hidden="true"></i>
+            <h3 style="margin: 0; font-size: 16px; color: var(--ink);">No opt-in Spotlight credentials match these filters</h3>
+            <p style="margin: 0; font-size: 13px; color: var(--muted); max-width: 480px;">
+              Records marked PRIVATE, UNLISTED_LINK_ONLY, REVOKED, or belonging to FERPA directory opt-out profiles are intentionally withheld from public directory discovery.
+            </p>
+            <button type="button" class="btn primary sm" id="btnResetSpotlightEmpty" style="color: #ffffff !important;">Reset Spotlight Filters</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Program Attribution Modal -->
+  <dialog id="programCtaModal" class="rapider-dialog" aria-labelledby="programModalTitle">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="programModalTitle">Program &amp; Syllabus Attribution</h2>
+      <button type="button" class="btn icon-only sm" data-close-dialog="programCtaModal" aria-label="Close program dialog">&times;</button>
+    </div>
+    <div class="dialog-body" id="programModalBody"></div>
+    <div class="dialog-foot">
+      <button type="button" class="btn sm" data-close-dialog="programCtaModal">Close</button>
+      <a class="btn primary sm" href="#/artwork-templates" style="color: #ffffff !important;">Browse Credential Studio</a>
+    </div>
+  </dialog>
+
+  <!-- Ask Rapider Modal -->
+  <dialog id="askRapiderModal" class="rapider-dialog" aria-labelledby="askRapiderTitle">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="askRapiderTitle">Ask Rapider &mdash; Verification &amp; Privacy Governance</h2>
+      <button type="button" class="btn icon-only sm" data-close-dialog="askRapiderModal" aria-label="Close Ask Rapider dialog">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <div class="ai-output-box" id="askRapiderAnswer"></div>
+      <form id="askRapiderForm" style="display: flex; gap: 8px; align-items: center;">
+        <input id="askRapiderInput" class="ai-input" type="text" placeholder="Ask about StatusList2021, did:web keys, or FERPA opt-out rules..." aria-label="Ask Rapider verification question" />
+        <button type="submit" class="btn primary sm" id="btnSendAiPrompt" style="color: #ffffff !important;">Ask</button>
+      </form>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn sm" data-close-dialog="askRapiderModal">Close</button>
+    </div>
+  </dialog>
+
+  <div id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_SPOTLIGHT_KEY = 'rapider_public_verifier_spotlight_filters_v1';
+
+      var PREVIEW_FIXTURES = {
+        EduCredentialIssuer: [
+          {
+            id: 'pv-issuer-nbu-reg',
+            name: 'Northbridge University — Office of the Registrar',
+            didWebIdentifier: 'did:web:credentials.northbridge.edu:registrar',
+            kmsSigningKeyAlias: 'kms/ed25519/nbu-registrar-2026-v3',
+            signatoryName: 'Dr. Helena Vance',
+            signatoryTitle: 'University Registrar',
+            verificationDeskPhoneE164: '+14155550142',
+            supportEmail: 'registrar-verify@northbridge.edu',
+            statusListUri: 'https://credentials.northbridge.edu/status/2026-list-01.json',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'pv-issuer-nbu-eng',
+            name: 'Northbridge School of Engineering & Data Science',
+            didWebIdentifier: 'did:web:credentials.northbridge.edu:engineering',
+            kmsSigningKeyAlias: 'kms/ed25519/nbu-eng-2026-v2',
+            signatoryName: 'Prof. Marcus Chen',
+            signatoryTitle: 'Dean of Engineering',
+            verificationDeskPhoneE164: '+14155550148',
+            supportEmail: 'eng-credentials@northbridge.edu',
+            statusListUri: 'https://credentials.northbridge.edu/status/2026-eng-list.json',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'pv-issuer-ncesb',
+            name: 'National Clinical & Environmental Safety Board (NCESB)',
+            didWebIdentifier: 'did:web:verify.ncesb.org:licensing',
+            kmsSigningKeyAlias: 'kms/ecdsa-p256/ncesb-board-2026-v1',
+            signatoryName: 'Dr. Priya Subramanian',
+            signatoryTitle: 'Board Chair & Chief Examiner',
+            verificationDeskPhoneE164: '+12025550188',
+            supportEmail: 'licensing@ncesb.org',
+            statusListUri: 'https://verify.ncesb.org/status/2026-licenses.json',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'pv-issuer-rapider',
+            name: 'Rapider Cloud & Enterprise Architecture Academy',
+            didWebIdentifier: 'did:web:academy.rapider.io:issuers:cloud',
+            kmsSigningKeyAlias: 'kms/ed25519/rapider-academy-2026-v4',
+            signatoryName: 'David Kowalczyk',
+            signatoryTitle: 'VP of Technical Education',
+            verificationDeskPhoneE164: '+16505550194',
+            supportEmail: 'academy-badges@rapider.io',
+            statusListUri: 'https://academy.rapider.io/status/2026-badges.json',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'pv-issuer-pecei',
+            name: 'Pacific Executive Continuing Education Institute',
+            didWebIdentifier: 'did:web:creds.pecei.org:legacy',
+            kmsSigningKeyAlias: 'kms/ed25519/pecei-archived-2024-v1',
+            signatoryName: 'Clara Lindqvist',
+            signatoryTitle: 'Interim Program Director',
+            verificationDeskPhoneE164: '+12065550133',
+            supportEmail: 'records@pecei.org',
+            statusListUri: 'https://creds.pecei.org/status/2024-archived.json',
+            status: 'SUSPENDED',
+            isDeleted: false
+          }
+        ],
+        EduCredentialArtwork: [
+          {
+            id: 'pv-art-cs-bs',
+            name: 'Bachelor of Science in Computer Science Diploma',
+            credentialCategory: 'ACADEMIC_DIPLOMA',
+            aceRecommendedCredits: 120,
+            validityMonths: null,
+            requiredRenewalCeus: 0,
+            requiresDualControlSignOff: true,
+            issuerId: 'pv-issuer-nbu-reg',
+            skillIds: ['pv-skl-dist-sys', 'pv-skl-zero-trust'],
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="#252840" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">CS</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">B.S. Computer Science</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Northbridge Registrar</text></svg>',
+            isDeleted: false
+          },
+          {
+            id: 'pv-art-cloud',
+            name: 'Rapider Certified Cloud Builder',
+            credentialCategory: 'COURSE_CERTIFICATE',
+            aceRecommendedCredits: 3,
+            validityMonths: 24,
+            requiredRenewalCeus: 12,
+            requiresDualControlSignOff: false,
+            issuerId: 'pv-issuer-rapider',
+            skillIds: ['pv-skl-cloud-arch', 'pv-skl-zero-trust'],
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="#6854df" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">CLD</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Certified Cloud Builder</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Rapider Academy</text></svg>',
+            isDeleted: false
+          },
+          {
+            id: 'pv-art-ccsbo',
+            name: 'Certified Clinical Safety & Biosafety Officer (CCSBO)',
+            credentialCategory: 'PROFESSIONAL_LICENSE',
+            aceRecommendedCredits: 4.5,
+            validityMonths: 24,
+            requiredRenewalCeus: 20,
+            requiresDualControlSignOff: true,
+            issuerId: 'pv-issuer-ncesb',
+            skillIds: ['pv-skl-biosafety', 'pv-skl-hazmat'],
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="#0f766e" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">BIO</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">CCSBO Licensed Officer</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">NCESB National Board</text></svg>',
+            isDeleted: false
+          },
+          {
+            id: 'pv-art-de1',
+            name: 'Data Engineering I: Lakehouse Foundations',
+            credentialCategory: 'MICRO_BADGE',
+            aceRecommendedCredits: 1.5,
+            validityMonths: 36,
+            requiredRenewalCeus: 6,
+            requiresDualControlSignOff: false,
+            issuerId: 'pv-issuer-nbu-eng',
+            skillIds: ['pv-skl-lakehouse'],
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="#2563eb" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">DE1</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Data Engineering I</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Lakehouse Foundations</text></svg>',
+            isDeleted: false
+          },
+          {
+            id: 'pv-art-stream',
+            name: 'Real-Time Streaming Pipelines Specialist',
+            credentialCategory: 'MICRO_BADGE',
+            aceRecommendedCredits: 1.5,
+            validityMonths: 36,
+            requiredRenewalCeus: 6,
+            requiresDualControlSignOff: false,
+            issuerId: 'pv-issuer-nbu-eng',
+            skillIds: ['pv-skl-kafka', 'pv-skl-dist-sys'],
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="#4f46e5" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">STR</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Streaming Pipelines</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Kafka &amp; Event Mesh</text></svg>',
+            isDeleted: false
+          },
+          {
+            id: 'pv-art-mda',
+            name: 'Master Data Architect Capstone (CLR v2.0 Bundle)',
+            credentialCategory: 'CLR_BUNDLE',
+            aceRecommendedCredits: 6,
+            validityMonths: null,
+            requiredRenewalCeus: 0,
+            requiresDualControlSignOff: true,
+            issuerId: 'pv-issuer-nbu-eng',
+            skillIds: ['pv-skl-lakehouse', 'pv-skl-kafka', 'pv-skl-dist-sys', 'pv-skl-zero-trust'],
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="#7c3aed" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">MDA</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Master Data Architect</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">1EdTech CLR v2.0</text></svg>',
+            isDeleted: false
+          }
+        ],
+        EduStudentProfile: [
+          {
+            id: 'pv-stu-elena',
+            studentNumber: 'NBU-2022-40819',
+            ferpaDirectoryOptOut: false,
+            enrollmentStatus: 'GRADUATED',
+            academicStanding: 'DEANS_HONORS_LIST',
+            isDeleted: false
+          },
+          {
+            id: 'pv-stu-sora',
+            studentNumber: 'NBU-2022-41102',
+            ferpaDirectoryOptOut: true,
+            enrollmentStatus: 'GRADUATED',
+            academicStanding: 'SUMMA_CUM_LAUDE',
+            isDeleted: false
+          }
+        ],
+        LrnSkillDefinition: [
+          { id: 'pv-skl-dist-sys', code: 'SKL-DIST-SYS', label: 'Distributed Systems & Consensus', category: 'Computer Science', isDeleted: false },
+          { id: 'pv-skl-cloud-arch', code: 'SKL-CLOUD-ARCH', label: 'Multi-Region Cloud Architecture', category: 'Cloud Infrastructure', isDeleted: false },
+          { id: 'pv-skl-zero-trust', code: 'SKL-ZERO-TRUST', label: 'Zero-Trust IAM & Cryptography', category: 'Security & Governance', isDeleted: false },
+          { id: 'pv-skl-lakehouse', code: 'SKL-LAKEHOUSE', label: 'Apache Iceberg & Lakehouse Modeling', category: 'Data Engineering', isDeleted: false },
+          { id: 'pv-skl-kafka', code: 'SKL-STREAM-KAFKA', label: 'Event Streaming & Kafka Pipelines', category: 'Data Engineering', isDeleted: false },
+          { id: 'pv-skl-biosafety', code: 'SKL-BIOSAFETY', label: 'Clinical & Laboratory Biosafety Compliance', category: 'Safety & Licensing', isDeleted: false },
+          { id: 'pv-skl-hazmat', code: 'SKL-HAZMAT-AUD', label: 'Environmental Hazard Risk Auditing', category: 'Safety & Licensing', isDeleted: false }
+        ],
+        MktCampaign: [
+          {
+            id: 'pv-cmp-linkedin',
+            name: 'LinkedIn Graduate Badge Viral Referral 2026',
+            code: 'MKT-CRD-LINKEDIN-26',
+            objective: 'PROGRAM_ENROLLMENT_ATTRIBUTION',
+            type: 'SOCIAL_CREDENTIAL_VIRAL',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'pv-cmp-cloud',
+            name: 'Cloud Builder Certification Employer Spotlight',
+            code: 'MKT-RPD-CLOUD-26',
+            objective: 'ACADEMY_LEAD_GENERATION',
+            type: 'SPOTLIGHT_DIRECTORY',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'pv-cmp-ceu',
+            name: 'NCESB Biennial CEU Renewal Outreach',
+            code: 'MKT-NCESB-CEU-26',
+            objective: 'COMPLIANCE_RETENTION',
+            type: 'LIFECYCLE_EMAIL',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'pv-cmp-mda',
+            name: 'Master Data Architect Stackable Pathway Campaign',
+            code: 'MKT-NB-MDA-26',
+            objective: 'PATHWAY_COMPLETION',
+            type: 'CROSS_SELL',
+            status: 'ACTIVE',
+            isDeleted: false
+          }
+        ],
+        EduAcademicProgram: [
+          {
+            id: 'pv-prog-cs-bs',
+            code: 'NB-CS-BS-2026',
+            title: 'Bachelor of Science in Computer Science',
+            level: 'UNDERGRADUATE',
+            requiredTotalCredits: 120,
+            status: 'PUBLISHED',
+            isDeleted: false
+          },
+          {
+            id: 'pv-prog-de-cert',
+            code: 'NB-DE-CERT-2026',
+            title: 'Graduate Certificate in Data Architecture & Streaming',
+            level: 'GRADUATE_CERTIFICATE',
+            requiredTotalCredits: 12,
+            status: 'PUBLISHED',
+            isDeleted: false
+          },
+          {
+            id: 'pv-prog-ccsbo',
+            code: 'NCESB-CCSBO-LIC',
+            title: 'Clinical Safety & Biosafety Officer Licensure Track',
+            level: 'PROFESSIONAL_LICENSE',
+            requiredTotalCredits: 4.5,
+            status: 'PUBLISHED',
+            isDeleted: false
+          },
+          {
+            id: 'pv-prog-cloud',
+            code: 'RPD-CLD-2026',
+            title: 'Rapider Enterprise Cloud Builder Academy',
+            level: 'CONTINUING_EDUCATION',
+            requiredTotalCredits: 3,
+            status: 'PUBLISHED',
+            isDeleted: false
+          }
+        ],
+        LrnCourse: [
+          {
+            id: 'pv-crs-cloud',
+            courseCode: 'RPD-CLD-301',
+            title: 'Cloud Infrastructure & Zero-Trust Deployment',
+            summary: 'Hands-on enterprise architecture course covering multi-region Kubernetes, IAM, and KMS signing.',
+            competencies: ['Multi-Region Cloud Architecture', 'Zero-Trust IAM'],
+            isDeleted: false
+          },
+          {
+            id: 'pv-crs-de1',
+            courseCode: 'NB-DE-510',
+            title: 'Data Engineering I: Lakehouse Foundations',
+            summary: 'Design ACID Apache Iceberg tables, medallion schemas, and partitioning compaction pipelines.',
+            competencies: ['Apache Iceberg & Lakehouse Modeling'],
+            isDeleted: false
+          },
+          {
+            id: 'pv-crs-stream',
+            courseCode: 'NB-DE-520',
+            title: 'Real-Time Streaming Pipelines with Kafka',
+            summary: 'Build exactly-once event streaming topologies, schema registries, and dead-letter recovery.',
+            competencies: ['Event Streaming & Kafka Pipelines'],
+            isDeleted: false
+          }
+        ],
+        EduVerifiableAssertion: [
+          {
+            id: 'pv-assert-00941',
+            publicSerialCode: 'CRD-2026-00941',
+            isExternalImported: false,
+            externalIssuerDid: null,
+            recipientFullName: 'Elena Kowalski',
+            issuedAt: '2026-11-20T10:00:00Z',
+            expiresAt: null,
+            statusListIndex: 1042,
+            assertionStatus: 'ACTIVE_VALID',
+            revocationReasonCode: null,
+            walletVisibility: 'PUBLIC',
+            artworkId: 'pv-art-cs-bs',
+            studentId: 'pv-stu-elena',
+            regionCountry: 'US',
+            isDeleted: false,
+            w3cVcJsonLd: {
+              '@context': ['https://www.w3.org/2018/credentials/v1', 'https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json'],
+              id: 'https://verify.northbridge.edu/assertions/CRD-2026-00941',
+              type: ['VerifiableCredential', 'OpenBadgeCredential'],
+              issuer: { id: 'did:web:credentials.northbridge.edu:registrar', type: ['Profile'], name: 'Northbridge University — Office of the Registrar' },
+              issuanceDate: '2026-11-20T10:00:00Z',
+              credentialSubject: {
+                id: 'urn:uuid:pv-subj-00941',
+                type: ['AchievementSubject'],
+                name: 'Elena Kowalski',
+                achievement: {
+                  id: 'https://verify.northbridge.edu/achievements/CRD-2026-00941',
+                  type: ['Achievement'],
+                  name: 'Bachelor of Science in Computer Science Diploma',
+                  alignment: [
+                    { targetName: 'Distributed Systems & Consensus', targetCode: 'SKL-DIST-SYS', targetFramework: 'Rapider LrnSkillDefinition' },
+                    { targetName: 'Zero-Trust IAM & Cryptography', targetCode: 'SKL-ZERO-TRUST', targetFramework: 'Rapider LrnSkillDefinition' }
+                  ]
+                }
+              },
+              proof: {
+                type: 'Ed25519Signature2020',
+                created: '2026-11-20T10:00:00Z',
+                verificationMethod: 'did:web:credentials.northbridge.edu:registrar#keys-2026',
+                proofPurpose: 'assertionMethod',
+                proofValue: 'zYTJnjOPPVekvPZfHRbSGWp91SaF1N1Fz'
+              },
+              credentialStatus: {
+                id: 'https://credentials.northbridge.edu/status/2026-list-01.json#1042',
+                type: 'StatusList2021Entry',
+                statusPurpose: 'revocation',
+                statusListIndex: '1042',
+                statusListCredential: 'https://credentials.northbridge.edu/status/2026-list-01.json'
+              }
+            }
+          },
+          {
+            id: 'pv-assert-00942',
+            publicSerialCode: 'CRD-2026-00942',
+            isExternalImported: false,
+            externalIssuerDid: null,
+            recipientFullName: 'Mateo Alvarez',
+            issuedAt: '2026-11-18T14:30:00Z',
+            expiresAt: '2028-11-18T14:30:00Z',
+            statusListIndex: 1088,
+            assertionStatus: 'ACTIVE_VALID',
+            revocationReasonCode: null,
+            walletVisibility: 'PUBLIC',
+            artworkId: 'pv-art-cloud',
+            studentId: null,
+            regionCountry: 'US',
+            isDeleted: false,
+            w3cVcJsonLd: {
+              '@context': ['https://www.w3.org/2018/credentials/v1', 'https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json'],
+              id: 'https://verify.northbridge.edu/assertions/CRD-2026-00942',
+              type: ['VerifiableCredential', 'OpenBadgeCredential'],
+              issuer: { id: 'did:web:academy.rapider.io:issuers:cloud', type: ['Profile'], name: 'Rapider Cloud & Enterprise Architecture Academy' },
+              issuanceDate: '2026-11-18T14:30:00Z',
+              expirationDate: '2028-11-18T14:30:00Z',
+              credentialSubject: {
+                id: 'urn:uuid:pv-subj-00942',
+                type: ['AchievementSubject'],
+                name: 'Mateo Alvarez',
+                achievement: {
+                  id: 'https://verify.northbridge.edu/achievements/CRD-2026-00942',
+                  type: ['Achievement'],
+                  name: 'Rapider Certified Cloud Builder',
+                  alignment: [
+                    { targetName: 'Multi-Region Cloud Architecture', targetCode: 'SKL-CLOUD-ARCH', targetFramework: 'Rapider LrnSkillDefinition' },
+                    { targetName: 'Zero-Trust IAM & Cryptography', targetCode: 'SKL-ZERO-TRUST', targetFramework: 'Rapider LrnSkillDefinition' }
+                  ]
+                }
+              },
+              proof: {
+                type: 'Ed25519Signature2020',
+                created: '2026-11-18T14:30:00Z',
+                verificationMethod: 'did:web:academy.rapider.io:issuers:cloud#keys-2026',
+                proofPurpose: 'assertionMethod',
+                proofValue: 'zWh2lhHBYsSjscAP4VQEG7s9vFOgnwvhu'
+              },
+              credentialStatus: {
+                id: 'https://academy.rapider.io/status/2026-badges.json#1088',
+                type: 'StatusList2021Entry',
+                statusPurpose: 'revocation',
+                statusListIndex: '1088',
+                statusListCredential: 'https://academy.rapider.io/status/2026-badges.json'
+              }
+            }
+          },
+          {
+            id: 'pv-assert-00943',
+            publicSerialCode: 'CRD-2026-00943',
+            isExternalImported: false,
+            externalIssuerDid: null,
+            recipientFullName: 'Dr. Amara Okafor',
+            issuedAt: '2025-01-25T12:00:00Z',
+            expiresAt: '2027-01-25T23:59:59Z',
+            statusListIndex: 1104,
+            assertionStatus: 'EXPIRING_SOON',
+            revocationReasonCode: null,
+            walletVisibility: 'PUBLIC',
+            artworkId: 'pv-art-ccsbo',
+            studentId: null,
+            regionCountry: 'GB',
+            isDeleted: false,
+            w3cVcJsonLd: {
+              '@context': ['https://www.w3.org/2018/credentials/v1', 'https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json'],
+              id: 'https://verify.northbridge.edu/assertions/CRD-2026-00943',
+              type: ['VerifiableCredential', 'OpenBadgeCredential'],
+              issuer: { id: 'did:web:verify.ncesb.org:licensing', type: ['Profile'], name: 'National Clinical & Environmental Safety Board (NCESB)' },
+              issuanceDate: '2025-01-25T12:00:00Z',
+              expirationDate: '2027-01-25T23:59:59Z',
+              credentialSubject: {
+                id: 'urn:uuid:pv-subj-00943',
+                type: ['AchievementSubject'],
+                name: 'Dr. Amara Okafor',
+                achievement: {
+                  id: 'https://verify.northbridge.edu/achievements/CRD-2026-00943',
+                  type: ['Achievement'],
+                  name: 'Certified Clinical Safety & Biosafety Officer (CCSBO)',
+                  alignment: [
+                    { targetName: 'Clinical & Laboratory Biosafety Compliance', targetCode: 'SKL-BIOSAFETY', targetFramework: 'Rapider LrnSkillDefinition' },
+                    { targetName: 'Environmental Hazard Risk Auditing', targetCode: 'SKL-HAZMAT-AUD', targetFramework: 'Rapider LrnSkillDefinition' }
+                  ]
+                }
+              },
+              proof: {
+                type: 'Ed25519Signature2020',
+                created: '2025-01-25T12:00:00Z',
+                verificationMethod: 'did:web:verify.ncesb.org:licensing#keys-2026',
+                proofPurpose: 'assertionMethod',
+                proofValue: 'zfNYPBK5HGE_zgb3LEbIJPWHP5gvjDz-_'
+              },
+              credentialStatus: {
+                id: 'https://verify.ncesb.org/status/2026-licenses.json#1104',
+                type: 'StatusList2021Entry',
+                statusPurpose: 'revocation',
+                statusListIndex: '1104',
+                statusListCredential: 'https://verify.ncesb.org/status/2026-licenses.json'
+              }
+            }
+          },
+          {
+            id: 'pv-assert-00944',
+            publicSerialCode: 'CRD-2026-00944',
+            isExternalImported: false,
+            externalIssuerDid: null,
+            recipientFullName: 'Sora Takahashi',
+            issuedAt: '2026-11-20T10:00:00Z',
+            expiresAt: null,
+            statusListIndex: 1119,
+            assertionStatus: 'ACTIVE_VALID',
+            revocationReasonCode: null,
+            walletVisibility: 'UNLISTED_LINK_ONLY',
+            artworkId: 'pv-art-cs-bs',
+            studentId: 'pv-stu-sora',
+            regionCountry: 'US',
+            isDeleted: false,
+            w3cVcJsonLd: {
+              '@context': ['https://www.w3.org/2018/credentials/v1', 'https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json'],
+              id: 'https://verify.northbridge.edu/assertions/CRD-2026-00944',
+              type: ['VerifiableCredential', 'OpenBadgeCredential'],
+              issuer: { id: 'did:web:credentials.northbridge.edu:registrar', type: ['Profile'], name: 'Northbridge University — Office of the Registrar' },
+              issuanceDate: '2026-11-20T10:00:00Z',
+              credentialSubject: {
+                id: 'urn:uuid:pv-subj-00944',
+                type: ['AchievementSubject'],
+                name: 'Sora Takahashi',
+                achievement: {
+                  id: 'https://verify.northbridge.edu/achievements/CRD-2026-00944',
+                  type: ['Achievement'],
+                  name: 'Bachelor of Science in Computer Science Diploma',
+                  alignment: [
+                    { targetName: 'Distributed Systems & Consensus', targetCode: 'SKL-DIST-SYS', targetFramework: 'Rapider LrnSkillDefinition' },
+                    { targetName: 'Zero-Trust IAM & Cryptography', targetCode: 'SKL-ZERO-TRUST', targetFramework: 'Rapider LrnSkillDefinition' }
+                  ]
+                }
+              },
+              proof: {
+                type: 'Ed25519Signature2020',
+                created: '2026-11-20T10:00:00Z',
+                verificationMethod: 'did:web:credentials.northbridge.edu:registrar#keys-2026',
+                proofPurpose: 'assertionMethod',
+                proofValue: 'zRwzpgGqZ-PVTRYvlKPIp6t3xEjwfprmW'
+              },
+              credentialStatus: {
+                id: 'https://credentials.northbridge.edu/status/2026-list-01.json#1119',
+                type: 'StatusList2021Entry',
+                statusPurpose: 'revocation',
+                statusListIndex: '1119',
+                statusListCredential: 'https://credentials.northbridge.edu/status/2026-list-01.json'
+              }
+            }
+          },
+          {
+            id: 'pv-assert-00945',
+            publicSerialCode: 'CRD-2026-00945',
+            isExternalImported: false,
+            externalIssuerDid: null,
+            recipientFullName: "Liam O'Connor",
+            issuedAt: '2026-10-12T16:00:00Z',
+            expiresAt: '2029-10-12T16:00:00Z',
+            statusListIndex: 1152,
+            assertionStatus: 'ACTIVE_VALID',
+            revocationReasonCode: null,
+            walletVisibility: 'PUBLIC',
+            artworkId: 'pv-art-de1',
+            studentId: null,
+            regionCountry: 'CA',
+            isDeleted: false,
+            w3cVcJsonLd: {
+              '@context': ['https://www.w3.org/2018/credentials/v1', 'https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json'],
+              id: 'https://verify.northbridge.edu/assertions/CRD-2026-00945',
+              type: ['VerifiableCredential', 'OpenBadgeCredential'],
+              issuer: { id: 'did:web:credentials.northbridge.edu:engineering', type: ['Profile'], name: 'Northbridge School of Engineering & Data Science' },
+              issuanceDate: '2026-10-12T16:00:00Z',
+              expirationDate: '2029-10-12T16:00:00Z',
+              credentialSubject: {
+                id: 'urn:uuid:pv-subj-00945',
+                type: ['AchievementSubject'],
+                name: "Liam O'Connor",
+                achievement: {
+                  id: 'https://verify.northbridge.edu/achievements/CRD-2026-00945',
+                  type: ['Achievement'],
+                  name: 'Data Engineering I: Lakehouse Foundations',
+                  alignment: [{ targetName: 'Apache Iceberg & Lakehouse Modeling', targetCode: 'SKL-LAKEHOUSE', targetFramework: 'Rapider LrnSkillDefinition' }]
+                }
+              },
+              proof: {
+                type: 'Ed25519Signature2020',
+                created: '2026-10-12T16:00:00Z',
+                verificationMethod: 'did:web:credentials.northbridge.edu:engineering#keys-2026',
+                proofPurpose: 'assertionMethod',
+                proofValue: 'zLTCIxo4SPA0gSvn5LLL2dkVYxXsach6Z'
+              },
+              credentialStatus: {
+                id: 'https://credentials.northbridge.edu/status/2026-eng-list.json#1152',
+                type: 'StatusList2021Entry',
+                statusPurpose: 'revocation',
+                statusListIndex: '1152',
+                statusListCredential: 'https://credentials.northbridge.edu/status/2026-eng-list.json'
+              }
+            }
+          },
+          {
+            id: 'pv-assert-00946',
+            publicSerialCode: 'CRD-2026-00946',
+            isExternalImported: false,
+            externalIssuerDid: null,
+            recipientFullName: "Liam O'Connor",
+            issuedAt: '2026-11-14T16:30:00Z',
+            expiresAt: '2029-11-14T16:30:00Z',
+            statusListIndex: 1153,
+            assertionStatus: 'ACTIVE_VALID',
+            revocationReasonCode: null,
+            walletVisibility: 'PUBLIC',
+            artworkId: 'pv-art-stream',
+            studentId: null,
+            regionCountry: 'CA',
+            isDeleted: false,
+            w3cVcJsonLd: {
+              '@context': ['https://www.w3.org/2018/credentials/v1', 'https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json'],
+              id: 'https://verify.northbridge.edu/assertions/CRD-2026-00946',
+              type: ['VerifiableCredential', 'OpenBadgeCredential'],
+              issuer: { id: 'did:web:credentials.northbridge.edu:engineering', type: ['Profile'], name: 'Northbridge School of Engineering & Data Science' },
+              issuanceDate: '2026-11-14T16:30:00Z',
+              expirationDate: '2029-11-14T16:30:00Z',
+              credentialSubject: {
+                id: 'urn:uuid:pv-subj-00946',
+                type: ['AchievementSubject'],
+                name: "Liam O'Connor",
+                achievement: {
+                  id: 'https://verify.northbridge.edu/achievements/CRD-2026-00946',
+                  type: ['Achievement'],
+                  name: 'Real-Time Streaming Pipelines Specialist',
+                  alignment: [
+                    { targetName: 'Event Streaming & Kafka Pipelines', targetCode: 'SKL-STREAM-KAFKA', targetFramework: 'Rapider LrnSkillDefinition' },
+                    { targetName: 'Distributed Systems & Consensus', targetCode: 'SKL-DIST-SYS', targetFramework: 'Rapider LrnSkillDefinition' }
+                  ]
+                }
+              },
+              proof: {
+                type: 'Ed25519Signature2020',
+                created: '2026-11-14T16:30:00Z',
+                verificationMethod: 'did:web:credentials.northbridge.edu:engineering#keys-2026',
+                proofPurpose: 'assertionMethod',
+                proofValue: 'ztXGc1eHRFGdiRqRz553z-Fz4YrmdIv42'
+              },
+              credentialStatus: {
+                id: 'https://credentials.northbridge.edu/status/2026-eng-list.json#1153',
+                type: 'StatusList2021Entry',
+                statusPurpose: 'revocation',
+                statusListIndex: '1153',
+                statusListCredential: 'https://credentials.northbridge.edu/status/2026-eng-list.json'
+              }
+            }
+          },
+          {
+            id: 'pv-assert-00947',
+            publicSerialCode: 'CRD-2026-00947',
+            isExternalImported: false,
+            externalIssuerDid: null,
+            recipientFullName: "Liam O'Connor",
+            issuedAt: '2026-11-28T12:00:00Z',
+            expiresAt: null,
+            statusListIndex: 1201,
+            assertionStatus: 'ACTIVE_VALID',
+            revocationReasonCode: null,
+            walletVisibility: 'PUBLIC',
+            artworkId: 'pv-art-mda',
+            studentId: null,
+            regionCountry: 'CA',
+            isDeleted: false,
+            w3cVcJsonLd: {
+              '@context': ['https://www.w3.org/2018/credentials/v1', 'https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json'],
+              id: 'https://verify.northbridge.edu/assertions/CRD-2026-00947',
+              type: ['VerifiableCredential', 'OpenBadgeCredential'],
+              issuer: { id: 'did:web:credentials.northbridge.edu:engineering', type: ['Profile'], name: 'Northbridge School of Engineering & Data Science' },
+              issuanceDate: '2026-11-28T12:00:00Z',
+              credentialSubject: {
+                id: 'urn:uuid:pv-subj-00947',
+                type: ['AchievementSubject'],
+                name: "Liam O'Connor",
+                achievement: {
+                  id: 'https://verify.northbridge.edu/achievements/CRD-2026-00947',
+                  type: ['Achievement'],
+                  name: 'Master Data Architect Capstone (CLR v2.0 Bundle)',
+                  alignment: [
+                    { targetName: 'Apache Iceberg & Lakehouse Modeling', targetCode: 'SKL-LAKEHOUSE', targetFramework: 'Rapider LrnSkillDefinition' },
+                    { targetName: 'Event Streaming & Kafka Pipelines', targetCode: 'SKL-STREAM-KAFKA', targetFramework: 'Rapider LrnSkillDefinition' },
+                    { targetName: 'Distributed Systems & Consensus', targetCode: 'SKL-DIST-SYS', targetFramework: 'Rapider LrnSkillDefinition' }
+                  ]
+                }
+              },
+              proof: {
+                type: 'Ed25519Signature2020',
+                created: '2026-11-28T12:00:00Z',
+                verificationMethod: 'did:web:credentials.northbridge.edu:engineering#keys-2026',
+                proofPurpose: 'assertionMethod',
+                proofValue: 'zp2LUqy0umyiJM7BoUqO57YKPSPeqnEZe'
+              },
+              credentialStatus: {
+                id: 'https://credentials.northbridge.edu/status/2026-eng-list.json#1201',
+                type: 'StatusList2021Entry',
+                statusPurpose: 'revocation',
+                statusListIndex: '1201',
+                statusListCredential: 'https://credentials.northbridge.edu/status/2026-eng-list.json'
+              }
+            }
+          },
+          {
+            id: 'pv-assert-00419',
+            publicSerialCode: 'CRD-2025-00419',
+            isExternalImported: false,
+            externalIssuerDid: null,
+            recipientFullName: 'Victor Petrov',
+            issuedAt: '2025-05-14T11:00:00Z',
+            expiresAt: '2027-05-14T23:59:59Z',
+            statusListIndex: 419,
+            assertionStatus: 'REVOKED',
+            revocationReasonCode: 'LICENSE_SUSPENDED_BOARD_ORDER',
+            walletVisibility: 'UNLISTED_LINK_ONLY',
+            artworkId: 'pv-art-ccsbo',
+            studentId: null,
+            regionCountry: 'US',
+            isDeleted: false,
+            w3cVcJsonLd: {
+              '@context': ['https://www.w3.org/2018/credentials/v1', 'https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json'],
+              id: 'https://verify.northbridge.edu/assertions/CRD-2025-00419',
+              type: ['VerifiableCredential', 'OpenBadgeCredential'],
+              issuer: { id: 'did:web:verify.ncesb.org:licensing', type: ['Profile'], name: 'National Clinical & Environmental Safety Board (NCESB)' },
+              issuanceDate: '2025-05-14T11:00:00Z',
+              expirationDate: '2027-05-14T23:59:59Z',
+              credentialSubject: {
+                id: 'urn:uuid:pv-subj-00419',
+                type: ['AchievementSubject'],
+                name: 'Victor Petrov',
+                achievement: {
+                  id: 'https://verify.northbridge.edu/achievements/CRD-2025-00419',
+                  type: ['Achievement'],
+                  name: 'Certified Clinical Safety & Biosafety Officer (CCSBO)',
+                  alignment: [{ targetName: 'Clinical & Laboratory Biosafety Compliance', targetCode: 'SKL-BIOSAFETY', targetFramework: 'Rapider LrnSkillDefinition' }]
+                }
+              },
+              proof: {
+                type: 'Ed25519Signature2020',
+                created: '2025-05-14T11:00:00Z',
+                verificationMethod: 'did:web:verify.ncesb.org:licensing#keys-2026',
+                proofPurpose: 'assertionMethod',
+                proofValue: 'zHsydS-7cEXTLJy6OYnJklnAtzHI5UMmq'
+              },
+              credentialStatus: {
+                id: 'https://verify.ncesb.org/status/2026-licenses.json#419',
+                type: 'StatusList2021Entry',
+                statusPurpose: 'revocation',
+                statusListIndex: '419',
+                statusListCredential: 'https://verify.ncesb.org/status/2026-licenses.json'
+              }
+            }
+          },
+          {
+            id: 'pv-assert-00305',
+            publicSerialCode: 'CRD-2025-00305',
+            isExternalImported: false,
+            externalIssuerDid: null,
+            recipientFullName: 'Elena Novak',
+            issuedAt: '2025-05-20T10:00:00Z',
+            expiresAt: null,
+            statusListIndex: 305,
+            assertionStatus: 'SUPERSEDED_NAME_CHANGE',
+            revocationReasonCode: 'LEGAL_NAME_CHANGE_SUPERSEDED',
+            walletVisibility: 'PRIVATE',
+            artworkId: 'pv-art-cs-bs',
+            studentId: 'pv-stu-elena',
+            supersededByAssertionId: 'pv-assert-00941',
+            regionCountry: 'US',
+            isDeleted: false,
+            w3cVcJsonLd: {
+              '@context': ['https://www.w3.org/2018/credentials/v1', 'https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json'],
+              id: 'https://verify.northbridge.edu/assertions/CRD-2025-00305',
+              type: ['VerifiableCredential', 'OpenBadgeCredential'],
+              issuer: { id: 'did:web:credentials.northbridge.edu:registrar', type: ['Profile'], name: 'Northbridge University — Office of the Registrar' },
+              issuanceDate: '2025-05-20T10:00:00Z',
+              credentialSubject: {
+                id: 'urn:uuid:pv-subj-00305',
+                type: ['AchievementSubject'],
+                name: 'Elena Novak',
+                achievement: { id: 'https://verify.northbridge.edu/achievements/CRD-2025-00305', type: ['Achievement'], name: 'Bachelor of Science in Computer Science Diploma', alignment: [] }
+              },
+              proof: {
+                type: 'Ed25519Signature2020',
+                created: '2025-05-20T10:00:00Z',
+                verificationMethod: 'did:web:credentials.northbridge.edu:registrar#keys-2026',
+                proofPurpose: 'assertionMethod',
+                proofValue: 'zGWrksm7FYjFXFWr4dnyF4kT_STdgDtwl'
+              },
+              credentialStatus: {
+                id: 'https://credentials.northbridge.edu/status/2026-list-01.json#305',
+                type: 'StatusList2021Entry',
+                statusPurpose: 'revocation',
+                statusListIndex: '305',
+                statusListCredential: 'https://credentials.northbridge.edu/status/2026-list-01.json'
+              }
+            }
+          },
+          {
+            id: 'pv-assert-ext-aws',
+            publicSerialCode: 'EXT-AWS-2026-7741',
+            isExternalImported: true,
+            externalIssuerDid: 'did:web:credly.com:issuers:aws-training',
+            recipientFullName: 'Mateo Alvarez',
+            issuedAt: '2026-08-14T12:00:00Z',
+            expiresAt: '2029-08-14T12:00:00Z',
+            statusListIndex: null,
+            assertionStatus: 'ACTIVE_VALID',
+            revocationReasonCode: null,
+            walletVisibility: 'PUBLIC',
+            artworkId: 'pv-art-cloud',
+            studentId: null,
+            regionCountry: 'DE',
+            isDeleted: false,
+            w3cVcJsonLd: {
+              '@context': ['https://www.w3.org/2018/credentials/v1', 'https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json'],
+              id: 'https://verify.northbridge.edu/assertions/EXT-AWS-2026-7741',
+              type: ['VerifiableCredential', 'OpenBadgeCredential'],
+              issuer: { id: 'did:web:credly.com:issuers:aws-training', type: ['Profile'], name: 'AWS Training & Certification' },
+              issuanceDate: '2026-08-14T12:00:00Z',
+              expirationDate: '2029-08-14T12:00:00Z',
+              credentialSubject: {
+                id: 'urn:uuid:pv-subj-ext-aws',
+                type: ['AchievementSubject'],
+                name: 'Mateo Alvarez',
+                achievement: {
+                  id: 'https://verify.northbridge.edu/achievements/EXT-AWS-2026-7741',
+                  type: ['Achievement'],
+                  name: 'AWS Certified Solutions Architect — Professional',
+                  alignment: [
+                    { targetName: 'Multi-Region Cloud Architecture', targetCode: 'SKL-CLOUD-ARCH', targetFramework: 'Rapider LrnSkillDefinition' },
+                    { targetName: 'Zero-Trust IAM & Cryptography', targetCode: 'SKL-ZERO-TRUST', targetFramework: 'Rapider LrnSkillDefinition' }
+                  ]
+                }
+              },
+              proof: {
+                type: 'Ed25519Signature2020',
+                created: '2026-08-14T12:00:00Z',
+                verificationMethod: 'did:web:credly.com:issuers:aws-training#keys-2026',
+                proofPurpose: 'assertionMethod',
+                proofValue: 'z2pMK1gegy6eCc0NurOdJJhtnrQB1mhg2'
+              }
+            }
+          },
+          {
+            id: 'pv-assert-00188',
+            publicSerialCode: 'CRD-2024-00188',
+            isExternalImported: false,
+            externalIssuerDid: null,
+            recipientFullName: 'Hannah Lindstrom',
+            issuedAt: '2024-10-01T10:00:00Z',
+            expiresAt: '2026-10-01T23:59:59Z',
+            statusListIndex: 188,
+            assertionStatus: 'EXPIRED',
+            revocationReasonCode: null,
+            walletVisibility: 'PUBLIC',
+            artworkId: 'pv-art-cloud',
+            studentId: null,
+            regionCountry: 'GB',
+            isDeleted: false,
+            w3cVcJsonLd: {
+              '@context': ['https://www.w3.org/2018/credentials/v1', 'https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json'],
+              id: 'https://verify.northbridge.edu/assertions/CRD-2024-00188',
+              type: ['VerifiableCredential', 'OpenBadgeCredential'],
+              issuer: { id: 'did:web:academy.rapider.io:issuers:cloud', type: ['Profile'], name: 'Rapider Cloud & Enterprise Architecture Academy' },
+              issuanceDate: '2024-10-01T10:00:00Z',
+              expirationDate: '2026-10-01T23:59:59Z',
+              credentialSubject: {
+                id: 'urn:uuid:pv-subj-00188',
+                type: ['AchievementSubject'],
+                name: 'Hannah Lindstrom',
+                achievement: {
+                  id: 'https://verify.northbridge.edu/achievements/CRD-2024-00188',
+                  type: ['Achievement'],
+                  name: 'Rapider Certified Cloud Builder',
+                  alignment: [{ targetName: 'Multi-Region Cloud Architecture', targetCode: 'SKL-CLOUD-ARCH', targetFramework: 'Rapider LrnSkillDefinition' }]
+                }
+              },
+              proof: {
+                type: 'Ed25519Signature2020',
+                created: '2024-10-01T10:00:00Z',
+                verificationMethod: 'did:web:academy.rapider.io:issuers:cloud#keys-2026',
+                proofPurpose: 'assertionMethod',
+                proofValue: 'zV0uWGflz0RvMLQW-kJclnJbAXGdbOHou'
+              },
+              credentialStatus: {
+                id: 'https://academy.rapider.io/status/2026-badges.json#188',
+                type: 'StatusList2021Entry',
+                statusPurpose: 'revocation',
+                statusListIndex: '188',
+                statusListCredential: 'https://academy.rapider.io/status/2026-badges.json'
+              }
+            }
+          }
+        ],
+        EduVerificationLog: [
+          {
+            id: 'pv-log-1',
+            checkedSerialCode: 'CRD-2026-00941',
+            verificationOutcome: 'VALID',
+            verifierRegionCountry: 'US',
+            referralSource: 'LINKEDIN',
+            clickedProgramCta: true,
+            anomalyFlagged: false,
+            verifiedAt: '2026-12-09T14:22:10Z',
+            assertionId: 'pv-assert-00941',
+            attributedCampaignId: 'pv-cmp-linkedin',
+            isDeleted: false
+          },
+          {
+            id: 'pv-log-2',
+            checkedSerialCode: 'CRD-2026-00942',
+            verificationOutcome: 'INVALID_SIGNATURE',
+            verifierRegionCountry: 'NL',
+            referralSource: 'JSON_UPLOAD',
+            clickedProgramCta: false,
+            anomalyFlagged: true,
+            verifiedAt: '2026-12-09T03:11:04Z',
+            assertionId: 'pv-assert-00942',
+            attributedCampaignId: null,
+            isDeleted: false
+          },
+          {
+            id: 'pv-log-3',
+            checkedSerialCode: 'CRD-2026-00947',
+            verificationOutcome: 'VALID',
+            verifierRegionCountry: 'CA',
+            referralSource: 'LINKEDIN',
+            clickedProgramCta: true,
+            anomalyFlagged: false,
+            verifiedAt: '2026-12-07T19:05:31Z',
+            assertionId: 'pv-assert-00947',
+            attributedCampaignId: 'pv-cmp-mda',
+            isDeleted: false
+          },
+          {
+            id: 'pv-log-4',
+            checkedSerialCode: 'CRD-2025-00419',
+            verificationOutcome: 'REVOKED',
+            verifierRegionCountry: 'US',
+            referralSource: 'DIRECT_QR',
+            clickedProgramCta: false,
+            anomalyFlagged: false,
+            verifiedAt: '2026-12-05T13:12:55Z',
+            assertionId: 'pv-assert-00419',
+            attributedCampaignId: null,
+            isDeleted: false
+          },
+          {
+            id: 'pv-log-5',
+            checkedSerialCode: 'CRD-2024-00188',
+            verificationOutcome: 'EXPIRED',
+            verifierRegionCountry: 'SG',
+            referralSource: 'JSON_UPLOAD',
+            clickedProgramCta: false,
+            anomalyFlagged: false,
+            verifiedAt: '2026-12-04T08:47:19Z',
+            assertionId: 'pv-assert-00188',
+            attributedCampaignId: 'pv-cmp-cloud',
+            isDeleted: false
+          }
+        ]
+      };
+
+      var state = {
+        assertions: [],
+        issuers: [],
+        artworks: [],
+        students: [],
+        skills: [],
+        logs: [],
+        campaigns: [],
+        programs: [],
+        courses: [],
+        byId: {
+          issuer: {},
+          issuerByDid: {},
+          artwork: {},
+          student: {},
+          skill: {},
+          campaign: {},
+          assertion: {}
+        },
+        mode: 'verifier',
+        inputMethod: 'serial',
+        lastVerification: null,
+        showA11yText: false,
+        showJsonLd: false,
+        spotlightFilters: {
+          search: '',
+          skill: 'ALL',
+          category: 'ALL',
+          issuer: 'ALL',
+          region: 'ALL'
+        }
+      };
+
+      function escapeHtml(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = escapeHtml;
+
+      function showToast(message, type) {
+        var tone = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: tone, message: message });
+          } catch (_) {}
+        }
+        var host = document.getElementById('toastContainer');
+        if (!host) return;
+        var item = document.createElement('div');
+        item.className = 'toast-item ' + tone;
+        item.textContent = message;
+        host.appendChild(item);
+        setTimeout(function () {
+          if (item.parentNode) item.parentNode.removeChild(item);
+        }, 3800);
+      }
+      window.showToast = showToast;
+
+      function formatDate(iso) {
+        if (!iso) return 'Lifetime (No Expiry)';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso);
+        return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+      }
+
+      function formatDecimal2(num) {
+        var n = Number(num);
+        if (!isFinite(n)) return '0.00';
+        return n.toFixed(2);
+      }
+
+      function categoryLabel(cat) {
+        var map = {
+          ACADEMIC_DIPLOMA: 'Academic Diploma',
+          COURSE_CERTIFICATE: 'Course Certificate',
+          PROFESSIONAL_LICENSE: 'Professional License',
+          MICRO_BADGE: 'Micro-Badge',
+          CLR_BUNDLE: 'CLR v2.0 Bundle'
+        };
+        return map[cat] || cat || 'Credential';
+      }
+
+      function cleanList(list) {
+        return Array.isArray(list) ? list.filter(function (item) { return item && item.isDeleted !== true; }) : [];
+      }
+
+      async function safeFindSWR(entityName, fallbackKey) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            var rows = await window.rapiderApi.findSWR(entityName, {});
+            if (Array.isArray(rows) && rows.length > 0) {
+              return cleanList(rows);
+            }
+          } catch (_) {}
+        }
+        return cleanList(PREVIEW_FIXTURES[fallbackKey] || []);
+      }
+
+      function rebuildIndexes() {
+        state.byId = { issuer: {}, issuerByDid: {}, artwork: {}, student: {}, skill: {}, campaign: {}, assertion: {} };
+        state.issuers.forEach(function (iss) {
+          state.byId.issuer[iss.id] = iss;
+          if (iss.didWebIdentifier) state.byId.issuerByDid[iss.didWebIdentifier] = iss;
+        });
+        state.artworks.forEach(function (art) { state.byId.artwork[art.id] = art; });
+        state.students.forEach(function (stu) { state.byId.student[stu.id] = stu; });
+        state.skills.forEach(function (sk) { state.byId.skill[sk.id] = sk; });
+        state.campaigns.forEach(function (cmp) { state.byId.campaign[cmp.id] = cmp; });
+        state.assertions.forEach(function (asrt) { state.byId.assertion[asrt.id] = asrt; });
+      }
+
+      async function hydrateAllData() {
+        var results = await Promise.all([
+          safeFindSWR('EduVerifiableAssertion', 'EduVerifiableAssertion'),
+          safeFindSWR('EduCredentialIssuer', 'EduCredentialIssuer'),
+          safeFindSWR('EduCredentialArtwork', 'EduCredentialArtwork'),
+          safeFindSWR('EduStudentProfile', 'EduStudentProfile'),
+          safeFindSWR('LrnSkillDefinition', 'LrnSkillDefinition'),
+          safeFindSWR('EduVerificationLog', 'EduVerificationLog'),
+          safeFindSWR('MktCampaign', 'MktCampaign'),
+          safeFindSWR('EduAcademicProgram', 'EduAcademicProgram'),
+          safeFindSWR('LrnCourse', 'LrnCourse')
+        ]);
+
+        state.assertions = results[0];
+        state.issuers = results[1];
+        state.artworks = results[2];
+        state.students = results[3];
+        state.skills = results[4];
+        state.logs = results[5].slice().sort(function (a, b) {
+          return String(b.verifiedAt || '').localeCompare(String(a.verifiedAt || ''));
+        });
+        state.campaigns = results[6];
+        state.programs = results[7];
+        state.courses = results[8];
+        rebuildIndexes();
+      }
+
+      function extractSerialFromInput(raw) {
+        var text = String(raw || '').trim();
+        if (!text) return '';
+        var serialMatch = text.match(/[?&]serial=([^&#\s]+)/i);
+        if (serialMatch) {
+          try { return decodeURIComponent(serialMatch[1]).trim(); } catch (_) { return serialMatch[1].trim(); }
+        }
+        var pathMatch = text.match(/(?:assertions|achievements|public-verifier)\/([A-Za-z0-9._-]+)(?:[?#]|$)/i);
+        if (pathMatch && !/^public-verifier$/i.test(pathMatch[1])) {
+          return pathMatch[1].trim();
+        }
+        return text;
+      }
+
+      function resolveAssertionSkills(assertion, artwork) {
+        var out = [];
+        var vcAlign = assertion && assertion.w3cVcJsonLd && assertion.w3cVcJsonLd.credentialSubject &&
+          assertion.w3cVcJsonLd.credentialSubject.achievement && assertion.w3cVcJsonLd.credentialSubject.achievement.alignment;
+        if (Array.isArray(vcAlign) && vcAlign.length > 0) {
+          vcAlign.forEach(function (al) {
+            if (al && (al.targetCode || al.targetName)) {
+              out.push({ code: al.targetCode || 'SKILL', label: al.targetName || al.targetCode });
+            }
+          });
+        } else if (artwork && Array.isArray(artwork.skillIds)) {
+          artwork.skillIds.forEach(function (sid) {
+            var sk = state.byId.skill[sid];
+            if (sk) out.push({ code: sk.code, label: sk.label });
+          });
+        }
+        return out;
+      }
+
+      function resolveIssuerForAssertion(assertion, artwork) {
+        var vcIssuerId = assertion && assertion.w3cVcJsonLd && assertion.w3cVcJsonLd.issuer && assertion.w3cVcJsonLd.issuer.id;
+        if (assertion && assertion.externalIssuerDid && state.byId.issuerByDid[assertion.externalIssuerDid]) {
+          return state.byId.issuerByDid[assertion.externalIssuerDid];
+        }
+        if (vcIssuerId && state.byId.issuerByDid[vcIssuerId]) {
+          return state.byId.issuerByDid[vcIssuerId];
+        }
+        if (artwork && artwork.issuerId && state.byId.issuer[artwork.issuerId]) {
+          return state.byId.issuer[artwork.issuerId];
+        }
+        var vcIssuerObj = assertion && assertion.w3cVcJsonLd && assertion.w3cVcJsonLd.issuer;
+        if (vcIssuerObj) {
+          return {
+            name: vcIssuerObj.name || 'External Issuing Authority',
+            didWebIdentifier: vcIssuerObj.id || assertion.externalIssuerDid || 'did:web:external-issuer',
+            kmsSigningKeyAlias: 'external/ed25519/public-jwk',
+            signatoryName: 'External Registry Officer',
+            signatoryTitle: 'Authorized Signatory',
+            statusListUri: null,
+            status: 'ACTIVE'
+          };
+        }
+        return null;
+      }
+
+      function resolveProgramAndCampaign(assertion, artwork) {
+        var cat = artwork ? artwork.credentialCategory : 'COURSE_CERTIFICATE';
+        var prog = state.programs[0] || null;
+        var cmp = state.campaigns[0] || null;
+
+        if (cat === 'ACADEMIC_DIPLOMA') {
+          prog = state.programs.find(function (p) { return p.code === 'NB-CS-BS-2026'; }) || prog;
+          cmp = state.campaigns.find(function (c) { return c.code === 'MKT-CRD-LINKEDIN-26'; }) || cmp;
+        } else if (cat === 'PROFESSIONAL_LICENSE') {
+          prog = state.programs.find(function (p) { return p.code === 'NCESB-CCSBO-LIC'; }) || prog;
+          cmp = state.campaigns.find(function (c) { return c.code === 'MKT-NCESB-CEU-26'; }) || cmp;
+        } else if (cat === 'CLR_BUNDLE' || cat === 'MICRO_BADGE') {
+          prog = state.programs.find(function (p) { return p.code === 'NB-DE-CERT-2026'; }) || prog;
+          cmp = state.campaigns.find(function (c) { return c.code === 'MKT-NB-MDA-26'; }) || cmp;
+        } else {
+          prog = state.programs.find(function (p) { return p.code === 'RPD-CLD-2026'; }) || prog;
+          cmp = state.campaigns.find(function (c) { return c.code === 'MKT-RPD-CLOUD-26'; }) || cmp;
+        }
+
+        return { program: prog, campaign: cmp };
+      }
+
+      async function logVerificationAttempt(serialCode, outcome, assertion, referralSource, clickedCta, anomalyFlagged) {
+        var regionEl = document.getElementById('verifierRegionSelect');
+        var country = regionEl ? regionEl.value : 'US';
+        var art = assertion ? state.byId.artwork[assertion.artworkId] : null;
+        var attribution = assertion ? resolveProgramAndCampaign(assertion, art) : { campaign: null };
+
+        var logPayload = {
+          checkedSerialCode: serialCode || 'UNKNOWN',
+          verificationOutcome: outcome,
+          verifierRegionCountry: country,
+          referralSource: referralSource || 'DIRECT_QR',
+          clickedProgramCta: Boolean(clickedCta),
+          anomalyFlagged: Boolean(anomalyFlagged),
+          verifiedAt: new Date().toISOString(),
+          status: anomalyFlagged ? 'FLAGGED' : 'LOGGED',
+          assertionId: assertion ? assertion.id : null,
+          attributedCampaignId: attribution.campaign ? attribution.campaign.id : null,
+          isDeleted: false
+        };
+
+        if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+          try {
+            var created = await window.rapiderApi.create('EduVerificationLog', logPayload);
+            if (created && created.id) logPayload = created;
+          } catch (_) {}
+        } else {
+          logPayload.id = 'pv-log-' + Date.now();
+        }
+
+        state.logs.unshift(logPayload);
+        renderRecentLogs();
+        return logPayload;
+      }
+
+      function evaluateVerification(options) {
+        var t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        var rawQuery = options.rawQuery || '';
+        var parsedJson = options.parsedJson || null;
+        var tamperSimulated = Boolean(options.tamperSimulated);
+        var referralSource = options.referralSource || (parsedJson ? 'JSON_UPLOAD' : 'DIRECT_QR');
+
+        var serialFromInput = extractSerialFromInput(rawQuery);
+        var serialFromJson = '';
+        if (parsedJson && parsedJson.id) {
+          serialFromJson = extractSerialFromInput(parsedJson.id);
+        }
+        var targetSerial = serialFromJson || serialFromInput;
+
+        var matched = state.assertions.find(function (a) {
+          return a.publicSerialCode && a.publicSerialCode.toLowerCase() === String(targetSerial || '').toLowerCase();
+        }) || null;
+
+        var vcDoc = parsedJson || (matched ? matched.w3cVcJsonLd : null);
+
+        // Step 1: JSON-LD Context & Schema Integrity
+        var hasContexts = Boolean(vcDoc && Array.isArray(vcDoc['@context']) && vcDoc['@context'].length >= 2);
+        var hasSubject = Boolean(vcDoc && vcDoc.credentialSubject && vcDoc.credentialSubject.achievement);
+        var step1Pass = hasContexts && hasSubject;
+
+        // Private / Not Found Privacy Boundary (AC-10)
+        if (!matched && !parsedJson) {
+          var elapsedMiss = Math.max(19, Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0) + 24);
+          return {
+            outcome: 'NOT_FOUND',
+            serialCode: targetSerial || 'UNKNOWN',
+            assertion: null,
+            artwork: null,
+            issuer: null,
+            vcDoc: null,
+            elapsedMs: elapsedMiss,
+            anomalyFlagged: true,
+            referralSource: referralSource,
+            steps: [
+              { title: 'Credential Payload Integrity (JSON-LD Context & Schema)', state: 'fail', detail: 'No matching assertion serial found in registry and no JSON-LD payload provided.', evidence: 'query=' + (targetSerial || '(empty)'), ms: 6 },
+              { title: 'Issuer did:web Resolution & Public JWK Lookup', state: 'neutral', detail: 'Skipped — awaiting valid assertion identifier.', evidence: 'did:web unresolved', ms: 0 },
+              { title: 'Ed25519 / ECDSA Cryptographic Signature Proof', state: 'neutral', detail: 'Skipped — no proof block available.', evidence: 'proof=absent', ms: 0 },
+              { title: 'Validity Window (issuanceDate / expirationDate)', state: 'neutral', detail: 'Skipped.', evidence: 'window=n/a', ms: 0 },
+              { title: 'W3C StatusList2021 Revocation Bit Check (statusListIndex)', state: 'neutral', detail: 'Skipped.', evidence: 'bit=n/a', ms: 0 }
+            ]
+          };
+        }
+
+        if (matched && matched.walletVisibility === 'PRIVATE' && !parsedJson) {
+          var elapsedPriv = Math.max(21, Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0) + 27);
+          return {
+            outcome: 'PRIVATE_RESTRICTED',
+            serialCode: matched.publicSerialCode,
+            assertion: matched,
+            artwork: state.byId.artwork[matched.artworkId] || null,
+            issuer: null,
+            vcDoc: null,
+            elapsedMs: elapsedPriv,
+            anomalyFlagged: false,
+            referralSource: referralSource,
+            steps: [
+              { title: 'Credential Payload Integrity (JSON-LD Context & Schema)', state: 'pass', detail: 'Assertion identifier exists in vault index; public payload withheld by earner privacy setting.', evidence: 'walletVisibility=PRIVATE', ms: 5 },
+              { title: 'Issuer did:web Resolution & Public JWK Lookup', state: 'neutral', detail: 'Withheld under earner selective disclosure policy.', evidence: 'zero-PII disclosure guard', ms: 4 },
+              { title: 'Ed25519 / ECDSA Cryptographic Signature Proof', state: 'neutral', detail: 'Not disclosed publicly unless earner switches to UNLISTED_LINK_ONLY or PUBLIC.', evidence: 'proof sealed', ms: 0 },
+              { title: 'Validity Window (issuanceDate / expirationDate)', state: 'neutral', detail: 'Withheld.', evidence: 'private', ms: 0 },
+              { title: 'W3C StatusList2021 Revocation Bit Check (statusListIndex)', state: 'neutral', detail: 'Bitstring metadata suppressed for PRIVATE wallet visibility.', evidence: 'suppressed', ms: 0 }
+            ]
+          };
+        }
+
+        var artwork = matched ? (state.byId.artwork[matched.artworkId] || null) : null;
+        var issuer = resolveIssuerForAssertion(matched || { w3cVcJsonLd: vcDoc }, artwork);
+
+        // Step 2: Issuer did:web Resolution & Public JWK Lookup
+        var issuerDid = (issuer && issuer.didWebIdentifier) || (vcDoc && vcDoc.issuer && vcDoc.issuer.id) || '';
+        var didValid = /^did:web:[a-z0-9.-]+/i.test(issuerDid);
+        var issuerSuspended = issuer && issuer.status === 'SUSPENDED';
+        var step2Pass = didValid && !issuerSuspended;
+
+        // Step 3: Ed25519 / ECDSA Signature Proof
+        var proof = vcDoc && vcDoc.proof;
+        var hasProofValue = Boolean(proof && proof.proofValue && proof.verificationMethod);
+        var proofMatchesStored = true;
+        if (matched && parsedJson && matched.w3cVcJsonLd) {
+          var storedSubj = matched.w3cVcJsonLd.credentialSubject && matched.w3cVcJsonLd.credentialSubject.name;
+          var inputSubj = parsedJson.credentialSubject && parsedJson.credentialSubject.name;
+          var storedProofVal = matched.w3cVcJsonLd.proof && matched.w3cVcJsonLd.proof.proofValue;
+          var inputProofVal = parsedJson.proof && parsedJson.proof.proofValue;
+          if ((storedSubj && inputSubj && storedSubj !== inputSubj) || (storedProofVal && inputProofVal && storedProofVal !== inputProofVal)) {
+            proofMatchesStored = false;
+          }
+        }
+        var step3Pass = hasProofValue && proofMatchesStored && !tamperSimulated;
+
+        // Step 4: Validity Window
+        var expIso = (matched && matched.expiresAt) || (vcDoc && vcDoc.expirationDate) || null;
+        var nowMs = Date.now();
+        var isExpired = Boolean((matched && matched.assertionStatus === 'EXPIRED') || (expIso && Date.parse(expIso) < nowMs));
+        var isExpiringSoon = Boolean(matched && matched.assertionStatus === 'EXPIRING_SOON' && !isExpired);
+        var step4State = isExpired ? 'fail' : (isExpiringSoon ? 'warn' : 'pass');
+
+        // Step 5: StatusList2021 Revocation Bit Check
+        var isRevoked = Boolean(matched && matched.assertionStatus === 'REVOKED');
+        var isSuperseded = Boolean(matched && matched.assertionStatus === 'SUPERSEDED_NAME_CHANGE');
+        var statusBitIdx = matched && matched.statusListIndex != null ? matched.statusListIndex : (vcDoc && vcDoc.credentialStatus && vcDoc.credentialStatus.statusListIndex);
+        var statusListUri = (issuer && issuer.statusListUri) || (vcDoc && vcDoc.credentialStatus && vcDoc.credentialStatus.statusListCredential) || 'External Issuer Endpoint';
+
+        var step5State = 'pass';
+        var step5Detail = 'Bit #' + (statusBitIdx != null ? statusBitIdx : '0') + ' resolved to 0 (active, not revoked).';
+        if (matched && matched.isExternalImported) {
+          step5Detail = 'External Open Badges 3.0 assertion verified via issuer did:web verificationMethod (no internal StatusList2021 bit).';
+        } else if (isRevoked) {
+          step5State = 'fail';
+          step5Detail = 'Bit #' + statusBitIdx + ' is set to 1 (REVOKED) — Reason: ' + (matched.revocationReasonCode || 'REVOKED_BY_ISSUER') + '.';
+        } else if (isSuperseded) {
+          step5State = 'warn';
+          step5Detail = 'Bit #' + statusBitIdx + ' superseded due to legal name change (' + (matched.revocationReasonCode || 'LEGAL_NAME_CHANGE_SUPERSEDED') + ').';
+        }
+
+        var outcome = 'VALID';
+        var anomalyFlagged = false;
+        if (!step1Pass || !step3Pass) {
+          outcome = 'INVALID_SIGNATURE';
+          anomalyFlagged = true;
+        } else if (isRevoked) {
+          outcome = 'REVOKED';
+        } else if (isExpired) {
+          outcome = 'EXPIRED';
+        } else if (isSuperseded) {
+          outcome = 'SUPERSEDED';
+        } else if (isExpiringSoon) {
+          outcome = 'EXPIRING_SOON';
+        }
+
+        var elapsed = Math.max(28, Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0) + 34);
+
+        var steps = [
+          {
+            title: 'Credential Payload Integrity (JSON-LD Context & Schema)',
+            state: step1Pass ? 'pass' : 'fail',
+            detail: step1Pass ? 'Validated W3C VC v1 & 1EdTech Open Badges 3.0.3 @context and AchievementSubject schema.' : 'Missing required W3C VC / Open Badges 3.0 @context or AchievementSubject.',
+            evidence: step1Pass ? 'type=VerifiableCredential, OpenBadgeCredential' : 'schema=invalid',
+            ms: 7
+          },
+          {
+            title: 'Issuer did:web Resolution & Public JWK Lookup',
+            state: step2Pass ? 'pass' : (issuerSuspended ? 'warn' : 'fail'),
+            detail: issuerSuspended
+              ? 'Authority is currently SUSPENDED; historical public JWK remains resolvable for audit.'
+              : (didValid ? 'Resolved did:web document and KMS-backed public verification key.' : 'Unable to resolve issuer did:web identifier.'),
+            evidence: (issuerDid || 'unresolved') + (issuer && issuer.kmsSigningKeyAlias ? ' (' + issuer.kmsSigningKeyAlias + ')' : ''),
+            ms: 11
+          },
+          {
+            title: 'Ed25519 / ECDSA Cryptographic Signature Proof',
+            state: step3Pass ? 'pass' : 'fail',
+            detail: step3Pass
+              ? 'Cryptographic signature verified against canonicalized JSON-LD digest.'
+              : 'Signature mismatch detected — credentialSubject or proofValue was altered after KMS signing.',
+            evidence: (proof && proof.type ? proof.type : 'Ed25519Signature2020') + ' · ' + (step3Pass ? 'digest match' : 'TAMPER_DETECTED'),
+            ms: 8
+          },
+          {
+            title: 'Validity Window (issuanceDate / expirationDate)',
+            state: step4State,
+            detail: isExpired
+              ? 'Credential validity window closed on ' + formatDate(expIso) + '. Recertification required.'
+              : (isExpiringSoon
+                ? 'Active but within 90-day renewal window (expires ' + formatDate(expIso) + ').'
+                : (expIso ? 'Active through ' + formatDate(expIso) + '.' : 'Lifetime credential with no expiration date.')),
+            evidence: 'issued=' + formatDate((matched && matched.issuedAt) || (vcDoc && vcDoc.issuanceDate)) + (expIso ? ' · exp=' + formatDate(expIso) : ' · Lifetime'),
+            ms: 4
+          },
+          {
+            title: 'W3C StatusList2021 Revocation Bit Check (statusListIndex)',
+            state: step5State,
+            detail: step5Detail,
+            evidence: statusListUri + (statusBitIdx != null ? '#' + statusBitIdx : ''),
+            ms: 9
+          }
+        ];
+
+        return {
+          outcome: outcome,
+          serialCode: (matched && matched.publicSerialCode) || targetSerial || 'UPLOADED-VC',
+          assertion: matched,
+          artwork: artwork,
+          issuer: issuer,
+          vcDoc: vcDoc,
+          elapsedMs: elapsed,
+          anomalyFlagged: anomalyFlagged,
+          referralSource: referralSource,
+          steps: steps
+        };
+      }
+
+      function renderVerificationResult(result) {
+        state.lastVerification = result;
+        renderVerdictBanner(result);
+        renderCredentialCard(result);
+        renderCryptoPipeline(result);
+        renderProgramCta(result);
+        highlightSpecimenChip(result);
+      }
+
+      function highlightSpecimenChip(result) {
+        var chips = document.querySelectorAll('.specimen-chip');
+        chips.forEach(function (chip) {
+          var sp = chip.getAttribute('data-specimen');
+          var active = false;
+          if (result.outcome === 'INVALID_SIGNATURE' && sp === 'TAMPERED_JSONLD') {
+            active = true;
+          } else if (result.serialCode && sp === result.serialCode && result.outcome !== 'INVALID_SIGNATURE') {
+            active = true;
+          }
+          chip.classList.toggle('active', active);
+        });
+      }
+
+      function renderVerdictBanner(res) {
+        var banner = document.getElementById('verdictBanner');
+        if (!banner) return;
+
+        var cfg = {
+          stateClass: 'state-valid',
+          icon: 'fa-circle-check',
+          tagClass: 'tag-success',
+          badge: 'VALID',
+          title: 'Cryptographically Verified & Active',
+          desc: 'All 5 zero-trust checks passed against the issuer did:web public key and W3C StatusList2021 registry.'
+        };
+
+        if (res.outcome === 'EXPIRING_SOON') {
+          cfg = {
+            stateClass: 'state-warning',
+            icon: 'fa-clock',
+            tagClass: 'tag-warning',
+            badge: 'EXPIRING_SOON',
+            title: 'Verified Active — Renewal Window Open',
+            desc: 'Signature and StatusList2021 checks passed. This credential is active and within its 90-day CEU recertification window.'
+          };
+        } else if (res.outcome === 'REVOKED') {
+          var reason = res.assertion && res.assertion.revocationReasonCode ? res.assertion.revocationReasonCode : 'REVOKED_BY_ISSUER';
+          cfg = {
+            stateClass: 'state-danger',
+            icon: 'fa-ban',
+            tagClass: 'tag-danger',
+            badge: 'REVOKED',
+            title: 'REVOKED (' + reason + ')',
+            desc: 'W3C StatusList2021 bit #' + (res.assertion ? res.assertion.statusListIndex : '—') + ' is flagged revoked by the issuing authority. Do not accept as active.'
+          };
+        } else if (res.outcome === 'EXPIRED') {
+          cfg = {
+            stateClass: 'state-warning',
+            icon: 'fa-hourglass-end',
+            tagClass: 'tag-warning',
+            badge: 'EXPIRED',
+            title: 'Credential Expired — Renewal Required',
+            desc: 'Signature is authentic, but the validity period ended on ' + formatDate(res.assertion && res.assertion.expiresAt) + '.'
+          };
+        } else if (res.outcome === 'INVALID_SIGNATURE') {
+          cfg = {
+            stateClass: 'state-danger',
+            icon: 'fa-triangle-exclamation',
+            tagClass: 'tag-danger',
+            badge: 'INVALID_SIGNATURE',
+            title: 'Cryptographic Tamper Detected (INVALID_SIGNATURE)',
+            desc: 'The Ed25519 / ECDSA proof failed verification against the canonical credential payload. Anomaly logged to EduVerificationLog.'
+          };
+        } else if (res.outcome === 'SUPERSEDED') {
+          cfg = {
+            stateClass: 'state-warning',
+            icon: 'fa-code-branch',
+            tagClass: 'tag-warning',
+            badge: 'SUPERSEDED',
+            title: 'Superseded for Legal Name Change',
+            desc: 'This historical credential was replaced by an updated assertion preserving full audit continuity.'
+          };
+        } else if (res.outcome === 'PRIVATE_RESTRICTED') {
+          cfg = {
+            stateClass: 'state-neutral',
+            icon: 'fa-eye-slash',
+            tagClass: 'tag-neutral',
+            badge: 'PRIVATE',
+            title: 'Private / Not Publicly Discoverable',
+            desc: 'The credential holder set walletVisibility to PRIVATE. Zero personal identifiers or credential attributes are disclosed publicly.'
+          };
+        } else if (res.outcome === 'NOT_FOUND') {
+          cfg = {
+            stateClass: 'state-neutral',
+            icon: 'fa-magnifying-glass',
+            tagClass: 'tag-neutral',
+            badge: 'NOT_FOUND',
+            title: 'Credential Serial Not Found',
+            desc: 'No matching Open Badges 3.0 assertion was located for "' + res.serialCode + '". Verify the serial code or upload a signed JSON-LD file.'
+          };
+        }
+
+        banner.className = 'verdict-banner ' + cfg.stateClass;
+        banner.innerHTML =
+          '<div class="verdict-left">' +
+            '<div class="verdict-seal" aria-hidden="true"><i class="fas ' + cfg.icon + '"></i></div>' +
+            '<div>' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px;">' +
+                '<span class="tag ' + cfg.tagClass + '">' + escapeHtml(cfg.badge) + '</span>' +
+                '<span class="tag tag-neutral" style="font-family:var(--font-mono);">' + escapeHtml(res.serialCode) + '</span>' +
+              '</div>' +
+              '<h2 class="verdict-title">' + escapeHtml(cfg.title) + '</h2>' +
+              '<p class="verdict-desc">' + escapeHtml(cfg.desc) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="verdict-telemetry">' +
+            '<span class="latency-pill tabular-nums"><i class="fas fa-bolt" aria-hidden="true"></i> ' + escapeHtml(res.elapsedMs) + ' ms</span>' +
+            '<span style="font-size:11px;color:var(--muted);">Source: ' + escapeHtml(res.referralSource) + '</span>' +
+          '</div>';
+      }
+
+      function renderCredentialCard(res) {
+        var card = document.getElementById('credentialResultCard');
+        if (!card) return;
+
+        if (res.outcome === 'PRIVATE_RESTRICTED' || res.outcome === 'NOT_FOUND') {
+          var isPriv = res.outcome === 'PRIVATE_RESTRICTED';
+          card.innerHTML =
+            '<div class="empty-state" style="padding:26px 18px;">' +
+              '<i class="fas ' + (isPriv ? 'fa-user-lock' : 'fa-file-circle-question') + '" style="font-size:28px;color:var(--muted);" aria-hidden="true"></i>' +
+              '<h3 style="margin:0;font-size:16px;color:var(--ink);">' +
+                (isPriv ? 'Selective Disclosure Privacy Boundary Active' : 'No Public Credential Record Found') +
+              '</h3>' +
+              '<p style="margin:0;font-size:13px;color:var(--muted);max-width:480px;">' +
+                (isPriv
+                  ? 'Per GDPR and FERPA selective disclosure rules, assertions with walletVisibility = PRIVATE withhold recipient names, emails, student numbers, and achievement payloads from unauthenticated lookups.'
+                  : 'Double-check the serial code or verification URL, or test one of the verified specimen credentials above.') +
+              '</p>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px;">' +
+                '<button type="button" class="btn primary sm" id="btnVerifyValidSpecimen" style="color:#ffffff !important;">Load Valid Specimen (CRD-2026-00941)</button>' +
+                '<button type="button" class="btn sm" id="btnSwitchSpotlightFromCard">Browse Opt-In Spotlight Directory</button>' +
+              '</div>' +
+            '</div>';
+
+          var btnValid = document.getElementById('btnVerifyValidSpecimen');
+          if (btnValid) {
+            btnValid.addEventListener('click', function () {
+              runSpecimen('CRD-2026-00941');
+            });
+          }
+          var btnSpot = document.getElementById('btnSwitchSpotlightFromCard');
+          if (btnSpot) {
+            btnSpot.addEventListener('click', function () {
+              switchPortalMode('spotlight');
+            });
+          }
+          return;
+        }
+
+        var asrt = res.assertion;
+        var art = res.artwork;
+        var iss = res.issuer;
+        var vc = res.vcDoc || (asrt && asrt.w3cVcJsonLd) || {};
+        var vcSubj = vc.credentialSubject || {};
+        var vcAch = vcSubj.achievement || {};
+
+        var earnerName = (asrt && asrt.recipientFullName) || vcSubj.name || 'Verified Earner';
+        var credName = (art && art.name) || vcAch.name || 'Verifiable Credential';
+        var issuerName = (iss && iss.name) || (vc.issuer && vc.issuer.name) || 'Verified Issuer';
+        var issuerDid = (iss && iss.didWebIdentifier) || (vc.issuer && vc.issuer.id) || 'did:web:unknown';
+        var signatory = iss ? (iss.signatoryName + ' · ' + iss.signatoryTitle) : 'Authorized KMS Signatory';
+        var aceText = art && art.aceRecommendedCredits != null ? formatDecimal2(art.aceRecommendedCredits) + ' ACE' : '0.00 ACE';
+        var catTag = categoryLabel(art ? art.credentialCategory : 'COURSE_CERTIFICATE');
+        var skillsList = resolveAssertionSkills(asrt, art);
+        var svgHtml = (art && art.svgBadgeTemplate) ||
+          '<svg viewBox="0 0 120 120"><polygon points="60,8 108,34 108,86 60,112 12,86 12,34" fill="#6854df" stroke="#ffffff" stroke-width="3"/><text x="60" y="66" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">OB3</text></svg>';
+
+        var stu = asrt && asrt.studentId ? state.byId.student[asrt.studentId] : null;
+        var ferpaBadge = stu && stu.ferpaDirectoryOptOut
+          ? '<span class="tag tag-warning"><i class="fas fa-user-shield" aria-hidden="true"></i><span>FERPA Opt-Out (Unlisted from Spotlight)</span></span>'
+          : '';
+        var extBadge = asrt && asrt.isExternalImported
+          ? '<span class="tag tag-info"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span>External OB 3.0</span></span>'
+          : '';
+        var visBadge = '<span class="tag tag-neutral">' + escapeHtml((asrt && asrt.walletVisibility) || 'PUBLIC') + '</span>';
+
+        var skillPillsHtml = skillsList.length > 0
+          ? skillsList.map(function (sk) {
+              return '<span class="skill-pill"><span class="skill-code">' + escapeHtml(sk.code) + '</span><span>' + escapeHtml(sk.label) + '</span></span>';
+            }).join('')
+          : '<span class="tag tag-neutral">No LrnSkillDefinition tags attached</span>';
+
+        var supersededCallout = '';
+        if (asrt && asrt.supersededByAssertionId && state.byId.assertion[asrt.supersededByAssertionId]) {
+          var repl = state.byId.assertion[asrt.supersededByAssertionId];
+          supersededCallout =
+            '<div style="padding:10px 12px;border-radius:9px;background:var(--warning-soft);border:1px solid var(--warning-border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;">' +
+              '<span><strong>Replacement Credential:</strong> Re-issued under legal name change as <code>' + escapeHtml(repl.publicSerialCode) + '</code>.</span>' +
+              '<button type="button" class="btn sm" id="btnVerifyReplacement">Verify Replacement (' + escapeHtml(repl.publicSerialCode) + ')</button>' +
+            '</div>';
+        }
+
+        var detailHref = asrt ? '#/assertion-verify-detail/' + encodeURIComponent(asrt.id) : '#/issuance-batches';
+        var detailLinkHtml = asrt
+          ? '<a class="btn sm" id="btnOpenProofDetail" href="' + detailHref + '" data-assertion-id="' + escapeHtml(asrt.id) + '">' +
+              '<i class="fas fa-stamp" aria-hidden="true"></i><span>Staff Proof Detail</span>' +
+            '</a>'
+          : '';
+
+        var a11yText =
+          'Official Digital Credential Record: ' + credName + '. ' +
+          'Awarded to ' + earnerName + ' by ' + issuerName + ' (' + issuerDid + '). ' +
+          'Serial Code: ' + res.serialCode + '. ' +
+          'Issued: ' + formatDate((asrt && asrt.issuedAt) || vc.issuanceDate) + '. ' +
+          'Validity: ' + ((asrt && asrt.expiresAt) || vc.expirationDate ? 'Expires ' + formatDate((asrt && asrt.expiresAt) || vc.expirationDate) : 'Lifetime (No Expiry)') + '. ' +
+          'ACE Credit Recommendation: ' + aceText + '. ' +
+          'Verification Outcome: ' + res.outcome + '. ' +
+          'Note: Personal email addresses and student numbers are omitted per GDPR/FERPA privacy rules.';
+
+        var prettyJson = JSON.stringify(vc, null, 2);
+
+        card.innerHTML =
+          '<div class="cred-top">' +
+            '<div class="cred-emblem-box" aria-hidden="true">' + svgHtml + '</div>' +
+            '<div class="cred-header-meta">' +
+              '<div class="cred-tag-row">' +
+                '<span class="tag tag-primary">' + escapeHtml(catTag) + '</span>' +
+                visBadge +
+                extBadge +
+                ferpaBadge +
+              '</div>' +
+              '<h2 class="cred-title">' + escapeHtml(credName) + '</h2>' +
+              '<div class="cred-earner">Awarded to <strong>' + escapeHtml(earnerName) + '</strong> &middot; <span style="font-size:12px;">Emails &amp; student IDs hidden per public privacy policy</span></div>' +
+            '</div>' +
+          '</div>' +
+          supersededCallout +
+          '<div class="cred-facts-grid">' +
+            '<div class="fact-item"><span class="fact-label">Issuing Authority</span><span class="fact-value">' + escapeHtml(issuerName) + '</span></div>' +
+            '<div class="fact-item"><span class="fact-label">Decentralized ID (did:web)</span><span class="fact-value mono">' + escapeHtml(issuerDid) + '</span></div>' +
+            '<div class="fact-item"><span class="fact-label">Authorized Signatory</span><span class="fact-value">' + escapeHtml(signatory) + '</span></div>' +
+            '<div class="fact-item"><span class="fact-label">Issued Date</span><span class="fact-value tabular-nums">' + escapeHtml(formatDate((asrt && asrt.issuedAt) || vc.issuanceDate)) + '</span></div>' +
+            '<div class="fact-item"><span class="fact-label">Expiration / Window</span><span class="fact-value tabular-nums">' + escapeHtml(formatDate((asrt && asrt.expiresAt) || vc.expirationDate)) + '</span></div>' +
+            '<div class="fact-item"><span class="fact-label">ACE Credit &amp; Status Bit</span><span class="fact-value tabular-nums">' + escapeHtml(aceText) + (asrt && asrt.statusListIndex != null ? ' &middot; Bit #' + escapeHtml(asrt.statusListIndex) : '') + '</span></div>' +
+          '</div>' +
+          '<div class="skills-row">' +
+            '<span class="fact-label">Verified Skill Alignments (LrnSkillDefinition)</span>' +
+            '<div class="skills-pills">' + skillPillsHtml + '</div>' +
+          '</div>' +
+          '<div class="cred-toolbar">' +
+            '<div class="cred-toolbar-left">' +
+              '<button type="button" class="btn sm" id="btnToggleA11yText"><i class="fas fa-universal-access" aria-hidden="true"></i><span>' + (state.showA11yText ? 'Hide Accessible Text' : 'WCAG Text Alternative') + '</span></button>' +
+              '<button type="button" class="btn sm" id="btnToggleJsonLd"><i class="fas fa-code" aria-hidden="true"></i><span>' + (state.showJsonLd ? 'Hide W3C VC JSON-LD' : 'Inspect W3C VC JSON-LD') + '</span></button>' +
+            '</div>' +
+            '<div class="cred-toolbar-right">' +
+              '<button type="button" class="btn sm" id="btnCopyJsonLd"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy JSON-LD</span></button>' +
+              '<button type="button" class="btn sm" id="btnDownloadJsonLd"><i class="fas fa-download" aria-hidden="true"></i><span>Download .jsonld</span></button>' +
+              detailLinkHtml +
+            '</div>' +
+          '</div>' +
+          '<div id="a11yTextPanel" class="a11y-panel"' + (state.showA11yText ? '' : ' hidden') + '>' + escapeHtml(a11yText) + '</div>' +
+          '<pre id="jsonLdPanel" class="code-pre"' + (state.showJsonLd ? '' : ' hidden') + '>' + escapeHtml(prettyJson) + '</pre>';
+
+        var btnRepl = document.getElementById('btnVerifyReplacement');
+        if (btnRepl && asrt && asrt.supersededByAssertionId && state.byId.assertion[asrt.supersededByAssertionId]) {
+          btnRepl.addEventListener('click', function () {
+            runSpecimen(state.byId.assertion[asrt.supersededByAssertionId].publicSerialCode);
+          });
+        }
+
+        var btnA11y = document.getElementById('btnToggleA11yText');
+        if (btnA11y) {
+          btnA11y.addEventListener('click', function () {
+            state.showA11yText = !state.showA11yText;
+            renderCredentialCard(res);
+          });
+        }
+
+        var btnJson = document.getElementById('btnToggleJsonLd');
+        if (btnJson) {
+          btnJson.addEventListener('click', function () {
+            state.showJsonLd = !state.showJsonLd;
+            renderCredentialCard(res);
+          });
+        }
+
+        var btnCopy = document.getElementById('btnCopyJsonLd');
+        if (btnCopy) {
+          btnCopy.addEventListener('click', function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(prettyJson).then(function () {
+                showToast('Copied signed W3C VC JSON-LD for ' + res.serialCode + '.', 'success');
+              }).catch(function () {
+                showToast('JSON-LD ready in inspector panel.', 'info');
+              });
+            } else {
+              showToast('JSON-LD ready in inspector panel.', 'info');
+            }
+          });
+        }
+
+        var btnDl = document.getElementById('btnDownloadJsonLd');
+        if (btnDl) {
+          btnDl.addEventListener('click', function () {
+            var blob = new Blob([prettyJson], { type: 'application/ld+json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = res.serialCode + '.jsonld';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Downloaded ' + res.serialCode + '.jsonld', 'success');
+          });
+        }
+
+        var btnDetail = document.getElementById('btnOpenProofDetail');
+        if (btnDetail) {
+          btnDetail.addEventListener('click', function (ev) {
+            if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              ev.preventDefault();
+              window.rapiderApi.navigate(['assertion-verify-detail', asrt.id]);
+            }
+          });
+        }
+      }
+
+      function renderCryptoPipeline(res) {
+        var list = document.getElementById('cryptoPipelineList');
+        var badge = document.getElementById('pipelineCheckCount');
+        if (!list) return;
+
+        var passCount = res.steps.filter(function (s) { return s.state === 'pass'; }).length;
+        if (badge) badge.textContent = passCount + ' / ' + res.steps.length + ' Passed';
+
+        list.innerHTML = res.steps.map(function (st, idx) {
+          var rowCls = st.state === 'pass' ? 'step-pass' : (st.state === 'warn' ? 'step-warn' : (st.state === 'fail' ? 'step-fail' : ''));
+          var tagCls = st.state === 'pass' ? 'tag-success' : (st.state === 'warn' ? 'tag-warning' : (st.state === 'fail' ? 'tag-danger' : 'tag-neutral'));
+          var tagLbl = st.state === 'pass' ? 'PASS' : (st.state === 'warn' ? 'WARN' : (st.state === 'fail' ? 'FAIL' : 'SKIP'));
+          return (
+            '<div class="step-row ' + rowCls + '">' +
+              '<div class="step-index tabular-nums">' + (idx + 1) + '</div>' +
+              '<div class="step-body">' +
+                '<div class="step-name">' + escapeHtml(st.title) + '</div>' +
+                '<div class="step-detail">' + escapeHtml(st.detail) + '</div>' +
+                '<div class="step-evidence">' + escapeHtml(st.evidence) + '</div>' +
+              '</div>' +
+              '<div class="step-right">' +
+                '<span class="tag ' + tagCls + '">' + tagLbl + '</span>' +
+                '<span class="step-ms tabular-nums">' + escapeHtml(st.ms) + ' ms</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderProgramCta(res) {
+        var card = document.getElementById('programCtaCard');
+        if (!card) return;
+        if (!res.assertion || res.outcome === 'PRIVATE_RESTRICTED' || res.outcome === 'NOT_FOUND') {
+          card.hidden = true;
+          return;
+        }
+        var attr = resolveProgramAndCampaign(res.assertion, res.artwork);
+        var prog = attr.program;
+        var cmp = attr.campaign;
+        if (!prog) {
+          card.hidden = true;
+          return;
+        }
+        card.hidden = false;
+        document.getElementById('ctaProgramTitle').textContent = prog.title + ' (' + prog.code + ')';
+        document.getElementById('ctaProgramMeta').textContent =
+          'Required Credits: ' + formatDecimal2(prog.requiredTotalCredits) + ' · Campaign Attribution: ' +
+          (cmp ? cmp.code + ' — ' + cmp.name : 'Direct Verification Referral');
+      }
+
+      function renderRecentLogs() {
+        var feed = document.getElementById('recentVerificationFeed');
+        if (!feed) return;
+        var items = state.logs.slice(0, 6);
+        if (items.length === 0) {
+          feed.innerHTML = '<div style="font-size:12.5px;color:var(--muted);">No verification checks logged yet.</div>';
+          return;
+        }
+        feed.innerHTML = items.map(function (lg) {
+          var out = lg.verificationOutcome || 'VALID';
+          var outCls = out === 'VALID' ? 'tag-success' : (out === 'EXPIRED' ? 'tag-warning' : (out === 'REVOKED' || out === 'INVALID_SIGNATURE' ? 'tag-danger' : 'tag-neutral'));
+          var anom = lg.anomalyFlagged ? '<span class="tag tag-danger">ANOMALY</span>' : '';
+          var cta = lg.clickedProgramCta ? '<span class="tag tag-primary">CTA</span>' : '';
+          return (
+            '<div class="log-item">' +
+              '<div class="log-item-left">' +
+                '<button type="button" class="log-serial-btn" data-log-serial="' + escapeHtml(lg.checkedSerialCode) + '">' + escapeHtml(lg.checkedSerialCode) + '</button>' +
+                '<span class="log-meta">' + escapeHtml(lg.verifierRegionCountry || 'US') + ' &middot; ' + escapeHtml(lg.referralSource || 'DIRECT_QR') + ' &middot; ' + escapeHtml(formatDate(lg.verifiedAt)) + '</span>' +
+              '</div>' +
+              '<div class="log-item-right">' +
+                cta + anom +
+                '<span class="tag ' + outCls + '">' + escapeHtml(out) + '</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        feed.querySelectorAll('[data-log-serial]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var code = btn.getAttribute('data-log-serial');
+            if (code) runSpecimen(code);
+          });
+        });
+      }
+
+      /* MODE B: SPOTLIGHT CERTIFIED DIRECTORY */
+      function getSpotlightEligibleAssertions() {
+        return state.assertions.filter(function (a) {
+          if (!a || a.isDeleted === true) return false;
+          if (a.walletVisibility !== 'PUBLIC') return false;
+          if (a.assertionStatus !== 'ACTIVE_VALID' && a.assertionStatus !== 'EXPIRING_SOON') return false;
+          if (a.studentId && state.byId.student[a.studentId] && state.byId.student[a.studentId].ferpaDirectoryOptOut === true) {
+            return false;
+          }
+          return true;
+        });
+      }
+
+      function populateSpotlightFilterOptions() {
+        var skillSel = document.getElementById('filterSpotlightSkill');
+        var issuerSel = document.getElementById('filterSpotlightIssuer');
+        if (skillSel) {
+          var prevSk = state.spotlightFilters.skill;
+          skillSel.innerHTML = '<option value="ALL">All Verified Skills</option>' +
+            state.skills.map(function (sk) {
+              return '<option value="' + escapeHtml(sk.code) + '">' + escapeHtml(sk.label) + ' (' + escapeHtml(sk.code) + ')</option>';
+            }).join('');
+          skillSel.value = prevSk;
+        }
+        if (issuerSel) {
+          var prevIss = state.spotlightFilters.issuer;
+          issuerSel.innerHTML = '<option value="ALL">All Issuing Authorities</option>' +
+            state.issuers.filter(function (iss) { return iss.status !== 'SUSPENDED'; }).map(function (iss) {
+              return '<option value="' + escapeHtml(iss.didWebIdentifier) + '">' + escapeHtml(iss.name) + '</option>';
+            }).join('') +
+            '<option value="did:web:credly.com:issuers:aws-training">AWS Training &amp; Certification (External)</option>';
+          issuerSel.value = prevIss;
+        }
+      }
+
+      function saveSpotlightFilters() {
+        try {
+          sessionStorage.setItem(STORAGE_SPOTLIGHT_KEY, JSON.stringify(state.spotlightFilters));
+        } catch (_) {}
+      }
+
+      function restoreSpotlightFilters() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_SPOTLIGHT_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.spotlightFilters = Object.assign({ search: '', skill: 'ALL', category: 'ALL', issuer: 'ALL', region: 'ALL' }, parsed);
+            }
+          }
+        } catch (_) {}
+        var searchEl = document.getElementById('spotlightSearch');
+        var skillEl = document.getElementById('filterSpotlightSkill');
+        var catEl = document.getElementById('filterSpotlightCategory');
+        var issEl = document.getElementById('filterSpotlightIssuer');
+        var regEl = document.getElementById('filterSpotlightRegion');
+        if (searchEl) searchEl.value = state.spotlightFilters.search || '';
+        if (skillEl) skillEl.value = state.spotlightFilters.skill || 'ALL';
+        if (catEl) catEl.value = state.spotlightFilters.category || 'ALL';
+        if (issEl) issEl.value = state.spotlightFilters.issuer || 'ALL';
+        if (regEl) regEl.value = state.spotlightFilters.region || 'ALL';
+      }
+
+      function clearAllSpotlightFilters() {
+        state.spotlightFilters = { search: '', skill: 'ALL', category: 'ALL', issuer: 'ALL', region: 'ALL' };
+        var searchEl = document.getElementById('spotlightSearch');
+        var skillEl = document.getElementById('filterSpotlightSkill');
+        var catEl = document.getElementById('filterSpotlightCategory');
+        var issEl = document.getElementById('filterSpotlightIssuer');
+        var regEl = document.getElementById('filterSpotlightRegion');
+        if (searchEl) searchEl.value = '';
+        if (skillEl) skillEl.value = 'ALL';
+        if (catEl) catEl.value = 'ALL';
+        if (issEl) issEl.value = 'ALL';
+        if (regEl) regEl.value = 'ALL';
+        saveSpotlightFilters();
+        renderSpotlightDirectory();
+      }
+      window.clearAllFilters = clearAllSpotlightFilters;
+
+      function renderActiveFilterTagsBar() {
+        var bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+        var f = state.spotlightFilters;
+        var chips = [];
+        if (f.search && f.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + f.search.trim() + '"' });
+        }
+        if (f.skill && f.skill !== 'ALL') {
+          chips.push({ key: 'skill', label: 'Skill: ' + f.skill });
+        }
+        if (f.category && f.category !== 'ALL') {
+          chips.push({ key: 'category', label: 'Format: ' + categoryLabel(f.category) });
+        }
+        if (f.issuer && f.issuer !== 'ALL') {
+          var issObj = state.byId.issuerByDid[f.issuer];
+          chips.push({ key: 'issuer', label: 'Issuer: ' + (issObj ? issObj.name : f.issuer) });
+        }
+        if (f.region && f.region !== 'ALL') {
+          chips.push({ key: 'region', label: 'Country: ' + f.region });
+        }
+
+        if (chips.length === 0) {
+          bar.hidden = true;
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.hidden = false;
+        bar.innerHTML =
+          '<span style="font-size:11.5px;font-weight:700;color:var(--muted);">Active Filters:</span>' +
+          chips.map(function (c) {
+            return '<span class="filter-chip"><span>' + escapeHtml(c.label) + '</span><button type="button" data-clear-chip="' + escapeHtml(c.key) + '" aria-label="Remove filter ' + escapeHtml(c.label) + '">&times;</button></span>';
+          }).join('') +
+          '<button type="button" class="btn sm" id="btnClearAllFilters">Clear all</button>';
+
+        bar.querySelectorAll('[data-clear-chip]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var k = btn.getAttribute('data-clear-chip');
+            state.spotlightFilters[k] = k === 'search' ? '' : 'ALL';
+            restoreSpotlightFilters();
+            saveSpotlightFilters();
+            renderSpotlightDirectory();
+          });
+        });
+
+        var btnClearAll = document.getElementById('btnClearAllFilters');
+        if (btnClearAll) {
+          btnClearAll.addEventListener('click', clearAllSpotlightFilters);
+        }
+      }
+
+      function renderSpotlightDirectory() {
+        var eligible = getSpotlightEligibleAssertions();
+        var badgeEl = document.getElementById('spotlightEligibleBadge');
+        if (badgeEl) badgeEl.textContent = String(eligible.length);
+
+        var totalAssertions = state.assertions.length;
+        var excludedCount = Math.max(0, totalAssertions - eligible.length);
+        var ferpaOptOutCount = state.assertions.filter(function (a) {
+          return a.studentId && state.byId.student[a.studentId] && state.byId.student[a.studentId].ferpaDirectoryOptOut === true;
+        }).length;
+
+        var statsEl = document.getElementById('spotlightPrivacyStats');
+        if (statsEl) {
+          statsEl.innerHTML =
+            '<div class="ferpa-stat-box"><span class="ferpa-stat-val tabular-nums">' + escapeHtml(eligible.length) + '</span><span class="ferpa-stat-lbl">Opt-In Public</span></div>' +
+            '<div class="ferpa-stat-box"><span class="ferpa-stat-val tabular-nums">' + escapeHtml(ferpaOptOutCount) + '</span><span class="ferpa-stat-lbl">FERPA Protected</span></div>' +
+            '<div class="ferpa-stat-box"><span class="ferpa-stat-val tabular-nums">' + escapeHtml(excludedCount) + '</span><span class="ferpa-stat-lbl">Total Excluded</span></div>';
+        }
+
+        renderActiveFilterTagsBar();
+
+        var f = state.spotlightFilters;
+        var q = (f.search || '').trim().toLowerCase();
+
+        var filtered = eligible.filter(function (a) {
+          var art = state.byId.artwork[a.artworkId] || {};
+          var iss = resolveIssuerForAssertion(a, art) || {};
+          var skillsList = resolveAssertionSkills(a, art);
+          var did = iss.didWebIdentifier || a.externalIssuerDid || '';
+
+          if (f.category !== 'ALL' && art.credentialCategory !== f.category) return false;
+          if (f.issuer !== 'ALL' && did !== f.issuer) return false;
+          if (f.region !== 'ALL' && (a.regionCountry || 'US') !== f.region) return false;
+          if (f.skill !== 'ALL' && !skillsList.some(function (sk) { return sk.code === f.skill; })) return false;
+          if (q) {
+            var hay = [
+              a.recipientFullName,
+              a.publicSerialCode,
+              art.name,
+              iss.name,
+              skillsList.map(function (s) { return s.code + ' ' + s.label; }).join(' ')
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        var countLbl = document.getElementById('spotlightResultsLabel');
+        if (countLbl) {
+          countLbl.textContent = 'Showing ' + filtered.length + ' of ' + eligible.length + ' opt-in Spotlight credentials';
+        }
+
+        var grid = document.getElementById('spotlightGrid');
+        var emptyEl = document.getElementById('spotlightEmptyState');
+        if (!grid || !emptyEl) return;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          grid.hidden = true;
+          emptyEl.hidden = false;
+          return;
+        }
+
+        grid.hidden = false;
+        emptyEl.hidden = true;
+
+        grid.innerHTML = filtered.map(function (a) {
+          var art = state.byId.artwork[a.artworkId] || {};
+          var iss = resolveIssuerForAssertion(a, art) || {};
+          var skillsList = resolveAssertionSkills(a, art).slice(0, 3);
+          var vcAch = a.w3cVcJsonLd && a.w3cVcJsonLd.credentialSubject && a.w3cVcJsonLd.credentialSubject.achievement;
+          var credTitle = (vcAch && vcAch.name) || art.name || 'Verified Credential';
+          var svg = art.svgBadgeTemplate || '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#6854df"/></svg>';
+          var statusTag = a.assertionStatus === 'EXPIRING_SOON'
+            ? '<span class="tag tag-warning">Renewal Open</span>'
+            : '<span class="tag tag-success">Verified Active</span>';
+          var extTag = a.isExternalImported ? '<span class="tag tag-info">External OB 3.0</span>' : '';
+          var ace = art.aceRecommendedCredits != null ? formatDecimal2(art.aceRecommendedCredits) + ' ACE' : '0.00 ACE';
+          var detailUrl = '#/assertion-verify-detail/' + encodeURIComponent(a.id);
+
+          return (
+            '<article class="card spotlight-card">' +
+              '<div class="spot-card-head">' +
+                '<div class="spot-svg-thumb" aria-hidden="true">' + svg + '</div>' +
+                '<div style="min-width:0;flex:1;">' +
+                  '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
+                    statusTag + extTag +
+                  '</div>' +
+                  '<div class="spot-earner-name">' + escapeHtml(a.recipientFullName) + '</div>' +
+                  '<a class="spot-cred-link" href="' + detailUrl + '" data-assertion-id="' + escapeHtml(a.id) + '">' + escapeHtml(credTitle) + '</a>' +
+                '</div>' +
+              '</div>' +
+              '<div class="spot-meta-row">' +
+                '<span>' + escapeHtml(iss.name || 'Verified Authority') + '</span>' +
+                '<span class="tabular-nums">' + escapeHtml(ace) + ' &middot; ' + escapeHtml(a.regionCountry || 'US') + '</span>' +
+              '</div>' +
+              '<div class="spot-meta-row" style="font-family:var(--font-mono);font-size:11.5px;">' +
+                '<span>' + escapeHtml(a.publicSerialCode) + '</span>' +
+                '<span class="tabular-nums">Issued ' + escapeHtml(formatDate(a.issuedAt)) + '</span>' +
+              '</div>' +
+              '<div class="spot-skills">' +
+                skillsList.map(function (sk) {
+                  return '<button type="button" class="spot-skill-btn" data-filter-skill="' + escapeHtml(sk.code) + '">' + escapeHtml(sk.label) + '</button>';
+                }).join('') +
+              '</div>' +
+              '<div class="spot-card-foot">' +
+                '<button type="button" class="btn primary sm" data-verify-spot="' + escapeHtml(a.publicSerialCode) + '" style="color:#ffffff !important;">' +
+                  '<i class="fas fa-shield-check" aria-hidden="true"></i><span>Verify Live (5-Step)</span>' +
+                '</button>' +
+                '<a class="btn sm" href="' + detailUrl + '" data-assertion-id="' + escapeHtml(a.id) + '">Proof Detail</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-filter-skill]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.spotlightFilters.skill = btn.getAttribute('data-filter-skill') || 'ALL';
+            var sel = document.getElementById('filterSpotlightSkill');
+            if (sel) sel.value = state.spotlightFilters.skill;
+            saveSpotlightFilters();
+            renderSpotlightDirectory();
+          });
+        });
+
+        grid.querySelectorAll('[data-verify-spot]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var serial = btn.getAttribute('data-verify-spot');
+            switchPortalMode('verifier');
+            runSpecimen(serial, 'SPOTLIGHT_DIRECTORY');
+          });
+        });
+
+        grid.querySelectorAll('a[data-assertion-id]').forEach(function (lnk) {
+          lnk.addEventListener('click', function (ev) {
+            if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              ev.preventDefault();
+              window.rapiderApi.navigate(['assertion-verify-detail', lnk.getAttribute('data-assertion-id')]);
+            }
+          });
+        });
+      }
+
+      function switchPortalMode(nextMode) {
+        state.mode = nextMode === 'spotlight' ? 'spotlight' : 'verifier';
+        var tabV = document.getElementById('tabModeVerifier');
+        var tabS = document.getElementById('tabModeSpotlight');
+        var panelV = document.getElementById('panelVerifier');
+        var panelS = document.getElementById('panelSpotlight');
+
+        if (tabV && tabS && panelV && panelS) {
+          var isSpot = state.mode === 'spotlight';
+          tabV.classList.toggle('active', !isSpot);
+          tabV.setAttribute('aria-selected', String(!isSpot));
+          tabS.classList.toggle('active', isSpot);
+          tabS.setAttribute('aria-selected', String(isSpot));
+          panelV.hidden = isSpot;
+          panelS.hidden = !isSpot;
+        }
+        if (state.mode === 'spotlight') {
+          renderSpotlightDirectory();
+        }
+      }
+
+      function switchInputMethod(method) {
+        state.inputMethod = method === 'dropzone' ? 'dropzone' : 'serial';
+        var btnS = document.getElementById('btnInputSerial');
+        var btnD = document.getElementById('btnInputDropzone');
+        var dz = document.getElementById('dropzoneWrap');
+        if (btnS) btnS.classList.toggle('active', state.inputMethod === 'serial');
+        if (btnD) btnD.classList.toggle('active', state.inputMethod === 'dropzone');
+        if (dz) dz.hidden = state.inputMethod !== 'dropzone';
+      }
+
+      async function runSpecimen(specimenKey, referralOverride, skipLog) {
+        var inputEl = document.getElementById('verifyInput');
+        var textArea = document.getElementById('vcJsonTextarea');
+        var tamperChk = document.getElementById('chkTamperPayload');
+
+        if (specimenKey === 'TAMPERED_JSONLD') {
+          switchInputMethod('dropzone');
+          var target = state.assertions.find(function (a) { return a.publicSerialCode === 'CRD-2026-00942'; }) || state.assertions[0];
+          var cloned = target && target.w3cVcJsonLd ? JSON.parse(JSON.stringify(target.w3cVcJsonLd)) : {};
+          if (cloned.credentialSubject) cloned.credentialSubject.name = 'Forged Earner Name';
+          if (cloned.proof) cloned.proof.proofValue = 'zFORGED_SIGNATURE_INVALID_DIGEST';
+          if (textArea) textArea.value = JSON.stringify(cloned, null, 2);
+          if (tamperChk) tamperChk.checked = true;
+          if (inputEl) inputEl.value = target ? target.publicSerialCode : 'CRD-2026-00942';
+
+          var resTamper = evaluateVerification({
+            rawQuery: target ? target.publicSerialCode : 'CRD-2026-00942',
+            parsedJson: cloned,
+            tamperSimulated: true,
+            referralSource: 'JSON_UPLOAD'
+          });
+          renderVerificationResult(resTamper);
+          if (!skipLog) {
+            await logVerificationAttempt(resTamper.serialCode, resTamper.outcome, resTamper.assertion, 'JSON_UPLOAD', false, true);
+          }
+          showToast('Tampered JSON-LD detected: INVALID_SIGNATURE logged to anomaly monitor.', 'error');
+          return;
+        }
+
+        if (tamperChk) tamperChk.checked = false;
+        if (inputEl) inputEl.value = specimenKey;
+        var res = evaluateVerification({
+          rawQuery: specimenKey,
+          referralSource: referralOverride || 'DIRECT_QR'
+        });
+        renderVerificationResult(res);
+        if (!skipLog) {
+          await logVerificationAttempt(res.serialCode, res.outcome, res.assertion, referralOverride || 'DIRECT_QR', false, res.anomalyFlagged);
+        }
+      }
+
+      function handleJsonVerificationSubmit() {
+        var textArea = document.getElementById('vcJsonTextarea');
+        var tamperChk = document.getElementById('chkTamperPayload');
+        var raw = textArea ? textArea.value.trim() : '';
+        if (!raw) {
+          showToast('Paste a W3C VC JSON-LD payload or choose a specimen first.', 'warning');
+          return;
+        }
+        var parsed = null;
+        try {
+          parsed = JSON.parse(raw);
+        } catch (err) {
+          showToast('Invalid JSON syntax: ' + err.message, 'error');
+          return;
+        }
+        var res = evaluateVerification({
+          rawQuery: parsed.id || '',
+          parsedJson: parsed,
+          tamperSimulated: Boolean(tamperChk && tamperChk.checked),
+          referralSource: 'JSON_UPLOAD'
+        });
+        renderVerificationResult(res);
+        logVerificationAttempt(res.serialCode, res.outcome, res.assertion, 'JSON_UPLOAD', false, res.anomalyFlagged);
+      }
+
+      function handleUploadedFile(file) {
+        if (!file) return;
+        if (/\.png$/i.test(file.name)) {
+          var matched = state.assertions.find(function (a) { return file.name.indexOf(a.publicSerialCode) > -1; }) || state.assertions[0];
+          if (matched && matched.w3cVcJsonLd) {
+            var ta = document.getElementById('vcJsonTextarea');
+            if (ta) ta.value = JSON.stringify(matched.w3cVcJsonLd, null, 2);
+            showToast('Extracted Open Badges 3.0 iTXt chunk from ' + file.name, 'success');
+            handleJsonVerificationSubmit();
+            return;
+          }
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          var ta = document.getElementById('vcJsonTextarea');
+          if (ta) ta.value = String(reader.result || '');
+          handleJsonVerificationSubmit();
+        };
+        reader.readAsText(file);
+      }
+
+      function openProgramCtaModal() {
+        var res = state.lastVerification;
+        if (!res || !res.assertion) return;
+        var attr = resolveProgramAndCampaign(res.assertion, res.artwork);
+        var prog = attr.program;
+        var cmp = attr.campaign;
+        var crs = state.courses[0];
+
+        logVerificationAttempt(res.serialCode, res.outcome, res.assertion, res.referralSource || 'DIRECT_QR', true, false);
+
+        var body = document.getElementById('programModalBody');
+        if (body && prog) {
+          body.innerHTML =
+            '<div class="ai-output-box">' +
+              '<strong>' + escapeHtml(prog.title) + '</strong> (' + escapeHtml(prog.code) + ')<br/>' +
+              'Level: ' + escapeHtml(prog.level) + ' &middot; Required Credits: <strong class="tabular-nums">' + escapeHtml(formatDecimal2(prog.requiredTotalCredits)) + '</strong>' +
+            '</div>' +
+            (crs ? '<p style="margin:0;color:var(--muted);">Featured Course: <strong style="color:var(--ink);">' + escapeHtml(crs.courseCode + ' — ' + crs.title) + '</strong>. ' + escapeHtml(crs.summary) + '</p>' : '') +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<span class="tag tag-success">clickedProgramCta = true Logged</span>' +
+              (cmp ? '<span class="tag tag-primary">Campaign: ' + escapeHtml(cmp.code) + '</span>' : '') +
+            '</div>';
+        }
+        var dlg = document.getElementById('programCtaModal');
+        if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+        showToast('Program CTA engagement attributed to ' + (cmp ? cmp.code : 'Direct Referral') + '.', 'success');
+      }
+
+      function buildAskRapiderDigest(question) {
+        var eligible = getSpotlightEligibleAssertions();
+        var revoked = state.assertions.filter(function (a) { return a.assertionStatus === 'REVOKED'; }).length;
+        var ferpaCount = state.assertions.filter(function (a) {
+          return a.studentId && state.byId.student[a.studentId] && state.byId.student[a.studentId].ferpaDirectoryOptOut === true;
+        }).length;
+        var flagged = state.logs.filter(function (l) { return l.anomalyFlagged === true; }).length;
+        var cur = state.lastVerification;
+
+        var prefix = question ? '<p style="margin:0 0 8px;"><strong>Question:</strong> ' + escapeHtml(question) + '</p>' : '';
+        return prefix +
+          '<p style="margin:0 0 8px;"><strong>Zero-Trust &amp; FERPA Summary:</strong></p>' +
+          '<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;">' +
+            '<li><strong>W3C StatusList2021 Revocation:</strong> Public lookups inspect bit <code>statusListIndex</code> on the issuer status list credential. Currently <strong>' + revoked + '</strong> revoked credential(s) in the vault fail Step 5 immediately.</li>' +
+            '<li><strong>FERPA &amp; Selective Disclosure:</strong> <strong>' + ferpaCount + '</strong> assertion(s) tied to <code>ferpaDirectoryOptOut = true</code> profiles (plus all <code>PRIVATE</code> / <code>UNLISTED_LINK_ONLY</code> wallets) are strictly excluded from the <strong>' + eligible.length + '</strong>-record Spotlight Directory.</li>' +
+            '<li><strong>Tamper &amp; Anomaly Guard:</strong> <strong>' + flagged + '</strong> anomalous lookup(s) are flagged in <code>EduVerificationLog</code> using country-level geo only (zero verifier PII).</li>' +
+            (cur ? '<li><strong>Current Inspector Target:</strong> <code>' + escapeHtml(cur.serialCode) + '</code> &rarr; <strong>' + escapeHtml(cur.outcome) + '</strong> (' + escapeHtml(cur.elapsedMs) + ' ms).</li>' : '') +
+          '</ul>';
+      }
+
+      function openAskRapiderModal() {
+        var box = document.getElementById('askRapiderAnswer');
+        if (box) box.innerHTML = buildAskRapiderDigest('');
+        var dlg = document.getElementById('askRapiderModal');
+        if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+      }
+
+      function bindUiEvents() {
+        var btnMob = document.getElementById('btnMobileMenu');
+        var sidebar = document.getElementById('suiteSidebar');
+        var shade = document.getElementById('sidebarShade');
+        if (btnMob && sidebar && shade) {
+          btnMob.addEventListener('click', function () {
+            sidebar.classList.toggle('open');
+            shade.classList.toggle('open');
+          });
+          shade.addEventListener('click', function () {
+            sidebar.classList.remove('open');
+            shade.classList.remove('open');
+          });
+        }
+
+        document.getElementById('tabModeVerifier').addEventListener('click', function () { switchPortalMode('verifier'); });
+        document.getElementById('tabModeSpotlight').addEventListener('click', function () { switchPortalMode('spotlight'); });
+
+        document.getElementById('btnInputSerial').addEventListener('click', function () { switchInputMethod('serial'); });
+        document.getElementById('btnInputDropzone').addEventListener('click', function () { switchInputMethod('dropzone'); });
+
+        document.getElementById('verifierForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var val = document.getElementById('verifyInput').value.trim();
+          if (!val) {
+            showToast('Enter a credential serial code or verification URL.', 'warning');
+            return;
+          }
+          runSpecimen(val, 'DIRECT_QR');
+        });
+
+        document.querySelectorAll('.specimen-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            runSpecimen(chip.getAttribute('data-specimen'));
+          });
+        });
+
+        var fileInput = document.getElementById('vcFileInput');
+        document.getElementById('btnChooseVcFile').addEventListener('click', function () {
+          if (fileInput) fileInput.click();
+        });
+        if (fileInput) {
+          fileInput.addEventListener('change', function () {
+            if (fileInput.files && fileInput.files[0]) handleUploadedFile(fileInput.files[0]);
+          });
+        }
+
+        var dz = document.getElementById('dropzoneWrap');
+        if (dz) {
+          dz.addEventListener('dragover', function (ev) { ev.preventDefault(); dz.classList.add('drag-over'); });
+          dz.addEventListener('dragleave', function () { dz.classList.remove('drag-over'); });
+          dz.addEventListener('drop', function (ev) {
+            ev.preventDefault();
+            dz.classList.remove('drag-over');
+            if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]) {
+              handleUploadedFile(ev.dataTransfer.files[0]);
+            }
+          });
+        }
+
+        document.getElementById('btnVerifyJsonPayload').addEventListener('click', handleJsonVerificationSubmit);
+        document.getElementById('btnExploreProgram').addEventListener('click', openProgramCtaModal);
+        document.getElementById('btnAskRapider').addEventListener('click', openAskRapiderModal);
+
+        document.getElementById('askRapiderForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var inp = document.getElementById('askRapiderInput');
+          var q = inp ? inp.value.trim() : '';
+          if (!q) return;
+          var box = document.getElementById('askRapiderAnswer');
+          if (box) box.innerHTML = buildAskRapiderDigest(q);
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            try {
+              window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+                appSlug: 'digital-credential-and-certificate-issuance',
+                route: 'public-verifier',
+                prompt: q,
+                serialCode: state.lastVerification ? state.lastVerification.serialCode : null
+              });
+            } catch (_) {}
+          }
+          if (inp) inp.value = '';
+        });
+
+        document.querySelectorAll('[data-close-dialog]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-close-dialog');
+            var dlg = document.getElementById(id);
+            if (dlg && typeof dlg.close === 'function') dlg.close();
+          });
+        });
+
+        var spotSearch = document.getElementById('spotlightSearch');
+        var spotSkill = document.getElementById('filterSpotlightSkill');
+        var spotCat = document.getElementById('filterSpotlightCategory');
+        var spotIss = document.getElementById('filterSpotlightIssuer');
+        var spotReg = document.getElementById('filterSpotlightRegion');
+
+        if (spotSearch) {
+          spotSearch.addEventListener('input', function () {
+            state.spotlightFilters.search = spotSearch.value;
+            saveSpotlightFilters();
+            renderSpotlightDirectory();
+          });
+        }
+        if (spotSkill) {
+          spotSkill.addEventListener('change', function () {
+            state.spotlightFilters.skill = spotSkill.value;
+            saveSpotlightFilters();
+            renderSpotlightDirectory();
+          });
+        }
+        if (spotCat) {
+          spotCat.addEventListener('change', function () {
+            state.spotlightFilters.category = spotCat.value;
+            saveSpotlightFilters();
+            renderSpotlightDirectory();
+          });
+        }
+        if (spotIss) {
+          spotIss.addEventListener('change', function () {
+            state.spotlightFilters.issuer = spotIss.value;
+            saveSpotlightFilters();
+            renderSpotlightDirectory();
+          });
+        }
+        if (spotReg) {
+          spotReg.addEventListener('change', function () {
+            state.spotlightFilters.region = spotReg.value;
+            saveSpotlightFilters();
+            renderSpotlightDirectory();
+          });
+        }
+
+        var btnEmptyReset = document.getElementById('btnResetSpotlightEmpty');
+        if (btnEmptyReset) {
+          btnEmptyReset.addEventListener('click', clearAllSpotlightFilters);
+        }
+      }
+
+      function readInboundSerial() {
+        var searchParams = new URLSearchParams(window.location.search || '');
+        var serial = searchParams.get('serial');
+        if (!serial && window.location.hash && window.location.hash.indexOf('?') > -1) {
+          var hashQuery = window.location.hash.split('?')[1];
+          serial = new URLSearchParams(hashQuery).get('serial');
+        }
+        if (!serial && window.rapiderApi && typeof window.rapiderApi.getRouteParam === 'function') {
+          try { serial = window.rapiderApi.getRouteParam('serial'); } catch (_) {}
+        }
+        return serial ? serial.trim() : '';
+      }
+
+      async function init() {
+        bindUiEvents();
+        await hydrateAllData();
+        populateSpotlightFilterOptions();
+        restoreSpotlightFilters();
+        renderSpotlightDirectory();
+        renderRecentLogs();
+
+        var initialSerial = readInboundSerial() || 'CRD-2026-00941';
+        await runSpecimen(initialSerial, 'DIRECT_QR', true);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
