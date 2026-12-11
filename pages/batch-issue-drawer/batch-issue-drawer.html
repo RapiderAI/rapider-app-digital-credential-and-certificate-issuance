@@ -1,0 +1,3531 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stage Cohort / Single Issuance — Rapider Digital Credentials</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5641cf;
+      --primary-soft: #f1effd;
+      --primary-border: #ddd7fb;
+      --hero-bg: #252840;
+      --hero-bg-alt: #1d2036;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --success: #16794f;
+      --success-soft: #e9f6ef;
+      --warning: #a4640e;
+      --warning-soft: #fff4e3;
+      --danger: #b43c4e;
+      --danger-soft: #fcecee;
+      --info: #2d62a3;
+      --info-soft: #ebf3fc;
+      --neutral-soft: #f0f2f7;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      align-self: start;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    /* Main Canvas */
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 24px 30px 48px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Top Breadcrumb & Drawer Utility Bar */
+    .drawer-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .back-link:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--canvas);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      background: #9c3041;
+      border-color: #9c3041;
+      color: #ffffff !important;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .draft-select {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      max-width: 240px;
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-success { background: var(--success-soft); color: var(--success); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: var(--neutral-soft); color: var(--muted); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+    }
+
+    /* Dark Hero Mode Switcher & 3-Step Pipeline */
+    .hero-stepper {
+      background: linear-gradient(155deg, var(--hero-bg) 0%, var(--hero-bg-alt) 100%);
+      color: #ffffff;
+      border: 1px solid #323757;
+      border-radius: var(--radius-card);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 4px;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 7px;
+      border: 0;
+      background: transparent;
+      color: #c7d0ec;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .mode-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e9edfb;
+    }
+
+    .step-rail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .step-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e6ebfa;
+      text-align: left;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .step-pill:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .step-pill.active {
+      background: rgba(104, 84, 223, 0.34);
+      border-color: #8b7aef;
+    }
+
+    .step-pill-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-pill.active .step-num {
+      background: var(--primary);
+    }
+
+    .step-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .step-sub {
+      font-size: 11px;
+      color: #b7c0df;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #eef1fb;
+      flex-shrink: 0;
+    }
+
+    .step-badge.ok { background: rgba(22, 121, 79, 0.42); color: #b9f3d4; }
+    .step-badge.warn { background: rgba(164, 100, 14, 0.45); color: #fde4b4; }
+    .step-badge.err { background: rgba(180, 60, 78, 0.5); color: #ffd4db; }
+
+    /* Split Composer Grid */
+    .composer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(310px, 0.92fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .composer-main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .sticky-rail {
+      position: sticky;
+      top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Section Panels */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .panel-step-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
+
+    .panel-desc {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Source Trigger Cards */
+    .trigger-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .trigger-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      text-align: left;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .trigger-card:hover {
+      border-color: var(--border-strong);
+      background: var(--card);
+    }
+
+    .trigger-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .trigger-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+
+    .trigger-card.active .trigger-icon {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .trigger-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .trigger-evt {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    /* Form Grid & Inputs */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-hint {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .field input:not([type="checkbox"]):not([type="radio"]),
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      min-width: 0;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: 2px solid var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      font-size: 12.5px;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .callout.info { background: var(--info-soft); border-color: #c8def7; color: var(--info); }
+    .callout.warn { background: var(--warning-soft); border-color: #f0c98d; color: var(--warning); }
+    .callout.danger { background: var(--danger-soft); border-color: #efc4cb; color: var(--danger); }
+    .callout.success { background: var(--success-soft); border-color: #bee6cf; color: var(--success); }
+
+    .callout-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    /* Candidate Roster Cards (Compact Staging List) */
+    .roster-box {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--canvas);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .roster-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .roster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .roster-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .roster-item.has-bounce {
+      border-color: #f0c98d;
+      background: #fffcf6;
+    }
+
+    .roster-person {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .roster-check {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .roster-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .roster-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .roster-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .inline-add-box {
+      padding: 11px;
+      border-radius: 9px;
+      border: 1px dashed var(--primary-border);
+      background: var(--card);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    /* Pre-Flight Checks */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+    }
+
+    .check-row.pass { border-left: 3px solid var(--success); }
+    .check-row.warn { border-left: 3px solid var(--warning); background: #fffdf8; }
+    .check-row.fail { border-left: 3px solid var(--danger); background: #fff8f9; }
+
+    .check-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .check-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .check-row.pass .check-icon { background: var(--success-soft); color: var(--success); }
+    .check-row.warn .check-icon { background: var(--warning-soft); color: var(--warning); }
+    .check-row.fail .check-icon { background: var(--danger-soft); color: var(--danger); }
+
+    .check-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .check-detail {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Sticky Rail Cards */
+    .rail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rail-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .artwork-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .svg-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      padding: 5px;
+      flex-shrink: 0;
+    }
+
+    .svg-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .kv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .kv-label {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .kv-val {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .json-pre {
+      margin: 0;
+      padding: 11px 12px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #e2e7fb;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.48;
+      max-height: 210px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .recent-batch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      font-size: 12px;
+    }
+
+    /* Footer Submit Bar */
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-card);
+      background: var(--card);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    /* Standalone Submission Receipt */
+    .receipt-banner {
+      padding: 18px 20px;
+      border-radius: var(--radius-card);
+      background: var(--success-soft);
+      border: 1px solid #b8e3ca;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Custom Dialogs */
+    dialog.rapider-dialog {
+      margin: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 0;
+      max-width: 560px;
+      width: calc(100% - 28px);
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(23, 33, 55, 0.24);
+    }
+
+    dialog.rapider-dialog::backdrop {
+      background: rgba(23, 33, 55, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dialog-head h3 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dialog-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .dialog-close:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .dialog-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .dialog-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--canvas);
+    }
+
+    .ai-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    /* Toast Region */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast-item {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid #3c4266;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(23, 33, 55, 0.22);
+    }
+
+    .toast-item.success { border-left: 4px solid #34d399; }
+    .toast-item.error { border-left: 4px solid #f87171; }
+    .toast-item.warning { border-left: 4px solid #fbbf24; }
+    .toast-item.info { border-left: 4px solid #8b7aef; }
+
+    /* Responsive & Narrow Slide-Over Drawer Support */
+    @media (max-width: 1120px) {
+      .composer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sticky-rail {
+        position: static;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        display: none;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 248px;
+        z-index: 60;
+        box-shadow: 0 20px 50px rgba(23, 33, 55, 0.28);
+      }
+      .sidebar.open {
+        display: flex;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .page {
+        padding: 18px 18px 36px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .trigger-grid,
+      .form-grid-2,
+      .step-rail,
+      .inline-add-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Digital Credential Navigation">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Rapider Credentials</div>
+          <div class="brand-sub">EDU · Open Badges 3.0</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Issuance &amp; Studio">
+        <div class="nav-group-label">Issuance &amp; Studio</div>
+        <a class="nav-link" href="#/credentials-pulse" data-route="credentials-pulse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <span>Credential &amp; Impact Pulse</span>
+        </a>
+        <a class="nav-link" href="#/artwork-templates" data-route="artwork-templates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+          <span>Certificate &amp; Badge Studio</span>
+        </a>
+        <a class="nav-link active" href="#/issuance-batches" data-route="issuance-batches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          <span>Issuance Batches &amp; Ledger</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Pathways &amp; Wallet">
+        <div class="nav-group-label">Pathways &amp; Wallet</div>
+        <a class="nav-link" href="#/stackable-pathways" data-route="stackable-pathways">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M8.7 7.4l6.6 3.2M8.7 16.6l6.6-3.2"/></svg>
+          <span>Stackable Pathways &amp; CLR</span>
+        </a>
+        <a class="nav-link" href="#/ceu-renewals" data-route="ceu-renewals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+          <span>CEU &amp; Recertification Board</span>
+        </a>
+        <a class="nav-link" href="#/learner-wallet" data-route="learner-wallet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h6"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+          <span>Lifelong Credential Wallet</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Verification &amp; Governance">
+        <div class="nav-group-label">Verification &amp; Governance</div>
+        <a class="nav-link" href="#/public-verifier" data-route="public-verifier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.5 11l1.8 1.8 3.4-3.4"/></svg>
+          <span>Public Verification &amp; Spotlight</span>
+        </a>
+        <a class="nav-link" href="#/issuer-authorities" data-route="issuer-authorities">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11V6l-8-4z"/></svg>
+          <span>Issuer Profiles &amp; did:web</span>
+        </a>
+        <a class="nav-link" href="#/verification-analytics" data-route="verification-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>Verification &amp; Viral ROI</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>KMS Signing Guard</strong>
+        <span>Ed25519 / ECDSA proofs execute exclusively in platform KMS. Dual-control sign-off enforced on degrees &amp; licenses.</span>
+      </div>
+    </aside>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <div class="mobile-bar">
+          <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            <span>Navigation</span>
+          </button>
+          <span class="tag tag-primary">Issuance Drawer</span>
+        </div>
+
+        <div class="drawer-topbar">
+          <a class="back-link" href="#/issuance-batches" id="linkBackToBatches">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            <span>Back to Issuance Batches</span>
+          </a>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="tag tag-neutral" id="drawerContextTag">Slide-Over Composer</span>
+            <button type="button" class="btn sm" id="btnCloseDrawerTop" title="Close issuance drawer">
+              <i class="fas fa-times" aria-hidden="true"></i>
+              <span>Close Drawer</span>
+            </button>
+          </div>
+        </div>
+
+        <header class="page-head">
+          <div>
+            <span class="eyebrow">EDU SUITE &middot; PRE-FLIGHT VALIDATION &amp; DUAL-CONTROL SIGN-OFF</span>
+            <h1 class="page-title">Stage Cohort / Single Issuance</h1>
+            <p class="subtitle">Bind a #161 SIS, #164 exam, or LRN completion trigger to an artwork template, validate FERPA opt-outs and email bounces, and route Registrar WorkItem sign-off.</p>
+          </div>
+          <div class="head-actions">
+            <select id="selectLoadDraft" class="draft-select" aria-label="Resume staged draft batch">
+              <option value="">Resume Staged Batch...</option>
+            </select>
+            <button type="button" class="btn" id="btnAskRapider">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span>Ask Rapider</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Standalone Submission Receipt (shown when not auto-closed inside host drawer) -->
+        <section class="receipt-banner" id="submissionReceipt" hidden>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <span class="tag tag-success"><i class="fas fa-check-circle" aria-hidden="true"></i> Staged &amp; Persisted</span>
+              <strong id="receiptCodeTitle" style="font-size:15px;color:var(--ink);"></strong>
+            </div>
+            <p id="receiptSummaryText" style="margin:0;font-size:13px;color:var(--ink);"></p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="btn sm" id="receiptInspectLink" href="#/issuance-batches">
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              <span id="receiptInspectLabel">Open Issuance Ledger</span>
+            </a>
+            <button type="button" class="btn sm primary" id="btnStageAnother" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i>
+              <span>Stage Another</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Dark Hero Mode Switcher & 3-Step Guided Progress Bar -->
+        <section class="hero-stepper" aria-label="Issuance mode and step progress">
+          <div class="hero-top-row">
+            <div class="mode-switch" role="tablist" aria-label="Issuance Mode">
+              <button type="button" class="mode-btn active" id="btnModeCohort" role="tab" aria-selected="true">
+                <i class="fas fa-layer-group" aria-hidden="true"></i>
+                <span>Cohort Batch (EduIssuanceBatch)</span>
+              </button>
+              <button type="button" class="mode-btn" id="btnModeSingle" role="tab" aria-selected="false">
+                <i class="fas fa-certificate" aria-hidden="true"></i>
+                <span>Single Assertion (EduVerifiableAssertion)</span>
+              </button>
+            </div>
+            <div class="hero-meta-strip">
+              <span class="hero-chip" id="heroDualControlChip">Dual-Control Gate</span>
+              <span class="hero-chip tabular-nums" id="heroLrnChip">LRN Link</span>
+            </div>
+          </div>
+
+          <div class="step-rail">
+            <button type="button" class="step-pill active" id="stepNav1">
+              <div class="step-pill-left">
+                <span class="step-num">1</span>
+                <div style="min-width:0;">
+                  <div class="step-title">Source &amp; Artwork</div>
+                  <div class="step-sub" id="stepSub1">Trigger, template &amp; issuer</div>
+                </div>
+              </div>
+              <span class="step-badge ok" id="stepBadge1">Ready</span>
+            </button>
+            <button type="button" class="step-pill" id="stepNav2">
+              <div class="step-pill-left">
+                <span class="step-num">2</span>
+                <div style="min-width:0;">
+                  <div class="step-title">Pre-Flight &amp; FERPA</div>
+                  <div class="step-sub" id="stepSub2">Email bounces &amp; opt-out rules</div>
+                </div>
+              </div>
+              <span class="step-badge warn" id="stepBadge2">Check</span>
+            </button>
+            <button type="button" class="step-pill" id="stepNav3">
+              <div class="step-pill-left">
+                <span class="step-num">3</span>
+                <div style="min-width:0;">
+                  <div class="step-title">Dual-Control &amp; Submit</div>
+                  <div class="step-sub" id="stepSub3">Registrar WorkItem &amp; KMS</div>
+                </div>
+              </div>
+              <span class="step-badge" id="stepBadge3">Pending</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Asymmetric Split Guided Composer + Sticky Cryptographic Rail -->
+        <div class="composer-grid">
+          <form id="issuanceForm" class="composer-main" novalidate>
+            <!-- STEP 1: Source Trigger & Artwork Binding -->
+            <section class="panel" id="sectionStep1" aria-label="Step 1 Source and Artwork Binding">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-step-kicker">STEP 1 &middot; CRD-005 &amp; CRD-002</span>
+                  <h2 class="panel-title">Source Trigger, Artwork &amp; Issuer Binding</h2>
+                  <p class="panel-desc" id="step1Desc">Select the upstream trigger event, canonical LrnCredential artwork, and verified did:web issuing authority.</p>
+                </div>
+                <span class="tag tag-primary" id="step1ModeTag">Cohort Batch</span>
+              </div>
+
+              <!-- Cohort Mode Block -->
+              <div id="cohortFieldsBlock" style="display:flex;flex-direction:column;gap:14px;">
+                <div>
+                  <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:7px;">Cross-Suite Issuance Trigger</div>
+                  <div class="trigger-grid" id="sourceTriggerGrid">
+                    <button type="button" class="trigger-card active" data-trigger="SIS_GRADUATION">
+                      <span class="trigger-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+                      <div>
+                        <div class="trigger-name">#161 SIS Graduation</div>
+                        <div class="trigger-evt">edu.student.graduated.v1</div>
+                      </div>
+                    </button>
+                    <button type="button" class="trigger-card" data-trigger="EXAM_PASSED">
+                      <span class="trigger-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span>
+                      <div>
+                        <div class="trigger-name">#164 Exam Passed</div>
+                        <div class="trigger-evt">edu.exam.certificationPassed.v1</div>
+                      </div>
+                    </button>
+                    <button type="button" class="trigger-card" data-trigger="LRN_COURSE">
+                      <span class="trigger-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span>
+                      <div>
+                        <div class="trigger-name">LRN Course Completion</div>
+                        <div class="trigger-evt">lrn.credential.earned.v1</div>
+                      </div>
+                    </button>
+                    <button type="button" class="trigger-card" data-trigger="MANUAL_COHORT">
+                      <span class="trigger-icon"><i class="fas fa-file-csv" aria-hidden="true"></i></span>
+                      <div>
+                        <div class="trigger-name">Manual Cohort Import</div>
+                        <div class="trigger-evt">registrar.cohort.manual.v1</div>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field span-2">
+                    <label for="selectUpstreamSource">
+                      <span id="upstreamSourceLabel">Linked #161 Academic Program</span>
+                      <span class="field-hint" id="upstreamSourceHint">Syncs honors &amp; FERPA flags</span>
+                    </label>
+                    <select id="selectUpstreamSource"></select>
+                  </div>
+
+                  <div class="field">
+                    <label for="inputBatchCode">
+                      <span>Cohort Batch Code</span>
+                      <span class="field-hint">Unique identifier</span>
+                    </label>
+                    <div class="input-row">
+                      <input id="inputBatchCode" type="text" class="mono" placeholder="e.g. 2026-WINTER-BS" required />
+                      <button type="button" class="btn sm" id="btnGenerateBatchCode" title="Generate unique batch code">
+                        <i class="fas fa-rotate" aria-hidden="true"></i>
+                        <span>Auto</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="inputCandidateCount">
+                      <span>Target Candidate Count</span>
+                      <span class="field-hint tabular-nums" id="rosterCountHint">Staged roster preview</span>
+                    </label>
+                    <input id="inputCandidateCount" type="number" class="tabular-nums" min="1" max="50000" value="145" required />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shared Artwork & Issuer Selectors -->
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="selectArtwork">
+                    <span>EduCredentialArtwork Template</span>
+                    <span class="field-hint">Extends LrnCredential</span>
+                  </label>
+                  <select id="selectArtwork" required></select>
+                </div>
+
+                <div class="field">
+                  <label for="selectIssuer">
+                    <span>Issuing Authority (did:web)</span>
+                    <span class="field-hint" id="issuerStatusHint">Active trust root</span>
+                  </label>
+                  <select id="selectIssuer" required></select>
+                </div>
+
+                <div class="field span-2" id="emailTemplateField">
+                  <label for="selectEmailTemplate">
+                    <span>MKT Claim Delivery Template (CRD-008)</span>
+                    <span class="field-hint">Privacy-safe no-PII pixel</span>
+                  </label>
+                  <select id="selectEmailTemplate"></select>
+                </div>
+              </div>
+
+              <div class="callout danger" id="suspendedIssuerBanner" hidden>
+                <i class="fas fa-ban" style="margin-top:2px;" aria-hidden="true"></i>
+                <div class="callout-body">
+                  <div class="callout-title">Suspended Issuing Authority Selected</div>
+                  <div id="suspendedIssuerMsg">This did:web issuer is currently SUSPENDED and cannot sign new Open Badges 3.0 assertions. Select an ACTIVE authority.</div>
+                </div>
+              </div>
+
+              <!-- Cohort Candidate Staging Roster (Compact Checklist, NOT a CRUD Table) -->
+              <div class="roster-box" id="cohortRosterBlock">
+                <div class="roster-head">
+                  <div>
+                    <div style="font-size:13px;font-weight:700;color:var(--ink);">Staged Candidate Sample &amp; Privacy Check</div>
+                    <div style="font-size:11.5px;color:var(--muted);" id="rosterSummaryText">Validating institutional emails, personal recovery addresses, and FERPA directory flags.</div>
+                  </div>
+                  <button type="button" class="btn xs" id="btnToggleAddCandidate">
+                    <i class="fas fa-user-plus" aria-hidden="true"></i>
+                    <span>Add Candidate</span>
+                  </button>
+                </div>
+
+                <div class="inline-add-box" id="addCandidatePanel" hidden>
+                  <div class="field">
+                    <label for="addCandName">Full Name</label>
+                    <input id="addCandName" type="text" placeholder="e.g. Priya Nair" />
+                  </div>
+                  <div class="field">
+                    <label for="addCandInstEmail">Institutional Email</label>
+                    <input id="addCandInstEmail" type="email" placeholder="priya.nair@northbridge.edu" />
+                  </div>
+                  <div class="field">
+                    <label for="addCandPersonalEmail">Personal Recovery Email</label>
+                    <input id="addCandPersonalEmail" type="email" placeholder="priya.nair@gmail.com" />
+                  </div>
+                  <button type="button" class="btn sm primary" id="btnAddRosterCandidate" style="color: #ffffff !important;">
+                    <i class="fas fa-plus" aria-hidden="true"></i>
+                    <span>Add</span>
+                  </button>
+                </div>
+
+                <div class="roster-list" id="cohortCandidateList"></div>
+              </div>
+
+              <!-- Single Assertion Mode Fields -->
+              <div id="singleFieldsBlock" hidden style="display:flex;flex-direction:column;gap:12px;">
+                <div class="form-grid-2">
+                  <div class="field span-2">
+                    <label for="selectQuickEarner">
+                      <span>Prefill from #161 Student or HR Employee</span>
+                      <span class="field-hint">Auto-applies FERPA opt-out</span>
+                    </label>
+                    <select id="selectQuickEarner"></select>
+                  </div>
+
+                  <div class="field">
+                    <label for="singleFullName">Recipient Full Legal Name</label>
+                    <input id="singleFullName" type="text" placeholder="e.g. Elena Kowalski" />
+                  </div>
+
+                  <div class="field">
+                    <label for="singleSerialCode">
+                      <span>Public Assertion Serial</span>
+                      <span class="field-hint">Immutable upon signing</span>
+                    </label>
+                    <div class="input-row">
+                      <input id="singleSerialCode" type="text" class="mono" placeholder="CRD-2026-00951" />
+                      <button type="button" class="btn sm" id="btnRegenSerial" title="Generate next assertion serial">
+                        <i class="fas fa-rotate" aria-hidden="true"></i>
+                        <span>New</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="singleInstEmail">Institutional Email</label>
+                    <input id="singleInstEmail" type="email" placeholder="name@northbridge.edu" />
+                  </div>
+
+                  <div class="field">
+                    <label for="singlePersonalEmail">
+                      <span>Personal Recovery Email (Lifelong)</span>
+                      <span class="field-hint">Prevents .edu loss</span>
+                    </label>
+                    <input id="singlePersonalEmail" type="email" placeholder="name@gmail.com" />
+                  </div>
+
+                  <div class="field">
+                    <label for="singleHonors">Honors / Standing Merge Token</label>
+                    <input id="singleHonors" type="text" value="Magna Cum Laude" placeholder="e.g. Magna Cum Laude" />
+                  </div>
+
+                  <div class="field">
+                    <label for="singleGpa">
+                      <span>Score / GPA (Decimal128)</span>
+                      <span class="field-hint">Merged into {{gpa}}</span>
+                    </label>
+                    <input id="singleGpa" type="text" class="tabular-nums" value="3.87" placeholder="3.87" />
+                  </div>
+
+                  <div class="field">
+                    <label for="singleVisibility">
+                      <span>Wallet Visibility (FERPA Guarded)</span>
+                      <span class="field-hint" id="singleVisibilityHint">Directory setting</span>
+                    </label>
+                    <select id="singleVisibility">
+                      <option value="PUBLIC">PUBLIC (Eligible for Spotlight)</option>
+                      <option value="UNLISTED_LINK_ONLY">UNLISTED_LINK_ONLY (Direct URL / QR Only)</option>
+                      <option value="PRIVATE">PRIVATE (Earner Wallet Only)</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="singleIssueDate">
+                      <span>Issuance Date</span>
+                      <span class="field-hint tabular-nums" id="singleExpiryReadout">Lifetime validity</span>
+                    </label>
+                    <input id="singleIssueDate" type="date" />
+                  </div>
+                </div>
+
+                <div class="callout info" id="singleFerpaLockBanner" hidden>
+                  <i class="fas fa-user-shield" style="margin-top:2px;" aria-hidden="true"></i>
+                  <div class="callout-body">
+                    <div class="callout-title">#161 FERPA Directory Opt-Out Active</div>
+                    <div>This student has <code>ferpaDirectoryOptOut = true</code>. Wallet visibility is automatically locked to <strong>UNLISTED_LINK_ONLY</strong> and excluded from the public Spotlight directory.</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- STEP 2: Pre-Flight Validation & FERPA Check -->
+            <section class="panel" id="sectionStep2" aria-label="Step 2 Pre-Flight Validation">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-step-kicker">STEP 2 &middot; CRD-006, CRD-008 &amp; AC-10</span>
+                  <h2 class="panel-title">Pre-Flight Validation &amp; FERPA Privacy Engine</h2>
+                  <p class="panel-desc">Executes deterministic email bounce detection, merge token coverage, FERPA opt-out clamping, and KMS key verification before signing.</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn sm" id="btnRemediateBounces" hidden>
+                    <i class="fas fa-envelope-circle-check" aria-hidden="true"></i>
+                    <span>Auto-Resolve Bounces</span>
+                  </button>
+                  <button type="button" class="btn sm primary" id="btnRunPreflight" style="color: #ffffff !important;">
+                    <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                    <span>Run Pre-Flight Checks</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="check-list" id="preflightChecklist"></div>
+            </section>
+
+            <!-- STEP 3: Dual-Control Sign-Off & Submission -->
+            <section class="panel" id="sectionStep3" aria-label="Step 3 Dual-Control Registrar Sign-Off">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-step-kicker">STEP 3 &middot; SHARED-06 &amp; AC-06</span>
+                  <h2 class="panel-title">Dual-Control Registrar Gate &amp; Dispatch</h2>
+                  <p class="panel-desc" id="step3Desc">Route high-stakes diplomas and licenses through a Rapider Home WorkItem to an independent Registrar officer.</p>
+                </div>
+                <span class="tag tag-warning" id="targetStatusBadge">PENDING_REGISTRAR_SIGN_OFF</span>
+              </div>
+
+              <div class="callout warn" id="dualControlBanner">
+                <i class="fas fa-user-lock" style="margin-top:2px;" aria-hidden="true"></i>
+                <div class="callout-body">
+                  <div class="callout-title" id="dualControlTitle">Dual-Control Registrar Sign-Off Required</div>
+                  <div id="dualControlMessage">This credential enforces separation of duties. Staging routes a Home WorkItem to an independent officer before KMS signing can proceed.</div>
+                </div>
+              </div>
+
+              <div class="form-grid-2" id="dualControlFields">
+                <div class="field">
+                  <label for="selectCreatorEmployee">
+                    <span>Batch Initiator (Creator)</span>
+                    <span class="field-hint">Cannot self-approve</span>
+                  </label>
+                  <select id="selectCreatorEmployee"></select>
+                </div>
+
+                <div class="field" id="approverFieldWrap">
+                  <label for="selectApproverEmployee">
+                    <span id="approverFieldLabel">Designated Registrar WorkItem Approver</span>
+                    <span class="field-hint">Must differ from initiator</span>
+                  </label>
+                  <select id="selectApproverEmployee"></select>
+                </div>
+              </div>
+
+              <div class="callout danger" id="sameOfficerErrorBanner" hidden>
+                <i class="fas fa-triangle-exclamation" style="margin-top:2px;" aria-hidden="true"></i>
+                <div class="callout-body">
+                  <div class="callout-title">Separation-of-Duties Violation</div>
+                  <div>Dual-control requires the Registrar WorkItem approver to be a distinct authorized officer from the batch creator.</div>
+                </div>
+              </div>
+
+              <div id="smeFastPathOptions" hidden class="form-grid-2">
+                <div class="field span-2">
+                  <label for="selectFastPathAction">
+                    <span>SME Fast-Path Dispatch Mode (requiresDualControlSignOff = false)</span>
+                    <span class="field-hint">Auto-signing allowed</span>
+                  </label>
+                  <select id="selectFastPathAction">
+                    <option value="ISSUED">Sign Immediately via KMS &amp; Dispatch Claim Emails (ISSUED)</option>
+                    <option value="PENDING_REGISTRAR_SIGN_OFF">Stage for Optional Supervisor Sign-Off (PENDING_REGISTRAR_SIGN_OFF)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inputAuditNote">
+                  <span>Registrar Audit Trail Note (projectChannelMessage)</span>
+                  <span class="field-hint">Attached to batch &amp; WorkItem</span>
+                </label>
+                <textarea id="inputAuditNote" rows="2" placeholder="Optional governance note for the Registrar WorkItem or KMS audit log..."></textarea>
+              </div>
+            </section>
+
+            <!-- Action Footer -->
+            <div class="composer-footer">
+              <div style="font-size:12px;color:var(--muted);" id="footerStatusHint">
+                Idempotency key &amp; SWR cache invalidation armed.
+              </div>
+              <div class="footer-actions">
+                <button type="button" class="btn" id="btnCancelForm">Cancel</button>
+                <button type="button" class="btn" id="btnSaveDraft">
+                  <i class="fas fa-floppy-disk" aria-hidden="true"></i>
+                  <span>Save Draft</span>
+                </button>
+                <button type="submit" class="btn primary" id="btnSubmitIssuance" style="color: #ffffff !important;">
+                  <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                  <span>Stage &amp; Route Registrar WorkItem</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Right Sticky Governance & Cryptographic Preview Rail -->
+          <aside class="sticky-rail" aria-label="Cryptographic preview and governance summary">
+            <div class="rail-card">
+              <div class="rail-head">
+                <h2 class="rail-title">Artwork &amp; Merge Specification</h2>
+                <a class="tag tag-primary" id="railArtworkDetailLink" href="#/artwork-templates">Inspect Studio &rarr;</a>
+              </div>
+              <div class="artwork-preview-row">
+                <div class="svg-thumb" id="railSvgThumb" aria-hidden="true"></div>
+                <div style="min-width:0;flex:1;">
+                  <div style="font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.25;" id="railArtworkName">Loading template...</div>
+                  <div style="font-size:11.5px;color:var(--muted);margin-top:3px;" id="railArtworkCategory">—</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;" id="railArtworkBadges"></div>
+                </div>
+              </div>
+              <div class="kv-list" id="railArtworkSpecs"></div>
+            </div>
+
+            <div class="rail-card">
+              <div class="rail-head">
+                <h2 class="rail-title">Cryptographic &amp; Governance Summary</h2>
+                <span class="tag tag-info" id="railPreflightPill">Pre-Flight</span>
+              </div>
+              <div class="kv-list" id="railGovernanceKv"></div>
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-top:2px;">Aligned LrnSkillDefinition URIs</div>
+              <div class="skill-chips" id="railSkillChips"></div>
+            </div>
+
+            <div class="rail-card">
+              <div class="rail-head">
+                <h2 class="rail-title">Open Badges 3.0 / W3C VC Envelope</h2>
+                <button type="button" class="btn xs" id="btnCopyJsonLd">
+                  <i class="fas fa-copy" aria-hidden="true"></i>
+                  <span>Copy JSON-LD</span>
+                </button>
+              </div>
+              <pre class="json-pre" id="railJsonLdPreview"></pre>
+            </div>
+
+            <div class="rail-card">
+              <div class="rail-head">
+                <h2 class="rail-title">Recent Cohort Batches</h2>
+                <a href="#/issuance-batches" style="font-size:12px;font-weight:600;color:var(--primary);">All Batches &rarr;</a>
+              </div>
+              <div id="railRecentBatches" style="display:flex;flex-direction:column;gap:7px;"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom Rapider Confirmation Dialog -->
+  <dialog class="rapider-dialog" id="rapiderConfirmDialog" aria-labelledby="rapiderConfirmTitle">
+    <div class="dialog-head">
+      <h3 id="rapiderConfirmTitle">Confirm Action</h3>
+      <button type="button" class="dialog-close" id="btnCloseConfirmModal" aria-label="Close confirmation dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p id="rapiderConfirmMessage" style="margin:0;font-size:13.5px;color:var(--ink);"></p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn sm" id="rapiderConfirmCancelBtn">Cancel</button>
+      <button type="button" class="btn sm primary" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Ask Rapider Pre-Flight Governance Assistant Dialog -->
+  <dialog class="rapider-dialog" id="askRapiderDialog" aria-labelledby="askRapiderTitle">
+    <div class="dialog-head">
+      <h3 id="askRapiderTitle">Ask Rapider — Issuance Pre-Flight Advisor</h3>
+      <button type="button" class="dialog-close" id="btnCloseAskModal" aria-label="Close Ask Rapider">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="askRapiderForm">
+      <div class="dialog-body">
+        <div class="ai-box" id="askRapiderDigest"></div>
+        <div class="field">
+          <label for="askRapiderInput">Ask about FERPA opt-outs, dual-control rules, or bounce remediation</label>
+          <input id="askRapiderInput" type="text" value="Run pre-flight FERPA and email checks before staging this issuance batch." />
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn sm" id="btnCloseAskFooter">Close</button>
+        <button type="submit" class="btn sm primary" style="color: #ffffff !important;">
+          <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+          <span>Analyze Staging State</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Authentic Domain Preview Dataset aligned with sample-data.json (non-zero preview IDs) */
+      var PREVIEW_DATA = {
+        issuers: [
+          {
+            id: 'prv-iss-nbu-reg',
+            name: 'Northbridge University — Office of the Registrar',
+            didWebIdentifier: 'did:web:credentials.northbridge.edu:registrar',
+            kmsSigningKeyAlias: 'kms/ed25519/nbu-registrar-2026-v3',
+            signatoryName: 'Dr. Helena Vance',
+            signatoryTitle: 'University Registrar',
+            verificationDeskPhoneE164: '+14155550142',
+            supportEmail: 'registrar-verify@northbridge.edu',
+            statusListUri: 'https://credentials.northbridge.edu/status/2026-list-01.json',
+            status: 'ACTIVE',
+            version: 3
+          },
+          {
+            id: 'prv-iss-nbu-eng',
+            name: 'Northbridge School of Engineering & Data Science',
+            didWebIdentifier: 'did:web:credentials.northbridge.edu:engineering',
+            kmsSigningKeyAlias: 'kms/ed25519/nbu-eng-2026-v2',
+            signatoryName: 'Prof. Marcus Chen',
+            signatoryTitle: 'Dean of Engineering',
+            verificationDeskPhoneE164: '+14155550148',
+            supportEmail: 'eng-credentials@northbridge.edu',
+            statusListUri: 'https://credentials.northbridge.edu/status/2026-eng-list.json',
+            status: 'ACTIVE',
+            version: 2
+          },
+          {
+            id: 'prv-iss-ncesb',
+            name: 'National Clinical & Environmental Safety Board (NCESB)',
+            didWebIdentifier: 'did:web:verify.ncesb.org:licensing',
+            kmsSigningKeyAlias: 'kms/ecdsa-p256/ncesb-board-2026-v1',
+            signatoryName: 'Dr. Priya Subramanian',
+            signatoryTitle: 'Board Chair & Chief Examiner',
+            verificationDeskPhoneE164: '+12025550188',
+            supportEmail: 'licensing@ncesb.org',
+            statusListUri: 'https://verify.ncesb.org/status/2026-licenses.json',
+            status: 'ACTIVE',
+            version: 2
+          },
+          {
+            id: 'prv-iss-rpd-cld',
+            name: 'Rapider Cloud & Enterprise Architecture Academy',
+            didWebIdentifier: 'did:web:academy.rapider.io:issuers:cloud',
+            kmsSigningKeyAlias: 'kms/ed25519/rapider-academy-2026-v4',
+            signatoryName: 'David Kowalczyk',
+            signatoryTitle: 'VP of Technical Education',
+            verificationDeskPhoneE164: '+16505550194',
+            supportEmail: 'academy-badges@rapider.io',
+            statusListUri: 'https://academy.rapider.io/status/2026-badges.json',
+            status: 'ACTIVE',
+            version: 4
+          },
+          {
+            id: 'prv-iss-pecei',
+            name: 'Pacific Executive Continuing Education Institute',
+            didWebIdentifier: 'did:web:creds.pecei.org:legacy',
+            kmsSigningKeyAlias: 'kms/ed25519/pecei-archived-2024-v1',
+            signatoryName: 'Clara Lindqvist',
+            signatoryTitle: 'Interim Program Director',
+            verificationDeskPhoneE164: '+12065550133',
+            supportEmail: 'records@pecei.org',
+            statusListUri: 'https://creds.pecei.org/status/2024-archived.json',
+            status: 'SUSPENDED',
+            version: 5
+          }
+        ],
+        lrnCredentials: [
+          { id: 'prv-lrn-cs-bs', verificationCode: 'LRN-NBU-CS-BS-2026', type: 'ACADEMIC_DIPLOMA' },
+          { id: 'prv-lrn-rpd-cld', verificationCode: 'LRN-RPD-CLD-2026', type: 'COURSE_CERTIFICATE' },
+          { id: 'prv-lrn-ccsbo', verificationCode: 'LRN-NCESB-CCSBO-2025', type: 'PROFESSIONAL_LICENSE' },
+          { id: 'prv-lrn-de1', verificationCode: 'LRN-NB-DE1-2026', type: 'MICRO_BADGE' },
+          { id: 'prv-lrn-str', verificationCode: 'LRN-NB-STR-2026', type: 'MICRO_BADGE' },
+          { id: 'prv-lrn-mda', verificationCode: 'LRN-NB-MDA-CLR-2026', type: 'CLR_BUNDLE' }
+        ],
+        skills: [
+          { id: 'prv-skl-dist', code: 'SKL-DIST-SYS', label: 'Distributed Systems & Consensus' },
+          { id: 'prv-skl-cloud', code: 'SKL-CLOUD-ARCH', label: 'Multi-Region Cloud Architecture' },
+          { id: 'prv-skl-zt', code: 'SKL-ZERO-TRUST', label: 'Zero-Trust IAM & Cryptography' },
+          { id: 'prv-skl-lake', code: 'SKL-LAKEHOUSE', label: 'Apache Iceberg & Lakehouse Modeling' },
+          { id: 'prv-skl-kafka', code: 'SKL-STREAM-KAFKA', label: 'Event Streaming & Kafka Pipelines' },
+          { id: 'prv-skl-bio', code: 'SKL-BIOSAFETY', label: 'Clinical & Laboratory Biosafety Compliance' },
+          { id: 'prv-skl-haz', code: 'SKL-HAZMAT-AUD', label: 'Environmental Hazard Risk Auditing' },
+          { id: 'prv-skl-ai', code: 'SKL-AI-GOV', label: 'Responsible AI & Algorithmic Governance' }
+        ],
+        artworks: [
+          {
+            id: 'prv-art-cs-bs',
+            name: 'Bachelor of Science in Computer Science Diploma',
+            credentialCategory: 'ACADEMIC_DIPLOMA',
+            pdfLayoutJson: { pageSize: 'LETTER', orientation: 'LANDSCAPE', borderStyle: 'CLASSIC_ENGRAVED_GOLD', mergeTokens: ['{{recipientName}}', '{{honors}}', '{{gpa}}', '{{issueDate}}', '{{verifyQrUrl}}'], qrPlacement: { xMm: 238, yMm: 168, sizeMm: 26 } },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#252840"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g1)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">CS</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">B.S. Computer Science</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Northbridge Registrar</text></svg>',
+            aceRecommendedCredits: 120,
+            validityMonths: null,
+            requiredRenewalCeus: 0,
+            requiresDualControlSignOff: true,
+            duplicatePrintFeeAmount: 35,
+            currency: 'USD',
+            status: 'PUBLISHED',
+            lrnCredentialId: 'prv-lrn-cs-bs',
+            issuerId: 'prv-iss-nbu-reg',
+            skillIds: ['prv-skl-dist', 'prv-skl-zt']
+          },
+          {
+            id: 'prv-art-cloud',
+            name: 'Rapider Certified Cloud Builder',
+            credentialCategory: 'COURSE_CERTIFICATE',
+            pdfLayoutJson: { pageSize: 'A4', orientation: 'LANDSCAPE', borderStyle: 'MODERN_LINEAR_VIOLET', mergeTokens: ['{{recipientName}}', '{{issueDate}}', '{{expiresAt}}', '{{verifyQrUrl}}'], qrPlacement: { xMm: 252, yMm: 164, sizeMm: 24 } },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6854df"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g2)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">CLD</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Certified Cloud Builder</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Rapider Academy</text></svg>',
+            aceRecommendedCredits: 3,
+            validityMonths: 24,
+            requiredRenewalCeus: 12,
+            requiresDualControlSignOff: false,
+            duplicatePrintFeeAmount: 25,
+            currency: 'USD',
+            status: 'PUBLISHED',
+            lrnCredentialId: 'prv-lrn-rpd-cld',
+            issuerId: 'prv-iss-rpd-cld',
+            skillIds: ['prv-skl-cloud', 'prv-skl-zt']
+          },
+          {
+            id: 'prv-art-ccsbo',
+            name: 'Certified Clinical Safety & Biosafety Officer (CCSBO)',
+            credentialCategory: 'PROFESSIONAL_LICENSE',
+            pdfLayoutJson: { pageSize: 'LETTER', orientation: 'PORTRAIT', borderStyle: 'OFFICIAL_BOARD_SEAL', mergeTokens: ['{{recipientName}}', '{{licenseSerial}}', '{{expiresAt}}', '{{verifyQrUrl}}'], qrPlacement: { xMm: 170, yMm: 238, sizeMm: 25 } },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g3)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">BIO</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">CCSBO Licensed Officer</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">NCESB National Board</text></svg>',
+            aceRecommendedCredits: 4.5,
+            validityMonths: 24,
+            requiredRenewalCeus: 20,
+            requiresDualControlSignOff: true,
+            duplicatePrintFeeAmount: 45,
+            currency: 'USD',
+            status: 'PUBLISHED',
+            lrnCredentialId: 'prv-lrn-ccsbo',
+            issuerId: 'prv-iss-ncesb',
+            skillIds: ['prv-skl-bio', 'prv-skl-haz']
+          },
+          {
+            id: 'prv-art-de1',
+            name: 'Data Engineering I: Lakehouse Foundations',
+            credentialCategory: 'MICRO_BADGE',
+            pdfLayoutJson: { pageSize: 'LETTER', orientation: 'LANDSCAPE', borderStyle: 'MINIMAL_TECH_GRID', mergeTokens: ['{{recipientName}}', '{{issueDate}}', '{{verifyQrUrl}}'], qrPlacement: { xMm: 240, yMm: 165, sizeMm: 22 } },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g4)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">DE1</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Data Engineering I</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Lakehouse Foundations</text></svg>',
+            aceRecommendedCredits: 1.5,
+            validityMonths: 36,
+            requiredRenewalCeus: 6,
+            requiresDualControlSignOff: false,
+            duplicatePrintFeeAmount: 0,
+            currency: 'USD',
+            status: 'PUBLISHED',
+            lrnCredentialId: 'prv-lrn-de1',
+            issuerId: 'prv-iss-nbu-eng',
+            skillIds: ['prv-skl-lake']
+          },
+          {
+            id: 'prv-art-str',
+            name: 'Real-Time Streaming Pipelines Specialist',
+            credentialCategory: 'MICRO_BADGE',
+            pdfLayoutJson: { pageSize: 'LETTER', orientation: 'LANDSCAPE', borderStyle: 'MINIMAL_TECH_GRID', mergeTokens: ['{{recipientName}}', '{{issueDate}}', '{{verifyQrUrl}}'], qrPlacement: { xMm: 240, yMm: 165, sizeMm: 22 } },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g5)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">STR</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Streaming Pipelines</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Kafka &amp; Event Mesh</text></svg>',
+            aceRecommendedCredits: 1.5,
+            validityMonths: 36,
+            requiredRenewalCeus: 6,
+            requiresDualControlSignOff: false,
+            duplicatePrintFeeAmount: 0,
+            currency: 'USD',
+            status: 'PUBLISHED',
+            lrnCredentialId: 'prv-lrn-str',
+            issuerId: 'prv-iss-nbu-eng',
+            skillIds: ['prv-skl-kafka', 'prv-skl-dist']
+          },
+          {
+            id: 'prv-art-gov',
+            name: 'Cloud Governance & Zero-Trust Compliance',
+            credentialCategory: 'MICRO_BADGE',
+            pdfLayoutJson: { pageSize: 'A4', orientation: 'LANDSCAPE', borderStyle: 'SECURITY_SHIELD', mergeTokens: ['{{recipientName}}', '{{issueDate}}', '{{verifyQrUrl}}'], qrPlacement: { xMm: 250, yMm: 164, sizeMm: 22 } },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g6)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">GOV</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Cloud Governance</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Zero-Trust Compliance</text></svg>',
+            aceRecommendedCredits: 1.5,
+            validityMonths: 24,
+            requiredRenewalCeus: 8,
+            requiresDualControlSignOff: false,
+            duplicatePrintFeeAmount: 0,
+            currency: 'USD',
+            status: 'PUBLISHED',
+            lrnCredentialId: 'prv-lrn-rpd-cld',
+            issuerId: 'prv-iss-rpd-cld',
+            skillIds: ['prv-skl-zt', 'prv-skl-ai']
+          },
+          {
+            id: 'prv-art-mda',
+            name: 'Master Data Architect Capstone (CLR v2.0 Bundle)',
+            credentialCategory: 'CLR_BUNDLE',
+            pdfLayoutJson: { pageSize: 'LETTER', orientation: 'LANDSCAPE', borderStyle: 'CAPSTONE_EXECUTIVE_FOIL', mergeTokens: ['{{recipientName}}', '{{clrAchievementCount}}', '{{issueDate}}', '{{verifyQrUrl}}'], qrPlacement: { xMm: 238, yMm: 168, sizeMm: 26 } },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g7)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">MDA</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">Master Data Architect</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">1EdTech CLR v2.0 Capstone</text></svg>',
+            aceRecommendedCredits: 6,
+            validityMonths: null,
+            requiredRenewalCeus: 0,
+            requiresDualControlSignOff: true,
+            duplicatePrintFeeAmount: 35,
+            currency: 'USD',
+            status: 'PUBLISHED',
+            lrnCredentialId: 'prv-lrn-mda',
+            issuerId: 'prv-iss-nbu-eng',
+            skillIds: ['prv-skl-lake', 'prv-skl-kafka', 'prv-skl-dist', 'prv-skl-zt']
+          },
+          {
+            id: 'prv-art-ai',
+            name: 'Applied AI Ethics & Governance Practicum',
+            credentialCategory: 'COURSE_CERTIFICATE',
+            pdfLayoutJson: { pageSize: 'A4', orientation: 'LANDSCAPE', borderStyle: 'EDITORIAL_CLEAN', mergeTokens: ['{{recipientName}}', '{{issueDate}}', '{{verifyQrUrl}}'], qrPlacement: { xMm: 250, yMm: 164, sizeMm: 24 } },
+            svgBadgeTemplate: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1e2238"/></linearGradient></defs><polygon points="120,10 218,65 218,175 120,230 22,175 22,65" fill="url(#g8)" stroke="#ffffff" stroke-width="4"/><circle cx="120" cy="94" r="34" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="2"/><text x="120" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="18" font-weight="700">AI</text><text x="120" y="152" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="12" font-weight="700">AI Ethics &amp; Gov</text><text x="120" y="172" text-anchor="middle" fill="#dce1f7" font-family="Inter,sans-serif" font-size="10">Practicum Draft</text></svg>',
+            aceRecommendedCredits: 2,
+            validityMonths: 24,
+            requiredRenewalCeus: 10,
+            requiresDualControlSignOff: false,
+            duplicatePrintFeeAmount: 20,
+            currency: 'USD',
+            status: 'DRAFT',
+            lrnCredentialId: 'prv-lrn-cs-bs',
+            issuerId: 'prv-iss-nbu-eng',
+            skillIds: ['prv-skl-ai', 'prv-skl-zt']
+          }
+        ],
+        batches: [
+          { id: 'prv-bat-spring', batchCode: '2026-SPRING-BS', sourceTrigger: 'SIS_GRADUATION', candidateCount: 320, bouncedEmailCount: 4, status: 'PENDING_REGISTRAR_SIGN_OFF', issuedAt: null, version: 2, artworkId: 'prv-art-cs-bs', issuerId: 'prv-iss-nbu-reg', approvedByEmployeeId: null },
+          { id: 'prv-bat-cloud', batchCode: '2026-Q4-CLOUD-04', sourceTrigger: 'LRN_COURSE', candidateCount: 84, bouncedEmailCount: 0, status: 'ISSUED', issuedAt: '2026-11-18T14:30:00Z', version: 3, artworkId: 'prv-art-cloud', issuerId: 'prv-iss-rpd-cld', approvedByEmployeeId: 'prv-emp-helena' },
+          { id: 'prv-bat-ncesb', batchCode: 'NCESB-2026-FALL', sourceTrigger: 'EXAM_PASSED', candidateCount: 46, bouncedEmailCount: 2, status: 'ISSUED', issuedAt: '2026-11-05T18:00:00Z', version: 3, artworkId: 'prv-art-ccsbo', issuerId: 'prv-iss-ncesb', approvedByEmployeeId: 'prv-emp-priya' },
+          { id: 'prv-bat-de19', batchCode: 'NB-DE-COHORT-19', sourceTrigger: 'LRN_COURSE', candidateCount: 62, bouncedEmailCount: 1, status: 'ISSUED', issuedAt: '2026-10-12T16:00:00Z', version: 2, artworkId: 'prv-art-de1', issuerId: 'prv-iss-nbu-eng', approvedByEmployeeId: 'prv-emp-marcus' },
+          { id: 'prv-bat-clr', batchCode: 'NB-CLR-FALL26', sourceTrigger: 'MANUAL_COHORT', candidateCount: 18, bouncedEmailCount: 0, status: 'PREFLIGHT_VALIDATED', issuedAt: null, version: 1, artworkId: 'prv-art-mda', issuerId: 'prv-iss-nbu-eng', approvedByEmployeeId: null },
+          { id: 'prv-bat-winter', batchCode: '2026-WINTER-BS-DRAFT', sourceTrigger: 'SIS_GRADUATION', candidateCount: 145, bouncedEmailCount: 0, status: 'DRAFT', issuedAt: null, version: 1, artworkId: 'prv-art-cs-bs', issuerId: 'prv-iss-nbu-reg', approvedByEmployeeId: null }
+        ],
+        programs: [
+          { id: 'prv-prg-cs', code: 'NB-CS-BS-2026', title: 'Bachelor of Science in Computer Science', level: 'UNDERGRADUATE', requiredTotalCredits: 120 },
+          { id: 'prv-prg-de', code: 'NB-DE-CERT-2026', title: 'Graduate Certificate in Data Architecture & Streaming', level: 'GRADUATE_CERTIFICATE', requiredTotalCredits: 12 },
+          { id: 'prv-prg-ccsbo', code: 'NCESB-CCSBO-LIC', title: 'Clinical Safety & Biosafety Officer Licensure Track', level: 'PROFESSIONAL_LICENSE', requiredTotalCredits: 4.5 },
+          { id: 'prv-prg-cld', code: 'RPD-CLD-2026', title: 'Rapider Enterprise Cloud Builder Academy', level: 'CONTINUING_EDUCATION', requiredTotalCredits: 3 }
+        ],
+        examSessions: [
+          { id: 'prv-exm-ncesb', sessionCode: 'NCESB-2026-FALL-01', title: 'NCESB National Biosafety Officer Board Exam — Fall 2026', passingCutScorePct: 78, status: 'SCORES_RELEASED' },
+          { id: 'prv-exm-cld', sessionCode: 'RPD-CLD-EXM-2026-11', title: 'Rapider Certified Cloud Builder Practical Exam', passingCutScorePct: 75, status: 'SCORES_RELEASED' },
+          { id: 'prv-exm-cap', sessionCode: 'NB-CS490-CAP-2026', title: 'Computer Science Senior Systems Capstone Defense', passingCutScorePct: 70, status: 'SCORES_RELEASED' }
+        ],
+        courses: [
+          { id: 'prv-crs-cld', courseCode: 'RPD-CLD-301', title: 'Cloud Infrastructure & Zero-Trust Deployment', status: 'PUBLISHED' },
+          { id: 'prv-crs-de1', courseCode: 'NB-DE-510', title: 'Data Engineering I: Lakehouse Foundations', status: 'PUBLISHED' },
+          { id: 'prv-crs-str', courseCode: 'NB-DE-520', title: 'Real-Time Streaming Pipelines with Kafka', status: 'PUBLISHED' },
+          { id: 'prv-crs-gov', courseCode: 'RPD-GOV-340', title: 'Cloud Governance, FERPA & Cryptographic Compliance', status: 'PUBLISHED' },
+          { id: 'prv-crs-ai', courseCode: 'NB-AI-405', title: 'Applied AI Ethics & Governance Practicum', status: 'DRAFT' }
+        ],
+        students: [
+          { id: 'prv-stu-elena', studentNumber: 'NBU-2022-40819', displayName: 'Elena Kowalski', institutionalEmail: 'elena.kowalski@northbridge.edu', personalEmail: 'elena.kowalski.dev@gmail.com', honors: 'Magna Cum Laude', cumulativeUnweightedGpa: 3.87, ferpaDirectoryOptOut: false, enrollmentStatus: 'GRADUATED' },
+          { id: 'prv-stu-sora', studentNumber: 'NBU-2022-41102', displayName: 'Sora Takahashi', institutionalEmail: 'sora.takahashi@northbridge.edu', personalEmail: 'sora.takahashi@proton.me', honors: 'Summa Cum Laude', cumulativeUnweightedGpa: 3.94, ferpaDirectoryOptOut: true, enrollmentStatus: 'GRADUATED' },
+          { id: 'prv-stu-maya', studentNumber: 'NBU-2023-52014', displayName: 'Maya Patel', institutionalEmail: 'maya.patel@northbridge.edu', personalEmail: 'maya.patel.data@gmail.com', honors: 'Data Science Fellow', cumulativeUnweightedGpa: 3.68, ferpaDirectoryOptOut: false, enrollmentStatus: 'ACTIVE' },
+          { id: 'prv-stu-hannah', studentNumber: 'NBU-2022-40977', displayName: 'Hannah Lindstrom', institutionalEmail: 'h.lindstrom@legacy-alumni.northbridge.edu', personalEmail: '', honors: 'Cum Laude', cumulativeUnweightedGpa: 3.55, ferpaDirectoryOptOut: false, enrollmentStatus: 'GRADUATED', bounceRisk: true },
+          { id: 'prv-stu-noah', studentNumber: 'NBU-2024-60311', displayName: 'Noah Bennett', institutionalEmail: 'noah.bennett@northbridge.edu', personalEmail: 'noah.bennett@fastmail.com', honors: "Dean's Honors List", cumulativeUnweightedGpa: 3.79, ferpaDirectoryOptOut: true, enrollmentStatus: 'ACTIVE' }
+        ],
+        employees: [
+          { id: 'prv-emp-helena', employeeNumber: 'EMP-NBU-0104', preferredName: 'Dr. Helena Vance', firstName: 'Helena', lastName: 'Vance', email: 'helena.vance@northbridge.edu', personalEmail: 'helena.vance.phd@gmail.com', jobTitle: 'University Registrar & Chief Credential Officer', status: 'ACTIVE' },
+          { id: 'prv-emp-marcus', employeeNumber: 'EMP-NBU-0118', preferredName: 'Prof. Marcus Chen', firstName: 'Marcus', lastName: 'Chen', email: 'marcus.chen@northbridge.edu', personalEmail: 'mchen.systems@gmail.com', jobTitle: 'Dean of Engineering & Data Science', status: 'ACTIVE' },
+          { id: 'prv-emp-priya', employeeNumber: 'EMP-NCESB-0027', preferredName: 'Dr. Priya Subramanian', firstName: 'Priya', lastName: 'Subramanian', email: 'priya.subramanian@ncesb.org', personalEmail: 'priya.sub@proton.me', jobTitle: 'Lead CEU Recertification Auditor & Board Chair', status: 'ACTIVE' },
+          { id: 'prv-emp-mateo', employeeNumber: 'EMP-RPD-0412', preferredName: 'Mateo Alvarez', firstName: 'Mateo', lastName: 'Alvarez', email: 'mateo.alvarez@northbridge.edu', personalEmail: 'mateo.alvarez.arch@gmail.com', jobTitle: 'Principal Cloud Infrastructure Architect', status: 'ACTIVE' },
+          { id: 'prv-emp-amara', employeeNumber: 'EMP-NBU-0295', preferredName: 'Dr. Amara Okafor', firstName: 'Amara', lastName: 'Okafor', email: 'amara.okafor@northbridge.edu', personalEmail: 'amara.okafor.md@gmail.com', jobTitle: 'Director of Laboratory & Clinical Biosafety', status: 'ACTIVE' },
+          { id: 'prv-emp-liam', employeeNumber: 'EMP-NBU-0511', preferredName: "Liam O'Connor", firstName: 'Liam', lastName: "O'Connor", email: 'liam.oconnor@northbridge.edu', personalEmail: 'liam.oconnor.data@gmail.com', jobTitle: 'Staff Data Platform Engineer', status: 'ACTIVE' }
+        ],
+        emailTemplates: [
+          { id: 'prv-eml-diploma', name: 'Claim Your Official W3C Verifiable Diploma', purpose: 'CREDENTIAL_CLAIM_DISPATCH', trackingPolicy: 'PRIVACY_SAFE_NO_PII_PIXEL' },
+          { id: 'prv-eml-cloud', name: 'Rapider Cloud Builder Badge Issued', purpose: 'CREDENTIAL_CLAIM_DISPATCH', trackingPolicy: 'AGGREGATE_UTM_ONLY' },
+          { id: 'prv-eml-bounce', name: 'Bounced Institutional Email Recovery Notice', purpose: 'BOUNCE_RECOVERY_NOTICE', trackingPolicy: 'COMPLIANCE_AUDIT' }
+        ]
+      };
+
+      var state = {
+        mode: 'cohort',
+        activeStep: 1,
+        sourceTrigger: 'SIS_GRADUATION',
+        loadedBatchId: null,
+        preflightRan: false,
+        artworks: [],
+        issuers: [],
+        batches: [],
+        assertions: [],
+        students: [],
+        employees: [],
+        programs: [],
+        examSessions: [],
+        courses: [],
+        lrnCredentials: [],
+        skills: [],
+        emailTemplates: [],
+        roster: [],
+        confirmCallback: null
+      };
+
+      function escapeHtml(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDec(n) {
+        var num = Number(n || 0);
+        return isNaN(num) ? '0.00' : num.toFixed(2);
+      }
+
+      function notify(type, message) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type, message: message });
+          return;
+        }
+        var region = document.getElementById('toastRegion');
+        if (!region) return;
+        var el = document.createElement('div');
+        el.className = 'toast-item ' + (type || 'info');
+        el.textContent = message;
+        region.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 4200);
+      }
+
+      function clearSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_) {}
+      }
+
+      function safeCloseDrawerOrReturn() {
+        if (window.rapiderApi && typeof window.rapiderApi.closePageDrawer === 'function') {
+          window.rapiderApi.closePageDrawer();
+          return true;
+        }
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(['issuance-batches']);
+          return false;
+        }
+        window.location.hash = '#/issuance-batches';
+        return false;
+      }
+
+      function openConfirmModal(opts) {
+        var dlg = document.getElementById('rapiderConfirmDialog');
+        var titleEl = document.getElementById('rapiderConfirmTitle');
+        var msgEl = document.getElementById('rapiderConfirmMessage');
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        titleEl.textContent = opts.title || 'Confirm Action';
+        msgEl.textContent = opts.message || '';
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = opts.isDanger ? 'btn sm danger' : 'btn sm primary';
+        okBtn.style.cssText = 'color: #ffffff !important;';
+        state.confirmCallback = opts.onConfirm || null;
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+        else dlg.setAttribute('open', 'open');
+      }
+
+      function closeConfirmModal() {
+        var dlg = document.getElementById('rapiderConfirmDialog');
+        if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+        else dlg.removeAttribute('open');
+        state.confirmCallback = null;
+      }
+
+      function getRouteParamSafe(key) {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.getRouteParam === 'function') {
+            var v = window.rapiderApi.getRouteParam(key);
+            if (v != null && v !== '') return v;
+          }
+        } catch (_) {}
+        try {
+          var q = new URLSearchParams(window.location.search || '');
+          if (q.get(key)) return q.get(key);
+          var hash = window.location.hash || '';
+          var qi = hash.indexOf('?');
+          if (qi > -1) {
+            var hq = new URLSearchParams(hash.slice(qi + 1));
+            if (hq.get(key)) return hq.get(key);
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      function getDrawerPayloadSafe() {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.getDrawerPayload === 'function') {
+            return window.rapiderApi.getDrawerPayload() || {};
+          }
+        } catch (_) {}
+        return {};
+      }
+
+      async function swrFetch(entityName, fallbackArr) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            var rows = await window.rapiderApi.findSWR(entityName, {});
+            if (Array.isArray(rows) && rows.length > 0) {
+              return rows.filter(function (r) { return r && r.isDeleted !== true; });
+            }
+          } catch (_) {}
+        }
+        return (fallbackArr || []).filter(function (r) { return r && r.isDeleted !== true; });
+      }
+
+      function enrichStudentNames(students) {
+        var nameByStuNo = {
+          'NBU-2022-40819': { name: 'Elena Kowalski', inst: 'elena.kowalski@northbridge.edu', pers: 'elena.kowalski.dev@gmail.com', honors: 'Magna Cum Laude', bounce: false },
+          'NBU-2022-41102': { name: 'Sora Takahashi', inst: 'sora.takahashi@northbridge.edu', pers: 'sora.takahashi@proton.me', honors: 'Summa Cum Laude', bounce: false },
+          'NBU-2023-52014': { name: 'Maya Patel', inst: 'maya.patel@northbridge.edu', pers: 'maya.patel.data@gmail.com', honors: 'Data Science Fellow', bounce: false },
+          'NBU-2022-40977': { name: 'Hannah Lindstrom', inst: 'h.lindstrom@legacy-alumni.northbridge.edu', pers: '', honors: 'Cum Laude', bounce: true },
+          'NBU-2024-60311': { name: 'Noah Bennett', inst: 'noah.bennett@northbridge.edu', pers: 'noah.bennett@fastmail.com', honors: "Dean's Honors List", bounce: false }
+        };
+        return students.map(function (s, idx) {
+          var preset = nameByStuNo[s.studentNumber] || {};
+          return Object.assign({}, s, {
+            displayName: s.displayName || preset.name || ('Graduate ' + (s.studentNumber || (idx + 1))),
+            institutionalEmail: s.institutionalEmail || preset.inst || ('student' + (idx + 1) + '@northbridge.edu'),
+            personalEmail: s.personalEmail != null ? s.personalEmail : (preset.pers || ''),
+            honors: s.honors || preset.honors || 'Honors Standing',
+            bounceRisk: Boolean(s.bounceRisk || preset.bounce)
+          });
+        });
+      }
+
+      function buildInitialRoster() {
+        var list = [];
+        state.students.forEach(function (s) {
+          list.push({
+            key: 'stu-' + s.id,
+            included: true,
+            fullName: s.displayName,
+            institutionalEmail: s.institutionalEmail,
+            personalEmail: s.personalEmail || '',
+            ferpaDirectoryOptOut: Boolean(s.ferpaDirectoryOptOut),
+            honors: s.honors || 'Honors Standing',
+            gpa: s.cumulativeUnweightedGpa != null ? Number(s.cumulativeUnweightedGpa).toFixed(2) : '3.70',
+            bounceRisk: Boolean(s.bounceRisk || /legacy-alumni/i.test(s.institutionalEmail) || !s.personalEmail),
+            sourceLabel: '#161 ' + (s.studentNumber || 'Student'),
+            studentId: s.id,
+            hrEmployeeId: null
+          });
+        });
+        state.employees.slice(3, 6).forEach(function (emp) {
+          list.push({
+            key: 'emp-' + emp.id,
+            included: true,
+            fullName: emp.preferredName || (emp.firstName + ' ' + emp.lastName),
+            institutionalEmail: emp.email,
+            personalEmail: emp.personalEmail || '',
+            ferpaDirectoryOptOut: false,
+            honors: emp.jobTitle || 'Certified Staff',
+            gpa: '94.0',
+            bounceRisk: !emp.personalEmail,
+            sourceLabel: 'HR ' + (emp.employeeNumber || 'Employee'),
+            studentId: null,
+            hrEmployeeId: emp.id
+          });
+        });
+        return list;
+      }
+
+      function generateBatchCode(trigger) {
+        var prefix = 'NBU-COHORT';
+        if (trigger === 'SIS_GRADUATION') prefix = '2026-WINTER-BS';
+        else if (trigger === 'EXAM_PASSED') prefix = 'NCESB-2026-Q4';
+        else if (trigger === 'LRN_COURSE') prefix = 'RPD-CLD-2026';
+        else if (trigger === 'MANUAL_COHORT') prefix = 'NB-CLR-MANUAL';
+        var suffix = String(Math.floor(10 + Math.random() * 89));
+        return prefix + '-' + suffix;
+      }
+
+      function generateSerialCode() {
+        var num = String(950 + state.assertions.length + Math.floor(Math.random() * 40)).padStart(5, '0');
+        return 'CRD-2026-' + num;
+      }
+
+      function getSelectedArtwork() {
+        var id = document.getElementById('selectArtwork').value;
+        return state.artworks.find(function (a) { return a.id === id; }) || state.artworks[0] || null;
+      }
+
+      function getSelectedIssuer() {
+        var id = document.getElementById('selectIssuer').value;
+        return state.issuers.find(function (i) { return i.id === id; }) || state.issuers[0] || null;
+      }
+
+      function getLrnCredentialForArtwork(art) {
+        if (!art) return null;
+        return state.lrnCredentials.find(function (l) { return l.id === art.lrnCredentialId; }) || null;
+      }
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || '').trim());
+      }
+
+      function computePreflightChecks() {
+        var art = getSelectedArtwork();
+        var issuer = getSelectedIssuer();
+        var lrn = getLrnCredentialForArtwork(art);
+        var checks = [];
+
+        if (state.mode === 'cohort') {
+          var included = state.roster.filter(function (r) { return r.included; });
+          var invalidEmails = included.filter(function (r) { return !isValidEmail(r.institutionalEmail); });
+          var bounceRisks = included.filter(function (r) { return r.bounceRisk || !isValidEmail(r.personalEmail); });
+          var ferpaCount = included.filter(function (r) { return r.ferpaDirectoryOptOut; }).length;
+          var batchCode = document.getElementById('inputBatchCode').value.trim();
+
+          if (included.length === 0) {
+            checks.push({
+              id: 'email',
+              status: 'fail',
+              title: 'Email Syntax & Hard-Bounce Check (CRD-008)',
+              detail: 'No candidates are currently selected in the cohort staging roster.'
+            });
+          } else if (invalidEmails.length > 0) {
+            checks.push({
+              id: 'email',
+              status: 'fail',
+              title: 'Email Syntax & Hard-Bounce Check (CRD-008)',
+              detail: invalidEmails.length + ' candidate(s) have malformed institutional emails.'
+            });
+          } else if (bounceRisks.length > 0) {
+            checks.push({
+              id: 'email',
+              status: 'warn',
+              title: 'Email Syntax & Hard-Bounce Check (CRD-008)',
+              detail: bounceRisks.length + ' of ' + included.length + ' staged earner(s) carry bounce-risk or missing lifelong personal email (' + bounceRisks.map(function (b) { return b.fullName; }).join(', ') + ').'
+            });
+          } else {
+            checks.push({
+              id: 'email',
+              status: 'pass',
+              title: 'Email Syntax & Hard-Bounce Check (CRD-008)',
+              detail: 'All ' + included.length + ' staged recipients have valid primary + personal recovery email bindings (0 bounces).'
+            });
+          }
+
+          var tokens = (art && art.pdfLayoutJson && Array.isArray(art.pdfLayoutJson.mergeTokens)) ? art.pdfLayoutJson.mergeTokens : ['{{recipientName}}', '{{issueDate}}'];
+          var missingFields = included.filter(function (r) { return !r.fullName || !r.honors; });
+          checks.push({
+            id: 'tokens',
+            status: (!batchCode || missingFields.length > 0) ? 'warn' : 'pass',
+            title: 'Dynamic Merge Token Completeness (CRD-002)',
+            detail: 'Verified ' + tokens.join(', ') + ' across staged candidates' + (batchCode ? ' for cohort ' + batchCode + '.' : ' (enter a cohort batch code).')
+          });
+
+          checks.push({
+            id: 'ferpa',
+            status: 'pass',
+            title: '#161 SIS FERPA Directory Opt-Out Guard (AC-10)',
+            detail: ferpaCount > 0
+              ? ferpaCount + ' FERPA-restricted earner(s) detected — automatically clamped to UNLISTED_LINK_ONLY and suppressed from Spotlight.'
+              : '0 FERPA directory opt-outs flagged in current selection; standard wallet defaults apply.'
+          });
+        } else {
+          var fullName = document.getElementById('singleFullName').value.trim();
+          var instEmail = document.getElementById('singleInstEmail').value.trim();
+          var persEmail = document.getElementById('singlePersonalEmail').value.trim();
+          var serial = document.getElementById('singleSerialCode').value.trim();
+          var quickSel = document.getElementById('selectQuickEarner');
+          var opt = quickSel.options[quickSel.selectedIndex];
+          var isFerpa = opt && opt.getAttribute('data-ferpa') === 'true';
+
+          if (!isValidEmail(instEmail)) {
+            checks.push({
+              id: 'email',
+              status: 'fail',
+              title: 'Recipient Delivery & Recovery Email (CRD-008)',
+              detail: 'Enter a valid institutional or primary recipient email address.'
+            });
+          } else if (!isValidEmail(persEmail)) {
+            checks.push({
+              id: 'email',
+              status: 'warn',
+              title: 'Recipient Delivery & Recovery Email (CRD-008)',
+              detail: 'Primary email valid, but lifelong personal recovery email is empty (recommended to prevent alumni .edu bounce).'
+            });
+          } else {
+            checks.push({
+              id: 'email',
+              status: 'pass',
+              title: 'Recipient Delivery & Recovery Email (CRD-008)',
+              detail: 'Primary (' + instEmail + ') and recovery (' + persEmail + ') addresses verified.'
+            });
+          }
+
+          checks.push({
+            id: 'tokens',
+            status: (fullName && serial) ? 'pass' : 'fail',
+            title: 'Dynamic Merge Tokens & Serial Uniqueness (CRD-002)',
+            detail: (fullName && serial)
+              ? 'Tokens bound for ' + fullName + ' · Serial ' + serial + ' ready for PDF & SVG baking.'
+              : 'Recipient legal name and unique public serial code are required.'
+          });
+
+          checks.push({
+            id: 'ferpa',
+            status: 'pass',
+            title: '#161 SIS FERPA Directory Opt-Out Guard (AC-10)',
+            detail: isFerpa
+              ? 'ferpaDirectoryOptOut = true enforced: walletVisibility locked to UNLISTED_LINK_ONLY and excluded from Spotlight.'
+              : 'Visibility set to ' + document.getElementById('singleVisibility').value + ' with FERPA policy compliance.'
+          });
+        }
+
+        if (!issuer || issuer.status !== 'ACTIVE') {
+          checks.push({
+            id: 'issuer',
+            status: 'fail',
+            title: 'Issuer did:web & KMS Key Alias Binding (SHARED-02)',
+            detail: issuer ? (issuer.name + ' is SUSPENDED. Signing blocked until authority is ACTIVE.') : 'No issuing authority selected.'
+          });
+        } else {
+          checks.push({
+            id: 'issuer',
+            status: 'pass',
+            title: 'Issuer did:web & KMS Key Alias Binding (SHARED-02)',
+            detail: issuer.didWebIdentifier + ' · Key: ' + issuer.kmsSigningKeyAlias + ' · StatusList2021 healthy.'
+          });
+        }
+
+        checks.push({
+          id: 'lrn',
+          status: art ? 'pass' : 'fail',
+          title: 'Canonical LrnCredential & Idempotency Guard (SHARED-05)',
+          detail: art
+            ? ('Bound to ' + (lrn ? lrn.verificationCode : 'LRN-CANONICAL') + ' · ' + formatDec(art.aceRecommendedCredits) + ' ACE credits · Idempotent signing armed.')
+            : 'Select a published EduCredentialArtwork template.'
+        });
+
+        return checks;
+      }
+
+      function populateUpstreamSourceSelect() {
+        var sel = document.getElementById('selectUpstreamSource');
+        var label = document.getElementById('upstreamSourceLabel');
+        var hint = document.getElementById('upstreamSourceHint');
+        var items = [];
+
+        if (state.sourceTrigger === 'SIS_GRADUATION') {
+          label.textContent = 'Linked #161 Academic Program';
+          hint.textContent = 'Syncs Latin honors & FERPA flags';
+          items = state.programs.map(function (p) {
+            return { value: p.id, text: p.code + ' — ' + p.title + ' (' + formatDec(p.requiredTotalCredits) + ' cr)' };
+          });
+        } else if (state.sourceTrigger === 'EXAM_PASSED') {
+          label.textContent = 'Linked #164 Proctored Exam Session';
+          hint.textContent = 'Imports passedCutScore candidates';
+          items = state.examSessions.map(function (ex) {
+            return { value: ex.id, text: ex.sessionCode + ' — ' + ex.title + ' (Cut ' + ex.passingCutScorePct + '%)' };
+          });
+        } else if (state.sourceTrigger === 'LRN_COURSE') {
+          label.textContent = 'Linked LRN Course Completion';
+          hint.textContent = 'Triggered by lrn.credential.earned.v1';
+          items = state.courses.map(function (c) {
+            return { value: c.id, text: c.courseCode + ' — ' + c.title + ' [' + c.status + ']' };
+          });
+        } else {
+          label.textContent = 'Manual Registrar Cohort Manifest';
+          hint.textContent = 'CSV / CLR v2.0 curated roster';
+          items = [
+            { value: 'manual-clr-v2', text: 'CLR v2.0 Stackable Pathway Capstone Roster (csv/clr-fall26.csv)' },
+            { value: 'manual-alumni-retro', text: 'Retroactive Alumni Diploma Verification Cohort (csv/alumni-retro.csv)' }
+          ];
+        }
+
+        sel.innerHTML = items.map(function (it) {
+          return '<option value="' + escapeHtml(it.value) + '">' + escapeHtml(it.text) + '</option>';
+        }).join('');
+      }
+
+      function populateSelectOptions() {
+        var artSel = document.getElementById('selectArtwork');
+        artSel.innerHTML = state.artworks.map(function (a) {
+          var badge = a.requiresDualControlSignOff ? ' [Dual-Control]' : ' [Auto-Sign]';
+          return '<option value="' + escapeHtml(a.id) + '">' + escapeHtml(a.name + ' (' + formatDec(a.aceRecommendedCredits) + ' ACE)' + badge) + '</option>';
+        }).join('');
+
+        var issSel = document.getElementById('selectIssuer');
+        issSel.innerHTML = state.issuers.map(function (i) {
+          var suffix = i.status === 'SUSPENDED' ? ' [SUSPENDED]' : '';
+          return '<option value="' + escapeHtml(i.id) + '">' + escapeHtml(i.name + suffix) + '</option>';
+        }).join('');
+
+        var emlSel = document.getElementById('selectEmailTemplate');
+        emlSel.innerHTML = state.emailTemplates.map(function (m) {
+          return '<option value="' + escapeHtml(m.id) + '">' + escapeHtml(m.name + ' (' + m.trackingPolicy + ')') + '</option>';
+        }).join('');
+
+        var draftSel = document.getElementById('selectLoadDraft');
+        var drafts = state.batches.filter(function (b) { return b.status === 'DRAFT' || b.status === 'PREFLIGHT_VALIDATED'; });
+        draftSel.innerHTML = '<option value="">Resume Staged Batch...</option>' + drafts.map(function (b) {
+          return '<option value="' + escapeHtml(b.id) + '">' + escapeHtml(b.batchCode + ' (' + b.status + ')') + '</option>';
+        }).join('');
+
+        var earnerSel = document.getElementById('selectQuickEarner');
+        earnerSel.innerHTML = '<option value="">— Custom / Manual Earner Entry —</option>' +
+          state.students.map(function (s) {
+            var ferpaLabel = s.ferpaDirectoryOptOut ? ' [FERPA Opt-Out]' : '';
+            return '<option value="stu:' + escapeHtml(s.id) + '" data-ferpa="' + (s.ferpaDirectoryOptOut ? 'true' : 'false') + '">' +
+              escapeHtml(s.displayName + ' (' + s.studentNumber + ')' + ferpaLabel) + '</option>';
+          }).join('') +
+          state.employees.map(function (e) {
+            return '<option value="emp:' + escapeHtml(e.id) + '" data-ferpa="false">' +
+              escapeHtml((e.preferredName || e.firstName + ' ' + e.lastName) + ' (' + e.employeeNumber + ' · HR Staff)') + '</option>';
+          }).join('');
+
+        var creatorSel = document.getElementById('selectCreatorEmployee');
+        var approverSel = document.getElementById('selectApproverEmployee');
+        var empOpts = state.employees.map(function (e) {
+          return '<option value="' + escapeHtml(e.id) + '">' + escapeHtml((e.preferredName || e.firstName + ' ' + e.lastName) + ' — ' + e.jobTitle) + '</option>';
+        }).join('');
+        creatorSel.innerHTML = empOpts;
+        approverSel.innerHTML = empOpts;
+        if (state.employees.length > 1) {
+          creatorSel.selectedIndex = 1; // Prof. Marcus Chen (initiator)
+          approverSel.selectedIndex = 0; // Dr. Helena Vance (Registrar approver)
+        }
+      }
+
+      function syncIssuerFromArtwork() {
+        var art = getSelectedArtwork();
+        if (!art) return;
+        var issSel = document.getElementById('selectIssuer');
+        if (art.issuerId && state.issuers.some(function (i) { return i.id === art.issuerId; })) {
+          issSel.value = art.issuerId;
+        }
+      }
+
+      function renderRoster() {
+        var container = document.getElementById('cohortCandidateList');
+        var included = state.roster.filter(function (r) { return r.included; });
+        var bounceCount = included.filter(function (r) { return r.bounceRisk || !isValidEmail(r.personalEmail); }).length;
+        var ferpaCount = included.filter(function (r) { return r.ferpaDirectoryOptOut; }).length;
+
+        document.getElementById('rosterCountHint').textContent = included.length + ' sample profiles verified';
+        document.getElementById('rosterSummaryText').textContent =
+          included.length + ' staged in preview · ' + ferpaCount + ' FERPA Opt-Out · ' + bounceCount + ' bounce/recovery risk.';
+
+        container.innerHTML = state.roster.map(function (cand, idx) {
+          var isBounce = cand.bounceRisk || !isValidEmail(cand.personalEmail);
+          return '<div class="roster-item' + (isBounce && cand.included ? ' has-bounce' : '') + '">' +
+            '<div class="roster-person">' +
+              '<input type="checkbox" class="roster-check" data-roster-idx="' + idx + '" ' + (cand.included ? 'checked' : '') + ' aria-label="Include ' + escapeHtml(cand.fullName) + '" />' +
+              '<div style="min-width:0;">' +
+                '<div class="roster-name">' + escapeHtml(cand.fullName) + ' <span class="tag tag-neutral" style="margin-left:4px;">' + escapeHtml(cand.sourceLabel) + '</span></div>' +
+                '<div class="roster-meta">' +
+                  '<span>' + escapeHtml(cand.institutionalEmail) + '</span>' +
+                  '<span>&middot;</span>' +
+                  '<span>Recovery: ' + (cand.personalEmail ? escapeHtml(cand.personalEmail) : '<strong style="color:var(--warning);">Missing</strong>') + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="roster-tags">' +
+              (cand.ferpaDirectoryOptOut ? '<span class="tag tag-info"><i class="fas fa-user-shield" aria-hidden="true"></i> FERPA Opt-Out</span>' : '<span class="tag tag-neutral">PUBLIC Default</span>') +
+              (isBounce ? '<span class="tag tag-warning"><i class="fas fa-envelope-open-text" aria-hidden="true"></i> Bounce Risk</span>' : '<span class="tag tag-success">Deliverable</span>') +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderPreflight() {
+        var checks = computePreflightChecks();
+        var listEl = document.getElementById('preflightChecklist');
+        var failCount = checks.filter(function (c) { return c.status === 'fail'; }).length;
+        var warnCount = checks.filter(function (c) { return c.status === 'warn'; }).length;
+        var hasBounceWarn = checks.some(function (c) { return c.id === 'email' && c.status === 'warn'; }) && state.mode === 'cohort';
+
+        document.getElementById('btnRemediateBounces').hidden = !hasBounceWarn;
+
+        listEl.innerHTML = checks.map(function (c) {
+          var icon = c.status === 'pass' ? 'fa-check' : (c.status === 'warn' ? 'fa-triangle-exclamation' : 'fa-xmark');
+          return '<div class="check-row ' + c.status + '">' +
+            '<div class="check-left">' +
+              '<span class="check-icon"><i class="fas ' + icon + '" aria-hidden="true"></i></span>' +
+              '<div>' +
+                '<div class="check-title">' + escapeHtml(c.title) + '</div>' +
+                '<div class="check-detail">' + escapeHtml(c.detail) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<span class="tag ' + (c.status === 'pass' ? 'tag-success' : (c.status === 'warn' ? 'tag-warning' : 'tag-danger')) + '">' +
+              (c.status === 'pass' ? 'PASS' : (c.status === 'warn' ? 'ATTN' : 'BLOCKED')) +
+            '</span>' +
+          '</div>';
+        }).join('');
+
+        var badge2 = document.getElementById('stepBadge2');
+        var pill = document.getElementById('railPreflightPill');
+        if (failCount > 0) {
+          badge2.textContent = failCount + ' Blocked';
+          badge2.className = 'step-badge err';
+          pill.textContent = failCount + ' Blocked';
+          pill.className = 'tag tag-danger';
+        } else if (warnCount > 0) {
+          badge2.textContent = warnCount + ' Warning';
+          badge2.className = 'step-badge warn';
+          pill.textContent = warnCount + ' Attention';
+          pill.className = 'tag tag-warning';
+        } else {
+          badge2.textContent = 'All Clear';
+          badge2.className = 'step-badge ok';
+          pill.textContent = '5 / 5 Passed';
+          pill.className = 'tag tag-success';
+        }
+      }
+
+      function computeTargetStatus() {
+        var art = getSelectedArtwork();
+        var dual = Boolean(art && art.requiresDualControlSignOff);
+        if (state.mode === 'single') {
+          if (dual) return 'PENDING_REGISTRAR_SIGN_OFF';
+          return document.getElementById('selectFastPathAction').value === 'PENDING_REGISTRAR_SIGN_OFF'
+            ? 'PENDING_REGISTRAR_SIGN_OFF'
+            : 'ACTIVE_VALID';
+        }
+        if (dual) return 'PENDING_REGISTRAR_SIGN_OFF';
+        return document.getElementById('selectFastPathAction').value === 'PENDING_REGISTRAR_SIGN_OFF'
+          ? 'PENDING_REGISTRAR_SIGN_OFF'
+          : 'ISSUED';
+      }
+
+      function renderDualControlGate() {
+        var art = getSelectedArtwork();
+        var dual = Boolean(art && art.requiresDualControlSignOff);
+        var targetStatus = computeTargetStatus();
+        var creatorId = document.getElementById('selectCreatorEmployee').value;
+        var approverId = document.getElementById('selectApproverEmployee').value;
+        var sameOfficer = dual && creatorId && approverId && creatorId === approverId;
+
+        document.getElementById('dualControlBanner').className = dual ? 'callout warn' : 'callout success';
+        document.getElementById('dualControlTitle').textContent = dual
+          ? 'Dual-Control Registrar Sign-Off Required (' + (art ? art.credentialCategory : 'ACADEMIC_DIPLOMA') + ')'
+          : 'SME Fast-Path Auto-Signing Enabled (' + (art ? art.credentialCategory : 'COURSE_CERTIFICATE') + ')';
+        document.getElementById('dualControlMessage').textContent = dual
+          ? 'requiresDualControlSignOff = true. Staging routes a Rapider Home WorkItem to an independent Registrar officer before KMS signing can proceed.'
+          : 'requiresDualControlSignOff = false. You may sign immediately via platform KMS or optionally route to a supervisor WorkItem.';
+
+        document.getElementById('approverFieldWrap').hidden = !dual;
+        document.getElementById('smeFastPathOptions').hidden = dual;
+        document.getElementById('sameOfficerErrorBanner').hidden = !sameOfficer;
+
+        var badge = document.getElementById('targetStatusBadge');
+        badge.textContent = targetStatus;
+        badge.className = targetStatus === 'ISSUED' || targetStatus === 'ACTIVE_VALID' ? 'tag tag-success' : 'tag tag-warning';
+
+        var submitBtn = document.getElementById('btnSubmitIssuance');
+        if (state.mode === 'single') {
+          submitBtn.innerHTML = dual
+            ? '<i class="fas fa-user-check" aria-hidden="true"></i><span>Stage Assertion &amp; Route WorkItem</span>'
+            : '<i class="fas fa-signature" aria-hidden="true"></i><span>Sign &amp; Issue Assertion</span>';
+        } else {
+          submitBtn.innerHTML = targetStatus === 'ISSUED'
+            ? '<i class="fas fa-bolt" aria-hidden="true"></i><span>Sign Batch via KMS &amp; Dispatch</span>'
+            : '<i class="fas fa-paper-plane" aria-hidden="true"></i><span>Stage &amp; Route Registrar WorkItem</span>';
+        }
+        document.getElementById('btnSaveDraft').hidden = state.mode === 'single';
+
+        var step3Badge = document.getElementById('stepBadge3');
+        if (sameOfficer) {
+          step3Badge.textContent = 'Conflict';
+          step3Badge.className = 'step-badge err';
+        } else if (dual) {
+          step3Badge.textContent = 'WorkItem';
+          step3Badge.className = 'step-badge warn';
+        } else {
+          step3Badge.textContent = 'Fast-Path';
+          step3Badge.className = 'step-badge ok';
+        }
+      }
+
+      function renderRightRail() {
+        var art = getSelectedArtwork();
+        var issuer = getSelectedIssuer();
+        var lrn = getLrnCredentialForArtwork(art);
+
+        document.getElementById('heroDualControlChip').textContent =
+          (art && art.requiresDualControlSignOff) ? 'Dual-Control WorkItem Required' : 'SME Fast-Path Auto-Sign';
+        document.getElementById('heroLrnChip').textContent = 'LRN: ' + (lrn ? lrn.verificationCode : 'Unlinked');
+
+        var issuerHint = document.getElementById('issuerStatusHint');
+        if (issuer) {
+          issuerHint.textContent = issuer.status === 'SUSPENDED' ? 'SUSPENDED' : 'ACTIVE did:web';
+          issuerHint.style.color = issuer.status === 'SUSPENDED' ? 'var(--danger)' : 'var(--success)';
+        }
+        document.getElementById('suspendedIssuerBanner').hidden = !(issuer && issuer.status === 'SUSPENDED');
+
+        if (art) {
+          document.getElementById('railSvgThumb').innerHTML = art.svgBadgeTemplate || '';
+          document.getElementById('railArtworkName').textContent = art.name;
+          document.getElementById('railArtworkCategory').textContent = art.credentialCategory + ' · ' + (lrn ? lrn.verificationCode : 'LRN');
+          document.getElementById('railArtworkDetailLink').setAttribute('href', '#/artwork-template-detail/' + encodeURIComponent(art.id));
+
+          var validityText = art.validityMonths ? (art.validityMonths + ' mo · ' + formatDec(art.requiredRenewalCeus) + ' CEUs') : 'Lifetime';
+          document.getElementById('railArtworkBadges').innerHTML =
+            '<span class="tag tag-primary tabular-nums">' + formatDec(art.aceRecommendedCredits) + ' ACE</span>' +
+            '<span class="tag ' + (art.requiresDualControlSignOff ? 'tag-warning' : 'tag-success') + '">' +
+              (art.requiresDualControlSignOff ? 'Dual-Control' : 'Fast-Path') +
+            '</span>';
+
+          var pdf = art.pdfLayoutJson || {};
+          document.getElementById('railArtworkSpecs').innerHTML =
+            '<div class="kv-row"><span class="kv-label">PDF Layout</span><span class="kv-val">' + escapeHtml((pdf.pageSize || 'LETTER') + ' ' + (pdf.orientation || 'LANDSCAPE')) + '</span></div>' +
+            '<div class="kv-row"><span class="kv-label">Validity &amp; Renewal</span><span class="kv-val tabular-nums">' + escapeHtml(validityText) + '</span></div>' +
+            '<div class="kv-row"><span class="kv-label">Duplicate Print Fee</span><span class="kv-val tabular-nums">$' + formatDec(art.duplicatePrintFeeAmount) + ' ' + escapeHtml(art.currency || 'USD') + '</span></div>';
+        }
+
+        var included = state.roster.filter(function (r) { return r.included; });
+        var ferpaCount = included.filter(function (r) { return r.ferpaDirectoryOptOut; }).length;
+        var bounceCount = included.filter(function (r) { return r.bounceRisk || !isValidEmail(r.personalEmail); }).length;
+        var nextBit = 1205 + state.assertions.length;
+        var targetStatus = computeTargetStatus();
+
+        document.getElementById('railGovernanceKv').innerHTML =
+          '<div class="kv-row"><span class="kv-label">Target Status</span><span class="kv-val">' + escapeHtml(targetStatus) + '</span></div>' +
+          '<div class="kv-row"><span class="kv-label">Issuer DID</span><span class="kv-val mono">' + escapeHtml(issuer ? issuer.didWebIdentifier : '—') + '</span></div>' +
+          '<div class="kv-row"><span class="kv-label">KMS Key Alias</span><span class="kv-val mono">' + escapeHtml(issuer ? issuer.kmsSigningKeyAlias : '—') + '</span></div>' +
+          '<div class="kv-row"><span class="kv-label">StatusList2021 Index</span><span class="kv-val tabular-nums">#' + nextBit + (state.mode === 'cohort' ? '..' + (nextBit + Math.max(0, Number(document.getElementById('inputCandidateCount').value || 1) - 1)) : '') + '</span></div>' +
+          (state.mode === 'cohort'
+            ? '<div class="kv-row"><span class="kv-label">FERPA Opt-Outs</span><span class="kv-val tabular-nums">' + ferpaCount + ' auto-unlisted</span></div>' +
+              '<div class="kv-row"><span class="kv-label">Bounce-Risk Emails</span><span class="kv-val tabular-nums">' + bounceCount + ' flagged</span></div>'
+            : '<div class="kv-row"><span class="kv-label">Wallet Visibility</span><span class="kv-val">' + escapeHtml(document.getElementById('singleVisibility').value) + '</span></div>');
+
+        var skillIds = (art && Array.isArray(art.skillIds)) ? art.skillIds : [];
+        var alignedSkills = state.skills.filter(function (s) { return skillIds.indexOf(s.id) !== -1; });
+        document.getElementById('railSkillChips').innerHTML = alignedSkills.length > 0
+          ? alignedSkills.map(function (s) {
+              return '<span class="tag tag-neutral" title="' + escapeHtml(s.label) + '">' + escapeHtml(s.code + ' · ' + s.label) + '</span>';
+            }).join('')
+          : '<span class="tag tag-neutral">No LrnSkillDefinition tags mapped</span>';
+
+        var sampleRecipient = state.mode === 'single'
+          ? (document.getElementById('singleFullName').value.trim() || 'Elena Kowalski')
+          : ((included[0] && included[0].fullName) || 'Cohort Candidate');
+        var sampleSerial = state.mode === 'single'
+          ? (document.getElementById('singleSerialCode').value.trim() || 'CRD-2026-00951')
+          : (document.getElementById('inputBatchCode').value.trim() || '2026-WINTER-BS');
+
+        var vcPreview = {
+          '@context': ['https://www.w3.org/2018/credentials/v1', 'https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json'],
+          id: 'https://verify.northbridge.edu/assertions/' + sampleSerial,
+          type: ['VerifiableCredential', 'OpenBadgeCredential'],
+          issuer: {
+            id: issuer ? issuer.didWebIdentifier : 'did:web:credentials.northbridge.edu:registrar',
+            name: issuer ? issuer.name : 'Northbridge University'
+          },
+          credentialSubject: {
+            type: ['AchievementSubject'],
+            name: sampleRecipient,
+            achievement: {
+              name: art ? art.name : 'Credential Achievement',
+              alignment: alignedSkills.map(function (s) {
+                return { targetCode: s.code, targetName: s.label, targetFramework: 'Rapider LrnSkillDefinition' };
+              })
+            }
+          },
+          credentialStatus: {
+            type: 'StatusList2021Entry',
+            statusPurpose: 'revocation',
+            statusListIndex: String(nextBit),
+            statusListCredential: issuer ? issuer.statusListUri : 'https://credentials.northbridge.edu/status/2026-list-01.json'
+          },
+          proof: {
+            type: 'Ed25519Signature2020',
+            verificationMethod: (issuer ? issuer.didWebIdentifier : 'did:web:northbridge.edu') + '#keys-2026',
+            kmsKeyAlias: issuer ? issuer.kmsSigningKeyAlias : 'kms/ed25519/default'
+          }
+        };
+        document.getElementById('railJsonLdPreview').textContent = JSON.stringify(vcPreview, null, 2);
+
+        var recentEl = document.getElementById('railRecentBatches');
+        recentEl.innerHTML = state.batches.slice(0, 4).map(function (b) {
+          var canResume = b.status === 'DRAFT' || b.status === 'PREFLIGHT_VALIDATED';
+          var tagCls = b.status === 'ISSUED' ? 'tag-success' : (b.status === 'PENDING_REGISTRAR_SIGN_OFF' ? 'tag-warning' : 'tag-neutral');
+          return '<div class="recent-batch-row">' +
+            '<div style="min-width:0;">' +
+              '<div class="mono" style="font-weight:700;color:var(--ink);">' + escapeHtml(b.batchCode) + '</div>' +
+              '<div style="font-size:11px;color:var(--muted);">' + escapeHtml(b.sourceTrigger) + ' &middot; ' + escapeHtml(b.candidateCount) + ' earners</div>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:6px;">' +
+              '<span class="tag ' + tagCls + '">' + escapeHtml(b.status) + '</span>' +
+              (canResume ? '<button type="button" class="btn xs" data-resume-batch="' + escapeHtml(b.id) + '">Load</button>' : '') +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function updateSingleExpiryReadout() {
+        var art = getSelectedArtwork();
+        var issueDateVal = document.getElementById('singleIssueDate').value;
+        var readout = document.getElementById('singleExpiryReadout');
+        if (!art || !art.validityMonths) {
+          readout.textContent = 'Lifetime validity (no expiry)';
+          return;
+        }
+        var d = issueDateVal ? new Date(issueDateVal + 'T00:00:00Z') : new Date();
+        d.setUTCMonth(d.getUTCMonth() + Number(art.validityMonths));
+        readout.textContent = 'Expires ' + d.toISOString().slice(0, 10) + ' (' + art.validityMonths + ' mo)';
+      }
+
+      function syncModeUi() {
+        var isCohort = state.mode === 'cohort';
+        document.getElementById('btnModeCohort').classList.toggle('active', isCohort);
+        document.getElementById('btnModeCohort').setAttribute('aria-selected', isCohort ? 'true' : 'false');
+        document.getElementById('btnModeSingle').classList.toggle('active', !isCohort);
+        document.getElementById('btnModeSingle').setAttribute('aria-selected', !isCohort ? 'true' : 'false');
+
+        document.getElementById('cohortFieldsBlock').hidden = !isCohort;
+        document.getElementById('cohortFieldsBlock').style.display = isCohort ? 'flex' : 'none';
+        document.getElementById('cohortRosterBlock').hidden = !isCohort;
+        document.getElementById('singleFieldsBlock').hidden = isCohort;
+        document.getElementById('singleFieldsBlock').style.display = isCohort ? 'none' : 'flex';
+        document.getElementById('emailTemplateField').hidden = !isCohort;
+        document.getElementById('step1ModeTag').textContent = isCohort ? 'Cohort Batch' : 'Single Assertion';
+        document.getElementById('step1Desc').textContent = isCohort
+          ? 'Select the upstream trigger event, canonical LrnCredential artwork, and verified did:web issuing authority.'
+          : 'Configure an individual Open Badges 3.0 assertion with lifelong recovery email and FERPA visibility controls.';
+
+        renderAllPanels();
+      }
+
+      function setActiveStep(stepNum) {
+        state.activeStep = stepNum;
+        [1, 2, 3].forEach(function (n) {
+          document.getElementById('stepNav' + n).classList.toggle('active', n === stepNum);
+        });
+        var target = document.getElementById('sectionStep' + stepNum);
+        if (target && typeof target.scrollIntoView === 'function') {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function loadBatchIntoForm(batchId) {
+        var b = state.batches.find(function (x) { return x.id === batchId; });
+        if (!b) return;
+        state.mode = 'cohort';
+        state.loadedBatchId = b.id;
+        state.sourceTrigger = b.sourceTrigger || 'SIS_GRADUATION';
+        document.querySelectorAll('#sourceTriggerGrid .trigger-card').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-trigger') === state.sourceTrigger);
+        });
+        populateUpstreamSourceSelect();
+        document.getElementById('inputBatchCode').value = b.batchCode || '';
+        document.getElementById('inputCandidateCount').value = b.candidateCount || 18;
+        if (b.artworkId) document.getElementById('selectArtwork').value = b.artworkId;
+        if (b.issuerId) document.getElementById('selectIssuer').value = b.issuerId;
+        document.getElementById('selectLoadDraft').value = b.id;
+        syncModeUi();
+        notify('info', 'Loaded staged cohort ' + b.batchCode + ' (' + b.status + ').');
+      }
+
+      function buildAskRapiderSummary(customPrompt) {
+        var art = getSelectedArtwork();
+        var issuer = getSelectedIssuer();
+        var checks = computePreflightChecks();
+        var warns = checks.filter(function (c) { return c.status !== 'pass'; });
+        return '<p style="margin:0 0 8px;"><strong>Pre-Flight Grounded Summary</strong>' +
+          (customPrompt ? ' &middot; <em>"' + escapeHtml(customPrompt) + '"</em>' : '') + '</p>' +
+          '<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;">' +
+          '<li><strong>Mode &amp; Template:</strong> ' + (state.mode === 'cohort' ? 'Cohort Batch' : 'Single Assertion') + ' &rarr; ' + escapeHtml(art ? art.name : 'None') + '</li>' +
+          '<li><strong>Authority &amp; KMS:</strong> ' + escapeHtml(issuer ? issuer.didWebIdentifier + ' (' + issuer.status + ')' : 'None') + '</li>' +
+          '<li><strong>Governance Gate:</strong> ' + (art && art.requiresDualControlSignOff ? 'Dual-Control Registrar WorkItem required (separation of duties enforced).' : 'SME Fast-Path eligible for immediate KMS signing.') + '</li>' +
+          '<li><strong>Pre-Flight Findings:</strong> ' + (warns.length === 0 ? 'All 5 checks pass cleanly.' : warns.map(function (w) { return escapeHtml(w.title + ': ' + w.detail); }).join(' | ')) + '</li>' +
+          '</ul>';
+      }
+
+      function renderAllPanels() {
+        renderRoster();
+        updateSingleExpiryReadout();
+        renderPreflight();
+        renderDualControlGate();
+        renderRightRail();
+      }
+
+      async function persistSubmission(isDraft) {
+        var art = getSelectedArtwork();
+        var issuer = getSelectedIssuer();
+        var lrn = getLrnCredentialForArtwork(art);
+        if (!art || !issuer) {
+          notify('error', 'Select both an EduCredentialArtwork template and an active EduCredentialIssuer.');
+          return;
+        }
+        if (!isDraft && issuer.status !== 'ACTIVE') {
+          notify('error', 'Cannot stage or sign using a SUSPENDED issuer (' + issuer.name + ').');
+          return;
+        }
+
+        var btn = isDraft ? document.getElementById('btnSaveDraft') : document.getElementById('btnSubmitIssuance');
+        var originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>' + (isDraft ? 'Saving Draft...' : 'Persisting...') + '</span>';
+
+        try {
+          var auditNote = document.getElementById('inputAuditNote').value.trim();
+
+          if (state.mode === 'cohort') {
+            var batchCode = document.getElementById('inputBatchCode').value.trim();
+            var candCount = Math.max(1, Number(document.getElementById('inputCandidateCount').value || 1));
+            if (!batchCode) {
+              notify('warning', 'Enter a unique cohort batch code before submitting.');
+              return;
+            }
+
+            var creatorId = document.getElementById('selectCreatorEmployee').value;
+            var approverId = document.getElementById('selectApproverEmployee').value;
+            if (!isDraft && art.requiresDualControlSignOff && creatorId === approverId) {
+              notify('error', 'Separation of duties required: choose a Registrar approver different from the batch creator.');
+              return;
+            }
+
+            var included = state.roster.filter(function (r) { return r.included; });
+            var bounceCount = included.filter(function (r) { return r.bounceRisk || !isValidEmail(r.personalEmail); }).length;
+            var targetStatus = isDraft ? 'DRAFT' : computeTargetStatus();
+
+            var batchPayload = {
+              batchCode: batchCode,
+              sourceTrigger: state.sourceTrigger,
+              candidateCount: candCount,
+              bouncedEmailCount: bounceCount,
+              status: targetStatus,
+              issuedAt: targetStatus === 'ISSUED' ? new Date().toISOString() : null,
+              version: 1,
+              isDeleted: false,
+              artworkId: art.id,
+              issuerId: issuer.id,
+              approvedByEmployeeId: targetStatus === 'ISSUED' ? creatorId : null
+            };
+
+            var savedBatch = Object.assign({ id: state.loadedBatchId || ('prv-bat-' + Date.now()) }, batchPayload);
+            if (window.rapiderApi) {
+              if (state.loadedBatchId && typeof window.rapiderApi.updateById === 'function') {
+                var updated = await window.rapiderApi.updateById('EduIssuanceBatch', state.loadedBatchId, batchPayload);
+                if (updated && updated.id) savedBatch = updated;
+              } else if (typeof window.rapiderApi.create === 'function') {
+                var created = await window.rapiderApi.create('EduIssuanceBatch', batchPayload);
+                if (created && created.id) savedBatch = created;
+              }
+            }
+
+            var existingIdx = state.batches.findIndex(function (b) { return b.id === savedBatch.id; });
+            if (existingIdx > -1) state.batches[existingIdx] = savedBatch;
+            else state.batches.unshift(savedBatch);
+
+            clearSwrCache();
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('BATCH_ISSUANCE_UPDATED', {
+                batchId: savedBatch.id,
+                batchCode: savedBatch.batchCode,
+                status: savedBatch.status,
+                auditNote: auditNote || null
+              });
+              window.rapiderApi.broadcast('RAPIDER_DATA_REFRESH', { entity: 'EduIssuanceBatch' });
+              if (savedBatch.status === 'PENDING_REGISTRAR_SIGN_OFF') {
+                window.rapiderApi.broadcast('REGISTRAR_WORKITEM_CREATED', {
+                  batchId: savedBatch.id,
+                  batchCode: savedBatch.batchCode,
+                  approverEmployeeId: approverId,
+                  creatorEmployeeId: creatorId
+                });
+              }
+            }
+
+            var msg = isDraft
+              ? ('Saved draft cohort ' + savedBatch.batchCode + '.')
+              : (savedBatch.status === 'ISSUED'
+                  ? ('Signed & issued cohort ' + savedBatch.batchCode + ' (' + candCount + ' assertions).')
+                  : ('Staged cohort ' + savedBatch.batchCode + ' and routed Registrar WorkItem.'));
+            notify('success', msg);
+
+            if (window.rapiderApi && typeof window.rapiderApi.closePageDrawer === 'function') {
+              window.rapiderApi.closePageDrawer();
+              return;
+            }
+
+            var receipt = document.getElementById('submissionReceipt');
+            receipt.hidden = false;
+            document.getElementById('receiptCodeTitle').textContent = savedBatch.batchCode + ' · ' + savedBatch.status;
+            document.getElementById('receiptSummaryText').textContent = msg + (auditNote ? ' Note: ' + auditNote : '');
+            document.getElementById('receiptInspectLink').setAttribute('href', '#/issuance-batches');
+            document.getElementById('receiptInspectLabel').textContent = 'Open Issuance Batches';
+          } else {
+            var fullName = document.getElementById('singleFullName').value.trim();
+            var instEmail = document.getElementById('singleInstEmail').value.trim();
+            var persEmail = document.getElementById('singlePersonalEmail').value.trim();
+            var serial = document.getElementById('singleSerialCode').value.trim();
+            if (!fullName || !isValidEmail(instEmail) || !serial) {
+              notify('warning', 'Recipient name, valid institutional email, and serial code are required.');
+              return;
+            }
+
+            var quickSel = document.getElementById('selectQuickEarner');
+            var quickVal = quickSel.value;
+            var studentId = quickVal.indexOf('stu:') === 0 ? quickVal.slice(4) : null;
+            var hrEmployeeId = quickVal.indexOf('emp:') === 0 ? quickVal.slice(4) : null;
+            var opt = quickSel.options[quickSel.selectedIndex];
+            var isFerpa = opt && opt.getAttribute('data-ferpa') === 'true';
+            var visibility = isFerpa ? 'UNLISTED_LINK_ONLY' : document.getElementById('singleVisibility').value;
+            var issueDateVal = document.getElementById('singleIssueDate').value;
+            var issuedAtIso = issueDateVal ? new Date(issueDateVal + 'T10:00:00Z').toISOString() : new Date().toISOString();
+            var expiresAtIso = null;
+            if (art.validityMonths) {
+              var exp = new Date(issuedAtIso);
+              exp.setUTCMonth(exp.getUTCMonth() + Number(art.validityMonths));
+              expiresAtIso = exp.toISOString();
+            }
+
+            var nextBit = 1205 + state.assertions.length;
+            var skillIds = Array.isArray(art.skillIds) ? art.skillIds : [];
+            var alignments = state.skills.filter(function (s) { return skillIds.indexOf(s.id) !== -1; }).map(function (s) {
+              return { targetName: s.label, targetCode: s.code, targetFramework: 'Rapider LrnSkillDefinition' };
+            });
+
+            var assertionPayload = {
+              publicSerialCode: serial,
+              isExternalImported: false,
+              externalIssuerDid: null,
+              recipientFullName: fullName,
+              recipientInstitutionalEmail: instEmail,
+              recipientPersonalEmail: persEmail || null,
+              issuedAt: issuedAtIso,
+              expiresAt: expiresAtIso,
+              w3cVcJsonLd: {
+                '@context': ['https://www.w3.org/2018/credentials/v1', 'https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json'],
+                id: 'https://verify.northbridge.edu/assertions/' + serial,
+                type: ['VerifiableCredential', 'OpenBadgeCredential'],
+                issuer: { id: issuer.didWebIdentifier, type: ['Profile'], name: issuer.name },
+                issuanceDate: issuedAtIso,
+                credentialSubject: {
+                  type: ['AchievementSubject'],
+                  name: fullName,
+                  achievement: { name: art.name, alignment: alignments }
+                },
+                credentialStatus: {
+                  id: issuer.statusListUri + '#' + nextBit,
+                  type: 'StatusList2021Entry',
+                  statusPurpose: 'revocation',
+                  statusListIndex: String(nextBit),
+                  statusListCredential: issuer.statusListUri
+                },
+                proof: {
+                  type: 'Ed25519Signature2020',
+                  created: issuedAtIso,
+                  verificationMethod: issuer.didWebIdentifier + '#keys-2026',
+                  proofPurpose: 'assertionMethod',
+                  kmsSigningKeyAlias: issuer.kmsSigningKeyAlias
+                }
+              },
+              pdfDriveFileId: 'drv/diplomas/' + serial + '.pdf',
+              bakedBadgeDriveFileId: 'drv/badges/' + serial + '.png',
+              statusListIndex: nextBit,
+              assertionStatus: 'ACTIVE_VALID',
+              revocationReasonCode: null,
+              walletVisibility: visibility,
+              claimedAt: null,
+              version: 1,
+              status: 'ACTIVE_VALID',
+              isDeleted: false,
+              batchId: null,
+              artworkId: art.id,
+              lrnCredentialId: lrn ? lrn.id : art.lrnCredentialId,
+              studentId: studentId,
+              hrEmployeeId: hrEmployeeId,
+              supersededByAssertionId: null
+            };
+
+            var savedAssertion = Object.assign({ id: 'prv-asr-' + Date.now() }, assertionPayload);
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              var createdAssertion = await window.rapiderApi.create('EduVerifiableAssertion', assertionPayload);
+              if (createdAssertion && createdAssertion.id) savedAssertion = createdAssertion;
+            }
+
+            state.assertions.unshift(savedAssertion);
+            clearSwrCache();
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('BATCH_ISSUANCE_UPDATED', { assertionId: savedAssertion.id, publicSerialCode: savedAssertion.publicSerialCode });
+              window.rapiderApi.broadcast('RAPIDER_DATA_REFRESH', { entity: 'EduVerifiableAssertion' });
+            }
+
+            var singleMsg = 'Issued Open Badges 3.0 assertion ' + savedAssertion.publicSerialCode + ' for ' + fullName + ' (' + visibility + ').';
+            notify('success', singleMsg);
+
+            if (window.rapiderApi && typeof window.rapiderApi.closePageDrawer === 'function') {
+              window.rapiderApi.closePageDrawer();
+              return;
+            }
+
+            var receiptEl = document.getElementById('submissionReceipt');
+            receiptEl.hidden = false;
+            document.getElementById('receiptCodeTitle').textContent = savedAssertion.publicSerialCode + ' · ACTIVE_VALID';
+            document.getElementById('receiptSummaryText').textContent = singleMsg;
+            var inspectLink = document.getElementById('receiptInspectLink');
+            inspectLink.setAttribute('href', '#/assertion-verify-detail/' + encodeURIComponent(savedAssertion.id));
+            document.getElementById('receiptInspectLabel').textContent = 'Inspect Cryptographic Proof';
+          }
+        } catch (err) {
+          notify('error', 'Issuance staging failed: ' + (err && err.message ? err.message : 'Unexpected error'));
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+        }
+      }
+
+      function wireEvents() {
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          document.getElementById('suiteSidebar').classList.toggle('open');
+        });
+
+        document.getElementById('btnCloseDrawerTop').addEventListener('click', function () {
+          safeCloseDrawerOrReturn();
+        });
+
+        document.getElementById('btnCancelForm').addEventListener('click', function () {
+          safeCloseDrawerOrReturn();
+        });
+
+        document.getElementById('btnModeCohort').addEventListener('click', function () {
+          state.mode = 'cohort';
+          syncModeUi();
+        });
+
+        document.getElementById('btnModeSingle').addEventListener('click', function () {
+          state.mode = 'single';
+          syncModeUi();
+        });
+
+        document.getElementById('stepNav1').addEventListener('click', function () { setActiveStep(1); });
+        document.getElementById('stepNav2').addEventListener('click', function () { setActiveStep(2); });
+        document.getElementById('stepNav3').addEventListener('click', function () { setActiveStep(3); });
+
+        document.getElementById('sourceTriggerGrid').addEventListener('click', function (e) {
+          var card = e.target.closest('.trigger-card');
+          if (!card) return;
+          state.sourceTrigger = card.getAttribute('data-trigger') || 'SIS_GRADUATION';
+          document.querySelectorAll('#sourceTriggerGrid .trigger-card').forEach(function (btn) {
+            btn.classList.toggle('active', btn === card);
+          });
+          populateUpstreamSourceSelect();
+          document.getElementById('inputBatchCode').value = generateBatchCode(state.sourceTrigger);
+          renderAllPanels();
+        });
+
+        document.getElementById('selectLoadDraft').addEventListener('change', function (e) {
+          if (e.target.value) loadBatchIntoForm(e.target.value);
+        });
+
+        document.getElementById('selectArtwork').addEventListener('change', function () {
+          syncIssuerFromArtwork();
+          renderAllPanels();
+        });
+
+        document.getElementById('selectIssuer').addEventListener('change', renderAllPanels);
+        document.getElementById('inputBatchCode').addEventListener('input', renderAllPanels);
+        document.getElementById('inputCandidateCount').addEventListener('input', renderAllPanels);
+
+        document.getElementById('btnGenerateBatchCode').addEventListener('click', function () {
+          document.getElementById('inputBatchCode').value = generateBatchCode(state.sourceTrigger);
+          renderAllPanels();
+        });
+
+        document.getElementById('btnRegenSerial').addEventListener('click', function () {
+          document.getElementById('singleSerialCode').value = generateSerialCode();
+          renderAllPanels();
+        });
+
+        document.getElementById('btnToggleAddCandidate').addEventListener('click', function () {
+          var box = document.getElementById('addCandidatePanel');
+          box.hidden = !box.hidden;
+        });
+
+        document.getElementById('btnAddRosterCandidate').addEventListener('click', function () {
+          var name = document.getElementById('addCandName').value.trim();
+          var inst = document.getElementById('addCandInstEmail').value.trim();
+          var pers = document.getElementById('addCandPersonalEmail').value.trim();
+          if (!name || !isValidEmail(inst)) {
+            notify('warning', 'Provide a valid full name and institutional email to add a candidate.');
+            return;
+          }
+          state.roster.unshift({
+            key: 'custom-' + Date.now(),
+            included: true,
+            fullName: name,
+            institutionalEmail: inst,
+            personalEmail: pers,
+            ferpaDirectoryOptOut: false,
+            honors: 'Dean Honors',
+            gpa: '3.80',
+            bounceRisk: !isValidEmail(pers),
+            sourceLabel: 'Manual Entry'
+          });
+          document.getElementById('addCandName').value = '';
+          document.getElementById('addCandInstEmail').value = '';
+          document.getElementById('addCandPersonalEmail').value = '';
+          document.getElementById('addCandidatePanel').hidden = true;
+          document.getElementById('inputCandidateCount').value = String(Number(document.getElementById('inputCandidateCount').value || 0) + 1);
+          renderAllPanels();
+          notify('success', 'Added ' + name + ' to staged roster.');
+        });
+
+        document.getElementById('cohortCandidateList').addEventListener('change', function (e) {
+          var cb = e.target.closest('.roster-check');
+          if (!cb) return;
+          var idx = Number(cb.getAttribute('data-roster-idx'));
+          if (state.roster[idx]) {
+            state.roster[idx].included = cb.checked;
+            renderAllPanels();
+          }
+        });
+
+        document.getElementById('selectQuickEarner').addEventListener('change', function (e) {
+          var val = e.target.value;
+          var visEl = document.getElementById('singleVisibility');
+          var ferpaBanner = document.getElementById('singleFerpaLockBanner');
+          if (!val) {
+            visEl.disabled = false;
+            ferpaBanner.hidden = true;
+            return;
+          }
+          if (val.indexOf('stu:') === 0) {
+            var s = state.students.find(function (x) { return x.id === val.slice(4); });
+            if (s) {
+              document.getElementById('singleFullName').value = s.displayName || '';
+              document.getElementById('singleInstEmail').value = s.institutionalEmail || '';
+              document.getElementById('singlePersonalEmail').value = s.personalEmail || '';
+              document.getElementById('singleHonors').value = s.honors || '';
+              document.getElementById('singleGpa').value = s.cumulativeUnweightedGpa != null ? Number(s.cumulativeUnweightedGpa).toFixed(2) : '3.75';
+              if (s.ferpaDirectoryOptOut) {
+                visEl.value = 'UNLISTED_LINK_ONLY';
+                visEl.disabled = true;
+                ferpaBanner.hidden = false;
+              } else {
+                visEl.value = 'PUBLIC';
+                visEl.disabled = false;
+                ferpaBanner.hidden = true;
+              }
+            }
+          } else if (val.indexOf('emp:') === 0) {
+            var emp = state.employees.find(function (x) { return x.id === val.slice(4); });
+            if (emp) {
+              document.getElementById('singleFullName').value = emp.preferredName || (emp.firstName + ' ' + emp.lastName);
+              document.getElementById('singleInstEmail').value = emp.email || '';
+              document.getElementById('singlePersonalEmail').value = emp.personalEmail || '';
+              document.getElementById('singleHonors').value = emp.jobTitle || 'Certified Staff';
+              document.getElementById('singleGpa').value = '95.0';
+              visEl.value = 'PUBLIC';
+              visEl.disabled = false;
+              ferpaBanner.hidden = true;
+            }
+          }
+          renderAllPanels();
+        });
+
+        ['singleFullName', 'singleInstEmail', 'singlePersonalEmail', 'singleSerialCode', 'singleVisibility', 'singleIssueDate'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', renderAllPanels);
+          document.getElementById(id).addEventListener('change', renderAllPanels);
+        });
+
+        document.getElementById('btnRunPreflight').addEventListener('click', function () {
+          state.preflightRan = true;
+          renderPreflight();
+          renderRightRail();
+          notify('success', 'Pre-flight validation executed across email, merge tokens, FERPA, and KMS keys.');
+        });
+
+        document.getElementById('btnRemediateBounces').addEventListener('click', function () {
+          var fixed = 0;
+          state.roster.forEach(function (r) {
+            if (r.included && (r.bounceRisk || !isValidEmail(r.personalEmail))) {
+              var slug = r.fullName.toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '');
+              if (!isValidEmail(r.personalEmail)) r.personalEmail = slug + '.recovery@gmail.com';
+              r.bounceRisk = false;
+              fixed++;
+            }
+          });
+          renderAllPanels();
+          notify('success', 'Applied MKT personal recovery fallback for ' + fixed + ' bounced recipient(s).');
+        });
+
+        document.getElementById('selectCreatorEmployee').addEventListener('change', renderDualControlGate);
+        document.getElementById('selectApproverEmployee').addEventListener('change', renderDualControlGate);
+        document.getElementById('selectFastPathAction').addEventListener('change', function () {
+          renderDualControlGate();
+          renderRightRail();
+        });
+
+        document.getElementById('btnSaveDraft').addEventListener('click', function () {
+          persistSubmission(true);
+        });
+
+        document.getElementById('issuanceForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var targetStatus = computeTargetStatus();
+          if (state.mode === 'cohort' && targetStatus === 'ISSUED') {
+            openConfirmModal({
+              title: 'Confirm Immediate KMS Signing',
+              message: 'Sign and issue batch "' + document.getElementById('inputBatchCode').value.trim() + '" immediately via platform KMS?',
+              okText: 'Sign & Dispatch',
+              isDanger: false,
+              onConfirm: function () { persistSubmission(false); }
+            });
+            return;
+          }
+          persistSubmission(false);
+        });
+
+        document.getElementById('btnStageAnother').addEventListener('click', function () {
+          document.getElementById('submissionReceipt').hidden = true;
+          state.loadedBatchId = null;
+          document.getElementById('inputBatchCode').value = generateBatchCode(state.sourceTrigger);
+          document.getElementById('singleSerialCode').value = generateSerialCode();
+          renderAllPanels();
+        });
+
+        document.getElementById('btnCopyJsonLd').addEventListener('click', function () {
+          var txt = document.getElementById('railJsonLdPreview').textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              notify('success', 'Copied W3C VC / Open Badges 3.0 JSON-LD envelope.');
+            }).catch(function () {
+              notify('info', 'JSON-LD preview ready in right rail.');
+            });
+          } else {
+            notify('info', 'JSON-LD preview ready in right rail.');
+          }
+        });
+
+        document.getElementById('railRecentBatches').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-resume-batch]');
+          if (!btn) return;
+          loadBatchIntoForm(btn.getAttribute('data-resume-batch'));
+        });
+
+        document.getElementById('btnCloseConfirmModal').addEventListener('click', closeConfirmModal);
+        document.getElementById('rapiderConfirmCancelBtn').addEventListener('click', closeConfirmModal);
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', function () {
+          var cb = state.confirmCallback;
+          closeConfirmModal();
+          if (typeof cb === 'function') cb();
+        });
+
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          document.getElementById('askRapiderDigest').innerHTML = buildAskRapiderSummary('');
+          var dlg = document.getElementById('askRapiderDialog');
+          if (typeof dlg.showModal === 'function') dlg.showModal();
+          else dlg.setAttribute('open', 'open');
+        });
+        document.getElementById('btnCloseAskModal').addEventListener('click', function () {
+          var dlg = document.getElementById('askRapiderDialog');
+          if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+          else dlg.removeAttribute('open');
+        });
+        document.getElementById('btnCloseAskFooter').addEventListener('click', function () {
+          var dlg = document.getElementById('askRapiderDialog');
+          if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+          else dlg.removeAttribute('open');
+        });
+        document.getElementById('askRapiderForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var q = document.getElementById('askRapiderInput').value.trim();
+          document.getElementById('askRapiderDigest').innerHTML = buildAskRapiderSummary(q);
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'digital-credential-and-certificate-issuance',
+              route: 'batch-issue-drawer',
+              prompt: q
+            });
+          }
+          notify('info', 'Refreshed pre-flight FERPA & governance analysis.');
+        });
+
+        ['rapiderConfirmDialog', 'askRapiderDialog'].forEach(function (dlgId) {
+          var dlg = document.getElementById(dlgId);
+          if (!dlg) return;
+          dlg.addEventListener('click', function (e) {
+            if (e.target === dlg) {
+              if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+              else dlg.removeAttribute('open');
+            }
+          });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            ['rapiderConfirmDialog', 'askRapiderDialog'].forEach(function (dlgId) {
+              var dlg = document.getElementById(dlgId);
+              if (dlg && (dlg.open || dlg.hasAttribute('open'))) {
+                if (typeof dlg.close === 'function') dlg.close();
+                else dlg.removeAttribute('open');
+              }
+            });
+          }
+        });
+      }
+
+      async function init() {
+        var results = await Promise.all([
+          swrFetch('EduCredentialArtwork', PREVIEW_DATA.artworks),
+          swrFetch('EduCredentialIssuer', PREVIEW_DATA.issuers),
+          swrFetch('EduIssuanceBatch', PREVIEW_DATA.batches),
+          swrFetch('EduVerifiableAssertion', []),
+          swrFetch('EduStudentProfile', PREVIEW_DATA.students),
+          swrFetch('HrEmployee', PREVIEW_DATA.employees),
+          swrFetch('EduAcademicProgram', PREVIEW_DATA.programs),
+          swrFetch('EduExamSession', PREVIEW_DATA.examSessions),
+          swrFetch('LrnCourse', PREVIEW_DATA.courses),
+          swrFetch('LrnCredential', PREVIEW_DATA.lrnCredentials),
+          swrFetch('LrnSkillDefinition', PREVIEW_DATA.skills),
+          swrFetch('MktEmailMessage', PREVIEW_DATA.emailTemplates)
+        ]);
+
+        state.artworks = results[0];
+        state.issuers = results[1];
+        state.batches = results[2];
+        state.assertions = results[3];
+        state.students = enrichStudentNames(results[4]);
+        state.employees = results[5];
+        state.programs = results[6];
+        state.examSessions = results[7];
+        state.courses = results[8];
+        state.lrnCredentials = results[9];
+        state.skills = results[10];
+        state.emailTemplates = results[11];
+        state.roster = buildInitialRoster();
+
+        populateSelectOptions();
+        populateUpstreamSourceSelect();
+
+        var payload = getDrawerPayloadSafe();
+        var modeParam = payload.mode || getRouteParamSafe('mode');
+        var artworkParam = payload.artworkId || getRouteParamSafe('artworkId');
+        var batchParam = payload.batchId || getRouteParamSafe('batchId');
+
+        document.getElementById('singleIssueDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('singleSerialCode').value = generateSerialCode();
+        document.getElementById('inputBatchCode').value = generateBatchCode(state.sourceTrigger);
+
+        if (artworkParam && state.artworks.some(function (a) { return a.id === artworkParam; })) {
+          document.getElementById('selectArtwork').value = artworkParam;
+        }
+        syncIssuerFromArtwork();
+
+        if (batchParam && state.batches.some(function (b) { return b.id === batchParam; })) {
+          loadBatchIntoForm(batchParam);
+        } else if (modeParam === 'single') {
+          state.mode = 'single';
+          if (state.students[0]) {
+            document.getElementById('selectQuickEarner').value = 'stu:' + state.students[0].id;
+            document.getElementById('singleFullName').value = state.students[0].displayName;
+            document.getElementById('singleInstEmail').value = state.students[0].institutionalEmail;
+            document.getElementById('singlePersonalEmail').value = state.students[0].personalEmail;
+          }
+        } else {
+          if (state.students[0]) {
+            document.getElementById('selectQuickEarner').value = 'stu:' + state.students[0].id;
+            document.getElementById('singleFullName').value = state.students[0].displayName;
+            document.getElementById('singleInstEmail').value = state.students[0].institutionalEmail;
+            document.getElementById('singlePersonalEmail').value = state.students[0].personalEmail;
+          }
+        }
+
+        wireEvents();
+        syncModeUi();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
