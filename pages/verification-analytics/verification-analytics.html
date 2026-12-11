@@ -1,0 +1,3506 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verification &amp; Viral ROI — Rapider Digital Credentials</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5641cf;
+      --primary-soft: #f1effd;
+      --primary-border: #ddd7fb;
+      --hero-bg: #252840;
+      --hero-bg-alt: #1d2036;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --success: #16794f;
+      --success-soft: #e9f6ef;
+      --success-border: #b9e3cc;
+      --warning: #a4640e;
+      --warning-soft: #fff4e3;
+      --warning-border: #f3d5a5;
+      --danger: #b43c4e;
+      --danger-soft: #fcecee;
+      --danger-border: #f2c2ca;
+      --info: #2d62a3;
+      --info-soft: #ebf3fc;
+      --info-border: #c5dbf7;
+      --neutral-soft: #f0f2f7;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      align-self: start;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    /* Main Canvas */
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 28px 32px 48px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Segmented Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--canvas);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: #9c3041;
+      border-color: #9c3041;
+      color: #ffffff !important;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.icon-only {
+      width: 30px;
+      padding: 0;
+    }
+
+    .btn.btn-danger-ghost {
+      color: var(--danger);
+      border-color: #f3cfd5;
+      background: var(--card);
+    }
+
+    .btn.btn-danger-ghost:hover {
+      background: var(--danger-soft);
+      border-color: #e6a8b2;
+    }
+
+    .btn.active-toggle {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn.active-danger-toggle {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .mr-1 {
+      margin-right: 4px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 6px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .tag-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .tag-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .tag-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .tag-info {
+      background: var(--info-soft);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .tag-neutral {
+      background: var(--neutral-soft);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .tag-hero {
+      background: rgba(255, 255, 255, 0.11);
+      color: #edf1fc;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Card Surface */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+    }
+
+    .card-head {
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+      color: var(--ink);
+    }
+
+    .card-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .card-body {
+      padding: 16px 20px 20px;
+    }
+
+    /* Dark Hero Viral Conversion Funnel */
+    .roi-hero {
+      background: linear-gradient(155deg, var(--hero-bg) 0%, var(--hero-bg-alt) 100%);
+      color: #ffffff;
+      border: 1px solid #323757;
+      border-radius: var(--radius-card);
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .roi-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .roi-hero-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b7c0df;
+      display: block;
+    }
+
+    .roi-hero-title {
+      margin: 3px 0 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: #ffffff;
+    }
+
+    .roi-hero-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-link {
+      color: #d6cfff;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hero-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .funnel-stage {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 11px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .funnel-stage.highlight {
+      background: rgba(104, 84, 223, 0.24);
+      border-color: rgba(167, 155, 250, 0.45);
+    }
+
+    .funnel-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .funnel-step-num {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #b7c0df;
+    }
+
+    .funnel-rate-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .funnel-val {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      line-height: 1.08;
+      color: #ffffff;
+    }
+
+    .funnel-lbl {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #eef1fb;
+      line-height: 1.25;
+    }
+
+    .funnel-meta {
+      font-size: 11.5px;
+      color: #bcc5e3;
+      line-height: 1.35;
+    }
+
+    .funnel-bar-track {
+      height: 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-top: auto;
+    }
+
+    .funnel-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: #9f92f6;
+      transition: width 0.25s ease;
+    }
+
+    .funnel-stage.highlight .funnel-bar-fill {
+      background: #4ade80;
+    }
+
+    /* CRD-022 Anomaly Radar Strip */
+    .anomaly-radar {
+      border: 1px solid var(--danger-border);
+      background: linear-gradient(180deg, #fff9fa 0%, #ffffff 100%);
+      border-radius: var(--radius-card);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .anomaly-radar.healthy {
+      border-color: var(--success-border);
+      background: linear-gradient(180deg, #f6fcf8 0%, #ffffff 100%);
+    }
+
+    .radar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .radar-title-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .radar-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 15px;
+    }
+
+    .anomaly-radar.healthy .radar-icon {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .radar-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 12px;
+    }
+
+    .anomaly-item {
+      background: var(--card);
+      border: 1px solid var(--danger-border);
+      border-radius: 11px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .anomaly-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .anomaly-serial {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .anomaly-serial-link {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .anomaly-serial-link:hover {
+      text-decoration: underline;
+    }
+
+    .anomaly-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .anomaly-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .anomaly-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Middle Analytics Split: Geo Breakdown & Channels/Outcomes */
+    .analytics-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .region-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .region-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .region-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      margin-right: 5px;
+    }
+
+    .stacked-bar {
+      display: flex;
+      height: 9px;
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--neutral-soft);
+      gap: 2px;
+    }
+
+    .geo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .geo-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 90px;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      text-align: left;
+      width: 100%;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .geo-row:hover {
+      border-color: var(--primary-border);
+      background: var(--canvas);
+    }
+
+    .geo-row.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .geo-iso {
+      width: 40px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--canvas);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .geo-row.selected .geo-iso {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .geo-mid {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .geo-name-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .geo-bar-track {
+      height: 6px;
+      border-radius: 4px;
+      background: var(--neutral-soft);
+      overflow: hidden;
+    }
+
+    .geo-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--primary);
+    }
+
+    .geo-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .geo-count {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .geo-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Right Analytics Card: Channels + Outcome Donut */
+    .sub-block + .sub-block {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sub-block-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .channel-row {
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      width: 100%;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .channel-row:hover {
+      border-color: var(--primary-border);
+      background: var(--canvas);
+    }
+
+    .channel-row.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .channel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .channel-name {
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .channel-metrics {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .channel-bar-track {
+      height: 6px;
+      border-radius: 4px;
+      background: var(--neutral-soft);
+      overflow: hidden;
+    }
+
+    .channel-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--primary);
+    }
+
+    .outcome-wrap {
+      display: grid;
+      grid-template-columns: 128px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    .donut-box {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      display: grid;
+      place-items: center;
+    }
+
+    .donut-center {
+      position: absolute;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-center strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .donut-center span {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .outcome-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .outcome-legend-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 12px;
+      width: 100%;
+      text-align: left;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .outcome-legend-btn:hover {
+      background: var(--canvas);
+      border-color: var(--primary-border);
+    }
+
+    .outcome-legend-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .outcome-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* MktCampaign Attribution & Social Shares */
+    .campaign-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .campaign-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      width: 100%;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .campaign-card:hover {
+      border-color: var(--primary-border);
+      background: var(--canvas);
+    }
+
+    .campaign-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .campaign-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .campaign-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .campaign-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .campaign-goal {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .campaign-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cm-item strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cm-item span {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .social-strip {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .social-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: var(--canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .social-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .social-body {
+      font-size: 12px;
+      color: var(--ink);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .social-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: auto;
+    }
+
+    /* Audit Ledger Toolbar & Active Filter Bar */
+    .ledger-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 250px;
+      min-width: 220px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+    }
+
+    .search-box:focus-within {
+      border-color: var(--primary);
+    }
+
+    .search-box svg {
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      max-width: 220px;
+    }
+
+    #activeFilterTagsBar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--canvas);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      padding: 0;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .btn-clear-all {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 7px;
+      text-decoration: underline;
+    }
+
+    .btn-clear-all:hover {
+      color: var(--ink);
+    }
+
+    .ledger-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    /* Audit Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
+
+    table.audit-table thead th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--canvas);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.audit-table tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    table.audit-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    table.audit-table tbody tr:hover {
+      background: #fafbfe;
+    }
+
+    table.audit-table tbody tr.row-anomaly {
+      background: #fff9fa;
+    }
+
+    .serial-link {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .serial-link:hover {
+      text-decoration: underline;
+    }
+
+    .serial-unregistered {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--danger);
+    }
+
+    .cell-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      max-width: 260px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .action-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .empty-state {
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0;
+      max-width: 480px;
+      font-size: 13px;
+    }
+
+    /* Dialogs */
+    dialog.rapider-dialog {
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 0;
+      width: min(620px, calc(100vw - 32px));
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(23, 33, 55, 0.24);
+    }
+
+    dialog.rapider-dialog::backdrop {
+      background: rgba(23, 33, 55, 0.48);
+    }
+
+    .dialog-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13.5px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .dialog-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field-control {
+      width: 100%;
+      min-height: 36px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .field-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ai-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ai-chip-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .ai-chip-btn:hover {
+      background: #e5e0fb;
+    }
+
+    .ai-output-box {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .meta-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .meta-kv-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .meta-kv-item strong {
+      color: var(--ink);
+    }
+
+    /* Toast Container */
+    #toastContainer {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1400;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 390px;
+    }
+
+    .toast-item {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid #3c4268;
+      box-shadow: 0 10px 26px rgba(23, 33, 55, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .toast-item.success { background: #145c3d; border-color: #218559; }
+    .toast-item.error { background: #8f2a3a; border-color: #b43c4e; }
+    .toast-item.warning { background: #7c4b09; border-color: #a4640e; }
+
+    @media (max-width: 1240px) {
+      .funnel-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .analytics-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        display: none;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 248px;
+        z-index: 1000;
+        box-shadow: 0 12px 32px rgba(23, 33, 55, 0.22);
+      }
+      .sidebar.open {
+        display: flex;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .page {
+        padding: 18px 16px 36px;
+      }
+      .funnel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .outcome-wrap, .form-grid-2, .meta-kv-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .funnel-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Digital Credential Navigation">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Rapider Credentials</div>
+          <div class="brand-sub">EDU &middot; Open Badges 3.0</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Issuance &amp; Studio">
+        <div class="nav-group-label">Issuance &amp; Studio</div>
+        <a class="nav-link" href="#/credentials-pulse" data-route="credentials-pulse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <span>Credential &amp; Impact Pulse</span>
+        </a>
+        <a class="nav-link" href="#/artwork-templates" data-route="artwork-templates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+          <span>Certificate &amp; Badge Studio</span>
+        </a>
+        <a class="nav-link" href="#/issuance-batches" data-route="issuance-batches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          <span>Issuance Batches &amp; Ledger</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Pathways &amp; Wallet">
+        <div class="nav-group-label">Pathways &amp; Wallet</div>
+        <a class="nav-link" href="#/stackable-pathways" data-route="stackable-pathways">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M8.7 7.4l6.6 3.2M8.7 16.6l6.6-3.2"/></svg>
+          <span>Stackable Pathways &amp; CLR</span>
+        </a>
+        <a class="nav-link" href="#/ceu-renewals" data-route="ceu-renewals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+          <span>CEU &amp; Recertification Board</span>
+        </a>
+        <a class="nav-link" href="#/learner-wallet" data-route="learner-wallet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h6"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+          <span>Lifelong Credential Wallet</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Verification &amp; Governance">
+        <div class="nav-group-label">Verification &amp; Governance</div>
+        <a class="nav-link" href="#/public-verifier" data-route="public-verifier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.5 11l1.8 1.8 3.4-3.4"/></svg>
+          <span>Public Verification &amp; Spotlight</span>
+        </a>
+        <a class="nav-link" href="#/issuer-authorities" data-route="issuer-authorities">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11V6l-8-4z"/></svg>
+          <span>Issuer Profiles &amp; did:web</span>
+        </a>
+        <a class="nav-link active" href="#/verification-analytics" data-route="verification-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>Verification &amp; Viral ROI</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>GDPR Zero-PII &amp; CRD-022</strong>
+        Verifier telemetry records ISO country codes only (no IP addresses or emails) while CRD-022 flags forged proofs and serial probes.
+      </div>
+    </aside>
+
+    <div class="sidebar-shade" id="sidebarShade"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <div class="mobile-bar">
+          <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            <span>Navigation</span>
+          </button>
+          <span class="tag tag-primary">EDU Suite</span>
+        </div>
+
+        <header class="page-head">
+          <div>
+            <span class="eyebrow">VERIFICATION &amp; GOVERNANCE &middot; VIRAL ATTRIBUTION &amp; FRAUD RADAR</span>
+            <h1 class="page-title">Verification &amp; Viral ROI</h1>
+            <p class="subtitle">Measure employer verification reach, MktCampaign enrollment click-through attribution, country-level GDPR zero-PII lookup geographies, and CRD-022 forgery or enumeration anomalies.</p>
+          </div>
+          <div class="head-actions">
+            <div class="segmented" id="periodSelector" role="group" aria-label="Telemetry window">
+              <button type="button" class="seg-btn" data-period="7D">Last 7d</button>
+              <button type="button" class="seg-btn" data-period="30D">Last 30d</button>
+              <button type="button" class="seg-btn active" data-period="ALL">All Telemetry</button>
+            </div>
+            <button type="button" class="btn" id="btnExportCsv">
+              <i class="fas fa-file-csv" aria-hidden="true"></i>
+              <span>Export CSV (Zero-PII)</span>
+            </button>
+            <button type="button" class="btn primary" id="btnAskRapider" style="color: #ffffff !important;">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span>Ask Rapider</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dark Hero: 5-Stage MktCampaign Viral Attribution Funnel -->
+        <section class="roi-hero" aria-label="Viral referral attribution funnel">
+          <div class="roi-hero-top">
+            <div>
+              <span class="roi-hero-eyebrow">MKTCAMPAIGN VIRAL ATTRIBUTION FUNNEL &middot; OPEN BADGES 3.0 &amp; EMPLOYER LOOKUPS</span>
+              <h2 class="roi-hero-title">Issuance &rarr; LinkedIn Share &rarr; Employer Check &rarr; Program Admissions ROI</h2>
+            </div>
+            <div class="roi-hero-links">
+              <span class="tag tag-hero" id="heroPeriodBadge">Window: All Telemetry</span>
+              <a class="hero-link" href="#/public-verifier">Open Public Verifier &rarr;</a>
+              <a class="hero-link" href="#/credentials-pulse">Credential Pulse &rarr;</a>
+            </div>
+          </div>
+          <div class="funnel-grid" id="viralFunnelGrid"></div>
+        </section>
+
+        <!-- CRD-022 Verification Anomaly & Scraper Fraud Radar -->
+        <section class="anomaly-radar" id="anomalyRadarSection" aria-label="CRD-022 Verification anomaly radar"></section>
+
+        <!-- Middle Asymmetric Split: Geo-Lookup Breakdown + Channels & Outcome Mix -->
+        <section class="analytics-split" aria-label="Verification geography and referral breakdown">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Employer Verification Geographies (GDPR Zero-PII)</h2>
+                <p class="card-sub">ISO-3166 country aggregation without personal verifier identifiers. Click a country to filter the ledger.</p>
+              </div>
+              <span class="tag tag-info" id="geoTotalTag">0 countries</span>
+            </div>
+            <div class="card-body">
+              <div class="region-strip" id="regionSummaryStrip"></div>
+              <div class="geo-list" id="geoBreakdownList"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Referral Channels &amp; Verification Outcomes</h2>
+                <p class="card-sub">Track QR, LinkedIn, Spotlight, and JSON-LD upload volume alongside CTA click-through rates.</p>
+              </div>
+              <span class="tag tag-primary" id="channelCtrTag">0.0% CTA CTR</span>
+            </div>
+            <div class="card-body">
+              <div class="sub-block">
+                <div class="sub-block-title">
+                  <span>Referral Channel Attribution</span>
+                  <span style="font-weight: 500; color: var(--muted); font-size: 11.5px;">Click channel to scope ledger</span>
+                </div>
+                <div class="channel-list" id="referralChannelList"></div>
+              </div>
+
+              <div class="sub-block">
+                <div class="sub-block-title">
+                  <span>Cryptographic Verification Outcome Mix</span>
+                  <span style="font-weight: 500; color: var(--muted); font-size: 11.5px;">Click outcome to scope ledger</span>
+                </div>
+                <div class="outcome-wrap" id="outcomeDonutWrap"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- MktCampaign Attribution Cards & LinkedIn MktSocialPost Stream -->
+        <section class="card" id="campaignAttributionSection" aria-label="MktCampaign viral attribution and social shares">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">MktCampaign Referral Attribution &amp; LinkedIn Share Velocity</h2>
+              <p class="card-sub">Cross-suite MKT campaign ROI connecting public credential checks back to LrnCourse and degree admissions pages.</p>
+            </div>
+            <span class="tag tag-neutral" id="campaignCountTag">0 active campaigns</span>
+          </div>
+          <div class="card-body">
+            <div class="campaign-grid" id="campaignAttributionGrid"></div>
+            <div class="social-strip">
+              <div class="sub-block-title" style="margin-bottom: 2px;">
+                <span>Recent LinkedIn Badge Shares (MktSocialPost)</span>
+                <a class="hero-link" style="color: var(--primary); font-size: 12px;" href="#/learner-wallet">Manage Wallet Shares &rarr;</a>
+              </div>
+              <div class="social-grid" id="socialSharesGrid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Section: EduVerificationLog Forensic Audit Ledger -->
+        <section class="card" id="verificationLedgerSection" aria-label="EduVerificationLog audit ledger">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">EduVerificationLog Forensic Audit Ledger</h2>
+              <p class="card-sub">Append-only zero-PII verification events across QR scans, LinkedIn referrals, Spotlight views, and JSON-LD uploads.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn sm" id="btnFilterAnomaliesOnly">
+                <i class="fas fa-shield-virus" aria-hidden="true"></i>
+                <span>Anomalies Only</span>
+              </button>
+              <button type="button" class="btn sm" id="btnFilterCtaOnly">
+                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                <span>Program CTA Clicks</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ledger-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <input id="logSearch" type="search" placeholder="Search serial code, credential, recipient, campaign, or country..." aria-label="Search verification logs" />
+            </div>
+
+            <select id="filterOutcome" class="filter-select" aria-label="Filter by verification outcome">
+              <option value="ALL">All Outcomes</option>
+              <option value="VALID">VALID</option>
+              <option value="REVOKED">REVOKED</option>
+              <option value="EXPIRED">EXPIRED</option>
+              <option value="INVALID_SIGNATURE">INVALID_SIGNATURE</option>
+              <option value="NOT_FOUND">NOT_FOUND</option>
+            </select>
+
+            <select id="filterSource" class="filter-select" aria-label="Filter by referral source">
+              <option value="ALL">All Referral Channels</option>
+              <option value="LINKEDIN">LINKEDIN</option>
+              <option value="DIRECT_QR">DIRECT_QR</option>
+              <option value="SPOTLIGHT_DIRECTORY">SPOTLIGHT_DIRECTORY</option>
+              <option value="JSON_UPLOAD">JSON_UPLOAD</option>
+            </select>
+
+            <select id="filterCountry" class="filter-select" aria-label="Filter by country">
+              <option value="ALL">All Geographies</option>
+            </select>
+
+            <select id="filterCampaign" class="filter-select" aria-label="Filter by attributed MktCampaign">
+              <option value="ALL">All Campaigns</option>
+            </select>
+          </div>
+
+          <div id="activeFilterTagsBar" hidden aria-live="polite"></div>
+
+          <div class="ledger-meta">
+            <span id="ledgerCountLabel" class="tabular-nums">Showing 0 verification events</span>
+            <span>Click any valid Assertion Serial to inspect the immutable W3C VC proof &amp; StatusList2021 index</span>
+          </div>
+
+          <div class="table-wrap" id="ledgerTableWrap">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Verified At (UTC)</th>
+                  <th>Serial &amp; Credential</th>
+                  <th>Outcome</th>
+                  <th>Verifier Geo (Zero-PII)</th>
+                  <th>Referral Channel</th>
+                  <th>Program CTA &amp; Campaign</th>
+                  <th>Anomaly Signal</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="verificationLogBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="emptyFilteredState" hidden>
+            <i class="fas fa-filter" style="font-size: 22px; color: var(--muted);" aria-hidden="true"></i>
+            <h3>No verification events match these filters</h3>
+            <p>Adjust your search query, country, referral channel, or anomaly filter to restore matching audit telemetry.</p>
+            <button type="button" class="btn" id="btnEmptyResetFilters">Clear all filters</button>
+          </div>
+
+          <div class="empty-state" id="emptyCatalogState" hidden>
+            <i class="fas fa-chart-line" style="font-size: 24px; color: var(--primary);" aria-hidden="true"></i>
+            <h3>No EduVerificationLog telemetry recorded yet</h3>
+            <p>Verification events appear automatically as employers scan QR certificates, click LinkedIn badge embeds, or run checks inside the Public Verification Portal.</p>
+            <a class="btn primary" href="#/public-verifier" style="color: #ffffff !important;">Run First Public Verification</a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Audit & Anomaly Triage Modal -->
+  <dialog class="rapider-dialog" id="triageDialog" aria-labelledby="triageDialogTitle">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="triageDialogTitle">Triage Verification Telemetry Event</h2>
+      <button type="button" class="btn sm icon-only" id="btnCloseTriageDialog" aria-label="Close modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="triageForm">
+      <div class="dialog-body">
+        <div class="meta-kv-grid" id="triageMetaSummary"></div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="triageStatusSelect">Audit Status</label>
+            <select class="field-control" id="triageStatusSelect" name="status">
+              <option value="LOGGED">LOGGED (Standard Telemetry)</option>
+              <option value="FLAGGED">FLAGGED (CRD-022 Security Alert)</option>
+              <option value="REVIEWED">REVIEWED (Cleared by Registrar)</option>
+              <option value="SUPPRESSED">SUPPRESSED (Bot / Known Scanner)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="triageCampaignSelect">Attributed MktCampaign</label>
+            <select class="field-control" id="triageCampaignSelect" name="attributedCampaignId">
+              <option value="">Unattributed (Direct / Organic)</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="triageAnomalyCheck" />
+          <span>CRD-022 Anomaly Flagged (surface on Security &amp; Registrar Fraud Radar)</span>
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" id="triageCtaCheck" />
+          <span>Clicked Branded Program CTA ("Explore this Program" conversion)</span>
+        </label>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCancelTriage">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveTriage" style="color: #ffffff !important;">Save Audit Update</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmation Modal (#rapiderConfirmOkBtn) -->
+  <dialog class="rapider-dialog" id="confirmDialog" aria-labelledby="confirmDialogTitle">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="confirmDialogTitle">Confirm Action</h2>
+      <button type="button" class="btn sm icon-only" id="btnCloseConfirmDialog" aria-label="Close confirmation">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p id="confirmDialogMessage" style="margin: 0; color: var(--ink);"></p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="btnConfirmCancel">Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Ask Rapider Analytics Assistant Modal -->
+  <dialog class="rapider-dialog" id="askRapiderDialog" aria-labelledby="askRapiderTitle">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="askRapiderTitle">Ask Rapider &mdash; Verification &amp; Viral ROI</h2>
+      <button type="button" class="btn sm icon-only" id="btnCloseAskRapider" aria-label="Close Ask Rapider">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="ai-chips">
+        <button type="button" class="ai-chip-btn" data-ai-preset="Analyze LinkedIn referral ROI and compare CTA click-through rates by channel.">LinkedIn ROI vs Channels</button>
+        <button type="button" class="ai-chip-btn" data-ai-preset="Inspect all CRD-022 anomaly-flagged verification attempts and recommend registrar triage.">CRD-022 Fraud Triage</button>
+        <button type="button" class="ai-chip-btn" data-ai-preset="Summarize employer lookup geographies under GDPR zero-PII telemetry.">Geo Lookup Summary</button>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="askRapiderInput">Analytics Prompt</label>
+        <textarea class="field-control" id="askRapiderInput" rows="3" style="resize: vertical;">Analyze LinkedIn referral ROI and inspect flagged verification anomalies in EduVerificationLog.</textarea>
+      </div>
+      <div class="ai-output-box" id="askRapiderOutput"></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="btnCloseAskFooter">Close</button>
+      <button type="button" class="btn primary" id="btnRunAskRapider" style="color: #ffffff !important;">
+        <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+        <span>Analyze Telemetry</span>
+      </button>
+    </div>
+  </dialog>
+
+  <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var FILTER_STORAGE_KEY = 'rapider_verif_analytics_filters_v1';
+
+      var COUNTRY_NAMES = {
+        US: 'United States',
+        GB: 'United Kingdom',
+        DE: 'Germany',
+        CA: 'Canada',
+        SG: 'Singapore',
+        NL: 'Netherlands',
+        AU: 'Australia',
+        FR: 'France',
+        JP: 'Japan',
+        IN: 'India'
+      };
+
+      var COUNTRY_REGION = {
+        US: 'Americas',
+        CA: 'Americas',
+        GB: 'EMEA',
+        DE: 'EMEA',
+        NL: 'EMEA',
+        FR: 'EMEA',
+        SG: 'APAC',
+        JP: 'APAC',
+        AU: 'APAC',
+        IN: 'APAC'
+      };
+
+      var CHANNEL_META = {
+        DIRECT_QR: { label: 'Direct QR Scan', icon: 'fas fa-qrcode', color: '#6854df' },
+        LINKEDIN: { label: 'LinkedIn Profile Embed', icon: 'fab fa-linkedin', color: '#2d62a3' },
+        SPOTLIGHT_DIRECTORY: { label: 'Spotlight Directory', icon: 'fas fa-compass', color: '#16794f' },
+        JSON_UPLOAD: { label: 'W3C VC JSON-LD Upload', icon: 'fas fa-file-code', color: '#a4640e' }
+      };
+
+      var OUTCOME_META = {
+        VALID: { label: 'VALID', tagClass: 'tag-success', color: '#16794f' },
+        REVOKED: { label: 'REVOKED', tagClass: 'tag-danger', color: '#b43c4e' },
+        EXPIRED: { label: 'EXPIRED', tagClass: 'tag-warning', color: '#a4640e' },
+        INVALID_SIGNATURE: { label: 'INVALID_SIGNATURE', tagClass: 'tag-danger', color: '#d94862' },
+        NOT_FOUND: { label: 'NOT_FOUND', tagClass: 'tag-neutral', color: '#6e798f' }
+      };
+
+      // Clean non-zero preview fallback matching sample-data.json records & counts
+      var PREVIEW_DATA = {
+        artworks: [
+          { id: 'pv-art-cs', name: 'Bachelor of Science in Computer Science Diploma', credentialCategory: 'ACADEMIC_DIPLOMA' },
+          { id: 'pv-art-cloud', name: 'Rapider Certified Cloud Builder', credentialCategory: 'COURSE_CERTIFICATE' },
+          { id: 'pv-art-ccsbo', name: 'Certified Clinical Safety & Biosafety Officer (CCSBO)', credentialCategory: 'PROFESSIONAL_LICENSE' },
+          { id: 'pv-art-de1', name: 'Data Engineering I: Lakehouse Foundations', credentialCategory: 'MICRO_BADGE' },
+          { id: 'pv-art-str', name: 'Real-Time Streaming Pipelines Specialist', credentialCategory: 'MICRO_BADGE' },
+          { id: 'pv-art-mda', name: 'Master Data Architect Capstone (CLR v2.0 Bundle)', credentialCategory: 'CLR_BUNDLE' }
+        ],
+        assertions: [
+          { id: 'pv-asrt-941', publicSerialCode: 'CRD-2026-00941', recipientFullName: 'Elena Kowalski', artworkId: 'pv-art-cs', assertionStatus: 'ACTIVE_VALID', claimedAt: '2026-11-20T14:22:00Z' },
+          { id: 'pv-asrt-942', publicSerialCode: 'CRD-2026-00942', recipientFullName: 'Mateo Alvarez', artworkId: 'pv-art-cloud', assertionStatus: 'ACTIVE_VALID', claimedAt: '2026-11-19T09:14:00Z' },
+          { id: 'pv-asrt-943', publicSerialCode: 'CRD-2026-00943', recipientFullName: 'Dr. Amara Okafor', artworkId: 'pv-art-ccsbo', assertionStatus: 'EXPIRING_SOON', claimedAt: '2025-01-26T08:40:00Z' },
+          { id: 'pv-asrt-944', publicSerialCode: 'CRD-2026-00944', recipientFullName: 'Sora Takahashi', artworkId: 'pv-art-cs', assertionStatus: 'ACTIVE_VALID', claimedAt: '2026-11-21T16:10:00Z' },
+          { id: 'pv-asrt-945', publicSerialCode: 'CRD-2026-00945', recipientFullName: "Liam O'Connor", artworkId: 'pv-art-de1', assertionStatus: 'ACTIVE_VALID', claimedAt: '2026-10-12T19:05:00Z' },
+          { id: 'pv-asrt-946', publicSerialCode: 'CRD-2026-00946', recipientFullName: "Liam O'Connor", artworkId: 'pv-art-str', assertionStatus: 'ACTIVE_VALID', claimedAt: '2026-11-14T18:10:00Z' },
+          { id: 'pv-asrt-947', publicSerialCode: 'CRD-2026-00947', recipientFullName: "Liam O'Connor", artworkId: 'pv-art-mda', assertionStatus: 'ACTIVE_VALID', claimedAt: '2026-11-28T13:15:00Z' },
+          { id: 'pv-asrt-812', publicSerialCode: 'CRD-2026-00812', recipientFullName: 'Nadia Benali', artworkId: 'pv-art-ccsbo', assertionStatus: 'EXPIRING_SOON', claimedAt: '2025-02-11T09:00:00Z' },
+          { id: 'pv-asrt-419', publicSerialCode: 'CRD-2025-00419', recipientFullName: 'Victor Petrov', artworkId: 'pv-art-ccsbo', assertionStatus: 'REVOKED', claimedAt: '2025-05-15T10:12:00Z' },
+          { id: 'pv-asrt-305', publicSerialCode: 'CRD-2025-00305', recipientFullName: 'Elena Novak', artworkId: 'pv-art-cs', assertionStatus: 'SUPERSEDED_NAME_CHANGE', claimedAt: '2025-05-20T13:00:00Z' },
+          { id: 'pv-asrt-7741', publicSerialCode: 'EXT-AWS-2026-7741', recipientFullName: 'Mateo Alvarez', artworkId: 'pv-art-cloud', assertionStatus: 'ACTIVE_VALID', claimedAt: '2026-08-15T10:25:00Z' },
+          { id: 'pv-asrt-188', publicSerialCode: 'CRD-2024-00188', recipientFullName: 'Hannah Lindstrom', artworkId: 'pv-art-cloud', assertionStatus: 'EXPIRED', claimedAt: null }
+        ],
+        campaigns: [
+          {
+            id: 'pv-camp-li',
+            name: 'LinkedIn Graduate Badge Viral Referral 2026',
+            code: 'MKT-CRD-LINKEDIN-26',
+            objective: 'PROGRAM_ENROLLMENT_ATTRIBUTION',
+            type: 'SOCIAL_CREDENTIAL_VIRAL',
+            status: 'ACTIVE',
+            budgetAmount: '12000.00',
+            currency: 'USD',
+            goalDefinition: '2.5x organic referral lift from verified LinkedIn profile embeds'
+          },
+          {
+            id: 'pv-camp-cloud',
+            name: 'Cloud Builder Certification Employer Spotlight',
+            code: 'MKT-RPD-CLOUD-26',
+            objective: 'ACADEMY_LEAD_GENERATION',
+            type: 'SPOTLIGHT_DIRECTORY',
+            status: 'ACTIVE',
+            budgetAmount: '8500.00',
+            currency: 'USD',
+            goalDefinition: '18% verification-to-course-syllabus click-through rate'
+          },
+          {
+            id: 'pv-camp-ceu',
+            name: 'NCESB Biennial CEU Renewal Outreach',
+            code: 'MKT-NCESB-CEU-26',
+            objective: 'COMPLIANCE_RETENTION',
+            type: 'LIFECYCLE_EMAIL',
+            status: 'ACTIVE',
+            budgetAmount: '4200.00',
+            currency: 'USD',
+            goalDefinition: '92% on-time CEU recertification prior to expiry'
+          },
+          {
+            id: 'pv-camp-mda',
+            name: 'Master Data Architect Stackable Pathway Campaign',
+            code: 'MKT-NB-MDA-26',
+            objective: 'PATHWAY_COMPLETION',
+            type: 'CROSS_SELL',
+            status: 'ACTIVE',
+            budgetAmount: '6000.00',
+            currency: 'USD',
+            goalDefinition: '35% pathway progression to Master Data Architect CLR'
+          }
+        ],
+        socialPosts: [
+          {
+            id: 'pv-post-01',
+            campaignId: 'pv-camp-li',
+            network: 'LINKEDIN',
+            status: 'PUBLISHED',
+            publishedAt: '2026-11-20T15:00:12Z',
+            linkUrl: 'https://verify.northbridge.edu/assertions/CRD-2026-00941',
+            body: 'Proud to earn my Bachelor of Science in Computer Science from Northbridge University — cryptographically verified via Open Badges 3.0 & W3C did:web.'
+          },
+          {
+            id: 'pv-post-02',
+            campaignId: 'pv-camp-cloud',
+            network: 'LINKEDIN',
+            status: 'PUBLISHED',
+            publishedAt: '2026-11-19T10:15:08Z',
+            linkUrl: 'https://academy.rapider.io/assertions/CRD-2026-00942',
+            body: 'Just certified as a Rapider Certified Cloud Builder! Verify my multi-region Kubernetes & zero-trust IAM credential live.'
+          },
+          {
+            id: 'pv-post-03',
+            campaignId: 'pv-camp-mda',
+            network: 'LINKEDIN',
+            status: 'PUBLISHED',
+            publishedAt: '2026-11-28T17:00:05Z',
+            linkUrl: 'https://verify.northbridge.edu/assertions/CRD-2026-00947',
+            body: 'Stackable milestone complete: unlocked the Master Data Architect Capstone (1EdTech CLR v2.0 Bundle) after finishing Lakehouse Foundations & Kafka Streaming!'
+          },
+          {
+            id: 'pv-post-04',
+            campaignId: 'pv-camp-ceu',
+            network: 'LINKEDIN',
+            status: 'SCHEDULED',
+            publishedAt: null,
+            scheduledAt: '2026-12-14T14:00:00Z',
+            linkUrl: 'https://verify.ncesb.org/assertions/CRD-2026-00943',
+            body: 'Maintaining high clinical biosafety standards across Northbridge Labs — CCSBO credential verified via NCESB StatusList2021.'
+          }
+        ],
+        logs: [
+          { id: 'pv-log-01', checkedSerialCode: 'CRD-2026-00941', verificationOutcome: 'VALID', verifierRegionCountry: 'US', referralSource: 'LINKEDIN', clickedProgramCta: true, anomalyFlagged: false, verifiedAt: '2026-12-09T14:22:10Z', status: 'LOGGED', assertionId: 'pv-asrt-941', attributedCampaignId: 'pv-camp-li' },
+          { id: 'pv-log-02', checkedSerialCode: 'CRD-2026-00941', verificationOutcome: 'VALID', verifierRegionCountry: 'GB', referralSource: 'DIRECT_QR', clickedProgramCta: true, anomalyFlagged: false, verifiedAt: '2026-12-08T10:15:44Z', status: 'LOGGED', assertionId: 'pv-asrt-941', attributedCampaignId: 'pv-camp-li' },
+          { id: 'pv-log-03', checkedSerialCode: 'CRD-2026-00942', verificationOutcome: 'VALID', verifierRegionCountry: 'DE', referralSource: 'SPOTLIGHT_DIRECTORY', clickedProgramCta: true, anomalyFlagged: false, verifiedAt: '2026-12-08T16:40:02Z', status: 'LOGGED', assertionId: 'pv-asrt-942', attributedCampaignId: 'pv-camp-cloud' },
+          { id: 'pv-log-04', checkedSerialCode: 'CRD-2026-00947', verificationOutcome: 'VALID', verifierRegionCountry: 'CA', referralSource: 'LINKEDIN', clickedProgramCta: true, anomalyFlagged: false, verifiedAt: '2026-12-07T19:05:31Z', status: 'LOGGED', assertionId: 'pv-asrt-947', attributedCampaignId: 'pv-camp-mda' },
+          { id: 'pv-log-05', checkedSerialCode: 'CRD-2026-00943', verificationOutcome: 'VALID', verifierRegionCountry: 'US', referralSource: 'DIRECT_QR', clickedProgramCta: false, anomalyFlagged: false, verifiedAt: '2026-12-06T11:30:18Z', status: 'LOGGED', assertionId: 'pv-asrt-943', attributedCampaignId: 'pv-camp-ceu' },
+          { id: 'pv-log-06', checkedSerialCode: 'CRD-2025-00419', verificationOutcome: 'REVOKED', verifierRegionCountry: 'US', referralSource: 'DIRECT_QR', clickedProgramCta: false, anomalyFlagged: false, verifiedAt: '2026-12-05T13:12:55Z', status: 'LOGGED', assertionId: 'pv-asrt-419', attributedCampaignId: null },
+          { id: 'pv-log-07', checkedSerialCode: 'CRD-2024-00188', verificationOutcome: 'EXPIRED', verifierRegionCountry: 'SG', referralSource: 'JSON_UPLOAD', clickedProgramCta: false, anomalyFlagged: false, verifiedAt: '2026-12-04T08:47:19Z', status: 'LOGGED', assertionId: 'pv-asrt-188', attributedCampaignId: 'pv-camp-cloud' },
+          { id: 'pv-log-08', checkedSerialCode: 'CRD-2026-00942', verificationOutcome: 'INVALID_SIGNATURE', verifierRegionCountry: 'NL', referralSource: 'JSON_UPLOAD', clickedProgramCta: false, anomalyFlagged: true, verifiedAt: '2026-12-09T03:11:04Z', status: 'FLAGGED', assertionId: 'pv-asrt-942', attributedCampaignId: null },
+          { id: 'pv-log-09', checkedSerialCode: 'CRD-2026-99901', verificationOutcome: 'NOT_FOUND', verifierRegionCountry: 'US', referralSource: 'DIRECT_QR', clickedProgramCta: false, anomalyFlagged: true, verifiedAt: '2026-12-10T02:19:48Z', status: 'FLAGGED', assertionId: null, attributedCampaignId: null },
+          { id: 'pv-log-10', checkedSerialCode: 'CRD-2026-00945', verificationOutcome: 'VALID', verifierRegionCountry: 'US', referralSource: 'LINKEDIN', clickedProgramCta: true, anomalyFlagged: false, verifiedAt: '2026-12-03T15:28:09Z', status: 'LOGGED', assertionId: 'pv-asrt-945', attributedCampaignId: 'pv-camp-mda' },
+          { id: 'pv-log-11', checkedSerialCode: 'CRD-2026-00946', verificationOutcome: 'VALID', verifierRegionCountry: 'GB', referralSource: 'SPOTLIGHT_DIRECTORY', clickedProgramCta: false, anomalyFlagged: false, verifiedAt: '2026-12-02T12:04:33Z', status: 'LOGGED', assertionId: 'pv-asrt-946', attributedCampaignId: 'pv-camp-mda' },
+          { id: 'pv-log-12', checkedSerialCode: 'CRD-2026-00944', verificationOutcome: 'VALID', verifierRegionCountry: 'US', referralSource: 'DIRECT_QR', clickedProgramCta: true, anomalyFlagged: false, verifiedAt: '2026-12-01T17:50:12Z', status: 'LOGGED', assertionId: 'pv-asrt-944', attributedCampaignId: 'pv-camp-li' }
+        ]
+      };
+
+      var state = {
+        logs: [],
+        campaigns: [],
+        socialPosts: [],
+        assertions: [],
+        artworks: [],
+        period: 'ALL',
+        filters: {
+          search: '',
+          outcome: 'ALL',
+          referralSource: 'ALL',
+          country: 'ALL',
+          campaignId: 'ALL',
+          anomaliesOnly: false,
+          ctaOnly: false
+        },
+        editingLogId: null,
+        pendingConfirmAction: null
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function showToast(type, message) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'info', message: message });
+          return;
+        }
+        var container = document.getElementById('toastContainer');
+        if (!container) return;
+        var item = document.createElement('div');
+        item.className = 'toast-item ' + (type || 'info');
+        var iconClass = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+        item.innerHTML = '<i class="fas ' + iconClass + '" aria-hidden="true"></i><span>' + esc(message) + '</span>';
+        container.appendChild(item);
+        setTimeout(function () {
+          if (item.parentNode) item.parentNode.removeChild(item);
+        }, 3600);
+      }
+      window.showToast = showToast;
+
+      function isLiveHost() {
+        return typeof window.rapiderApi !== 'undefined' && typeof window.rapiderApi.findSWR === 'function';
+      }
+
+      function purgeSwrCache() {
+        try {
+          var keysToRemove = [];
+          for (var i = 0; i < sessionStorage.length; i++) {
+            var k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0)) {
+              keysToRemove.push(k);
+            }
+          }
+          keysToRemove.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      function saveFilterState() {
+        try {
+          sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({
+            period: state.period,
+            filters: state.filters
+          }));
+        } catch (_) {}
+      }
+
+      function restoreFilterState() {
+        try {
+          var raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.period) state.period = parsed.period;
+          if (parsed && parsed.filters) {
+            state.filters = Object.assign({}, state.filters, parsed.filters);
+          }
+        } catch (_) {}
+      }
+
+      function formatUtcTimestamp(isoStr) {
+        if (!isoStr) return '—';
+        var d = new Date(isoStr);
+        if (isNaN(d.getTime())) return String(isoStr);
+        var yyyy = d.getUTCFullYear();
+        var mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+        var dd = String(d.getUTCDate()).padStart(2, '0');
+        var hh = String(d.getUTCHours()).padStart(2, '0');
+        var mi = String(d.getUTCMinutes()).padStart(2, '0');
+        return yyyy + '-' + mm + '-' + dd + ' ' + hh + ':' + mi + ' UTC';
+      }
+
+      function formatMoney(amount, currency) {
+        var num = Number(amount);
+        if (isNaN(num)) num = 0;
+        var formatted = num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return (currency === 'USD' || !currency ? '$' : currency + ' ') + formatted;
+      }
+
+      function buildLookupMaps() {
+        var artworkById = {};
+        state.artworks.forEach(function (a) { artworkById[a.id] = a; });
+        var assertionById = {};
+        var assertionBySerial = {};
+        state.assertions.forEach(function (a) {
+          assertionById[a.id] = a;
+          if (a.publicSerialCode) assertionBySerial[a.publicSerialCode] = a;
+        });
+        var campaignById = {};
+        state.campaigns.forEach(function (c) { campaignById[c.id] = c; });
+        return { artworkById: artworkById, assertionById: assertionById, assertionBySerial: assertionBySerial, campaignById: campaignById };
+      }
+
+      function getPeriodScopedLogs() {
+        if (state.period === 'ALL' || state.logs.length === 0) {
+          return state.logs.slice().sort(function (a, b) {
+            return Date.parse(b.verifiedAt || 0) - Date.parse(a.verifiedAt || 0);
+          });
+        }
+        var maxTs = state.logs.reduce(function (acc, item) {
+          var t = Date.parse(item.verifiedAt || 0);
+          return t > acc ? t : acc;
+        }, 0);
+        var days = state.period === '7D' ? 7 : 30;
+        var cutoff = maxTs - days * 24 * 60 * 60 * 1000;
+        return state.logs
+          .filter(function (l) {
+            var t = Date.parse(l.verifiedAt || 0);
+            return !t || t >= cutoff;
+          })
+          .sort(function (a, b) {
+            return Date.parse(b.verifiedAt || 0) - Date.parse(a.verifiedAt || 0);
+          });
+      }
+
+      function getFilteredLogs(periodLogs, maps) {
+        var f = state.filters;
+        var q = (f.search || '').trim().toLowerCase();
+        return periodLogs.filter(function (log) {
+          if (f.outcome !== 'ALL' && log.verificationOutcome !== f.outcome) return false;
+          if (f.referralSource !== 'ALL' && log.referralSource !== f.referralSource) return false;
+          if (f.country !== 'ALL' && log.verifierRegionCountry !== f.country) return false;
+          if (f.campaignId === 'UNATTRIBUTED' && log.attributedCampaignId) return false;
+          if (f.campaignId !== 'ALL' && f.campaignId !== 'UNATTRIBUTED' && log.attributedCampaignId !== f.campaignId) return false;
+          if (f.anomaliesOnly && !log.anomalyFlagged) return false;
+          if (f.ctaOnly && !log.clickedProgramCta) return false;
+          if (q) {
+            var asrt = log.assertionId ? maps.assertionById[log.assertionId] : null;
+            var art = asrt && asrt.artworkId ? maps.artworkById[asrt.artworkId] : null;
+            var camp = log.attributedCampaignId ? maps.campaignById[log.attributedCampaignId] : null;
+            var countryName = COUNTRY_NAMES[log.verifierRegionCountry] || '';
+            var hay = [
+              log.checkedSerialCode,
+              log.verificationOutcome,
+              log.verifierRegionCountry,
+              countryName,
+              log.referralSource,
+              log.status,
+              asrt ? asrt.recipientFullName : '',
+              art ? art.name : '',
+              camp ? camp.code + ' ' + camp.name : ''
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderViralFunnel(periodLogs) {
+        var grid = document.getElementById('viralFunnelGrid');
+        var badge = document.getElementById('heroPeriodBadge');
+        if (badge) {
+          badge.textContent = state.period === '7D' ? 'Window: Last 7 Days' : state.period === '30D' ? 'Window: Last 30 Days' : 'Window: All Telemetry';
+        }
+        if (!grid) return;
+
+        var totalAssertions = state.assertions.length;
+        var claimedAssertions = state.assertions.filter(function (a) { return Boolean(a.claimedAt); }).length;
+        var claimRate = totalAssertions > 0 ? ((claimedAssertions / totalAssertions) * 100).toFixed(1) : '0.0';
+
+        var publishedShares = state.socialPosts.filter(function (p) { return p.network === 'LINKEDIN' && p.status === 'PUBLISHED'; }).length;
+        var scheduledShares = state.socialPosts.filter(function (p) { return p.network === 'LINKEDIN' && p.status === 'SCHEDULED'; }).length;
+        var shareRate = claimedAssertions > 0 ? ((publishedShares / claimedAssertions) * 100).toFixed(1) : '0.0';
+
+        var totalChecks = periodLogs.length;
+        var validChecks = periodLogs.filter(function (l) { return l.verificationOutcome === 'VALID'; }).length;
+        var validRate = totalChecks > 0 ? ((validChecks / totalChecks) * 100).toFixed(1) : '0.0';
+
+        var ctaClicks = periodLogs.filter(function (l) { return l.clickedProgramCta === true; }).length;
+        var ctaRateAll = totalChecks > 0 ? ((ctaClicks / totalChecks) * 100).toFixed(1) : '0.0';
+        var ctaRateValid = validChecks > 0 ? ((ctaClicks / validChecks) * 100).toFixed(1) : '0.0';
+
+        var stages = [
+          {
+            step: 'Stage 01',
+            rate: '100% base',
+            val: totalAssertions,
+            lbl: 'Assertions Issued',
+            meta: state.artworks.length + ' active artwork specs',
+            pct: totalAssertions > 0 ? 100 : 0,
+            highlight: false
+          },
+          {
+            step: 'Stage 02',
+            rate: claimRate + '% claimed',
+            val: claimedAssertions,
+            lbl: 'Wallet Claimed',
+            meta: (totalAssertions - claimedAssertions) + ' unclaimed / bounced',
+            pct: totalAssertions > 0 ? Math.round((claimedAssertions / totalAssertions) * 100) : 0,
+            highlight: false
+          },
+          {
+            step: 'Stage 03',
+            rate: shareRate + '% shared',
+            val: publishedShares,
+            lbl: 'LinkedIn Shares',
+            meta: '+' + scheduledShares + ' scheduled MktSocialPost',
+            pct: totalAssertions > 0 ? Math.min(100, Math.round((publishedShares / totalAssertions) * 100)) : 0,
+            highlight: false
+          },
+          {
+            step: 'Stage 04',
+            rate: validRate + '% valid',
+            val: totalChecks,
+            lbl: 'Employer Verifications',
+            meta: validChecks + ' cryptographic passes',
+            pct: totalChecks > 0 ? 100 : 0,
+            highlight: false
+          },
+          {
+            step: 'Stage 05',
+            rate: ctaRateAll + '% CTA ROI',
+            val: ctaClicks,
+            lbl: 'Program CTA Clicks',
+            meta: ctaRateValid + '% of valid checks converted',
+            pct: totalChecks > 0 ? Math.round((ctaClicks / totalChecks) * 100) : 0,
+            highlight: true
+          }
+        ];
+
+        grid.innerHTML = stages.map(function (s) {
+          return (
+            '<div class="funnel-stage' + (s.highlight ? ' highlight' : '') + '">' +
+              '<div class="funnel-step-head">' +
+                '<span class="funnel-step-num">' + esc(s.step) + '</span>' +
+                '<span class="funnel-rate-pill tabular-nums">' + esc(s.rate) + '</span>' +
+              '</div>' +
+              '<div class="funnel-val tabular-nums">' + esc(s.val) + '</div>' +
+              '<div class="funnel-lbl">' + esc(s.lbl) + '</div>' +
+              '<div class="funnel-meta tabular-nums">' + esc(s.meta) + '</div>' +
+              '<div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:' + s.pct + '%"></div></div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderAnomalyRadar(periodLogs, maps) {
+        var container = document.getElementById('anomalyRadarSection');
+        if (!container) return;
+
+        var anomalies = periodLogs.filter(function (l) { return l.anomalyFlagged === true; });
+        if (anomalies.length === 0) {
+          container.className = 'anomaly-radar healthy';
+          container.innerHTML = (
+            '<div class="radar-head">' +
+              '<div class="radar-title-group">' +
+                '<div class="radar-icon"><i class="fas fa-shield-check" aria-hidden="true"></i></div>' +
+                '<div>' +
+                  '<div style="font-size:14.5px;font-weight:700;color:var(--ink);">CRD-022 Anomaly Radar &mdash; Verification Perimeter Healthy</div>' +
+                  '<div style="font-size:12.5px;color:var(--muted);">Zero active forged JSON-LD payloads or serial enumeration probes in the current window.</div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="tag tag-success">0 Active Anomalies</span>' +
+            '</div>'
+          );
+          return;
+        }
+
+        container.className = 'anomaly-radar';
+        var cardsHtml = anomalies.map(function (a) {
+          var isForged = a.verificationOutcome === 'INVALID_SIGNATURE';
+          var threatLabel = isForged ? 'Forged JSON-LD Signature' : a.verificationOutcome === 'NOT_FOUND' ? 'Serial Enumeration Probe' : 'Velocity / Integrity Anomaly';
+          var threatDesc = isForged
+            ? 'Uploaded Open Badges 3.0 payload failed Ed25519 verification against issuer did:web JWK.'
+            : 'Unissued serial code queried via ' + a.referralSource + ' — logged without exposing roster data.';
+          var asrt = a.assertionId ? maps.assertionById[a.assertionId] : null;
+          var serialHtml = a.assertionId
+            ? '<a class="anomaly-serial-link" href="#/assertion-verify-detail/' + encodeURIComponent(a.assertionId) + '" data-nav-assertion="' + esc(a.assertionId) + '">' + esc(a.checkedSerialCode) + ' &rarr;</a>'
+            : '<span class="anomaly-serial">' + esc(a.checkedSerialCode) + '</span>';
+
+          return (
+            '<div class="anomaly-item">' +
+              '<div class="anomaly-item-top">' +
+                '<div>' +
+                  serialHtml +
+                  '<div style="font-size:12px;color:var(--muted);margin-top:2px;">' +
+                    (asrt ? esc(asrt.recipientFullName) + ' &middot; ' : 'Unissued Serial &middot; ') +
+                    esc(COUNTRY_NAMES[a.verifierRegionCountry] || a.verifierRegionCountry || 'Unknown') + ' (' + esc(a.verifierRegionCountry || '—') + ')' +
+                  '</div>' +
+                '</div>' +
+                '<span class="tag tag-danger">' + esc(threatLabel) + '</span>' +
+              '</div>' +
+              '<div class="anomaly-desc">' + esc(threatDesc) + '</div>' +
+              '<div class="anomaly-foot">' +
+                '<div class="anomaly-meta-row">' +
+                  '<span class="tag tag-neutral">' + esc(a.referralSource) + '</span>' +
+                  '<span class="tabular-nums">' + esc(formatUtcTimestamp(a.verifiedAt)) + '</span>' +
+                '</div>' +
+                '<div class="action-group">' +
+                  '<button type="button" class="btn sm" data-action="triage-log" data-id="' + esc(a.id) + '">' +
+                    '<i class="fas fa-sliders-h mr-1" aria-hidden="true"></i><span>Inspect &amp; Triage</span>' +
+                  '</button>' +
+                  '<button type="button" class="btn sm" data-action="mark-reviewed" data-id="' + esc(a.id) + '">' +
+                    '<i class="fas fa-check mr-1" aria-hidden="true"></i><span>Mark Reviewed</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        container.innerHTML = (
+          '<div class="radar-head">' +
+            '<div class="radar-title-group">' +
+              '<div class="radar-icon"><i class="fas fa-radar" aria-hidden="true"></i></div>' +
+              '<div>' +
+                '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                  '<span style="font-size:14.5px;font-weight:700;color:var(--ink);">CRD-022 Verification Anomaly &amp; Fraud Radar</span>' +
+                  '<span class="tag tag-danger tabular-nums">' + anomalies.length + ' Active Anomal' + (anomalies.length === 1 ? 'y' : 'ies') + '</span>' +
+                '</div>' +
+                '<div style="font-size:12.5px;color:var(--muted);">Flagged events alert registrars without blocking legitimate employer verifications.</div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="btn sm ' + (state.filters.anomaliesOnly ? 'active-danger-toggle' : '') + '" id="btnRadarFilterAnomalies">' +
+              '<i class="fas fa-filter" aria-hidden="true"></i>' +
+              '<span>' + (state.filters.anomaliesOnly ? 'Showing Anomalies in Ledger' : 'Filter Ledger to Anomalies Only') + '</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="radar-cards">' + cardsHtml + '</div>'
+        );
+      }
+
+      function renderGeoBreakdown(periodLogs) {
+        var regionStrip = document.getElementById('regionSummaryStrip');
+        var listEl = document.getElementById('geoBreakdownList');
+        var totalTag = document.getElementById('geoTotalTag');
+        if (!regionStrip || !listEl) return;
+
+        var countryMap = {};
+        var regionCounts = { Americas: 0, EMEA: 0, APAC: 0 };
+        periodLogs.forEach(function (l) {
+          var cc = l.verifierRegionCountry || 'UN';
+          if (!countryMap[cc]) {
+            countryMap[cc] = { code: cc, count: 0, cta: 0, anomalies: 0 };
+          }
+          countryMap[cc].count++;
+          if (l.clickedProgramCta) countryMap[cc].cta++;
+          if (l.anomalyFlagged) countryMap[cc].anomalies++;
+          var reg = COUNTRY_REGION[cc] || 'EMEA';
+          regionCounts[reg] = (regionCounts[reg] || 0) + 1;
+        });
+
+        var countries = Object.keys(countryMap)
+          .map(function (k) { return countryMap[k]; })
+          .sort(function (a, b) { return b.count - a.count || a.code.localeCompare(b.code); });
+
+        if (totalTag) totalTag.textContent = countries.length + (countries.length === 1 ? ' country' : ' countries');
+
+        var total = periodLogs.length || 1;
+        var amerPct = ((regionCounts.Americas / total) * 100).toFixed(0);
+        var emeaPct = ((regionCounts.EMEA / total) * 100).toFixed(0);
+        var apacPct = ((regionCounts.APAC / total) * 100).toFixed(0);
+
+        regionStrip.innerHTML = (
+          '<div class="region-legend">' +
+            '<span><span class="region-dot" style="background:#6854df;"></span>Americas <strong class="tabular-nums">' + regionCounts.Americas + '</strong> (' + amerPct + '%)</span>' +
+            '<span><span class="region-dot" style="background:#2d62a3;"></span>EMEA <strong class="tabular-nums">' + regionCounts.EMEA + '</strong> (' + emeaPct + '%)</span>' +
+            '<span><span class="region-dot" style="background:#16794f;"></span>APAC <strong class="tabular-nums">' + regionCounts.APAC + '</strong> (' + apacPct + '%)</span>' +
+          '</div>' +
+          '<div class="stacked-bar" aria-hidden="true">' +
+            (regionCounts.Americas > 0 ? '<div style="width:' + amerPct + '%;background:#6854df;"></div>' : '') +
+            (regionCounts.EMEA > 0 ? '<div style="width:' + emeaPct + '%;background:#2d62a3;"></div>' : '') +
+            (regionCounts.APAC > 0 ? '<div style="width:' + apacPct + '%;background:#16794f;"></div>' : '') +
+          '</div>'
+        );
+
+        if (countries.length === 0) {
+          listEl.innerHTML = '<div style="font-size:12.5px;color:var(--muted);padding:12px 0;">No geographic verification data in this window.</div>';
+          return;
+        }
+
+        var maxCount = countries[0].count || 1;
+        listEl.innerHTML = countries.map(function (c) {
+          var pctOfTotal = ((c.count / total) * 100).toFixed(1);
+          var barPct = Math.round((c.count / maxCount) * 100);
+          var isSelected = state.filters.country === c.code;
+          var name = COUNTRY_NAMES[c.code] || c.code;
+          return (
+            '<button type="button" class="geo-row' + (isSelected ? ' selected' : '') + '" data-action="toggle-country" data-country="' + esc(c.code) + '">' +
+              '<div class="geo-iso">' + esc(c.code) + '</div>' +
+              '<div class="geo-mid">' +
+                '<div class="geo-name-line">' +
+                  '<span>' + esc(name) + '</span>' +
+                  (c.anomalies > 0 ? '<span class="tag tag-danger tabular-nums">' + c.anomalies + ' flagged</span>' : '') +
+                '</div>' +
+                '<div class="geo-bar-track"><div class="geo-bar-fill" style="width:' + barPct + '%"></div></div>' +
+              '</div>' +
+              '<div class="geo-right">' +
+                '<span class="geo-count tabular-nums">' + c.count + ' checks</span>' +
+                '<span class="geo-sub tabular-nums">' + pctOfTotal + '% &middot; ' + c.cta + ' CTA</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderChannelsAndOutcomes(periodLogs) {
+        var channelListEl = document.getElementById('referralChannelList');
+        var donutWrapEl = document.getElementById('outcomeDonutWrap');
+        var ctrTag = document.getElementById('channelCtrTag');
+
+        var total = periodLogs.length;
+        var totalCta = periodLogs.filter(function (l) { return l.clickedProgramCta; }).length;
+        if (ctrTag) {
+          var ctr = total > 0 ? ((totalCta / total) * 100).toFixed(1) : '0.0';
+          ctrTag.textContent = ctr + '% CTA CTR';
+        }
+
+        if (channelListEl) {
+          var order = ['DIRECT_QR', 'LINKEDIN', 'SPOTLIGHT_DIRECTORY', 'JSON_UPLOAD'];
+          var counts = {};
+          order.forEach(function (k) { counts[k] = { key: k, total: 0, cta: 0 }; });
+          periodLogs.forEach(function (l) {
+            var k = l.referralSource || 'DIRECT_QR';
+            if (!counts[k]) counts[k] = { key: k, total: 0, cta: 0 };
+            counts[k].total++;
+            if (l.clickedProgramCta) counts[k].cta++;
+          });
+          var items = Object.keys(counts).map(function (k) { return counts[k]; });
+          var maxCh = items.reduce(function (m, x) { return x.total > m ? x.total : m; }, 1);
+
+          channelListEl.innerHTML = items.map(function (ch) {
+            var meta = CHANNEL_META[ch.key] || { label: ch.key, icon: 'fas fa-link', color: '#6854df' };
+            var ctrPct = ch.total > 0 ? ((ch.cta / ch.total) * 100).toFixed(0) : '0';
+            var barPct = Math.round((ch.total / maxCh) * 100);
+            var isSelected = state.filters.referralSource === ch.key;
+            return (
+              '<button type="button" class="channel-row' + (isSelected ? ' selected' : '') + '" data-action="toggle-channel" data-channel="' + esc(ch.key) + '">' +
+                '<div class="channel-top">' +
+                  '<span class="channel-name"><i class="' + esc(meta.icon) + '" style="color:' + meta.color + ';" aria-hidden="true"></i><span>' + esc(meta.label) + '</span></span>' +
+                  '<span class="channel-metrics tabular-nums"><strong>' + ch.total + '</strong> checks &middot; ' + ch.cta + ' CTA (' + ctrPct + '%)</span>' +
+                '</div>' +
+                '<div class="channel-bar-track"><div class="channel-bar-fill" style="width:' + barPct + '%;background:' + meta.color + ';"></div></div>' +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        if (donutWrapEl) {
+          var outcomeKeys = ['VALID', 'REVOKED', 'EXPIRED', 'INVALID_SIGNATURE', 'NOT_FOUND'];
+          var outCounts = {};
+          outcomeKeys.forEach(function (k) { outCounts[k] = 0; });
+          periodLogs.forEach(function (l) {
+            var k = l.verificationOutcome || 'NOT_FOUND';
+            outCounts[k] = (outCounts[k] || 0) + 1;
+          });
+
+          var radius = 46;
+          var circumference = 2 * Math.PI * radius;
+          var offset = 0;
+          var denom = total || 1;
+          var circles = outcomeKeys.map(function (k) {
+            var val = outCounts[k] || 0;
+            if (val === 0) return '';
+            var segLen = (val / denom) * circumference;
+            var meta = OUTCOME_META[k];
+            var svgCircle = '<circle cx="62" cy="62" r="' + radius + '" fill="none" stroke="' + meta.color + '" stroke-width="14" stroke-dasharray="' + segLen.toFixed(2) + ' ' + (circumference - segLen).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" />';
+            offset += segLen;
+            return svgCircle;
+          }).join('');
+
+          var legendHtml = outcomeKeys.map(function (k) {
+            var meta = OUTCOME_META[k];
+            var val = outCounts[k] || 0;
+            var pct = total > 0 ? ((val / total) * 100).toFixed(0) : '0';
+            var isSelected = state.filters.outcome === k;
+            return (
+              '<button type="button" class="outcome-legend-btn' + (isSelected ? ' selected' : '') + '" data-action="toggle-outcome" data-outcome="' + esc(k) + '">' +
+                '<span style="display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--ink);">' +
+                  '<span class="outcome-dot" style="background:' + meta.color + ';"></span>' +
+                  '<span>' + esc(meta.label) + '</span>' +
+                '</span>' +
+                '<span class="tabular-nums" style="color:var(--muted);"><strong>' + val + '</strong> (' + pct + '%)</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          donutWrapEl.innerHTML = (
+            '<div class="donut-box">' +
+              '<svg width="124" height="124" viewBox="0 0 124 124" style="transform:rotate(-90deg);" aria-hidden="true">' +
+                '<circle cx="62" cy="62" r="' + radius + '" fill="none" stroke="#f0f2f7" stroke-width="14" />' +
+                circles +
+              '</svg>' +
+              '<div class="donut-center">' +
+                '<strong class="tabular-nums">' + total + '</strong>' +
+                '<span>Checks</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="outcome-legend">' + legendHtml + '</div>'
+          );
+        }
+      }
+
+      function renderCampaignsAndSocial(periodLogs, maps) {
+        var gridEl = document.getElementById('campaignAttributionGrid');
+        var countTag = document.getElementById('campaignCountTag');
+        var socialGrid = document.getElementById('socialSharesGrid');
+
+        if (countTag) {
+          var activeCount = state.campaigns.filter(function (c) { return c.status === 'ACTIVE'; }).length;
+          countTag.textContent = activeCount + ' active campaign' + (activeCount === 1 ? '' : 's');
+        }
+
+        if (gridEl) {
+          if (state.campaigns.length === 0) {
+            gridEl.innerHTML = '<div style="font-size:13px;color:var(--muted);">No MktCampaign attribution records found.</div>';
+          } else {
+            gridEl.innerHTML = state.campaigns.map(function (c) {
+              var cLogs = periodLogs.filter(function (l) { return l.attributedCampaignId === c.id; });
+              var ctaCount = cLogs.filter(function (l) { return l.clickedProgramCta; }).length;
+              var ctr = cLogs.length > 0 ? ((ctaCount / cLogs.length) * 100).toFixed(0) + '%' : '0%';
+              var postsCount = state.socialPosts.filter(function (p) { return p.campaignId === c.id; }).length;
+              var isSelected = state.filters.campaignId === c.id;
+              return (
+                '<button type="button" class="campaign-card' + (isSelected ? ' selected' : '') + '" data-action="toggle-campaign" data-campaign="' + esc(c.id) + '">' +
+                  '<div class="campaign-card-head">' +
+                    '<div>' +
+                      '<div class="campaign-code">' + esc(c.code || 'MKT') + '</div>' +
+                      '<div class="campaign-name">' + esc(c.name) + '</div>' +
+                    '</div>' +
+                    '<span class="tag ' + (c.status === 'ACTIVE' ? 'tag-success' : 'tag-neutral') + '">' + esc(c.status || 'ACTIVE') + '</span>' +
+                  '</div>' +
+                  '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                    '<span class="tag tag-primary">' + esc(c.type || 'CAMPAIGN') + '</span>' +
+                    '<span class="tag tag-neutral tabular-nums">Budget ' + esc(formatMoney(c.budgetAmount != null ? c.budgetAmount : c.budget, c.currency)) + '</span>' +
+                  '</div>' +
+                  '<div class="campaign-goal">' + esc(c.goalDefinition || c.description || '') + '</div>' +
+                  '<div class="campaign-metrics">' +
+                    '<div class="cm-item"><strong class="tabular-nums">' + cLogs.length + '</strong><span>Checks</span></div>' +
+                    '<div class="cm-item"><strong class="tabular-nums">' + ctaCount + '</strong><span>CTA Clicks</span></div>' +
+                    '<div class="cm-item"><strong class="tabular-nums">' + ctr + '</strong><span>CTA CTR</span></div>' +
+                    '<div class="cm-item"><strong class="tabular-nums">' + postsCount + '</strong><span>Social Posts</span></div>' +
+                  '</div>' +
+                '</button>'
+              );
+            }).join('');
+          }
+        }
+
+        if (socialGrid) {
+          if (state.socialPosts.length === 0) {
+            socialGrid.innerHTML = '<div style="font-size:12.5px;color:var(--muted);">No LinkedIn share cards published yet.</div>';
+          } else {
+            socialGrid.innerHTML = state.socialPosts.map(function (p) {
+              var camp = p.campaignId ? maps.campaignById[p.campaignId] : null;
+              var serialMatch = String(p.linkUrl || '').match(/(CRD-\d{4}-\d+|EXT-[A-Z0-9-]+)/);
+              var serial = serialMatch ? serialMatch[1] : null;
+              var asrt = serial ? maps.assertionBySerial[serial] : null;
+              var isPub = p.status === 'PUBLISHED';
+              var serialChip = asrt
+                ? '<a class="serial-link" style="font-size:11.5px;" href="#/assertion-verify-detail/' + encodeURIComponent(asrt.id) + '" data-nav-assertion="' + esc(asrt.id) + '">' + esc(asrt.publicSerialCode) + ' &rarr;</a>'
+                : '<span style="font-family:var(--font-mono);font-size:11.5px;">' + esc(serial || 'LinkedIn Share') + '</span>';
+
+              return (
+                '<div class="social-card">' +
+                  '<div class="social-card-head">' +
+                    '<span style="font-size:12px;font-weight:700;color:var(--info);display:inline-flex;align-items:center;gap:5px;"><i class="fab fa-linkedin" aria-hidden="true"></i><span>' + esc(p.network || 'LINKEDIN') + '</span></span>' +
+                    '<span class="tag ' + (isPub ? 'tag-success' : 'tag-warning') + '">' + esc(p.status) + '</span>' +
+                  '</div>' +
+                  '<div class="social-body">' + esc(p.body) + '</div>' +
+                  '<div class="social-foot">' +
+                    serialChip +
+                    '<span class="tabular-nums">' + esc(camp ? camp.code : 'Organic') + '</span>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('');
+          }
+        }
+      }
+
+      function populateDynamicSelects(maps) {
+        var countrySel = document.getElementById('filterCountry');
+        var campSel = document.getElementById('filterCampaign');
+        var triageCampSel = document.getElementById('triageCampaignSelect');
+
+        if (countrySel) {
+          var seenCountries = {};
+          state.logs.forEach(function (l) {
+            if (l.verifierRegionCountry) seenCountries[l.verifierRegionCountry] = true;
+          });
+          var codes = Object.keys(seenCountries).sort();
+          var prevCountry = state.filters.country;
+          countrySel.innerHTML = '<option value="ALL">All Geographies</option>' + codes.map(function (cc) {
+            return '<option value="' + esc(cc) + '">' + esc(cc + ' — ' + (COUNTRY_NAMES[cc] || cc)) + '</option>';
+          }).join('');
+          countrySel.value = seenCountries[prevCountry] ? prevCountry : 'ALL';
+        }
+
+        if (campSel) {
+          var prevCamp = state.filters.campaignId;
+          campSel.innerHTML = '<option value="ALL">All Campaigns</option>' +
+            state.campaigns.map(function (c) {
+              return '<option value="' + esc(c.id) + '">' + esc(c.code + ' — ' + c.name) + '</option>';
+            }).join('') +
+            '<option value="UNATTRIBUTED">Unattributed (No Campaign)</option>';
+          if (prevCamp === 'UNATTRIBUTED' || maps.campaignById[prevCamp]) {
+            campSel.value = prevCamp;
+          } else {
+            campSel.value = 'ALL';
+          }
+        }
+
+        if (triageCampSel) {
+          triageCampSel.innerHTML = '<option value="">Unattributed (Direct / Organic)</option>' +
+            state.campaigns.map(function (c) {
+              return '<option value="' + esc(c.id) + '">' + esc(c.code + ' — ' + c.name) + '</option>';
+            }).join('');
+        }
+      }
+
+      function renderActiveFilterTagsBar(maps) {
+        var bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+        var f = state.filters;
+        var chips = [];
+
+        if (f.search && f.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + f.search.trim() + '"' });
+        }
+        if (f.outcome !== 'ALL') {
+          chips.push({ key: 'outcome', label: 'Outcome: ' + f.outcome });
+        }
+        if (f.referralSource !== 'ALL') {
+          chips.push({ key: 'referralSource', label: 'Channel: ' + f.referralSource });
+        }
+        if (f.country !== 'ALL') {
+          chips.push({ key: 'country', label: 'Country: ' + f.country + ' (' + (COUNTRY_NAMES[f.country] || f.country) + ')' });
+        }
+        if (f.campaignId !== 'ALL') {
+          var campLabel = f.campaignId === 'UNATTRIBUTED' ? 'Unattributed' : (maps.campaignById[f.campaignId] ? maps.campaignById[f.campaignId].code : 'Campaign');
+          chips.push({ key: 'campaignId', label: 'Campaign: ' + campLabel });
+        }
+        if (f.anomaliesOnly) {
+          chips.push({ key: 'anomaliesOnly', label: 'CRD-022 Anomalies Only' });
+        }
+        if (f.ctaOnly) {
+          chips.push({ key: 'ctaOnly', label: 'Program CTA Clicks Only' });
+        }
+
+        if (chips.length === 0) {
+          bar.hidden = true;
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.hidden = false;
+        bar.innerHTML = chips.map(function (ch) {
+          return (
+            '<span class="filter-chip">' +
+              '<span>' + esc(ch.label) + '</span>' +
+              '<button type="button" data-action="remove-chip" data-chip-key="' + esc(ch.key) + '" aria-label="Remove filter ' + esc(ch.label) + '">&times;</button>' +
+            '</span>'
+          );
+        }).join('') + '<button type="button" class="btn-clear-all" id="btnClearAllFilters">Clear all</button>';
+      }
+
+      function renderLedgerTable(periodLogs, filteredLogs, maps) {
+        var tbody = document.getElementById('verificationLogBody');
+        var tableWrap = document.getElementById('ledgerTableWrap');
+        var emptyFiltered = document.getElementById('emptyFilteredState');
+        var emptyCatalog = document.getElementById('emptyCatalogState');
+        var countLabel = document.getElementById('ledgerCountLabel');
+
+        if (countLabel) {
+          countLabel.textContent = 'Showing ' + filteredLogs.length + ' of ' + periodLogs.length + ' verification events';
+        }
+
+        if (!tbody || !tableWrap || !emptyFiltered || !emptyCatalog) return;
+
+        if (state.logs.length === 0) {
+          tbody.innerHTML = '';
+          tableWrap.hidden = true;
+          emptyFiltered.hidden = true;
+          emptyCatalog.hidden = false;
+          return;
+        }
+
+        emptyCatalog.hidden = true;
+        if (filteredLogs.length === 0) {
+          tbody.innerHTML = '';
+          tableWrap.hidden = true;
+          emptyFiltered.hidden = false;
+          return;
+        }
+
+        tableWrap.hidden = false;
+        emptyFiltered.hidden = true;
+
+        tbody.innerHTML = filteredLogs.map(function (log) {
+          var asrt = log.assertionId ? maps.assertionById[log.assertionId] : null;
+          var art = asrt && asrt.artworkId ? maps.artworkById[asrt.artworkId] : null;
+          var camp = log.attributedCampaignId ? maps.campaignById[log.attributedCampaignId] : null;
+          var outMeta = OUTCOME_META[log.verificationOutcome] || OUTCOME_META.NOT_FOUND;
+          var chMeta = CHANNEL_META[log.referralSource] || { label: log.referralSource || 'Direct', icon: 'fas fa-link', color: '#6e798f' };
+          var countryCode = log.verifierRegionCountry || '—';
+          var countryName = COUNTRY_NAMES[countryCode] || countryCode;
+
+          var serialCellHtml = log.assertionId
+            ? '<a class="serial-link" href="#/assertion-verify-detail/' + encodeURIComponent(log.assertionId) + '" data-nav-assertion="' + esc(log.assertionId) + '">' + esc(log.checkedSerialCode) + '</a>' +
+              '<div class="cell-sub">' + esc((asrt ? asrt.recipientFullName : 'Verified Holder') + (art ? ' · ' + art.name : '')) + '</div>'
+            : '<span class="serial-unregistered">' + esc(log.checkedSerialCode) + '</span>' +
+              '<div class="cell-sub">Unregistered serial probe</div>';
+
+          var ctaCellHtml = log.clickedProgramCta
+            ? '<span class="tag tag-success"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span>CTA Clicked</span></span>'
+            : '<span class="tag tag-neutral">Verify Only</span>';
+          if (camp) {
+            ctaCellHtml += '<div class="cell-sub">' + esc(camp.code + ' · ' + camp.name) + '</div>';
+          } else {
+            ctaCellHtml += '<div class="cell-sub">Unattributed</div>';
+          }
+
+          var anomalyCellHtml = log.anomalyFlagged
+            ? '<span class="tag tag-danger"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i><span>CRD-022 Flagged</span></span>'
+            : log.status === 'REVIEWED'
+              ? '<span class="tag tag-info">Reviewed</span>'
+              : log.status === 'SUPPRESSED'
+                ? '<span class="tag tag-neutral">Suppressed</span>'
+                : '<span class="tag tag-neutral">Normal</span>';
+
+          return (
+            '<tr class="' + (log.anomalyFlagged ? 'row-anomaly' : '') + '">' +
+              '<td class="tabular-nums" style="white-space:nowrap;">' + esc(formatUtcTimestamp(log.verifiedAt)) + '</td>' +
+              '<td>' + serialCellHtml + '</td>' +
+              '<td><span class="tag ' + outMeta.tagClass + '">' + esc(outMeta.label) + '</span></td>' +
+              '<td>' +
+                '<div style="display:flex;align-items:center;gap:6px;">' +
+                  '<span class="tag tag-neutral" style="font-family:var(--font-mono);">' + esc(countryCode) + '</span>' +
+                  '<span>' + esc(countryName) + '</span>' +
+                '</div>' +
+              '</td>' +
+              '<td>' +
+                '<span style="display:inline-flex;align-items:center;gap:6px;font-weight:500;">' +
+                  '<i class="' + esc(chMeta.icon) + '" style="color:' + chMeta.color + ';" aria-hidden="true"></i>' +
+                  '<span>' + esc(chMeta.label) + '</span>' +
+                '</span>' +
+              '</td>' +
+              '<td>' + ctaCellHtml + '</td>' +
+              '<td>' + anomalyCellHtml + '</td>' +
+              '<td>' +
+                '<div class="action-group">' +
+                  '<button type="button" class="btn sm" data-action="triage-log" data-id="' + esc(log.id) + '">' +
+                    '<i class="fas fa-edit mr-1" aria-hidden="true"></i><span>Edit</span>' +
+                  '</button>' +
+                  '<button type="button" class="btn sm icon-only btn-danger-ghost" data-action="delete-log" data-id="' + esc(log.id) + '" title="Delete" aria-label="Delete">' +
+                    '<i class="fas fa-trash-alt" aria-hidden="true"></i>' +
+                  '</button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function syncFilterControlsFromState() {
+        var searchEl = document.getElementById('logSearch');
+        var outEl = document.getElementById('filterOutcome');
+        var srcEl = document.getElementById('filterSource');
+        var countryEl = document.getElementById('filterCountry');
+        var campEl = document.getElementById('filterCampaign');
+        var btnAnom = document.getElementById('btnFilterAnomaliesOnly');
+        var btnCta = document.getElementById('btnFilterCtaOnly');
+
+        if (searchEl && searchEl.value !== state.filters.search) searchEl.value = state.filters.search;
+        if (outEl) outEl.value = state.filters.outcome;
+        if (srcEl) srcEl.value = state.filters.referralSource;
+        if (countryEl) countryEl.value = state.filters.country;
+        if (campEl) campEl.value = state.filters.campaignId;
+        if (btnAnom) btnAnom.classList.toggle('active-danger-toggle', Boolean(state.filters.anomaliesOnly));
+        if (btnCta) btnCta.classList.toggle('active-toggle', Boolean(state.filters.ctaOnly));
+
+        var periodBtns = document.querySelectorAll('#periodSelector [data-period]');
+        periodBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-period') === state.period);
+        });
+      }
+
+      function renderAll() {
+        var maps = buildLookupMaps();
+        populateDynamicSelects(maps);
+        syncFilterControlsFromState();
+
+        var periodLogs = getPeriodScopedLogs();
+        var filteredLogs = getFilteredLogs(periodLogs, maps);
+
+        renderViralFunnel(periodLogs);
+        renderAnomalyRadar(periodLogs, maps);
+        renderGeoBreakdown(periodLogs);
+        renderChannelsAndOutcomes(periodLogs);
+        renderCampaignsAndSocial(periodLogs, maps);
+        renderActiveFilterTagsBar(maps);
+        renderLedgerTable(periodLogs, filteredLogs, maps);
+      }
+
+      function clearAllFilters() {
+        state.filters = {
+          search: '',
+          outcome: 'ALL',
+          referralSource: 'ALL',
+          country: 'ALL',
+          campaignId: 'ALL',
+          anomaliesOnly: false,
+          ctaOnly: false
+        };
+        saveFilterState();
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function openConfirmModal(opts) {
+        var dlg = document.getElementById('confirmDialog');
+        var titleEl = document.getElementById('confirmDialogTitle');
+        var msgEl = document.getElementById('confirmDialogMessage');
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        if (!dlg || !titleEl || !msgEl || !okBtn) return;
+        titleEl.textContent = opts.title || 'Confirm Action';
+        msgEl.textContent = opts.message || '';
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = 'btn ' + (opts.isDanger ? 'danger' : 'primary');
+        okBtn.style.color = '#ffffff';
+        state.pendingConfirmAction = opts.onConfirm || null;
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+      }
+
+      function openTriageModal(logId) {
+        var log = state.logs.find(function (l) { return l.id === logId; });
+        if (!log) return;
+        state.editingLogId = logId;
+        var maps = buildLookupMaps();
+        var asrt = log.assertionId ? maps.assertionById[log.assertionId] : null;
+        var summaryEl = document.getElementById('triageMetaSummary');
+        if (summaryEl) {
+          summaryEl.innerHTML = (
+            '<div class="meta-kv-item"><span>Serial Code</span><strong style="font-family:var(--font-mono);">' + esc(log.checkedSerialCode) + '</strong></div>' +
+            '<div class="meta-kv-item"><span>Outcome</span><strong>' + esc(log.verificationOutcome) + '</strong></div>' +
+            '<div class="meta-kv-item"><span>Earner / Record</span><strong>' + esc(asrt ? asrt.recipientFullName : 'Unregistered Serial') + '</strong></div>' +
+            '<div class="meta-kv-item"><span>Geo &amp; Channel</span><strong>' + esc((COUNTRY_NAMES[log.verifierRegionCountry] || log.verifierRegionCountry || '—') + ' · ' + log.referralSource) + '</strong></div>'
+          );
+        }
+        document.getElementById('triageStatusSelect').value = log.status || 'LOGGED';
+        document.getElementById('triageCampaignSelect').value = log.attributedCampaignId || '';
+        document.getElementById('triageAnomalyCheck').checked = Boolean(log.anomalyFlagged);
+        document.getElementById('triageCtaCheck').checked = Boolean(log.clickedProgramCta);
+
+        var dlg = document.getElementById('triageDialog');
+        if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+      }
+
+      async function markAnomalyReviewed(logId) {
+        var log = state.logs.find(function (l) { return l.id === logId; });
+        if (!log) return;
+        openConfirmModal({
+          title: 'Clear CRD-022 Anomaly Flag',
+          message: 'Mark verification event "' + log.checkedSerialCode + '" (' + (log.verifierRegionCountry || 'Unknown') + ') as reviewed and clear the CRD-022 radar flag?',
+          okText: 'Mark Reviewed',
+          isDanger: false,
+          onConfirm: async function () {
+            var patch = { anomalyFlagged: false, status: 'REVIEWED' };
+            if (isLiveHost() && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('EduVerificationLog', logId, patch);
+              purgeSwrCache();
+            }
+            log.anomalyFlagged = false;
+            log.status = 'REVIEWED';
+            renderAll();
+            showToast('success', 'Anomaly cleared and marked REVIEWED.');
+          }
+        });
+      }
+
+      async function deleteVerificationLog(logId) {
+        var log = state.logs.find(function (l) { return l.id === logId; });
+        if (!log) return;
+        openConfirmModal({
+          title: 'Delete Verification Log',
+          message: 'Remove audit telemetry entry "' + log.checkedSerialCode + '" (' + formatUtcTimestamp(log.verifiedAt) + ')? This action cannot be undone.',
+          okText: 'Delete Entry',
+          isDanger: true,
+          onConfirm: async function () {
+            if (isLiveHost() && typeof window.rapiderApi.deleteById === 'function') {
+              await window.rapiderApi.deleteById('EduVerificationLog', logId);
+              purgeSwrCache();
+            }
+            state.logs = state.logs.filter(function (item) { return item.id !== logId; });
+            renderAll();
+            showToast('success', 'Verification log entry deleted.');
+          }
+        });
+      }
+
+      function exportFilteredCsv() {
+        var maps = buildLookupMaps();
+        var periodLogs = getPeriodScopedLogs();
+        var rows = getFilteredLogs(periodLogs, maps);
+        if (rows.length === 0) {
+          showToast('warning', 'No matching verification events to export.');
+          return;
+        }
+        var header = ['verifiedAtUtc', 'checkedSerialCode', 'verificationOutcome', 'verifierRegionCountry', 'referralSource', 'clickedProgramCta', 'attributedCampaignCode', 'anomalyFlagged', 'status'];
+        var csvLines = [header.join(',')].concat(rows.map(function (l) {
+          var camp = l.attributedCampaignId ? maps.campaignById[l.attributedCampaignId] : null;
+          var vals = [
+            l.verifiedAt || '',
+            l.checkedSerialCode || '',
+            l.verificationOutcome || '',
+            l.verifierRegionCountry || '',
+            l.referralSource || '',
+            String(Boolean(l.clickedProgramCta)),
+            camp ? camp.code : '',
+            String(Boolean(l.anomalyFlagged)),
+            l.status || 'LOGGED'
+          ];
+          return vals.map(function (v) {
+            return '"' + String(v).replace(/"/g, '""') + '"';
+          }).join(',');
+        }));
+        var blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'verification-viral-roi-zero-pii.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('success', 'Exported ' + rows.length + ' zero-PII telemetry events to CSV.');
+      }
+
+      function buildGroundedAiSummary(promptText) {
+        var periodLogs = getPeriodScopedLogs();
+        var maps = buildLookupMaps();
+        var total = periodLogs.length;
+        var valid = periodLogs.filter(function (l) { return l.verificationOutcome === 'VALID'; }).length;
+        var cta = periodLogs.filter(function (l) { return l.clickedProgramCta; }).length;
+        var liLogs = periodLogs.filter(function (l) { return l.referralSource === 'LINKEDIN'; });
+        var liCta = liLogs.filter(function (l) { return l.clickedProgramCta; }).length;
+        var liCtr = liLogs.length > 0 ? ((liCta / liLogs.length) * 100).toFixed(1) : '0.0';
+        var anomalies = periodLogs.filter(function (l) { return l.anomalyFlagged; });
+
+        var geoCounts = {};
+        periodLogs.forEach(function (l) {
+          var cc = l.verifierRegionCountry || 'UN';
+          geoCounts[cc] = (geoCounts[cc] || 0) + 1;
+        });
+        var topGeos = Object.keys(geoCounts)
+          .sort(function (a, b) { return geoCounts[b] - geoCounts[a]; })
+          .slice(0, 4)
+          .map(function (cc) { return cc + ' (' + geoCounts[cc] + ')'; })
+          .join(', ');
+
+        var anomalySummary = anomalies.length === 0
+          ? 'No active CRD-022 anomalies remain open.'
+          : anomalies.map(function (a) {
+              var campHint = a.verificationOutcome === 'INVALID_SIGNATURE' ? 'Tampered JSON-LD signature check' : 'Unissued serial probe';
+              return a.checkedSerialCode + ' [' + a.verificationOutcome + ' · ' + (a.verifierRegionCountry || '—') + ' · ' + campHint + ']';
+            }).join('; ');
+
+        var topCamp = state.campaigns.map(function (c) {
+          var cLogs = periodLogs.filter(function (l) { return l.attributedCampaignId === c.id; });
+          var cCta = cLogs.filter(function (l) { return l.clickedProgramCta; }).length;
+          return { code: c.code, checks: cLogs.length, cta: cCta };
+        }).sort(function (a, b) { return b.cta - a.cta; })[0];
+
+        return (
+          '<div style="font-weight:700;margin-bottom:6px;color:var(--ink);">Grounded Telemetry Digest (' + total + ' Verification Events)</div>' +
+          '<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;">' +
+            '<li><strong>Viral CTA Funnel:</strong> ' + valid + ' of ' + total + ' checks passed cryptography (' + (total > 0 ? ((valid / total) * 100).toFixed(1) : '0.0') + '%), driving <strong>' + cta + '</strong> program admissions CTA clicks (' + (total > 0 ? ((cta / total) * 100).toFixed(1) : '0.0') + '% overall CTR).</li>' +
+            '<li><strong>LinkedIn Channel ROI:</strong> LinkedIn profile embeds generated ' + liLogs.length + ' employer verifications with <strong>' + liCta + ' CTA clicks (' + liCtr + '% conversion)</strong>' + (topCamp ? ', led by campaign <code>' + esc(topCamp.code) + '</code> (' + topCamp.cta + ' CTA clicks across ' + topCamp.checks + ' checks).' : '.') + '</li>' +
+            '<li><strong>GDPR Zero-PII Geographies:</strong> Top lookup markets are ' + esc(topGeos || 'None recorded') + '.</li>' +
+            '<li><strong>CRD-022 Anomaly Radar (' + anomalies.length + ' flagged):</strong> ' + esc(anomalySummary) + '</li>' +
+          '</ul>' +
+          (promptText ? '<div style="margin-top:8px;font-size:11.5px;color:var(--muted);">Prompt evaluated: "' + esc(promptText) + '"</div>' : '')
+        );
+      }
+
+      async function loadData() {
+        if (isLiveHost()) {
+          try {
+            var results = await Promise.all([
+              window.rapiderApi.findSWR('EduVerificationLog', { order: ['verifiedAt DESC'] }),
+              window.rapiderApi.findSWR('MktCampaign', {}),
+              window.rapiderApi.findSWR('MktSocialPost', {}),
+              window.rapiderApi.findSWR('EduVerifiableAssertion', {}),
+              window.rapiderApi.findSWR('EduCredentialArtwork', {})
+            ]);
+            state.logs = (Array.isArray(results[0]) ? results[0] : []).filter(function (r) { return r && r.isDeleted !== true; });
+            state.campaigns = (Array.isArray(results[1]) ? results[1] : []).filter(function (r) { return r && r.isDeleted !== true; });
+            state.socialPosts = (Array.isArray(results[2]) ? results[2] : []).filter(function (r) { return r && r.isDeleted !== true; });
+            state.assertions = (Array.isArray(results[3]) ? results[3] : []).filter(function (r) { return r && r.isDeleted !== true; });
+            state.artworks = (Array.isArray(results[4]) ? results[4] : []).filter(function (r) { return r && r.isDeleted !== true; });
+          } catch (err) {
+            showToast('error', 'Failed to load live verification telemetry.');
+          }
+        } else {
+          state.logs = PREVIEW_DATA.logs.slice();
+          state.campaigns = PREVIEW_DATA.campaigns.slice();
+          state.socialPosts = PREVIEW_DATA.socialPosts.slice();
+          state.assertions = PREVIEW_DATA.assertions.slice();
+          state.artworks = PREVIEW_DATA.artworks.slice();
+        }
+        renderAll();
+      }
+
+      function bindEvents() {
+        var sidebar = document.getElementById('suiteSidebar');
+        var btnMobileMenu = document.getElementById('btnMobileMenu');
+        if (btnMobileMenu && sidebar) {
+          btnMobileMenu.addEventListener('click', function () {
+            sidebar.classList.toggle('open');
+          });
+        }
+
+        // Period selector
+        var periodSel = document.getElementById('periodSelector');
+        if (periodSel) {
+          periodSel.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-period]');
+            if (!btn) return;
+            state.period = btn.getAttribute('data-period') || 'ALL';
+            saveFilterState();
+            renderAll();
+          });
+        }
+
+        // Search & Dropdown Filters
+        var searchEl = document.getElementById('logSearch');
+        if (searchEl) {
+          searchEl.addEventListener('input', function () {
+            state.filters.search = searchEl.value;
+            saveFilterState();
+            renderAll();
+          });
+        }
+
+        var outEl = document.getElementById('filterOutcome');
+        if (outEl) {
+          outEl.addEventListener('change', function () {
+            state.filters.outcome = outEl.value;
+            saveFilterState();
+            renderAll();
+          });
+        }
+
+        var srcEl = document.getElementById('filterSource');
+        if (srcEl) {
+          srcEl.addEventListener('change', function () {
+            state.filters.referralSource = srcEl.value;
+            saveFilterState();
+            renderAll();
+          });
+        }
+
+        var countryEl = document.getElementById('filterCountry');
+        if (countryEl) {
+          countryEl.addEventListener('change', function () {
+            state.filters.country = countryEl.value;
+            saveFilterState();
+            renderAll();
+          });
+        }
+
+        var campEl = document.getElementById('filterCampaign');
+        if (campEl) {
+          campEl.addEventListener('change', function () {
+            state.filters.campaignId = campEl.value;
+            saveFilterState();
+            renderAll();
+          });
+        }
+
+        var btnAnom = document.getElementById('btnFilterAnomaliesOnly');
+        if (btnAnom) {
+          btnAnom.addEventListener('click', function () {
+            state.filters.anomaliesOnly = !state.filters.anomaliesOnly;
+            saveFilterState();
+            renderAll();
+          });
+        }
+
+        var btnCta = document.getElementById('btnFilterCtaOnly');
+        if (btnCta) {
+          btnCta.addEventListener('click', function () {
+            state.filters.ctaOnly = !state.filters.ctaOnly;
+            saveFilterState();
+            renderAll();
+          });
+        }
+
+        var btnEmptyReset = document.getElementById('btnEmptyResetFilters');
+        if (btnEmptyReset) {
+          btnEmptyReset.addEventListener('click', clearAllFilters);
+        }
+
+        var btnExport = document.getElementById('btnExportCsv');
+        if (btnExport) {
+          btnExport.addEventListener('click', exportFilteredCsv);
+        }
+
+        // Delegated clicks inside page
+        document.addEventListener('click', function (e) {
+          var navAssertion = e.target.closest('[data-nav-assertion]');
+          if (navAssertion) {
+            var asrtId = navAssertion.getAttribute('data-nav-assertion');
+            if (asrtId && window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              saveFilterState();
+              window.rapiderApi.navigate(['assertion-verify-detail', asrtId]);
+              return;
+            }
+          }
+
+          var radarBtn = e.target.closest('#btnRadarFilterAnomalies');
+          if (radarBtn) {
+            state.filters.anomaliesOnly = !state.filters.anomaliesOnly;
+            saveFilterState();
+            renderAll();
+            return;
+          }
+
+          var clearBtn = e.target.closest('#btnClearAllFilters');
+          if (clearBtn) {
+            clearAllFilters();
+            return;
+          }
+
+          var chipBtn = e.target.closest('[data-action="remove-chip"]');
+          if (chipBtn) {
+            var key = chipBtn.getAttribute('data-chip-key');
+            if (key === 'search') state.filters.search = '';
+            else if (key === 'anomaliesOnly') state.filters.anomaliesOnly = false;
+            else if (key === 'ctaOnly') state.filters.ctaOnly = false;
+            else if (key) state.filters[key] = 'ALL';
+            saveFilterState();
+            renderAll();
+            return;
+          }
+
+          var countryBtn = e.target.closest('[data-action="toggle-country"]');
+          if (countryBtn) {
+            var cc = countryBtn.getAttribute('data-country');
+            state.filters.country = state.filters.country === cc ? 'ALL' : cc;
+            saveFilterState();
+            renderAll();
+            return;
+          }
+
+          var chBtn = e.target.closest('[data-action="toggle-channel"]');
+          if (chBtn) {
+            var ch = chBtn.getAttribute('data-channel');
+            state.filters.referralSource = state.filters.referralSource === ch ? 'ALL' : ch;
+            saveFilterState();
+            renderAll();
+            return;
+          }
+
+          var outBtn = e.target.closest('[data-action="toggle-outcome"]');
+          if (outBtn) {
+            var out = outBtn.getAttribute('data-outcome');
+            state.filters.outcome = state.filters.outcome === out ? 'ALL' : out;
+            saveFilterState();
+            renderAll();
+            return;
+          }
+
+          var campBtn = e.target.closest('[data-action="toggle-campaign"]');
+          if (campBtn) {
+            var cid = campBtn.getAttribute('data-campaign');
+            state.filters.campaignId = state.filters.campaignId === cid ? 'ALL' : cid;
+            saveFilterState();
+            renderAll();
+            return;
+          }
+
+          var triageBtn = e.target.closest('[data-action="triage-log"]');
+          if (triageBtn) {
+            openTriageModal(triageBtn.getAttribute('data-id'));
+            return;
+          }
+
+          var reviewBtn = e.target.closest('[data-action="mark-reviewed"]');
+          if (reviewBtn) {
+            markAnomalyReviewed(reviewBtn.getAttribute('data-id'));
+            return;
+          }
+
+          var delBtn = e.target.closest('[data-action="delete-log"]');
+          if (delBtn) {
+            deleteVerificationLog(delBtn.getAttribute('data-id'));
+            return;
+          }
+        });
+
+        // Triage Dialog Form
+        var triageDlg = document.getElementById('triageDialog');
+        var triageForm = document.getElementById('triageForm');
+        document.getElementById('btnCloseTriageDialog').addEventListener('click', function () { triageDlg.close(); });
+        document.getElementById('btnCancelTriage').addEventListener('click', function () { triageDlg.close(); });
+        triageForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var logId = state.editingLogId;
+          var log = state.logs.find(function (l) { return l.id === logId; });
+          if (!log) return;
+
+          var btn = document.getElementById('btnSaveTriage');
+          var origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+          try {
+            var newStatus = document.getElementById('triageStatusSelect').value;
+            var newCampaign = document.getElementById('triageCampaignSelect').value || null;
+            var newAnomaly = document.getElementById('triageAnomalyCheck').checked;
+            var newCta = document.getElementById('triageCtaCheck').checked;
+            var patch = {
+              status: newStatus,
+              attributedCampaignId: newCampaign,
+              anomalyFlagged: newAnomaly,
+              clickedProgramCta: newCta
+            };
+            if (isLiveHost() && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('EduVerificationLog', logId, patch);
+              purgeSwrCache();
+            }
+            Object.assign(log, patch);
+            triageDlg.close();
+            renderAll();
+            showToast('success', 'Verification audit record updated.');
+          } catch (err) {
+            showToast('error', 'Could not update verification telemetry.');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // Confirm Modal
+        var confirmDlg = document.getElementById('confirmDialog');
+        var confirmOkBtn = document.getElementById('rapiderConfirmOkBtn');
+        document.getElementById('btnCloseConfirmDialog').addEventListener('click', function () { confirmDlg.close(); });
+        document.getElementById('btnConfirmCancel').addEventListener('click', function () { confirmDlg.close(); });
+        confirmOkBtn.addEventListener('click', async function () {
+          if (typeof state.pendingConfirmAction !== 'function') {
+            confirmDlg.close();
+            return;
+          }
+          var origHtml = confirmOkBtn.innerHTML;
+          confirmOkBtn.disabled = true;
+          confirmOkBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Processing...</span>';
+          try {
+            await state.pendingConfirmAction();
+            confirmDlg.close();
+          } catch (err) {
+            showToast('error', 'Action could not be completed.');
+          } finally {
+            confirmOkBtn.disabled = false;
+            confirmOkBtn.innerHTML = origHtml;
+            state.pendingConfirmAction = null;
+          }
+        });
+
+        // Ask Rapider Modal
+        var askDlg = document.getElementById('askRapiderDialog');
+        var askInput = document.getElementById('askRapiderInput');
+        var askOut = document.getElementById('askRapiderOutput');
+
+        function runAskRapider() {
+          var prompt = (askInput.value || '').trim();
+          askOut.innerHTML = buildGroundedAiSummary(prompt);
+          if (isLiveHost() && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'digital-credential-and-certificate-issuance',
+              route: 'verification-analytics',
+              prompt: prompt,
+              totalLogs: state.logs.length,
+              flaggedAnomalies: state.logs.filter(function (l) { return l.anomalyFlagged; }).length
+            });
+          }
+        }
+
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          askOut.innerHTML = buildGroundedAiSummary((askInput.value || '').trim());
+          if (typeof askDlg.showModal === 'function') askDlg.showModal();
+        });
+        document.getElementById('btnCloseAskRapider').addEventListener('click', function () { askDlg.close(); });
+        document.getElementById('btnCloseAskFooter').addEventListener('click', function () { askDlg.close(); });
+        document.getElementById('btnRunAskRapider').addEventListener('click', runAskRapider);
+
+        document.querySelectorAll('[data-ai-preset]').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            askInput.value = chip.getAttribute('data-ai-preset') || '';
+            runAskRapider();
+          });
+        });
+
+        if (isLiveHost() && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('CREDENTIAL_VERIFICATION_LOGGED', function () {
+            purgeSwrCache();
+            loadData();
+          });
+        }
+      }
+
+      restoreFilterState();
+      bindEvents();
+      loadData();
+    })();
+  </script>
+</body>
+</html>
