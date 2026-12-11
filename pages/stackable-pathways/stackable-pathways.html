@@ -1,0 +1,3876 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stackable Pathways &amp; CLR — Rapider Digital Credentials</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5641cf;
+      --primary-soft: #f1effd;
+      --primary-border: #ddd7fb;
+      --hero-bg: #252840;
+      --hero-bg-alt: #1d2036;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --success: #16794f;
+      --success-soft: #e9f6ef;
+      --success-border: #b9e3cc;
+      --warning: #a4640e;
+      --warning-soft: #fff4e3;
+      --warning-border: #f3d5a5;
+      --danger: #b43c4e;
+      --danger-soft: #fcecee;
+      --danger-border: #f2c2ca;
+      --info: #2d62a3;
+      --info-soft: #ebf3fc;
+      --info-border: #c5dbf7;
+      --neutral-soft: #f0f2f7;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      align-self: start;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    /* Main Canvas */
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 28px 32px 48px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--canvas);
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: #9c3041;
+      border-color: #9c3041;
+      color: #ffffff !important;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-only {
+      width: 30px;
+      padding: 0;
+    }
+
+    .btn.btn-danger-ghost {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--card);
+    }
+
+    .btn.btn-danger-ghost:hover {
+      background: var(--danger-soft);
+      border-color: #e6a8b2;
+    }
+
+    .mr-1 {
+      margin-right: 4px;
+    }
+
+    /* Tags & Semantic Pills */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .tag-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .tag-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .tag-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .tag-info {
+      background: var(--info-soft);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .tag-neutral {
+      background: var(--neutral-soft);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    /* Dark Pathway & DAG Readiness Hero */
+    .pathway-hero {
+      background: linear-gradient(155deg, var(--hero-bg) 0%, var(--hero-bg-alt) 100%);
+      color: #ffffff;
+      border: 1px solid #323757;
+      border-radius: var(--radius-card);
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b7c0df;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .hero-telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .telemetry-item {
+      padding-right: 10px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .telemetry-item:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .telemetry-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .telemetry-lbl {
+      font-size: 11.5px;
+      color: #c2cae6;
+      margin-top: 3px;
+    }
+
+    .hero-actions-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .hero-action-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .hero-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #eef1fb;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .hero-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .hero-pill-btn.accent {
+      background: var(--primary);
+      border-color: #8b7aef;
+      color: #ffffff !important;
+    }
+
+    .hero-rail-foot {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: #c5cde8;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hero-link {
+      color: #d6cfff;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hero-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Cards & Split-Pane Workbench */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+    }
+
+    .split-workbench {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Left Pane: Pathway Catalog */
+    .catalog-pane {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 18px;
+    }
+
+    .catalog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .catalog-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 11px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--canvas);
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .search-box:focus-within {
+      background: var(--card);
+      border-color: var(--primary);
+    }
+
+    .search-box svg {
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .status-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 3px;
+      border-radius: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    .status-pill-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .status-pill-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    #activeFilterTagsBar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    #activeFilterTagsBar[hidden] {
+      display: none;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-size: 12px;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .clear-filters-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: underline;
+      margin-left: auto;
+    }
+
+    .clear-filters-btn:hover {
+      color: var(--ink);
+    }
+
+    .pathway-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pathway-card {
+      width: 100%;
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .pathway-card:hover {
+      border-color: var(--border-strong);
+      background: #fafbfe;
+    }
+
+    .pathway-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .pathway-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pathway-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .pathway-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .code-mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--neutral-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    /* Right Pane: Detail & DAG Workbench */
+    .detail-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .detail-header-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .detail-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.45px;
+      color: var(--ink);
+    }
+
+    .detail-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .detail-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .toggle-btn {
+      position: relative;
+      width: 34px;
+      height: 19px;
+      border-radius: 999px;
+      border: 0;
+      background: #cbd2e1;
+      padding: 0;
+      transition: background 0.16s ease;
+    }
+
+    .toggle-btn[aria-checked="true"] {
+      background: var(--primary);
+    }
+
+    .toggle-btn::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.16s ease;
+    }
+
+    .toggle-btn[aria-checked="true"]::after {
+      transform: translateX(15px);
+    }
+
+    /* DAG Integrity Banner */
+    .dag-banner {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--success-border);
+      background: var(--success-soft);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .dag-banner.cycle {
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .dag-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+    }
+
+    /* Mode Tabs */
+    .mode-tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0;
+    }
+
+    .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .mode-tab:hover {
+      color: var(--ink);
+    }
+
+    .mode-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    /* 3-Column Visual DAG Canvas */
+    .dag-canvas-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dag-board {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr) 36px minmax(0, 1fr);
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .dag-col {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .dag-col.capstone-col {
+      background: #f6f5fd;
+      border-color: var(--primary-border);
+    }
+
+    .dag-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dag-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .dag-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .dag-connector-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+    }
+
+    .dag-node-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dag-node {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.14s ease;
+    }
+
+    .dag-node.satisfied {
+      border-color: var(--success);
+      background: #f7fcf9;
+    }
+
+    .dag-node-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .mini-badge-svg {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      padding: 2px;
+    }
+
+    .mini-badge-svg svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .dag-node-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .dag-node-title:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .dag-node-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .dag-node-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dag-add-row {
+      margin-top: auto;
+      display: flex;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .dag-add-select {
+      flex: 1;
+      min-width: 0;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 2px 4px;
+    }
+
+    .stepper button {
+      width: 20px;
+      height: 20px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--canvas);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .stepper button:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .stepper span {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 0 4px;
+      color: var(--ink);
+    }
+
+    .capstone-summary-box {
+      background: var(--card);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .capstone-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cap-stat {
+      background: var(--canvas);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+
+    .cap-stat strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .cap-stat span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Earner Progression & Auto-Capstone Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .sim-panel {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title-row h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .earner-prog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .earner-prog-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: var(--canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .earner-prog-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e6f0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.complete {
+      background: var(--success);
+    }
+
+    .serial-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .serial-pill:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .sim-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sim-check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      font-size: 12.5px;
+    }
+
+    .sim-check-item label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* CLR v2.0 Inspector */
+    .clr-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .clr-toolbar {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .clr-provenance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .clr-box {
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clr-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .clr-box-head h4 {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .clr-item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .clr-row {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .json-panel {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .json-pre {
+      margin: 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: #1a1e33;
+      color: #e4e8f8;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      max-height: 360px;
+    }
+
+    /* AI Pathway Advisor */
+    .advisor-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .advisor-controls {
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .advisor-hero-card {
+      padding: 18px 20px;
+      border: 1px solid var(--primary-border);
+      background: linear-gradient(135deg, #ffffff 0%, #f5f3fe 100%);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .advisor-badge-lg {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      border: 1px solid var(--primary-border);
+      background: var(--card);
+      display: grid;
+      place-items: center;
+      padding: 4px;
+    }
+
+    .advisor-badge-lg svg {
+      width: 62px;
+      height: 62px;
+    }
+
+    .advisor-alt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .advisor-alt-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .governance-note {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--info-border);
+      background: var(--info-soft);
+      color: var(--info);
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* Empty State */
+    .empty-panel {
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .empty-panel[hidden] {
+      display: none;
+    }
+
+    /* Forms & Dialogs */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--card);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding: 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+    }
+
+    .check-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    dialog {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 0;
+      width: min(760px, 94vw);
+      max-height: 90vh;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 22px 50px rgba(23, 33, 55, 0.24);
+    }
+
+    dialog.narrow-dlg {
+      width: min(480px, 94vw);
+    }
+
+    dialog::backdrop {
+      background: rgba(23, 33, 55, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .dlg-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      z-index: 2;
+    }
+
+    .dlg-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .dlg-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      max-height: calc(90vh - 130px);
+    }
+
+    .dlg-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #fafbfe;
+    }
+
+    /* Toast Container */
+    #toastContainer {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1400;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 380px;
+    }
+
+    .toast-item {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid #3c4268;
+      box-shadow: 0 10px 26px rgba(23, 33, 55, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .toast-item.success {
+      background: #145c3d;
+      border-color: #218559;
+    }
+
+    .toast-item.error {
+      background: #8f2a3a;
+      border-color: #b43c4e;
+    }
+
+    .toast-item.warning {
+      background: #7c4b09;
+      border-color: #a4640e;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1240px) {
+      .dag-board {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .dag-connector {
+        flex-direction: row;
+        padding: 4px 0;
+      }
+      .dag-connector-circle i {
+        transform: rotate(90deg);
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .pathway-hero,
+      .split-workbench,
+      .sim-grid,
+      .clr-provenance-grid,
+      .advisor-controls,
+      .advisor-hero-card,
+      .advisor-alt-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .catalog-pane {
+        position: static;
+      }
+      .hero-actions-rail,
+      .hero-action-pills,
+      .hero-rail-foot {
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        display: none;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 248px;
+        z-index: 900;
+        box-shadow: 0 12px 32px rgba(23, 33, 55, 0.2);
+      }
+      .sidebar.open {
+        display: flex;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .page {
+        padding: 18px 16px 36px;
+      }
+      .hero-telemetry {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .form-grid-2,
+      .checklist-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Digital Credential Navigation">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Rapider Credentials</div>
+          <div class="brand-sub">EDU · Open Badges 3.0</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Issuance &amp; Studio">
+        <div class="nav-group-label">Issuance &amp; Studio</div>
+        <a class="nav-link" href="#/credentials-pulse" data-route="credentials-pulse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <span>Credential &amp; Impact Pulse</span>
+        </a>
+        <a class="nav-link" href="#/artwork-templates" data-route="artwork-templates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+          <span>Certificate &amp; Badge Studio</span>
+        </a>
+        <a class="nav-link" href="#/issuance-batches" data-route="issuance-batches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          <span>Issuance Batches &amp; Ledger</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Pathways &amp; Wallet">
+        <div class="nav-group-label">Pathways &amp; Wallet</div>
+        <a class="nav-link active" href="#/stackable-pathways" data-route="stackable-pathways">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M8.7 7.4l6.6 3.2M8.7 16.6l6.6-3.2"/></svg>
+          <span>Stackable Pathways &amp; CLR</span>
+        </a>
+        <a class="nav-link" href="#/ceu-renewals" data-route="ceu-renewals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+          <span>CEU &amp; Recertification Board</span>
+        </a>
+        <a class="nav-link" href="#/learner-wallet" data-route="learner-wallet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h6"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+          <span>Lifelong Credential Wallet</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Verification &amp; Governance">
+        <div class="nav-group-label">Verification &amp; Governance</div>
+        <a class="nav-link" href="#/public-verifier" data-route="public-verifier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.5 11l1.8 1.8 3.4-3.4"/></svg>
+          <span>Public Verification &amp; Spotlight</span>
+        </a>
+        <a class="nav-link" href="#/issuer-authorities" data-route="issuer-authorities">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11V6l-8-4z"/></svg>
+          <span>Issuer Profiles &amp; did:web</span>
+        </a>
+        <a class="nav-link" href="#/verification-analytics" data-route="verification-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>Verification &amp; Viral ROI</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>DAG &amp; CLR v2.0 Engine</strong>
+        Cyclic pathway graphs are blocked deterministically before capstone rules publish.
+      </div>
+    </aside>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <div class="mobile-bar">
+          <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            <span>Navigation</span>
+          </button>
+          <span class="tag tag-primary">Pathways &amp; CLR</span>
+        </div>
+
+        <header class="page-head">
+          <div>
+            <span class="eyebrow">EDU SUITE &middot; STACKABLE MICRO-CREDENTIALS &amp; 1EDTECH CLR V2.0</span>
+            <h1 class="page-title">Stackable Pathways &amp; CLR</h1>
+            <p class="subtitle">Orchestrate directed acyclic micro-credential tracks, automate capstone awards when milestones complete, and inspect portable 1EdTech CLR v2.0 achievement graphs.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn primary" id="btnNewPathway" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i>
+              <span>New Pathway</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dark Pathway Telemetry & Integrity Strip -->
+        <section class="pathway-hero" aria-label="Pathway DAG readiness and quick actions">
+          <div>
+            <span class="hero-eyebrow">STACKABLE TOPOLOGY &middot; DIRECTED ACYCLIC GRAPH ENGINE</span>
+            <div class="hero-telemetry" id="heroTelemetry"></div>
+          </div>
+          <div class="hero-actions-rail">
+            <div class="hero-action-pills">
+              <button type="button" class="hero-pill-btn accent" id="btnHeroSimulate" style="color: #ffffff !important;">
+                <i class="fas fa-play" aria-hidden="true"></i>
+                <span>Simulate Pathway Eval</span>
+              </button>
+              <button type="button" class="hero-pill-btn" id="btnHeroTestCycle">
+                <i class="fas fa-diagram-project" aria-hidden="true"></i>
+                <span>Test Cycle Guard</span>
+              </button>
+              <button type="button" class="hero-pill-btn" id="btnHeroOpenClr">
+                <i class="fas fa-code-branch" aria-hidden="true"></i>
+                <span>Inspect CLR v2.0</span>
+              </button>
+            </div>
+            <div class="hero-rail-foot">
+              <span>Auto-capstone triggers on <span class="code-mono" style="background:rgba(255,255,255,0.12);color:#eef1fb;border-color:rgba(255,255,255,0.18)">edu.credential.assertionIssued.v1</span></span>
+              <a class="hero-link" href="#/learner-wallet">Lifelong Credential Wallet &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Empty State (shown only when 0 pathways exist) -->
+        <section id="emptyPathwayState" class="empty-panel" hidden aria-label="No stackable pathways">
+          <div>
+            <span class="eyebrow">GETTING STARTED</span>
+            <h2 style="margin:0 0 6px;font-size:19px;letter-spacing:-0.4px;">Design Your First Stackable Pathway DAG</h2>
+            <p class="subtitle" style="margin:0;">Combine 2 required micro-badges and 1 elective milestone to automatically unlock a 1EdTech CLR v2.0 capstone credential.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn primary" id="btnEmptyCreatePathway" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i>
+              <span>Create 2-Badge + Capstone Pathway</span>
+            </button>
+            <a class="btn" href="#/artwork-templates">Browse Artwork Catalog</a>
+          </div>
+        </section>
+
+        <!-- Main Split-Pane Workbench -->
+        <section class="split-workbench" id="splitWorkbench" aria-label="Pathway catalog and DAG builder">
+          <!-- Left Pane: Pathway Catalog -->
+          <aside class="card catalog-pane" id="pathwayCatalogPane" aria-label="Pathway catalog">
+            <div class="catalog-head">
+              <h2>Pathway Catalog</h2>
+              <span class="tag tag-neutral tabular-nums" id="catalogCountTag">0 tracks</span>
+            </div>
+
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <input id="pathwaySearch" type="search" placeholder="Filter tracks, badges, or LRN code..." aria-label="Search stackable pathways" />
+            </div>
+
+            <div class="status-pills" role="group" aria-label="Filter pathways by status">
+              <button type="button" class="status-pill-btn active" data-status-filter="ALL">All</button>
+              <button type="button" class="status-pill-btn" data-status-filter="ACTIVE">Active</button>
+              <button type="button" class="status-pill-btn" data-status-filter="ARCHIVED">Archived</button>
+            </div>
+
+            <div id="activeFilterTagsBar" hidden aria-live="polite"></div>
+
+            <div class="pathway-list" id="pathwayList"></div>
+          </aside>
+
+          <!-- Right Pane: DAG Builder, CLR v2.0 Inspector & AI Advisor -->
+          <div class="detail-pane" id="pathwayDetailPane">
+            <section class="card detail-header-card" id="pathwayHeaderCard" aria-label="Selected pathway summary"></section>
+
+            <div id="dagHealthBanner" class="dag-banner" role="status" aria-live="polite"></div>
+
+            <div class="card" style="overflow:hidden;">
+              <div class="mode-tabs-bar" style="padding: 6px 18px 0;">
+                <nav class="mode-tabs" role="tablist" aria-label="Pathway inspection modes">
+                  <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-tab="dag">
+                    <i class="fas fa-diagram-project" aria-hidden="true"></i>
+                    <span>DAG Milestone Tree</span>
+                  </button>
+                  <button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="clr">
+                    <i class="fas fa-layer-group" aria-hidden="true"></i>
+                    <span>1EdTech CLR v2.0 Inspector</span>
+                  </button>
+                  <button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="advisor">
+                    <i class="fas fa-sparkles" aria-hidden="true"></i>
+                    <span>AI Pathway Advisor</span>
+                  </button>
+                </nav>
+                <span class="tag tag-info" id="activeTabContextTag" style="margin-bottom:6px;">CRD-010 · DAG Rules</span>
+              </div>
+
+              <!-- Tab 1: DAG Milestone Tree -->
+              <div class="tab-panel" data-tab-panel="dag">
+                <div class="dag-canvas-card">
+                  <div class="dag-board" id="dagBoard"></div>
+                </div>
+              </div>
+
+              <!-- Tab 2: 1EdTech CLR v2.0 Inspector -->
+              <div class="tab-panel" data-tab-panel="clr" hidden>
+                <div class="clr-shell" id="clrInspectorShell" style="padding:18px;"></div>
+              </div>
+
+              <!-- Tab 3: AI Pathway Advisor -->
+              <div class="tab-panel" data-tab-panel="advisor" hidden>
+                <div class="advisor-shell" id="aiAdvisorShell" style="padding:18px;"></div>
+              </div>
+            </div>
+
+            <!-- Earner Progression & Auto-Capstone Evaluation Simulator (visible under DAG tab) -->
+            <section class="sim-grid" id="dagSimulatorSection" aria-label="Earner progression and pathway evaluation simulator">
+              <div class="card sim-panel">
+                <div class="panel-title-row">
+                  <div>
+                    <h3>Earner Progression Tracker</h3>
+                    <span style="font-size:12px;color:var(--muted);">Live completion across active EduVerifiableAssertion &amp; LrnEnrollment records</span>
+                  </div>
+                  <span class="tag tag-primary tabular-nums" id="earnerCohortCount">0 earners</span>
+                </div>
+                <div class="earner-prog-list" id="earnerProgressionList"></div>
+              </div>
+
+              <div class="card sim-panel">
+                <div class="panel-title-row">
+                  <div>
+                    <h3>Auto-Capstone Evaluation Simulator</h3>
+                    <span style="font-size:12px;color:var(--muted);">Test milestone completion &amp; workflow trigger (Journey 3)</span>
+                  </div>
+                  <span class="tag tag-neutral" id="simResultTag">Ready</span>
+                </div>
+                <div class="field">
+                  <label for="simEarnerSelect">Evaluate Earner Profile</label>
+                  <select id="simEarnerSelect"></select>
+                </div>
+                <div class="sim-check-list" id="simMilestoneChecklist"></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:6px;">
+                  <span id="simEligibilitySummary" style="font-size:12.5px;font-weight:600;color:var(--muted);"></span>
+                  <button type="button" class="btn primary sm" id="btnSimulateEval" style="color: #ffffff !important;">
+                    <i class="fas fa-bolt" aria-hidden="true"></i>
+                    <span>Run Auto-Capstone Evaluation</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create / Edit Pathway Modal -->
+  <dialog id="pathwayModal" aria-labelledby="pathwayModalTitle">
+    <div class="dlg-head">
+      <h2 class="dlg-title" id="pathwayModalTitle">New Stackable Pathway</h2>
+      <button type="button" class="btn sm icon-only" id="btnClosePathwayModal" aria-label="Close modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="pathwayForm">
+      <div class="dlg-body">
+        <div id="modalCycleAlert" class="dag-banner cycle" hidden role="alert"></div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="pwName">Pathway Name</label>
+            <input type="text" id="pwName" required placeholder="e.g., Master Data Architect Stackable Pathway" />
+          </div>
+          <div class="field">
+            <label for="pwStatus">Lifecycle Status</label>
+            <select id="pwStatus">
+              <option value="ACTIVE">ACTIVE</option>
+              <option value="ARCHIVED">ARCHIVED</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pwDescription">Description &amp; Stacking Policy</label>
+          <textarea id="pwDescription" rows="2" placeholder="Describe prerequisite badges, elective rules, and CLR v2.0 capstone outcome..."></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="pwCapstoneArtwork">Capstone Credential Artwork</label>
+            <select id="pwCapstoneArtwork" required></select>
+          </div>
+          <div class="field">
+            <label for="pwCapstoneLrn">Canonical Capstone LrnCredential</label>
+            <select id="pwCapstoneLrn" required></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Required Milestones (All must be earned)</label>
+          <div class="checklist-grid" id="pwRequiredChecklist"></div>
+        </div>
+
+        <div class="field">
+          <label>Elective Pool (Earner selects at least N)</label>
+          <div class="checklist-grid" id="pwElectiveChecklist"></div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="pwMinElective">Minimum Elective Count Required</label>
+            <input type="number" id="pwMinElective" min="0" max="10" step="1" value="1" />
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <label>Automatic Capstone Award</label>
+            <label class="check-option" style="height:36px;">
+              <input type="checkbox" id="pwAutoIssue" checked />
+              <span>Auto-issue signed capstone VC on 100% completion</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn" id="btnCancelPathwayModal">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSavePathway" style="color: #ffffff !important;">
+          <i class="fas fa-check" aria-hidden="true"></i>
+          <span>Save Pathway DAG</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Custom Rapider Confirmation Dialog -->
+  <dialog id="rapiderConfirmDialog" class="narrow-dlg" aria-labelledby="rapiderConfirmTitle">
+    <div class="dlg-head">
+      <h2 class="dlg-title" id="rapiderConfirmTitle">Confirm Action</h2>
+      <button type="button" class="btn sm icon-only" id="rapiderConfirmCloseBtn" aria-label="Close confirmation">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <p id="rapiderConfirmMessage" style="margin:0;color:var(--ink);font-size:13.5px;"></p>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="rapiderConfirmCancelBtn">Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Ask Rapider Contextual AI Assistant Dialog -->
+  <dialog id="askRapiderModal" aria-labelledby="askRapiderTitle">
+    <div class="dlg-head">
+      <h2 class="dlg-title" id="askRapiderTitle">Ask Rapider — Stackable Pathways &amp; CLR Copilot</h2>
+      <button type="button" class="btn sm icon-only" id="btnCloseAskRapider" aria-label="Close assistant">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="askRapiderForm">
+      <div class="dlg-body">
+        <div style="display:flex;flex-wrap:wrap;gap:7px;">
+          <button type="button" class="btn sm ask-preset" data-prompt="Validate this pathway DAG for cycles and check whether all prerequisite artworks are published.">Validate DAG Acyclicity</button>
+          <button type="button" class="btn sm ask-preset" data-prompt="Summarize Liam O'Connor's 1EdTech CLR v2.0 achievement bundle and skill alignments.">Summarize CLR v2.0 Bundle</button>
+          <button type="button" class="btn sm ask-preset" data-prompt="Recommend the optimal next micro-credential for Maya Patel to unlock Master Data Architect.">Recommend Next Micro-Credential</button>
+        </div>
+        <div class="field">
+          <label for="askRapiderPrompt">Prompt</label>
+          <textarea id="askRapiderPrompt" rows="3" required>Validate this pathway DAG for cycles and recommend the optimal next micro-credential for earners.</textarea>
+        </div>
+        <div id="askRapiderOutput" class="card" style="padding:13px 15px;background:var(--canvas);font-size:13px;line-height:1.55;"></div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn" id="btnCancelAskRapider">Close</button>
+        <button type="submit" class="btn primary" id="btnSubmitAskRapider" style="color: #ffffff !important;">
+          <i class="fas fa-paper-plane" aria-hidden="true"></i>
+          <span>Run Analysis</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function fmtDecimal(val, decimals) {
+        const num = Number(val || 0);
+        return Number.isFinite(num) ? num.toFixed(decimals == null ? 2 : decimals) : '0.00';
+      }
+
+      function toast(message, type) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = 'toast-item ' + (type || 'info');
+        const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+        el.innerHTML = '<i class="fas ' + icon + '" aria-hidden="true"></i><span>' + esc(message) + '</span>';
+        container.appendChild(el);
+        setTimeout(function () {
+          el.remove();
+        }, 3800);
+      }
+      window.toast = toast;
+
+      function fallbackSvg(code, bgHex) {
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><polygon points="120,12 214,66 214,174 120,228 26,174 26,66" fill="' + (bgHex || '#6854df') + '" stroke="#ffffff" stroke-width="5"/><text x="120" y="128" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="34" font-weight="700">' + esc(code || 'CRD') + '</text></svg>';
+      }
+
+      /* Domain Preview Seed Dataset aligned 1:1 with sample-data.json (non-zero preview IDs) */
+      const PREVIEW_DATA = {
+        EduCredentialIssuer: [
+          { id: 'iss-nbu-reg', name: 'Northbridge University — Office of the Registrar', didWebIdentifier: 'did:web:credentials.northbridge.edu:registrar', signatoryName: 'Dr. Helena Vance', status: 'ACTIVE' },
+          { id: 'iss-nbu-eng', name: 'Northbridge School of Engineering & Data Science', didWebIdentifier: 'did:web:credentials.northbridge.edu:engineering', signatoryName: 'Prof. Marcus Chen', status: 'ACTIVE' },
+          { id: 'iss-ncesb', name: 'National Clinical & Environmental Safety Board (NCESB)', didWebIdentifier: 'did:web:verify.ncesb.org:licensing', signatoryName: 'Dr. Priya Subramanian', status: 'ACTIVE' },
+          { id: 'iss-rpd-cloud', name: 'Rapider Cloud & Enterprise Architecture Academy', didWebIdentifier: 'did:web:academy.rapider.io:issuers:cloud', signatoryName: 'David Kowalczyk', status: 'ACTIVE' }
+        ],
+        LrnSkillDefinition: [
+          { id: 'skl-dist-sys', code: 'SKL-DIST-SYS', label: 'Distributed Systems & Consensus', category: 'Computer Science', canonicalExternalRef: { framework: 'ESCO_ONET_LIGHTCAST', uri: 'https://skills.rapider.io/taxonomy/SKL-DIST-SYS' } },
+          { id: 'skl-cloud-arch', code: 'SKL-CLOUD-ARCH', label: 'Multi-Region Cloud Architecture', category: 'Cloud Infrastructure', canonicalExternalRef: { framework: 'ESCO_ONET_LIGHTCAST', uri: 'https://skills.rapider.io/taxonomy/SKL-CLOUD-ARCH' } },
+          { id: 'skl-zero-trust', code: 'SKL-ZERO-TRUST', label: 'Zero-Trust IAM & Cryptography', category: 'Security & Governance', canonicalExternalRef: { framework: 'ESCO_ONET_LIGHTCAST', uri: 'https://skills.rapider.io/taxonomy/SKL-ZERO-TRUST' } },
+          { id: 'skl-lakehouse', code: 'SKL-LAKEHOUSE', label: 'Apache Iceberg & Lakehouse Modeling', category: 'Data Engineering', canonicalExternalRef: { framework: 'ESCO_ONET_LIGHTCAST', uri: 'https://skills.rapider.io/taxonomy/SKL-LAKEHOUSE' } },
+          { id: 'skl-stream-kafka', code: 'SKL-STREAM-KAFKA', label: 'Event Streaming & Kafka Pipelines', category: 'Data Engineering', canonicalExternalRef: { framework: 'ESCO_ONET_LIGHTCAST', uri: 'https://skills.rapider.io/taxonomy/SKL-STREAM-KAFKA' } },
+          { id: 'skl-ai-gov', code: 'SKL-AI-GOV', label: 'Responsible AI & Algorithmic Governance', category: 'AI & Ethics', canonicalExternalRef: { framework: 'ESCO_ONET_LIGHTCAST', uri: 'https://skills.rapider.io/taxonomy/SKL-AI-GOV' } }
+        ],
+        LrnCourse: [
+          { id: 'crs-rpd-cld-301', courseCode: 'RPD-CLD-301', title: 'Cloud Infrastructure & Zero-Trust Deployment', status: 'PUBLISHED', competencies: ['Multi-Region Cloud Architecture', 'Zero-Trust IAM'] },
+          { id: 'crs-nb-de-510', courseCode: 'NB-DE-510', title: 'Data Engineering I: Lakehouse Foundations', status: 'PUBLISHED', competencies: ['Apache Iceberg & Lakehouse Modeling'] },
+          { id: 'crs-nb-de-520', courseCode: 'NB-DE-520', title: 'Real-Time Streaming Pipelines with Kafka', status: 'PUBLISHED', competencies: ['Event Streaming & Kafka Pipelines'] },
+          { id: 'crs-rpd-gov-340', courseCode: 'RPD-GOV-340', title: 'Cloud Governance, FERPA & Cryptographic Compliance', status: 'PUBLISHED', competencies: ['Zero-Trust IAM & Cryptography', 'Responsible AI & Algorithmic Governance'] },
+          { id: 'crs-nb-ai-405', courseCode: 'NB-AI-405', title: 'Applied AI Ethics & Governance Practicum', status: 'DRAFT', competencies: ['Responsible AI & Algorithmic Governance'] }
+        ],
+        LrnCredential: [
+          { id: 'lcr-cs-bs', verificationCode: 'LRN-NBU-CS-BS-2026', type: 'ACADEMIC_DIPLOMA', courseRef: 'crs-rpd-gov-340', status: 'EARNED' },
+          { id: 'lcr-rpd-cld', verificationCode: 'LRN-RPD-CLD-2026', type: 'COURSE_CERTIFICATE', courseRef: 'crs-rpd-cld-301', status: 'EARNED' },
+          { id: 'lcr-nb-de1', verificationCode: 'LRN-NB-DE1-2026', type: 'MICRO_BADGE', courseRef: 'crs-nb-de-510', status: 'EARNED' },
+          { id: 'lcr-nb-str', verificationCode: 'LRN-NB-STR-2026', type: 'MICRO_BADGE', courseRef: 'crs-nb-de-520', status: 'EARNED' },
+          { id: 'lcr-mda-clr', verificationCode: 'LRN-NB-MDA-CLR-2026', type: 'CLR_BUNDLE', courseRef: 'crs-nb-de-510', status: 'EARNED' }
+        ],
+        EduCredentialArtwork: [
+          {
+            id: 'art-cs-bs',
+            name: 'Bachelor of Science in Computer Science Diploma',
+            credentialCategory: 'ACADEMIC_DIPLOMA',
+            aceRecommendedCredits: 120,
+            requiresDualControlSignOff: true,
+            status: 'PUBLISHED',
+            issuerId: 'iss-nbu-reg',
+            lrnCredentialId: 'lcr-cs-bs',
+            skillIds: ['skl-dist-sys', 'skl-zero-trust'],
+            svgBadgeTemplate: fallbackSvg('CS', '#252840')
+          },
+          {
+            id: 'art-cld-bld',
+            name: 'Rapider Certified Cloud Builder',
+            credentialCategory: 'COURSE_CERTIFICATE',
+            aceRecommendedCredits: 3,
+            requiresDualControlSignOff: false,
+            status: 'PUBLISHED',
+            issuerId: 'iss-rpd-cloud',
+            lrnCredentialId: 'lcr-rpd-cld',
+            skillIds: ['skl-cloud-arch', 'skl-zero-trust'],
+            svgBadgeTemplate: fallbackSvg('CLD', '#6854df')
+          },
+          {
+            id: 'art-de1',
+            name: 'Data Engineering I: Lakehouse Foundations',
+            credentialCategory: 'MICRO_BADGE',
+            aceRecommendedCredits: 1.5,
+            requiresDualControlSignOff: false,
+            status: 'PUBLISHED',
+            issuerId: 'iss-nbu-eng',
+            lrnCredentialId: 'lcr-nb-de1',
+            skillIds: ['skl-lakehouse'],
+            svgBadgeTemplate: fallbackSvg('DE1', '#2563eb')
+          },
+          {
+            id: 'art-str',
+            name: 'Real-Time Streaming Pipelines Specialist',
+            credentialCategory: 'MICRO_BADGE',
+            aceRecommendedCredits: 1.5,
+            requiresDualControlSignOff: false,
+            status: 'PUBLISHED',
+            issuerId: 'iss-nbu-eng',
+            lrnCredentialId: 'lcr-nb-str',
+            skillIds: ['skl-stream-kafka', 'skl-dist-sys'],
+            svgBadgeTemplate: fallbackSvg('STR', '#4f46e5')
+          },
+          {
+            id: 'art-gov',
+            name: 'Cloud Governance & Zero-Trust Compliance',
+            credentialCategory: 'MICRO_BADGE',
+            aceRecommendedCredits: 1.5,
+            requiresDualControlSignOff: false,
+            status: 'PUBLISHED',
+            issuerId: 'iss-rpd-cloud',
+            lrnCredentialId: 'lcr-rpd-cld',
+            skillIds: ['skl-zero-trust', 'skl-ai-gov'],
+            svgBadgeTemplate: fallbackSvg('GOV', '#0284c7')
+          },
+          {
+            id: 'art-mda-clr',
+            name: 'Master Data Architect Capstone (CLR v2.0 Bundle)',
+            credentialCategory: 'CLR_BUNDLE',
+            aceRecommendedCredits: 6,
+            requiresDualControlSignOff: true,
+            status: 'PUBLISHED',
+            issuerId: 'iss-nbu-eng',
+            lrnCredentialId: 'lcr-mda-clr',
+            skillIds: ['skl-lakehouse', 'skl-stream-kafka', 'skl-dist-sys', 'skl-zero-trust'],
+            svgBadgeTemplate: fallbackSvg('MDA', '#7c3aed')
+          },
+          {
+            id: 'art-ai-gov',
+            name: 'Applied AI Ethics & Governance Practicum',
+            credentialCategory: 'COURSE_CERTIFICATE',
+            aceRecommendedCredits: 2,
+            requiresDualControlSignOff: false,
+            status: 'DRAFT',
+            issuerId: 'iss-nbu-eng',
+            lrnCredentialId: 'lcr-cs-bs',
+            skillIds: ['skl-ai-gov', 'skl-zero-trust'],
+            svgBadgeTemplate: fallbackSvg('AI', '#475569')
+          }
+        ],
+        EduCredentialPathway: [
+          {
+            id: 'pw-mda-2026',
+            name: 'Master Data Architect Stackable Pathway',
+            description: 'Combine core Lakehouse Foundations and Real-Time Streaming Pipelines plus 1 governance/cloud elective to auto-unlock the 1EdTech CLR v2.0 capstone.',
+            requiredArtworkIds: ['art-de1', 'art-str'],
+            electiveArtworkIds: ['art-gov', 'art-cld-bld'],
+            minElectiveCount: 1,
+            capstoneArtworkId: 'art-mda-clr',
+            autoIssueCapstone: true,
+            status: 'ACTIVE',
+            version: 2,
+            capstoneLrnCredentialId: 'lcr-mda-clr',
+            isDeleted: false
+          },
+          {
+            id: 'pw-cloud-sec-2026',
+            name: 'Enterprise Cloud Security & Compliance Track',
+            description: 'Validates hands-on multi-region cloud architecture paired with zero-trust FERPA & StatusList2021 cryptographic governance.',
+            requiredArtworkIds: ['art-cld-bld', 'art-gov'],
+            electiveArtworkIds: ['art-de1'],
+            minElectiveCount: 0,
+            capstoneArtworkId: 'art-mda-clr',
+            autoIssueCapstone: true,
+            status: 'ACTIVE',
+            version: 1,
+            capstoneLrnCredentialId: 'lcr-mda-clr',
+            isDeleted: false
+          },
+          {
+            id: 'pw-ug-honors-clr',
+            name: 'Undergraduate Honors Computer Science CLR Bundle',
+            description: 'Packages B.S. Computer Science degree honors with graduate-level data engineering micro-credentials into a verifiable transfer bundle.',
+            requiredArtworkIds: ['art-cs-bs', 'art-de1'],
+            electiveArtworkIds: ['art-str', 'art-ai-gov'],
+            minElectiveCount: 1,
+            capstoneArtworkId: 'art-mda-clr',
+            autoIssueCapstone: false,
+            status: 'ACTIVE',
+            version: 1,
+            capstoneLrnCredentialId: 'lcr-mda-clr',
+            isDeleted: false
+          },
+          {
+            id: 'pw-legacy-2024',
+            name: 'Legacy Cloud Operations Track (2024 Catalog)',
+            description: 'Archived 2024 catalog track replaced by the 2026 Enterprise Cloud Security & Compliance Track.',
+            requiredArtworkIds: ['art-cld-bld'],
+            electiveArtworkIds: [],
+            minElectiveCount: 0,
+            capstoneArtworkId: 'art-mda-clr',
+            autoIssueCapstone: false,
+            status: 'ARCHIVED',
+            version: 3,
+            capstoneLrnCredentialId: 'lcr-rpd-cld',
+            isDeleted: false
+          }
+        ],
+        EduAcademicProgram: [
+          { id: 'prog-cs-bs', code: 'NB-CS-BS-2026', title: 'Bachelor of Science in Computer Science', level: 'UNDERGRADUATE', requiredTotalCredits: 120, minGraduationGpa: 2.0, status: 'PUBLISHED' },
+          { id: 'prog-de-cert', code: 'NB-DE-CERT-2026', title: 'Graduate Certificate in Data Architecture & Streaming', level: 'GRADUATE_CERTIFICATE', requiredTotalCredits: 12, minGraduationGpa: 3.0, status: 'PUBLISHED' }
+        ],
+        EduStudentProfile: [
+          { id: 'stu-elena', studentNumber: 'NBU-2022-40819', ferpaDirectoryOptOut: false, cumulativeUnweightedGpa: 3.87, earnedCredits: 124, academicStanding: 'DEANS_HONORS_LIST', status: 'GRADUATED' },
+          { id: 'stu-sora', studentNumber: 'NBU-2022-41102', ferpaDirectoryOptOut: true, cumulativeUnweightedGpa: 3.94, earnedCredits: 122, academicStanding: 'SUMMA_CUM_LAUDE', status: 'GRADUATED' },
+          { id: 'stu-maya', studentNumber: 'NBU-2023-52014', ferpaDirectoryOptOut: false, cumulativeUnweightedGpa: 3.68, earnedCredits: 108, academicStanding: 'GOOD_STANDING', status: 'ACTIVE' }
+        ],
+        EduTranscriptRecord: [
+          { id: 'tr-elena-cs440', studentId: 'stu-elena', summary: 'CS-440 Distributed Systems & Consensus — Final Official Grade Posted', officialGrade: 'A', earnedCredits: 4, gradePoints: 4.0, isImmutablePosted: true },
+          { id: 'tr-sora-cs490', studentId: 'stu-sora', summary: 'CS-490 Senior Architecture Capstone — Summa Distinction Cleared', officialGrade: 'A', earnedCredits: 4, gradePoints: 4.0, isImmutablePosted: true },
+          { id: 'tr-maya-de510', studentId: 'stu-maya', summary: 'DE-510 Apache Iceberg & Lakehouse Architecture — Completed', officialGrade: 'A-', earnedCredits: 3, gradePoints: 3.7, isImmutablePosted: true }
+        ],
+        EduExamSession: [
+          { id: 'exs-rpd-cld', sessionCode: 'RPD-CLD-EXM-2026-11', title: 'Rapider Certified Cloud Builder Practical Exam', passingCutScorePct: 75 },
+          { id: 'exs-nb-cap', sessionCode: 'NB-CS490-CAP-2026', title: 'Computer Science Senior Systems Capstone Defense', passingCutScorePct: 70 }
+        ],
+        EduExamAttempt: [
+          { id: 'exa-mateo', examSessionId: 'exs-rpd-cld', anonymousCandidateCode: 'CAND-RPD-4412', totalScaledScore: 90.0, passedCutScore: true, status: 'SCORED' },
+          { id: 'exa-elena', examSessionId: 'exs-nb-cap', anonymousCandidateCode: 'CAND-NB-1029', totalScaledScore: 95.8, passedCutScore: true, status: 'SCORED' }
+        ],
+        HrEmployee: [
+          { id: 'hr-mateo', preferredName: 'Mateo Alvarez', jobTitle: 'Principal Cloud Infrastructure Architect', email: 'mateo.alvarez@northbridge.edu' },
+          { id: 'hr-liam', preferredName: 'Liam O\'Connor', jobTitle: 'Staff Data Platform Engineer', email: 'liam.oconnor@northbridge.edu' }
+        ],
+        LrnEnrollment: [
+          { id: 'enr-mateo-cld', learnerRef: 'hr-mateo', courseRef: 'crs-rpd-cld-301', state: 'COMPLETED', finalScore: 94.0, cohortRef: '2026-Q4-CLOUD-04' },
+          { id: 'enr-liam-de1', learnerRef: 'hr-liam', courseRef: 'crs-nb-de-510', state: 'COMPLETED', finalScore: 96.5, cohortRef: 'NB-DE-COHORT-19' },
+          { id: 'enr-liam-str', learnerRef: 'hr-liam', courseRef: 'crs-nb-de-520', state: 'COMPLETED', finalScore: 92.0, cohortRef: 'NB-STREAM-COHORT-07' },
+          { id: 'enr-elena-gov', learnerRef: 'stu-elena', courseRef: 'crs-rpd-gov-340', state: 'COMPLETED', finalScore: 95.8, cohortRef: '2026-SPRING-BS' },
+          { id: 'enr-maya-de1', learnerRef: 'stu-maya', courseRef: 'crs-nb-de-510', state: 'IN_PROGRESS', finalScore: 84.5, cohortRef: 'NB-DE-COHORT-20' }
+        ],
+        EduVerifiableAssertion: [
+          { id: 'asrt-00941', publicSerialCode: 'CRD-2026-00941', recipientFullName: 'Elena Kowalski', artworkId: 'art-cs-bs', lrnCredentialId: 'lcr-cs-bs', studentId: 'stu-elena', hrEmployeeId: null, assertionStatus: 'ACTIVE_VALID', statusListIndex: 1042, walletVisibility: 'PUBLIC', issuedAt: '2026-11-20T10:00:00Z', isDeleted: false },
+          { id: 'asrt-00942', publicSerialCode: 'CRD-2026-00942', recipientFullName: 'Mateo Alvarez', artworkId: 'art-cld-bld', lrnCredentialId: 'lcr-rpd-cld', studentId: null, hrEmployeeId: 'hr-mateo', assertionStatus: 'ACTIVE_VALID', statusListIndex: 1088, walletVisibility: 'PUBLIC', issuedAt: '2026-11-18T14:30:00Z', isDeleted: false },
+          { id: 'asrt-00944', publicSerialCode: 'CRD-2026-00944', recipientFullName: 'Sora Takahashi', artworkId: 'art-cs-bs', lrnCredentialId: 'lcr-cs-bs', studentId: 'stu-sora', hrEmployeeId: null, assertionStatus: 'ACTIVE_VALID', statusListIndex: 1119, walletVisibility: 'UNLISTED_LINK_ONLY', issuedAt: '2026-11-20T10:00:00Z', isDeleted: false },
+          { id: 'asrt-00945', publicSerialCode: 'CRD-2026-00945', recipientFullName: 'Liam O\'Connor', artworkId: 'art-de1', lrnCredentialId: 'lcr-nb-de1', studentId: null, hrEmployeeId: 'hr-liam', assertionStatus: 'ACTIVE_VALID', statusListIndex: 1152, walletVisibility: 'PUBLIC', issuedAt: '2026-10-12T16:00:00Z', isDeleted: false },
+          { id: 'asrt-00946', publicSerialCode: 'CRD-2026-00946', recipientFullName: 'Liam O\'Connor', artworkId: 'art-str', lrnCredentialId: 'lcr-nb-str', studentId: null, hrEmployeeId: 'hr-liam', assertionStatus: 'ACTIVE_VALID', statusListIndex: 1153, walletVisibility: 'PUBLIC', issuedAt: '2026-11-14T16:30:00Z', isDeleted: false },
+          { id: 'asrt-00947', publicSerialCode: 'CRD-2026-00947', recipientFullName: 'Liam O\'Connor', artworkId: 'art-mda-clr', lrnCredentialId: 'lcr-mda-clr', studentId: null, hrEmployeeId: 'hr-liam', assertionStatus: 'ACTIVE_VALID', statusListIndex: 1201, walletVisibility: 'PUBLIC', issuedAt: '2026-11-28T12:00:00Z', isDeleted: false },
+          { id: 'asrt-00948', publicSerialCode: 'CRD-2026-00948', recipientFullName: 'Liam O\'Connor', artworkId: 'art-gov', lrnCredentialId: 'lcr-rpd-cld', studentId: null, hrEmployeeId: 'hr-liam', assertionStatus: 'ACTIVE_VALID', statusListIndex: 1204, walletVisibility: 'PUBLIC', issuedAt: '2026-11-27T09:15:00Z', isDeleted: false }
+        ]
+      };
+
+      const state = {
+        pathways: [],
+        artworks: [],
+        issuers: [],
+        skills: [],
+        courses: [],
+        lrnCredentials: [],
+        assertions: [],
+        programs: [],
+        students: [],
+        transcripts: [],
+        examSessions: [],
+        examAttempts: [],
+        employees: [],
+        enrollments: [],
+        selectedPathwayId: null,
+        activeTab: 'dag',
+        searchQuery: '',
+        statusFilter: 'ALL',
+        editingPathwayId: null,
+        selectedClrEarnerKey: 'Liam O\'Connor',
+        selectedAdvisorEarnerKey: 'Maya Patel',
+        selectedTargetTrack: 'Data Platform Architect',
+        simEarnerKey: 'Maya Patel',
+        simOverrideMap: {},
+        forcedCycleAlert: null
+      };
+
+      async function safeFindSWR(entityName, fallbackList) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const res = await window.rapiderApi.findSWR(entityName, {});
+            if (Array.isArray(res)) {
+              const live = res.filter(function (item) { return item && item.isDeleted !== true; });
+              if (live.length > 0 || fallbackList.length === 0) return live;
+            }
+          } catch (_) {}
+        }
+        return (fallbackList || []).filter(function (item) { return item && item.isDeleted !== true; });
+      }
+
+      function purgeSwrCache() {
+        try {
+          const keys = [];
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0)) keys.push(k);
+          }
+          keys.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      function byId(list, id) {
+        return (list || []).find(function (item) { return item && item.id === id; }) || null;
+      }
+
+      function resolveIssuerName(issuerId) {
+        const iss = byId(state.issuers, issuerId);
+        return iss ? iss.name : 'Authorized Issuer';
+      }
+
+      function resolveLrnCode(lrnId) {
+        const lcr = byId(state.lrnCredentials, lrnId);
+        return lcr ? lcr.verificationCode : 'LRN-LINKED';
+      }
+
+      function resolveSkillLabel(skillId) {
+        const skl = byId(state.skills, skillId);
+        return skl ? skl.code : '';
+      }
+
+      function resolveArtworkSvg(artwork) {
+        if (!artwork) return fallbackSvg('CRD', '#252840');
+        if (artwork.svgBadgeTemplate && artwork.svgBadgeTemplate.indexOf('<svg') !== -1) {
+          return artwork.svgBadgeTemplate;
+        }
+        return fallbackSvg(artwork.name ? artwork.name.slice(0, 3).toUpperCase() : 'CRD', '#6854df');
+      }
+
+      function navigateEntity(route, id) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate([route, id]);
+        } else {
+          window.location.hash = '#/' + route + '/' + encodeURIComponent(id);
+        }
+      }
+
+      /* Deterministic DAG Cycle Detector (CRD-010, AC-09) */
+      function detectDagCycle(candidatePathways) {
+        const adj = new Map();
+        const nodeLabel = new Map();
+        state.artworks.forEach(function (a) { nodeLabel.set(a.id, a.name); });
+
+        function addEdge(fromId, toId) {
+          if (!fromId || !toId) return;
+          if (!adj.has(fromId)) adj.set(fromId, []);
+          adj.get(fromId).push(toId);
+        }
+
+        for (let i = 0; i < candidatePathways.length; i++) {
+          const pw = candidatePathways[i];
+          if (!pw || pw.status === 'ARCHIVED' || pw.isDeleted === true) continue;
+          const cap = pw.capstoneArtworkId;
+          const reqs = Array.isArray(pw.requiredArtworkIds) ? pw.requiredArtworkIds : [];
+          const elecs = Array.isArray(pw.electiveArtworkIds) ? pw.electiveArtworkIds : [];
+          const allPrereqs = reqs.concat(elecs);
+          for (let j = 0; j < allPrereqs.length; j++) {
+            const pId = allPrereqs[j];
+            if (pId === cap) {
+              const nm = nodeLabel.get(cap) || 'Selected Capstone';
+              return { hasCycle: true, cyclePath: [nm, nm], reason: 'Self-referential cycle: "' + nm + '" cannot be both a prerequisite and the capstone award.' };
+            }
+            addEdge(pId, cap);
+          }
+        }
+
+        const visiting = new Set();
+        const visited = new Set();
+        const stack = [];
+
+        function dfs(node) {
+          visiting.add(node);
+          stack.push(node);
+          const nexts = adj.get(node) || [];
+          for (let k = 0; k < nexts.length; k++) {
+            const nxt = nexts[k];
+            if (visiting.has(nxt)) {
+              const idx = stack.indexOf(nxt);
+              const rawChain = stack.slice(idx).concat([nxt]);
+              const names = rawChain.map(function (id) { return nodeLabel.get(id) || 'Credential Node'; });
+              return { hasCycle: true, cyclePath: names, reason: 'Circular pathway dependency detected: ' + names.join(' \u2192 ') };
+            }
+            if (!visited.has(nxt)) {
+              const res = dfs(nxt);
+              if (res.hasCycle) return res;
+            }
+          }
+          stack.pop();
+          visiting.delete(node);
+          visited.add(node);
+          return { hasCycle: false };
+        }
+
+        const keys = Array.from(adj.keys());
+        for (let m = 0; m < keys.length; m++) {
+          if (!visited.has(keys[m])) {
+            const check = dfs(keys[m]);
+            if (check.hasCycle) return check;
+          }
+        }
+
+        let edgeCount = 0;
+        adj.forEach(function (list) { edgeCount += list.length; });
+        return { hasCycle: false, nodeCount: adj.size, edgeCount: edgeCount };
+      }
+
+      function validateProposedPathway(proposed) {
+        const list = state.pathways.filter(function (p) { return p.id !== proposed.id; }).concat([proposed]);
+        return detectDagCycle(list);
+      }
+
+      /* Build Unified Earner Profiles from Assertions + Students + Employees + Enrollments */
+      function getKnownEarners() {
+        const earnersMap = new Map();
+
+        function ensureEarner(name, meta) {
+          if (!earnersMap.has(name)) {
+            earnersMap.set(name, {
+              name: name,
+              role: (meta && meta.role) || 'Credential Earner',
+              studentId: (meta && meta.studentId) || null,
+              hrEmployeeId: (meta && meta.hrEmployeeId) || null,
+              ferpaOptOut: Boolean(meta && meta.ferpaOptOut),
+              assertions: [],
+              earnedArtworkIds: new Set()
+            });
+          }
+          return earnersMap.get(name);
+        }
+
+        state.assertions.forEach(function (a) {
+          if (a.assertionStatus === 'REVOKED' || a.assertionStatus === 'SUPERSEDED_NAME_CHANGE') return;
+          const stu = a.studentId ? byId(state.students, a.studentId) : null;
+          const emp = a.hrEmployeeId ? byId(state.employees, a.hrEmployeeId) : null;
+          const e = ensureEarner(a.recipientFullName, {
+            role: emp ? emp.jobTitle : (stu ? stu.academicStanding.replace(/_/g, ' ') : 'Alumni Earner'),
+            studentId: a.studentId,
+            hrEmployeeId: a.hrEmployeeId,
+            ferpaOptOut: Boolean(stu && stu.ferpaDirectoryOptOut)
+          });
+          e.assertions.push(a);
+          if (a.artworkId) e.earnedArtworkIds.add(a.artworkId);
+        });
+
+        // Include Maya Patel (in-progress student in sample-data.json LrnEnrollment & EduStudentProfile)
+        const maya = ensureEarner('Maya Patel', {
+          role: 'Data Science Fellow (In-Progress)',
+          studentId: 'stu-maya',
+          ferpaOptOut: false
+        });
+        // Maya is completing DE-510 in progress; give her Cloud Governance elective to demonstrate AI Next-Step Advisor
+        const govArt = state.artworks.find(function (a) { return a.name.indexOf('Governance') !== -1 && a.credentialCategory === 'MICRO_BADGE'; });
+        if (govArt) maya.earnedArtworkIds.add(govArt.id);
+
+        return Array.from(earnersMap.values());
+      }
+
+      function evaluateEarnerOnPathway(earner, pathway, extraArtworkIds) {
+        const held = new Set(earner.earnedArtworkIds);
+        if (extraArtworkIds) {
+          extraArtworkIds.forEach(function (id) { held.add(id); });
+        }
+        const reqs = Array.isArray(pathway.requiredArtworkIds) ? pathway.requiredArtworkIds : [];
+        const elecs = Array.isArray(pathway.electiveArtworkIds) ? pathway.electiveArtworkIds : [];
+        const minElec = Math.max(0, Number(pathway.minElectiveCount || 0));
+
+        const reqDone = reqs.filter(function (id) { return held.has(id); }).length;
+        const elecDone = elecs.filter(function (id) { return held.has(id); }).length;
+        const elecCounted = Math.min(elecDone, minElec);
+
+        const totalNeeded = reqs.length + minElec;
+        const totalCompleted = reqDone + elecCounted;
+        const pct = totalNeeded === 0 ? 100 : Math.round((totalCompleted / totalNeeded) * 100);
+        const eligibleForCapstone = reqDone === reqs.length && elecDone >= minElec;
+        const hasCapstone = held.has(pathway.capstoneArtworkId);
+
+        return {
+          reqDone: reqDone,
+          reqTotal: reqs.length,
+          elecDone: elecDone,
+          minElec: minElec,
+          pct: pct,
+          eligibleForCapstone: eligibleForCapstone,
+          hasCapstone: hasCapstone,
+          heldSet: held
+        };
+      }
+
+      /* Custom Rapider Confirm Modal */
+      function showCustomConfirm(opts) {
+        const dlg = document.getElementById('rapiderConfirmDialog');
+        const titleEl = document.getElementById('rapiderConfirmTitle');
+        const msgEl = document.getElementById('rapiderConfirmMessage');
+        const okBtn = document.getElementById('rapiderConfirmOkBtn');
+        const cancelBtn = document.getElementById('rapiderConfirmCancelBtn');
+        const closeBtn = document.getElementById('rapiderConfirmCloseBtn');
+
+        titleEl.textContent = opts.title || 'Confirm Action';
+        msgEl.textContent = opts.message || '';
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = 'btn ' + (opts.isDanger ? 'danger' : 'primary');
+        okBtn.style.color = '#ffffff';
+
+        let busy = false;
+        function cleanup() {
+          okBtn.onclick = null;
+          cancelBtn.onclick = null;
+          closeBtn.onclick = null;
+          if (dlg.open) dlg.close();
+        }
+        cancelBtn.onclick = cleanup;
+        closeBtn.onclick = cleanup;
+        okBtn.onclick = async function () {
+          if (busy) return;
+          busy = true;
+          const prev = okBtn.innerHTML;
+          okBtn.disabled = true;
+          okBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> <span>Working...</span>';
+          try {
+            if (typeof opts.onConfirm === 'function') {
+              await opts.onConfirm();
+            }
+            cleanup();
+          } catch (err) {
+            toast(err && err.message ? err.message : 'Action failed', 'error');
+          } finally {
+            busy = false;
+            okBtn.disabled = false;
+            okBtn.innerHTML = prev;
+          }
+        };
+        dlg.showModal();
+      }
+
+      /* Rendering Functions */
+      function renderHeroTelemetry() {
+        const activeCount = state.pathways.filter(function (p) { return p.status === 'ACTIVE'; }).length;
+        const autoIssueCount = state.pathways.filter(function (p) { return p.status === 'ACTIVE' && p.autoIssueCapstone; }).length;
+        const capstoneIds = new Set(state.pathways.map(function (p) { return p.capstoneArtworkId; }).filter(Boolean));
+        const mintedCapstones = state.assertions.filter(function (a) { return capstoneIds.has(a.artworkId); }).length;
+        const dagCheck = detectDagCycle(state.pathways);
+
+        const el = document.getElementById('heroTelemetry');
+        el.innerHTML = [
+          { val: activeCount + ' / ' + state.pathways.length, lbl: 'Active Pathways' },
+          { val: String(autoIssueCount), lbl: 'Auto-Issue Capstones' },
+          { val: String(mintedCapstones), lbl: 'CLR Capstones Minted' },
+          { val: dagCheck.hasCycle ? '1 Cycle' : '100% Acyclic', lbl: 'DAG Integrity Guard' }
+        ].map(function (item) {
+          return '<div class="telemetry-item"><div class="telemetry-val tabular-nums">' + esc(item.val) + '</div><div class="telemetry-lbl">' + esc(item.lbl) + '</div></div>';
+        }).join('');
+      }
+
+      function getFilteredPathways() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.pathways.filter(function (pw) {
+          if (state.statusFilter !== 'ALL' && pw.status !== state.statusFilter) return false;
+          if (!q) return true;
+          const capArt = byId(state.artworks, pw.capstoneArtworkId);
+          const lrnCode = resolveLrnCode(pw.capstoneLrnCredentialId);
+          const reqNames = (pw.requiredArtworkIds || []).map(function (id) {
+            const a = byId(state.artworks, id);
+            return a ? a.name : '';
+          }).join(' ');
+          const haystack = [pw.name, pw.description, capArt ? capArt.name : '', lrnCode, reqNames].join(' ').toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+      }
+
+      function renderActiveFilterTags() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        const chips = [];
+        if (state.searchQuery.trim()) {
+          chips.push('<span class="filter-chip">Search: "' + esc(state.searchQuery.trim()) + '" <button type="button" data-clear="search" aria-label="Clear search">&times;</button></span>');
+        }
+        if (state.statusFilter !== 'ALL') {
+          chips.push('<span class="filter-chip">Status: ' + esc(state.statusFilter) + ' <button type="button" data-clear="status" aria-label="Clear status filter">&times;</button></span>');
+        }
+        if (chips.length === 0) {
+          bar.hidden = true;
+          bar.innerHTML = '';
+          return;
+        }
+        bar.hidden = false;
+        bar.innerHTML = chips.join('') + '<button type="button" class="clear-filters-btn" id="btnClearAllFilters">Clear all</button>';
+
+        bar.querySelectorAll('[data-clear]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (btn.getAttribute('data-clear') === 'search') {
+              state.searchQuery = '';
+              document.getElementById('pathwaySearch').value = '';
+            } else {
+              state.statusFilter = 'ALL';
+            }
+            renderAll();
+          });
+        });
+        const clearAll = document.getElementById('btnClearAllFilters');
+        if (clearAll) {
+          clearAll.addEventListener('click', function () {
+            state.searchQuery = '';
+            state.statusFilter = 'ALL';
+            document.getElementById('pathwaySearch').value = '';
+            renderAll();
+          });
+        }
+      }
+
+      function renderPathwayCatalog() {
+        const filtered = getFilteredPathways();
+        document.getElementById('catalogCountTag').textContent = filtered.length + ' track' + (filtered.length === 1 ? '' : 's');
+
+        document.querySelectorAll('.status-pill-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-status-filter') === state.statusFilter);
+        });
+
+        renderActiveFilterTags();
+
+        const emptyEl = document.getElementById('emptyPathwayState');
+        const splitEl = document.getElementById('splitWorkbench');
+        if (state.pathways.length === 0) {
+          emptyEl.hidden = false;
+          splitEl.style.display = 'none';
+          return;
+        }
+        emptyEl.hidden = true;
+        splitEl.style.display = '';
+
+        if (!filtered.some(function (p) { return p.id === state.selectedPathwayId; })) {
+          state.selectedPathwayId = filtered.length > 0 ? filtered[0].id : (state.pathways[0] ? state.pathways[0].id : null);
+        }
+
+        const listEl = document.getElementById('pathwayList');
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div style="padding:18px 12px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed var(--border-strong);border-radius:10px;">No pathways match the current filter.</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(function (pw) {
+          const isSel = pw.id === state.selectedPathwayId;
+          const reqCount = (pw.requiredArtworkIds || []).length;
+          const elecCount = (pw.electiveArtworkIds || []).length;
+          const minElec = Number(pw.minElectiveCount || 0);
+          const lrnCode = resolveLrnCode(pw.capstoneLrnCredentialId);
+          return '<button type="button" class="pathway-card' + (isSel ? ' selected' : '') + '" data-pathway-id="' + esc(pw.id) + '">' +
+            '<div class="pathway-card-top">' +
+              '<span class="pathway-card-title">' + esc(pw.name) + '</span>' +
+              '<span class="tag ' + (pw.status === 'ACTIVE' ? 'tag-success' : 'tag-neutral') + '">' + esc(pw.status) + '</span>' +
+            '</div>' +
+            '<div class="pathway-card-meta">' +
+              '<span class="tabular-nums">' + reqCount + ' req &middot; min ' + minElec + '/' + elecCount + ' elec</span>' +
+              (pw.autoIssueCapstone ? '<span class="tag tag-primary">Auto-Issue</span>' : '<span class="tag tag-neutral">Manual</span>') +
+            '</div>' +
+            '<div class="pathway-card-meta">' +
+              '<span class="code-mono">' + esc(lrnCode) + '</span>' +
+              '<span class="tabular-nums">v' + esc(pw.version || 1) + '</span>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        listEl.querySelectorAll('[data-pathway-id]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            state.selectedPathwayId = card.getAttribute('data-pathway-id');
+            state.forcedCycleAlert = null;
+            renderAll();
+          });
+        });
+      }
+
+      function renderPathwayHeaderAndBanner(pw) {
+        const headerEl = document.getElementById('pathwayHeaderCard');
+        const bannerEl = document.getElementById('dagHealthBanner');
+        if (!pw) {
+          headerEl.innerHTML = '<div style="color:var(--muted);">Select a pathway from the catalog to inspect its DAG rules.</div>';
+          bannerEl.innerHTML = '';
+          return;
+        }
+
+        const lrnCode = resolveLrnCode(pw.capstoneLrnCredentialId);
+        const isArchived = pw.status === 'ARCHIVED';
+        headerEl.innerHTML =
+          '<div class="detail-header-top">' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div class="detail-title-row">' +
+                '<h2 class="detail-title">' + esc(pw.name) + '</h2>' +
+                '<span class="tag ' + (isArchived ? 'tag-neutral' : 'tag-success') + '">' + esc(pw.status) + '</span>' +
+                '<span class="tag tag-neutral tabular-nums">v' + esc(pw.version || 1) + '</span>' +
+                '<span class="code-mono">' + esc(lrnCode) + '</span>' +
+              '</div>' +
+              '<p class="detail-desc">' + esc(pw.description || 'No pathway description provided.') + '</p>' +
+            '</div>' +
+            '<div class="detail-actions">' +
+              '<div class="toggle-switch-wrap">' +
+                '<span>Auto-Issue Capstone</span>' +
+                '<button type="button" class="toggle-btn" id="btnToggleAutoIssue" role="switch" aria-checked="' + (pw.autoIssueCapstone ? 'true' : 'false') + '" aria-label="Toggle auto-issue capstone"></button>' +
+              '</div>' +
+              '<button type="button" class="btn sm" id="btnEditPathway"><i class="fas fa-edit mr-1" aria-hidden="true"></i><span>Edit</span></button>' +
+              '<button type="button" class="btn sm" id="btnArchivePathway">' + (isArchived ? 'Reactivate' : 'Archive') + '</button>' +
+              '<button type="button" class="btn sm icon-only btn-danger-ghost" id="btnDeletePathway" title="Delete" aria-label="Delete"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('btnToggleAutoIssue').addEventListener('click', function () {
+          toggleAutoIssue(pw);
+        });
+        document.getElementById('btnEditPathway').addEventListener('click', function () {
+          openPathwayModal(pw);
+        });
+        document.getElementById('btnArchivePathway').addEventListener('click', function () {
+          toggleArchivePathway(pw);
+        });
+        document.getElementById('btnDeletePathway').addEventListener('click', function () {
+          confirmDeletePathway(pw);
+        });
+
+        const dagStatus = state.forcedCycleAlert || detectDagCycle(state.pathways);
+        if (dagStatus.hasCycle) {
+          bannerEl.className = 'dag-banner cycle';
+          bannerEl.innerHTML =
+            '<div class="dag-banner-left">' +
+              '<i class="fas fa-ban" aria-hidden="true"></i>' +
+              '<span>DAG Cycle-Detection Guard Blocked Mutation: ' + esc(dagStatus.reason) + '</span>' +
+            '</div>' +
+            '<button type="button" class="btn xs" id="btnDismissCycleTest">Dismiss Guard Demo</button>';
+          const dismissBtn = document.getElementById('btnDismissCycleTest');
+          if (dismissBtn) {
+            dismissBtn.addEventListener('click', function () {
+              state.forcedCycleAlert = null;
+              renderPathwayHeaderAndBanner(pw);
+            });
+          }
+        } else {
+          bannerEl.className = 'dag-banner';
+          bannerEl.innerHTML =
+            '<div class="dag-banner-left">' +
+              '<i class="fas fa-shield-check" aria-hidden="true"></i>' +
+              '<span>DAG Acyclicity Verified: Zero circular dependencies across ' + esc(dagStatus.nodeCount) + ' credential nodes and ' + esc(dagStatus.edgeCount) + ' prerequisite edges.</span>' +
+            '</div>' +
+            '<span class="tag tag-success">Invariant AC-09 Active</span>';
+        }
+      }
+
+      function renderDagNodeCard(artwork, roleType, pw, satisfiedSet) {
+        if (!artwork) return '';
+        const isSatisfied = satisfiedSet && satisfiedSet.has(artwork.id);
+        const skillPills = (artwork.skillIds || []).slice(0, 2).map(function (sid) {
+          return '<span class="code-mono">' + esc(resolveSkillLabel(sid)) + '</span>';
+        }).join('');
+
+        return '<div class="dag-node' + (isSatisfied ? ' satisfied' : '') + '">' +
+          '<div class="dag-node-top">' +
+            '<div class="mini-badge-svg">' + resolveArtworkSvg(artwork) + '</div>' +
+            '<div style="min-width:0;flex:1;">' +
+              '<a class="dag-node-title" href="#/artwork-template-detail/' + encodeURIComponent(artwork.id) + '" data-nav-artwork="' + esc(artwork.id) + '">' + esc(artwork.name) + '</a>' +
+              '<div class="dag-node-sub">' + esc(resolveIssuerName(artwork.issuerId)) + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn xs icon-only btn-danger-ghost" data-remove-node="' + esc(roleType) + ':' + esc(artwork.id) + '" title="Remove milestone" aria-label="Remove milestone">' +
+              '<i class="fas fa-times" aria-hidden="true"></i>' +
+            '</button>' +
+          '</div>' +
+          '<div class="dag-node-foot">' +
+            '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+              '<span class="tag tag-neutral tabular-nums">' + fmtDecimal(artwork.aceRecommendedCredits) + ' ACE</span>' +
+              skillPills +
+            '</div>' +
+            (isSatisfied ? '<span class="tag tag-success"><i class="fas fa-check" aria-hidden="true"></i> Earned</span>' : '') +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderDagBoard(pw) {
+        const board = document.getElementById('dagBoard');
+        if (!pw) {
+          board.innerHTML = '';
+          return;
+        }
+
+        const earners = getKnownEarners();
+        const simEarner = earners.find(function (e) { return e.name === state.simEarnerKey; }) || earners[0];
+        const simExtras = new Set(state.simOverrideMap[simEarner ? simEarner.name : ''] || []);
+        const evalRes = simEarner ? evaluateEarnerOnPathway(simEarner, pw, simExtras) : { heldSet: new Set() };
+
+        const reqIds = Array.isArray(pw.requiredArtworkIds) ? pw.requiredArtworkIds : [];
+        const elecIds = Array.isArray(pw.electiveArtworkIds) ? pw.electiveArtworkIds : [];
+        const capArt = byId(state.artworks, pw.capstoneArtworkId);
+
+        const usedSet = new Set(reqIds.concat(elecIds));
+        const availableForReq = state.artworks.filter(function (a) { return !usedSet.has(a.id); });
+        const availableForElec = state.artworks.filter(function (a) { return !usedSet.has(a.id); });
+
+        // Stacked ACE credits sum: required + min(electives) + capstone
+        let stackedAce = 0;
+        reqIds.forEach(function (id) {
+          const a = byId(state.artworks, id);
+          if (a) stackedAce += Number(a.aceRecommendedCredits || 0);
+        });
+        const minElec = Math.min(Number(pw.minElectiveCount || 0), elecIds.length);
+        elecIds.slice(0, minElec).forEach(function (id) {
+          const a = byId(state.artworks, id);
+          if (a) stackedAce += Number(a.aceRecommendedCredits || 0);
+        });
+        if (capArt) stackedAce += Number(capArt.aceRecommendedCredits || 0);
+
+        const reqHtml = reqIds.length > 0
+          ? reqIds.map(function (id) { return renderDagNodeCard(byId(state.artworks, id), 'required', pw, evalRes.heldSet); }).join('')
+          : '<div style="padding:12px;text-align:center;font-size:12px;color:var(--muted);">No required milestones assigned.</div>';
+
+        const elecHtml = elecIds.length > 0
+          ? elecIds.map(function (id) { return renderDagNodeCard(byId(state.artworks, id), 'elective', pw, evalRes.heldSet); }).join('')
+          : '<div style="padding:12px;text-align:center;font-size:12px;color:var(--muted);">No elective pool nodes assigned.</div>';
+
+        const capOptionsHtml = state.artworks.map(function (a) {
+          return '<option value="' + esc(a.id) + '"' + (a.id === pw.capstoneArtworkId ? ' selected' : '') + '>' + esc(a.name) + '</option>';
+        }).join('');
+
+        board.innerHTML =
+          /* Column 1: Required Milestones */
+          '<div class="dag-col">' +
+            '<div class="dag-col-head">' +
+              '<span class="dag-col-title">1. Required Milestones</span>' +
+              '<span class="tag tag-info tabular-nums">ALL (' + reqIds.length + ')</span>' +
+            '</div>' +
+            '<div class="dag-node-list">' + reqHtml + '</div>' +
+            '<div class="dag-add-row">' +
+              '<select class="dag-add-select" id="selectAddRequired" aria-label="Add required milestone">' +
+                '<option value="">+ Add required badge...</option>' +
+                availableForReq.map(function (a) { return '<option value="' + esc(a.id) + '">' + esc(a.name) + '</option>'; }).join('') +
+              '</select>' +
+              '<button type="button" class="btn xs primary" id="btnAddRequiredNode" style="color:#ffffff !important;">Add</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="dag-connector" aria-hidden="true">' +
+            '<div class="dag-connector-circle"><i class="fas fa-arrow-right"></i></div>' +
+            '<span>AND</span>' +
+          '</div>' +
+
+          /* Column 2: Elective Pool */
+          '<div class="dag-col">' +
+            '<div class="dag-col-head">' +
+              '<span class="dag-col-title">2. Elective Pool</span>' +
+              '<div class="stepper" aria-label="Minimum electives required">' +
+                '<button type="button" id="btnElecMinus" aria-label="Decrease minimum electives">-</button>' +
+                '<span class="tabular-nums">Pick &ge; ' + minElec + '</span>' +
+                '<button type="button" id="btnElecPlus" aria-label="Increase minimum electives">+</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="dag-node-list">' + elecHtml + '</div>' +
+            '<div class="dag-add-row">' +
+              '<select class="dag-add-select" id="selectAddElective" aria-label="Add elective milestone">' +
+                '<option value="">+ Add elective badge...</option>' +
+                availableForElec.map(function (a) { return '<option value="' + esc(a.id) + '">' + esc(a.name) + '</option>'; }).join('') +
+              '</select>' +
+              '<button type="button" class="btn xs primary" id="btnAddElectiveNode" style="color:#ffffff !important;">Add</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="dag-connector" aria-hidden="true">' +
+            '<div class="dag-connector-circle"><i class="fas fa-arrow-right"></i></div>' +
+            '<span>AWARDS</span>' +
+          '</div>' +
+
+          /* Column 3: Capstone Credential */
+          '<div class="dag-col capstone-col">' +
+            '<div class="dag-col-head">' +
+              '<span class="dag-col-title">3. Capstone Credential</span>' +
+              '<span class="tag ' + (pw.autoIssueCapstone ? 'tag-primary' : 'tag-neutral') + '">' + (pw.autoIssueCapstone ? 'Auto-Award' : 'Manual Sign-Off') + '</span>' +
+            '</div>' +
+            (capArt ? (
+              '<div class="capstone-summary-box">' +
+                '<div class="dag-node-top">' +
+                  '<div class="mini-badge-svg" style="width:46px;height:46px;">' + resolveArtworkSvg(capArt) + '</div>' +
+                  '<div style="min-width:0;flex:1;">' +
+                    '<a class="dag-node-title" style="font-size:13.5px;" href="#/artwork-template-detail/' + encodeURIComponent(capArt.id) + '" data-nav-artwork="' + esc(capArt.id) + '">' + esc(capArt.name) + '</a>' +
+                    '<div class="dag-node-sub">' + esc(resolveIssuerName(capArt.issuerId)) + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                  '<span class="tag tag-primary">' + esc(capArt.credentialCategory) + '</span>' +
+                  '<span class="code-mono">' + esc(resolveLrnCode(pw.capstoneLrnCredentialId)) + '</span>' +
+                  (capArt.requiresDualControlSignOff ? '<span class="tag tag-warning"><i class="fas fa-shield-alt" aria-hidden="true"></i> Dual-Control</span>' : '') +
+                '</div>' +
+                '<div class="capstone-metrics">' +
+                  '<div class="cap-stat"><strong class="tabular-nums">' + fmtDecimal(stackedAce) + ' ACE</strong><span>Stacked Pathway Credits</span></div>' +
+                  '<div class="cap-stat"><strong class="tabular-nums">' + (capArt.skillIds ? capArt.skillIds.length : 0) + ' Skills</strong><span>OB 3.0 Alignments</span></div>' +
+                '</div>' +
+              '</div>'
+            ) : '<div style="color:var(--muted);font-size:12px;">No capstone selected.</div>') +
+            '<div class="dag-add-row">' +
+              '<select class="dag-add-select" id="selectCapstoneArtwork" aria-label="Change capstone credential">' + capOptionsHtml + '</select>' +
+              '<button type="button" class="btn xs" id="btnApplyCapstone">Set</button>' +
+            '</div>' +
+          '</div>';
+
+        board.querySelectorAll('[data-nav-artwork]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            navigateEntity('artwork-template-detail', link.getAttribute('data-nav-artwork'));
+          });
+        });
+
+        board.querySelectorAll('[data-remove-node]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const parts = btn.getAttribute('data-remove-node').split(':');
+            removeMilestoneFromPathway(pw, parts[0], parts[1]);
+          });
+        });
+
+        document.getElementById('btnAddRequiredNode').addEventListener('click', function () {
+          const val = document.getElementById('selectAddRequired').value;
+          if (!val) { toast('Select a milestone artwork first.', 'warning'); return; }
+          addMilestoneToPathway(pw, 'required', val);
+        });
+
+        document.getElementById('btnAddElectiveNode').addEventListener('click', function () {
+          const val = document.getElementById('selectAddElective').value;
+          if (!val) { toast('Select an elective artwork first.', 'warning'); return; }
+          addMilestoneToPathway(pw, 'elective', val);
+        });
+
+        document.getElementById('btnElecMinus').addEventListener('click', function () {
+          const next = Math.max(0, Number(pw.minElectiveCount || 0) - 1);
+          updatePathwayFields(pw, { minElectiveCount: next }, 'Minimum elective threshold updated to ' + next + '.');
+        });
+
+        document.getElementById('btnElecPlus').addEventListener('click', function () {
+          const max = (pw.electiveArtworkIds || []).length;
+          const next = Math.min(max, Number(pw.minElectiveCount || 0) + 1);
+          updatePathwayFields(pw, { minElectiveCount: next }, 'Minimum elective threshold updated to ' + next + '.');
+        });
+
+        document.getElementById('btnApplyCapstone').addEventListener('click', function () {
+          const nextCapId = document.getElementById('selectCapstoneArtwork').value;
+          if (!nextCapId || nextCapId === pw.capstoneArtworkId) return;
+          const proposed = Object.assign({}, pw, { capstoneArtworkId: nextCapId });
+          const check = validateProposedPathway(proposed);
+          if (check.hasCycle) {
+            state.forcedCycleAlert = check;
+            toast(check.reason, 'error');
+            renderPathwayHeaderAndBanner(pw);
+            return;
+          }
+          const capArtObj = byId(state.artworks, nextCapId);
+          updatePathwayFields(pw, {
+            capstoneArtworkId: nextCapId,
+            capstoneLrnCredentialId: capArtObj ? capArtObj.lrnCredentialId : pw.capstoneLrnCredentialId
+          }, 'Capstone credential updated without DAG cycles.');
+        });
+      }
+
+      function renderEarnerProgressionAndSimulator(pw) {
+        const listEl = document.getElementById('earnerProgressionList');
+        const simSelect = document.getElementById('simEarnerSelect');
+        const simChecklist = document.getElementById('simMilestoneChecklist');
+        const simSummary = document.getElementById('simEligibilitySummary');
+        const simTag = document.getElementById('simResultTag');
+
+        if (!pw) {
+          listEl.innerHTML = '';
+          return;
+        }
+
+        const earners = getKnownEarners();
+        document.getElementById('earnerCohortCount').textContent = earners.length + ' earners';
+
+        listEl.innerHTML = earners.map(function (earner) {
+          const ev = evaluateEarnerOnPathway(earner, pw, null);
+          const serialPills = earner.assertions.slice(0, 3).map(function (a) {
+            return '<a class="serial-pill" href="#/assertion-verify-detail/' + encodeURIComponent(a.id) + '" data-nav-assertion="' + esc(a.id) + '">' + esc(a.publicSerialCode) + '</a>';
+          }).join('');
+
+          const badgeStatus = ev.hasCapstone
+            ? '<span class="tag tag-success">Capstone Earned</span>'
+            : ev.eligibleForCapstone
+              ? '<span class="tag tag-primary">Eligible for Auto-Award</span>'
+              : '<span class="tag tag-neutral tabular-nums">' + ev.pct + '% Complete</span>';
+
+          return '<div class="earner-prog-row">' +
+            '<div class="earner-prog-top">' +
+              '<div>' +
+                '<strong style="font-size:13px;color:var(--ink);">' + esc(earner.name) + '</strong>' +
+                '<div style="font-size:11.5px;color:var(--muted);">' + esc(earner.role) + (earner.ferpaOptOut ? ' · FERPA Restricted' : '') + '</div>' +
+              '</div>' +
+              badgeStatus +
+            '</div>' +
+            '<div class="progress-track"><div class="progress-fill' + (ev.pct === 100 ? ' complete' : '') + '" style="width:' + ev.pct + '%;"></div></div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);">' +
+              '<span class="tabular-nums">Req ' + ev.reqDone + '/' + ev.reqTotal + ' &middot; Elec ' + ev.elecDone + '/' + ev.minElec + ' min</span>' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;">' + (serialPills || '<span style="font-size:11px;">Enrollment in progress</span>') + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        listEl.querySelectorAll('[data-nav-assertion]').forEach(function (lnk) {
+          lnk.addEventListener('click', function (e) {
+            e.preventDefault();
+            navigateEntity('assertion-verify-detail', lnk.getAttribute('data-nav-assertion'));
+          });
+        });
+
+        // Simulator Earner Select
+        simSelect.innerHTML = earners.map(function (e) {
+          return '<option value="' + esc(e.name) + '"' + (e.name === state.simEarnerKey ? ' selected' : '') + '>' + esc(e.name) + '</option>';
+        }).join('');
+
+        const activeEarner = earners.find(function (e) { return e.name === state.simEarnerKey; }) || earners[0];
+        if (!state.simOverrideMap[activeEarner.name]) {
+          state.simOverrideMap[activeEarner.name] = Array.from(activeEarner.earnedArtworkIds);
+        }
+        const simSet = new Set(state.simOverrideMap[activeEarner.name]);
+        const milestoneIds = (pw.requiredArtworkIds || []).concat(pw.electiveArtworkIds || []);
+
+        simChecklist.innerHTML = milestoneIds.map(function (artId) {
+          const art = byId(state.artworks, artId);
+          if (!art) return '';
+          const isReq = (pw.requiredArtworkIds || []).indexOf(artId) !== -1;
+          const checked = simSet.has(artId);
+          return '<div class="sim-check-item">' +
+            '<label><input type="checkbox" class="sim-milestone-cb" value="' + esc(artId) + '"' + (checked ? ' checked' : '') + ' /><span>' + esc(art.name) + '</span></label>' +
+            '<span class="tag ' + (isReq ? 'tag-info' : 'tag-neutral') + '">' + (isReq ? 'Required' : 'Elective') + '</span>' +
+          '</div>';
+        }).join('');
+
+        const simEval = evaluateEarnerOnPathway(activeEarner, pw, simSet);
+        if (simEval.eligibleForCapstone) {
+          simTag.className = 'tag tag-success';
+          simTag.textContent = '100% Qualified';
+          simSummary.style.color = 'var(--success)';
+          simSummary.textContent = activeEarner.name + ' satisfies all DAG prerequisites (' + simEval.reqDone + '/' + simEval.reqTotal + ' req, ' + simEval.elecDone + '/' + simEval.minElec + ' elec).';
+        } else {
+          simTag.className = 'tag tag-warning';
+          simTag.textContent = simEval.pct + '% Ready';
+          simSummary.style.color = 'var(--muted)';
+          simSummary.textContent = 'Remaining: ' + Math.max(0, simEval.reqTotal - simEval.reqDone) + ' required, ' + Math.max(0, simEval.minElec - simEval.elecDone) + ' elective.';
+        }
+
+        simChecklist.querySelectorAll('.sim-milestone-cb').forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            const set = new Set(state.simOverrideMap[activeEarner.name] || []);
+            if (cb.checked) set.add(cb.value);
+            else set.delete(cb.value);
+            state.simOverrideMap[activeEarner.name] = Array.from(set);
+            renderDagBoard(pw);
+            renderEarnerProgressionAndSimulator(pw);
+          });
+        });
+      }
+
+      /* Tab 2: 1EdTech CLR v2.0 Inspector (CRD-004) */
+      function renderClrInspector(pw) {
+        const shell = document.getElementById('clrInspectorShell');
+        const earners = getKnownEarners();
+        if (!earners.some(function (e) { return e.name === state.selectedClrEarnerKey; })) {
+          state.selectedClrEarnerKey = earners[0] ? earners[0].name : '';
+        }
+        const earner = earners.find(function (e) { return e.name === state.selectedClrEarnerKey; }) || earners[0];
+        if (!earner) {
+          shell.innerHTML = '<div style="color:var(--muted);">No earner records available for CLR v2.0 inspection.</div>';
+          return;
+        }
+
+        const stu = earner.studentId ? byId(state.students, earner.studentId) : null;
+        const emp = earner.hrEmployeeId ? byId(state.employees, earner.hrEmployeeId) : null;
+        const transcripts = earner.studentId
+          ? state.transcripts.filter(function (t) { return t.studentId === earner.studentId; })
+          : state.transcripts.slice(0, 1);
+
+        const enrollments = state.enrollments.filter(function (en) {
+          return (earner.hrEmployeeId && en.learnerRef === earner.hrEmployeeId) ||
+                 (earner.studentId && en.learnerRef === earner.studentId);
+        });
+
+        const examAttempts = earner.name === 'Elena Kowalski'
+          ? state.examAttempts.filter(function (ex) { return ex.anonymousCandidateCode === 'CAND-NB-1029'; })
+          : earner.name === 'Mateo Alvarez'
+            ? state.examAttempts.filter(function (ex) { return ex.anonymousCandidateCode === 'CAND-RPD-4412'; })
+            : state.examAttempts.slice(0, 1);
+
+        const alignedSkillIds = new Set();
+        earner.assertions.forEach(function (a) {
+          const art = byId(state.artworks, a.artworkId);
+          if (art && Array.isArray(art.skillIds)) {
+            art.skillIds.forEach(function (sid) { alignedSkillIds.add(sid); });
+          }
+        });
+        const alignedSkills = Array.from(alignedSkillIds).map(function (sid) { return byId(state.skills, sid); }).filter(Boolean);
+
+        const prog = earner.name === 'Elena Kowalski' || earner.name === 'Sora Takahashi'
+          ? state.programs[0]
+          : state.programs[1] || state.programs[0];
+
+        const clrPayload = {
+          '@context': [
+            'https://www.w3.org/2018/credentials/v1',
+            'https://purl.imsglobal.org/spec/vc/ob/vocab.html',
+            'https://purl.imsglobal.org/spec/clr/v2p0/context.json'
+          ],
+          id: 'https://credentials.northbridge.edu/clr/' + (earner.assertions[0] ? earner.assertions[0].publicSerialCode : 'CLR-2026-BUNDLE'),
+          type: ['VerifiableCredential', 'ClrCredential'],
+          issuer: {
+            id: 'did:web:credentials.northbridge.edu:engineering',
+            type: ['Profile'],
+            name: 'Northbridge School of Engineering & Data Science'
+          },
+          issuanceDate: '2026-11-28T12:00:00Z',
+          credentialSubject: {
+            type: ['ClrSubject'],
+            name: earner.name,
+            studentNumber: stu ? stu.studentNumber : (emp ? emp.jobTitle : 'Verified Earner'),
+            ferpaDirectoryOptOut: Boolean(stu && stu.ferpaDirectoryOptOut),
+            verifiableCredential: earner.assertions.map(function (a) {
+              const art = byId(state.artworks, a.artworkId);
+              return {
+                serialCode: a.publicSerialCode,
+                achievement: art ? art.name : 'Verified Credential',
+                statusListIndex: a.statusListIndex,
+                status: a.assertionStatus
+              };
+            }),
+            achievement: alignedSkills.map(function (skl) {
+              return {
+                type: ['Achievement'],
+                name: skl.label,
+                humanCode: skl.code,
+                alignment: skl.canonicalExternalRef ? [skl.canonicalExternalRef] : []
+              };
+            })
+          },
+          proof: {
+            type: 'Ed25519Signature2020',
+            verificationMethod: 'did:web:credentials.northbridge.edu:engineering#keys-2026',
+            proofPurpose: 'assertionMethod',
+            proofValue: 'zp2LUqy0umyiJM7BoUqO57YKPSPeqnEZe'
+          }
+        };
+
+        const assertionsHtml = earner.assertions.length > 0
+          ? earner.assertions.map(function (a) {
+              const art = byId(state.artworks, a.artworkId);
+              return '<div class="clr-row">' +
+                '<div>' +
+                  '<div><a class="serial-pill" href="#/assertion-verify-detail/' + encodeURIComponent(a.id) + '" data-clr-assertion="' + esc(a.id) + '">' + esc(a.publicSerialCode) + '</a> <strong style="margin-left:4px;">' + esc(art ? art.name : 'Credential') + '</strong></div>' +
+                  '<div style="font-size:11.5px;color:var(--muted);margin-top:4px;">StatusList2021 #' + esc(a.statusListIndex) + ' &middot; Visibility: ' + esc(a.walletVisibility) + '</div>' +
+                '</div>' +
+                '<span class="tag tag-success">' + esc(a.assertionStatus) + '</span>' +
+              '</div>';
+            }).join('')
+          : '<div class="clr-row"><span>No issued assertions yet for this earner.</span></div>';
+
+        const transcriptHtml = (prog ? '<div class="clr-row"><div><strong>' + esc(prog.code) + ' &mdash; ' + esc(prog.title) + '</strong><div style="font-size:11.5px;color:var(--muted);">Level: ' + esc(prog.level) + ' &middot; Required Credits: ' + fmtDecimal(prog.requiredTotalCredits) + '</div></div><span class="tag tag-info">' + esc(prog.status) + '</span></div>' : '') +
+          transcripts.map(function (t) {
+            return '<div class="clr-row"><div><strong>' + esc(t.summary) + '</strong><div style="font-size:11.5px;color:var(--muted);">Immutable SIS Grade: ' + esc(t.officialGrade) + ' &middot; ' + fmtDecimal(t.earnedCredits) + ' credits</div></div><span class="tag tag-success">POSTED</span></div>';
+          }).join('');
+
+        const courseExamHtml = enrollments.map(function (en) {
+          const crs = byId(state.courses, en.courseRef);
+          return '<div class="clr-row"><div><strong>' + esc(crs ? crs.courseCode + ' — ' + crs.title : 'LRN Course') + '</strong><div style="font-size:11.5px;color:var(--muted);">Cohort ' + esc(en.cohortRef) + ' &middot; Score ' + fmtDecimal(en.finalScore, 1) + '%</div></div><span class="tag ' + (en.state === 'COMPLETED' ? 'tag-success' : 'tag-warning') + '">' + esc(en.state) + '</span></div>';
+        }).join('') + examAttempts.map(function (ex) {
+          const sess = byId(state.examSessions, ex.examSessionId);
+          return '<div class="clr-row"><div><strong>#164 Exam: ' + esc(sess ? sess.sessionCode : 'Board Exam') + '</strong><div style="font-size:11.5px;color:var(--muted);">Candidate ' + esc(ex.anonymousCandidateCode) + ' &middot; Scaled Score ' + fmtDecimal(ex.totalScaledScore, 1) + '</div></div><span class="tag tag-success">' + (ex.passedCutScore ? 'PASSED' : 'SCORED') + '</span></div>';
+        }).join('');
+
+        const skillsHtml = alignedSkills.length > 0
+          ? alignedSkills.map(function (skl) {
+              return '<div class="clr-row"><div><strong>' + esc(skl.label) + '</strong><div style="font-size:11.5px;color:var(--muted);">' + esc(skl.category) + ' &middot; ' + esc(skl.canonicalExternalRef ? skl.canonicalExternalRef.uri : '') + '</div></div><span class="code-mono">' + esc(skl.code) + '</span></div>';
+            }).join('')
+          : '<div class="clr-row"><span>No aligned skills resolved yet.</span></div>';
+
+        shell.innerHTML =
+          '<div class="card clr-toolbar">' +
+            '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' +
+              '<div class="field" style="min-width:260px;">' +
+                '<label for="clrEarnerSelect">CLR v2.0 Earner Bundle</label>' +
+                '<select id="clrEarnerSelect">' +
+                  earners.map(function (e) {
+                    return '<option value="' + esc(e.name) + '"' + (e.name === earner.name ? ' selected' : '') + '>' + esc(e.name) + (e.ferpaOptOut ? ' (FERPA Restricted)' : '') + '</option>';
+                  }).join('') +
+                '</select>' +
+              '</div>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;padding-top:18px;">' +
+                '<span class="tag tag-primary">1EdTech CLR v2.0</span>' +
+                (earner.ferpaOptOut ? '<span class="tag tag-warning"><i class="fas fa-lock" aria-hidden="true"></i> FERPA Opt-Out Enforced</span>' : '<span class="tag tag-success">Public Directory Eligible</span>') +
+                '<span class="tag tag-neutral">' + esc(pw ? pw.name : 'Pathway Bundle') + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn sm" id="btnCopyClrJson"><i class="fas fa-copy mr-1" aria-hidden="true"></i><span>Copy CLR JSON-LD</span></button>' +
+              '<button type="button" class="btn sm primary" id="btnDownloadClrJson" style="color:#ffffff !important;"><i class="fas fa-download mr-1" aria-hidden="true"></i><span>Download CLR v2.0</span></button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="clr-provenance-grid">' +
+            '<div class="card clr-box">' +
+              '<div class="clr-box-head"><h4>1. Signed Verifiable Assertions (OB 3.0)</h4><span class="tag tag-neutral tabular-nums">' + earner.assertions.length + '</span></div>' +
+              '<div class="clr-item-list">' + assertionsHtml + '</div>' +
+            '</div>' +
+            '<div class="card clr-box">' +
+              '<div class="clr-box-head"><h4>2. Academic Program &amp; Posted Transcript (#161)</h4><span class="tag tag-neutral">Immutable SIS</span></div>' +
+              '<div class="clr-item-list">' + (transcriptHtml || '<div class="clr-row"><span>No SIS transcript entries linked.</span></div>') + '</div>' +
+            '</div>' +
+            '<div class="card clr-box">' +
+              '<div class="clr-box-head"><h4>3. LRN Courses &amp; #164 Exam Evidence</h4><span class="tag tag-neutral">Cross-Suite</span></div>' +
+              '<div class="clr-item-list">' + (courseExamHtml || '<div class="clr-row"><span>No external course/exam attempts linked.</span></div>') + '</div>' +
+            '</div>' +
+            '<div class="card clr-box">' +
+              '<div class="clr-box-head"><h4>4. Canonical Skill Taxonomy (LrnSkillDefinition)</h4><span class="tag tag-neutral tabular-nums">' + alignedSkills.length + '</span></div>' +
+              '<div class="clr-item-list">' + skillsHtml + '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card json-panel">' +
+            '<div class="panel-title-row">' +
+              '<h3>Signed 1EdTech CLR v2.0 JSON-LD Achievement Graph</h3>' +
+              '<span class="tag tag-success"><i class="fas fa-lock" aria-hidden="true"></i> Ed25519Signature2020</span>' +
+            '</div>' +
+            '<pre class="json-pre" id="clrJsonPre">' + esc(JSON.stringify(clrPayload, null, 2)) + '</pre>' +
+          '</div>';
+
+        document.getElementById('clrEarnerSelect').addEventListener('change', function (e) {
+          state.selectedClrEarnerKey = e.target.value;
+          renderClrInspector(pw);
+        });
+
+        shell.querySelectorAll('[data-clr-assertion]').forEach(function (lnk) {
+          lnk.addEventListener('click', function (e) {
+            e.preventDefault();
+            navigateEntity('assertion-verify-detail', lnk.getAttribute('data-clr-assertion'));
+          });
+        });
+
+        document.getElementById('btnCopyClrJson').addEventListener('click', function () {
+          const text = JSON.stringify(clrPayload, null, 2);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              toast('1EdTech CLR v2.0 JSON-LD copied to clipboard.', 'success');
+            }).catch(function () {
+              toast('CLR JSON-LD prepared for export.', 'info');
+            });
+          } else {
+            toast('CLR JSON-LD prepared for export.', 'info');
+          }
+        });
+
+        document.getElementById('btnDownloadClrJson').addEventListener('click', function () {
+          const blob = new Blob([JSON.stringify(clrPayload, null, 2)], { type: 'application/ld+json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'clr-v2-' + earner.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.jsonld';
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          toast('Downloaded signed CLR v2.0 bundle for ' + earner.name + '.', 'success');
+        });
+      }
+
+      /* Tab 3: AI Next-Step Stackable Pathway Advisor (CRD-021) */
+      function renderAiAdvisor(pw) {
+        const shell = document.getElementById('aiAdvisorShell');
+        const earners = getKnownEarners();
+        if (!earners.some(function (e) { return e.name === state.selectedAdvisorEarnerKey; })) {
+          state.selectedAdvisorEarnerKey = earners[0] ? earners[0].name : '';
+        }
+        const earner = earners.find(function (e) { return e.name === state.selectedAdvisorEarnerKey; }) || earners[0];
+        if (!earner) return;
+
+        const targetTrack = state.selectedTargetTrack;
+        const activeTracks = state.pathways.filter(function (p) { return p.status === 'ACTIVE'; });
+        const focusPathway = pw && pw.status === 'ACTIVE' ? pw : (activeTracks[0] || state.pathways[0]);
+
+        const missingCandidates = [];
+        if (focusPathway) {
+          const reqs = focusPathway.requiredArtworkIds || [];
+          const elecs = focusPathway.electiveArtworkIds || [];
+          reqs.forEach(function (id) {
+            if (!earner.earnedArtworkIds.has(id)) {
+              const art = byId(state.artworks, id);
+              if (art) missingCandidates.push({ artwork: art, priority: 'Required Milestone', impactScore: 96, deltaPct: Math.round(100 / Math.max(1, reqs.length + Number(focusPathway.minElectiveCount || 0))) });
+            }
+          });
+          elecs.forEach(function (id) {
+            if (!earner.earnedArtworkIds.has(id)) {
+              const art = byId(state.artworks, id);
+              if (art) missingCandidates.push({ artwork: art, priority: 'Elective Milestone', impactScore: 84, deltaPct: Math.round(100 / Math.max(1, reqs.length + Number(focusPathway.minElectiveCount || 0))) });
+            }
+          });
+        }
+        if (missingCandidates.length === 0) {
+          state.artworks.forEach(function (art) {
+            if (!earner.earnedArtworkIds.has(art.id)) {
+              missingCandidates.push({ artwork: art, priority: 'Adjacent Upskilling', impactScore: 78, deltaPct: 25 });
+            }
+          });
+        }
+
+        const primaryRec = missingCandidates[0] || { artwork: state.artworks[0], priority: 'Capstone Enrichment', impactScore: 88, deltaPct: 100 };
+        const altRecs = missingCandidates.slice(1, 3);
+        const recArt = primaryRec.artwork;
+        const linkedLrn = recArt ? byId(state.lrnCredentials, recArt.lrnCredentialId) : null;
+        const linkedCourse = linkedLrn ? byId(state.courses, linkedLrn.courseRef) : state.courses[1];
+
+        shell.innerHTML =
+          '<div class="card advisor-controls">' +
+            '<div class="field">' +
+              '<label for="advisorEarnerSelect">Target Earner Wallet</label>' +
+              '<select id="advisorEarnerSelect">' +
+                earners.map(function (e) {
+                  return '<option value="' + esc(e.name) + '"' + (e.name === earner.name ? ' selected' : '') + '>' + esc(e.name) + '</option>';
+                }).join('') +
+              '</select>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="advisorTrackSelect">Target Career Skill Track</label>' +
+              '<select id="advisorTrackSelect">' +
+                ['Data Platform Architect', 'Cloud Security Architect', 'Distributed Systems Lead'].map(function (t) {
+                  return '<option value="' + esc(t) + '"' + (t === targetTrack ? ' selected' : '') + '>' + esc(t) + '</option>';
+                }).join('') +
+              '</select>' +
+            '</div>' +
+            '<button type="button" class="btn primary" id="btnRefreshAdvisor" style="color:#ffffff !important;"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>Re-Evaluate Path</span></button>' +
+          '</div>' +
+
+          (recArt ? (
+            '<div class="card advisor-hero-card">' +
+              '<div class="advisor-badge-lg">' + resolveArtworkSvg(recArt) + '</div>' +
+              '<div style="min-width:0;">' +
+                '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px;">' +
+                  '<span class="tag tag-primary">Top AI Recommendation · ' + esc(primaryRec.priority) + '</span>' +
+                  '<span class="tag tag-success tabular-nums">+' + esc(primaryRec.deltaPct) + '% Pathway Delta</span>' +
+                  '<span class="tag tag-neutral tabular-nums">' + fmtDecimal(recArt.aceRecommendedCredits) + ' ACE</span>' +
+                '</div>' +
+                '<a href="#/artwork-template-detail/' + encodeURIComponent(recArt.id) + '" data-adv-artwork="' + esc(recArt.id) + '" style="font-size:17px;font-weight:700;color:var(--ink);">' + esc(recArt.name) + '</a>' +
+                '<p style="margin:5px 0 8px;font-size:13px;color:var(--muted);">Recommended for <strong>' + esc(earner.name) + '</strong> (' + esc(targetTrack) + '): completes prerequisite gap in <em>' + esc(focusPathway ? focusPathway.name : 'Active Pathway') + '</em> via course <span class="code-mono">' + esc(linkedCourse ? linkedCourse.courseCode : 'NB-DE-510') + '</span>.</p>' +
+                '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+                  (recArt.skillIds || []).map(function (sid) {
+                    return '<span class="code-mono">' + esc(resolveSkillLabel(sid)) + '</span>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;flex-direction:column;gap:8px;align-items:stretch;">' +
+                '<button type="button" class="btn primary sm" id="btnNudgeWallet" style="color:#ffffff !important;"><i class="fas fa-paper-plane mr-1" aria-hidden="true"></i><span>Recommend to Wallet</span></button>' +
+                '<a class="btn sm" href="#/artwork-template-detail/' + encodeURIComponent(recArt.id) + '" data-adv-artwork="' + esc(recArt.id) + '">Inspect Template</a>' +
+              '</div>' +
+            '</div>'
+          ) : '') +
+
+          '<div class="advisor-alt-grid">' +
+            altRecs.map(function (item) {
+              const a = item.artwork;
+              return '<div class="card advisor-alt-card">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                  '<span class="tag tag-neutral">' + esc(item.priority) + '</span>' +
+                  '<span class="tag tag-info tabular-nums">Impact ' + esc(item.impactScore) + '/100</span>' +
+                '</div>' +
+                '<a href="#/artwork-template-detail/' + encodeURIComponent(a.id) + '" data-adv-artwork="' + esc(a.id) + '" style="font-size:14px;font-weight:700;color:var(--ink);">' + esc(a.name) + '</a>' +
+                '<div style="font-size:12px;color:var(--muted);">' + esc(resolveIssuerName(a.issuerId)) + ' &middot; ' + fmtDecimal(a.aceRecommendedCredits) + ' ACE credits</div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+
+          '<div class="governance-note">' +
+            '<i class="fas fa-shield-alt" aria-hidden="true"></i>' +
+            '<span><strong>Grounded AI Governance:</strong> Suggestions cite canonical LrnSkillDefinition codes and EduCredentialPathway rules only. AI never autonomously signs credentials or overrides dual-control approval gates.</span>' +
+          '</div>';
+
+        document.getElementById('advisorEarnerSelect').addEventListener('change', function (e) {
+          state.selectedAdvisorEarnerKey = e.target.value;
+          renderAiAdvisor(pw);
+        });
+        document.getElementById('advisorTrackSelect').addEventListener('change', function (e) {
+          state.selectedTargetTrack = e.target.value;
+          renderAiAdvisor(pw);
+        });
+        document.getElementById('btnRefreshAdvisor').addEventListener('click', function () {
+          toast('Recalculated next-step stackable credential recommendations for ' + earner.name + '.', 'success');
+          renderAiAdvisor(pw);
+        });
+        const nudgeBtn = document.getElementById('btnNudgeWallet');
+        if (nudgeBtn && recArt) {
+          nudgeBtn.addEventListener('click', function () {
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('PATHWAY_NEXT_STEP_RECOMMENDED', { earner: earner.name, artworkId: recArt.id, pathwayId: focusPathway ? focusPathway.id : null });
+            }
+            toast('Sent "' + recArt.name + '" next-step prompt to ' + earner.name + '\'s Lifelong Wallet.', 'success');
+          });
+        }
+        shell.querySelectorAll('[data-adv-artwork]').forEach(function (lnk) {
+          lnk.addEventListener('click', function (e) {
+            e.preventDefault();
+            navigateEntity('artwork-template-detail', lnk.getAttribute('data-adv-artwork'));
+          });
+        });
+      }
+
+      function renderActiveTab() {
+        const pw = byId(state.pathways, state.selectedPathwayId) || state.pathways[0] || null;
+        document.querySelectorAll('.mode-tab').forEach(function (tab) {
+          const isAct = tab.getAttribute('data-tab') === state.activeTab;
+          tab.classList.toggle('active', isAct);
+          tab.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          panel.hidden = panel.getAttribute('data-tab-panel') !== state.activeTab;
+        });
+
+        const ctxTag = document.getElementById('activeTabContextTag');
+        const simSection = document.getElementById('dagSimulatorSection');
+
+        if (state.activeTab === 'dag') {
+          ctxTag.textContent = 'CRD-010 · DAG Rules';
+          simSection.hidden = false;
+          renderDagBoard(pw);
+          renderEarnerProgressionAndSimulator(pw);
+        } else if (state.activeTab === 'clr') {
+          ctxTag.textContent = 'CRD-004 · CLR v2.0 Graph';
+          simSection.hidden = true;
+          renderClrInspector(pw);
+        } else {
+          ctxTag.textContent = 'CRD-021 · Grounded AI Advisor';
+          simSection.hidden = true;
+          renderAiAdvisor(pw);
+        }
+      }
+
+      function renderAll() {
+        renderHeroTelemetry();
+        renderPathwayCatalog();
+        const pw = byId(state.pathways, state.selectedPathwayId) || state.pathways[0] || null;
+        renderPathwayHeaderAndBanner(pw);
+        renderActiveTab();
+      }
+
+      /* Pathway Mutations with Cycle Guard & Optimistic SWR Sync */
+      async function persistPathwayUpdate(pw, patch, successMsg) {
+        const nextObj = Object.assign({}, pw, patch, { version: Number(pw.version || 1) + 1 });
+        const dagCheck = validateProposedPathway(nextObj);
+        if (dagCheck.hasCycle) {
+          state.forcedCycleAlert = dagCheck;
+          toast(dagCheck.reason, 'error');
+          renderPathwayHeaderAndBanner(pw);
+          return false;
+        }
+        state.forcedCycleAlert = null;
+        Object.assign(pw, nextObj);
+        if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+          try {
+            await window.rapiderApi.updateById('EduCredentialPathway', pw.id, patch);
+            purgeSwrCache();
+          } catch (_) {}
+        }
+        renderAll();
+        if (successMsg) toast(successMsg, 'success');
+        return true;
+      }
+
+      function updatePathwayFields(pw, patch, msg) {
+        return persistPathwayUpdate(pw, patch, msg);
+      }
+
+      function addMilestoneToPathway(pw, roleType, artworkId) {
+        const reqs = Array.isArray(pw.requiredArtworkIds) ? pw.requiredArtworkIds.slice() : [];
+        const elecs = Array.isArray(pw.electiveArtworkIds) ? pw.electiveArtworkIds.slice() : [];
+        if (roleType === 'required') {
+          if (reqs.indexOf(artworkId) !== -1) return;
+          reqs.push(artworkId);
+          persistPathwayUpdate(pw, { requiredArtworkIds: reqs }, 'Added required milestone to pathway DAG.');
+        } else {
+          if (elecs.indexOf(artworkId) !== -1) return;
+          elecs.push(artworkId);
+          persistPathwayUpdate(pw, { electiveArtworkIds: elecs }, 'Added elective milestone to pathway DAG.');
+        }
+      }
+
+      function removeMilestoneFromPathway(pw, roleType, artworkId) {
+        if (roleType === 'required') {
+          const next = (pw.requiredArtworkIds || []).filter(function (id) { return id !== artworkId; });
+          persistPathwayUpdate(pw, { requiredArtworkIds: next }, 'Removed required milestone from DAG.');
+        } else {
+          const next = (pw.electiveArtworkIds || []).filter(function (id) { return id !== artworkId; });
+          const nextMin = Math.min(Number(pw.minElectiveCount || 0), next.length);
+          persistPathwayUpdate(pw, { electiveArtworkIds: next, minElectiveCount: nextMin }, 'Removed elective milestone from DAG.');
+        }
+      }
+
+      function toggleAutoIssue(pw) {
+        const nextVal = !pw.autoIssueCapstone;
+        persistPathwayUpdate(pw, { autoIssueCapstone: nextVal }, 'Auto-issue capstone ' + (nextVal ? 'enabled' : 'disabled') + '.');
+      }
+
+      function toggleArchivePathway(pw) {
+        const nextStatus = pw.status === 'ARCHIVED' ? 'ACTIVE' : 'ARCHIVED';
+        showCustomConfirm({
+          title: (nextStatus === 'ARCHIVED' ? 'Archive' : 'Reactivate') + ' Pathway',
+          message: 'Switch "' + pw.name + '" to ' + nextStatus + '?',
+          okText: nextStatus === 'ARCHIVED' ? 'Archive Pathway' : 'Reactivate Pathway',
+          isDanger: nextStatus === 'ARCHIVED',
+          onConfirm: async function () {
+            await persistPathwayUpdate(pw, { status: nextStatus }, 'Pathway marked ' + nextStatus + '.');
+          }
+        });
+      }
+
+      function confirmDeletePathway(pw) {
+        showCustomConfirm({
+          title: 'Delete Stackable Pathway',
+          message: 'Are you sure you want to delete "' + pw.name + '"? Existing issued capstone assertions remain verifiable, and this pathway rule will be soft-deleted.',
+          okText: 'Delete Pathway',
+          isDanger: true,
+          onConfirm: async function () {
+            if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+              try {
+                await window.rapiderApi.deleteById('EduCredentialPathway', pw.id);
+                purgeSwrCache();
+              } catch (_) {}
+            }
+            state.pathways = state.pathways.filter(function (item) { return item.id !== pw.id; });
+            state.selectedPathwayId = state.pathways[0] ? state.pathways[0].id : null;
+            renderAll();
+            toast('Pathway "' + pw.name + '" deleted.', 'success');
+          }
+        });
+      }
+
+      /* Create / Edit Pathway Modal */
+      function populatePathwayModalChecklists(reqSelected, elecSelected) {
+        const reqBox = document.getElementById('pwRequiredChecklist');
+        const elecBox = document.getElementById('pwElectiveChecklist');
+        reqBox.innerHTML = state.artworks.map(function (a) {
+          const chk = reqSelected.indexOf(a.id) !== -1 ? ' checked' : '';
+          return '<label class="check-option"><input type="checkbox" class="pw-req-cb" value="' + esc(a.id) + '"' + chk + ' /><span>' + esc(a.name) + '</span></label>';
+        }).join('');
+        elecBox.innerHTML = state.artworks.map(function (a) {
+          const chk = elecSelected.indexOf(a.id) !== -1 ? ' checked' : '';
+          return '<label class="check-option"><input type="checkbox" class="pw-elec-cb" value="' + esc(a.id) + '"' + chk + ' /><span>' + esc(a.name) + '</span></label>';
+        }).join('');
+      }
+
+      function openPathwayModal(pw) {
+        const dlg = document.getElementById('pathwayModal');
+        const alertEl = document.getElementById('modalCycleAlert');
+        alertEl.hidden = true;
+        alertEl.textContent = '';
+
+        state.editingPathwayId = pw ? pw.id : null;
+        document.getElementById('pathwayModalTitle').textContent = pw ? 'Edit Stackable Pathway' : 'New Stackable Pathway';
+        document.getElementById('pwName').value = pw ? pw.name : '';
+        document.getElementById('pwStatus').value = pw ? pw.status : 'ACTIVE';
+        document.getElementById('pwDescription').value = pw ? (pw.description || '') : '';
+
+        const capSel = document.getElementById('pwCapstoneArtwork');
+        capSel.innerHTML = state.artworks.map(function (a) {
+          return '<option value="' + esc(a.id) + '"' + (pw && pw.capstoneArtworkId === a.id ? ' selected' : '') + '>' + esc(a.name) + '</option>';
+        }).join('');
+        if (!pw && state.artworks.length > 0) {
+          const defCap = state.artworks.find(function (a) { return a.credentialCategory === 'CLR_BUNDLE'; }) || state.artworks[0];
+          capSel.value = defCap.id;
+        }
+
+        const lrnSel = document.getElementById('pwCapstoneLrn');
+        lrnSel.innerHTML = state.lrnCredentials.map(function (l) {
+          return '<option value="' + esc(l.id) + '"' + (pw && pw.capstoneLrnCredentialId === l.id ? ' selected' : '') + '>' + esc(l.verificationCode + ' (' + l.type + ')') + '</option>';
+        }).join('');
+
+        populatePathwayModalChecklists(pw ? (pw.requiredArtworkIds || []) : [], pw ? (pw.electiveArtworkIds || []) : []);
+        document.getElementById('pwMinElective').value = pw ? Number(pw.minElectiveCount || 0) : 1;
+        document.getElementById('pwAutoIssue').checked = pw ? Boolean(pw.autoIssueCapstone) : true;
+
+        dlg.showModal();
+      }
+
+      /* Event Wiring */
+      function bindEvents() {
+        const mobileBtn = document.getElementById('btnMobileMenu');
+        const sidebar = document.getElementById('suiteSidebar');
+        if (mobileBtn && sidebar) {
+          mobileBtn.addEventListener('click', function () {
+            sidebar.classList.toggle('open');
+          });
+        }
+
+        document.getElementById('pathwaySearch').addEventListener('input', function (e) {
+          state.searchQuery = e.target.value;
+          renderPathwayCatalog();
+        });
+
+        document.querySelectorAll('.status-pill-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.statusFilter = btn.getAttribute('data-status-filter');
+            renderPathwayCatalog();
+          });
+        });
+
+        document.querySelectorAll('.mode-tab').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            state.activeTab = tab.getAttribute('data-tab');
+            renderActiveTab();
+          });
+        });
+
+        document.getElementById('btnNewPathway').addEventListener('click', function () {
+          openPathwayModal(null);
+        });
+        document.getElementById('btnEmptyCreatePathway').addEventListener('click', function () {
+          openPathwayModal(null);
+        });
+
+        document.getElementById('btnClosePathwayModal').addEventListener('click', function () {
+          document.getElementById('pathwayModal').close();
+        });
+        document.getElementById('btnCancelPathwayModal').addEventListener('click', function () {
+          document.getElementById('pathwayModal').close();
+        });
+
+        document.getElementById('pathwayForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const saveBtn = document.getElementById('btnSavePathway');
+          const origHtml = saveBtn.innerHTML;
+          const alertEl = document.getElementById('modalCycleAlert');
+          alertEl.hidden = true;
+
+          const reqIds = Array.from(document.querySelectorAll('.pw-req-cb:checked')).map(function (cb) { return cb.value; });
+          const elecIds = Array.from(document.querySelectorAll('.pw-elec-cb:checked')).map(function (cb) { return cb.value; });
+          const capId = document.getElementById('pwCapstoneArtwork').value;
+          const minElec = Math.max(0, Math.min(elecIds.length, Number(document.getElementById('pwMinElective').value || 0)));
+
+          const payload = {
+            id: state.editingPathwayId || ('pw-' + Date.now().toString(36)),
+            name: document.getElementById('pwName').value.trim(),
+            description: document.getElementById('pwDescription').value.trim(),
+            status: document.getElementById('pwStatus').value,
+            requiredArtworkIds: reqIds,
+            electiveArtworkIds: elecIds,
+            minElectiveCount: minElec,
+            capstoneArtworkId: capId,
+            capstoneLrnCredentialId: document.getElementById('pwCapstoneLrn').value,
+            autoIssueCapstone: document.getElementById('pwAutoIssue').checked,
+            version: 1,
+            isDeleted: false
+          };
+
+          const dagCheck = validateProposedPathway(payload);
+          if (dagCheck.hasCycle) {
+            alertEl.hidden = false;
+            alertEl.innerHTML = '<div class="dag-banner-left"><i class="fas fa-ban" aria-hidden="true"></i><span>' + esc(dagCheck.reason) + '</span></div>';
+            toast('Blocked save: circular pathway dependency detected.', 'error');
+            return;
+          }
+
+          saveBtn.disabled = true;
+          saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> <span>Saving...</span>';
+          try {
+            if (state.editingPathwayId) {
+              const existing = byId(state.pathways, state.editingPathwayId);
+              if (existing) {
+                payload.version = Number(existing.version || 1) + 1;
+                Object.assign(existing, payload);
+                if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                  await window.rapiderApi.updateById('EduCredentialPathway', existing.id, payload);
+                  purgeSwrCache();
+                }
+              }
+              toast('Pathway "' + payload.name + '" updated.', 'success');
+            } else {
+              let created = payload;
+              if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                const res = await window.rapiderApi.create('EduCredentialPathway', payload);
+                if (res && res.id) created = res;
+                purgeSwrCache();
+              }
+              state.pathways.unshift(created);
+              state.selectedPathwayId = created.id;
+              toast('Pathway "' + created.name + '" created.', 'success');
+            }
+            document.getElementById('pathwayModal').close();
+            renderAll();
+          } catch (err) {
+            toast(err && err.message ? err.message : 'Unable to save pathway.', 'error');
+          } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = origHtml;
+          }
+        });
+
+        document.getElementById('simEarnerSelect').addEventListener('change', function (e) {
+          state.simEarnerKey = e.target.value;
+          const pw = byId(state.pathways, state.selectedPathwayId);
+          renderDagBoard(pw);
+          renderEarnerProgressionAndSimulator(pw);
+        });
+
+        document.getElementById('btnSimulateEval').addEventListener('click', function () {
+          const pw = byId(state.pathways, state.selectedPathwayId);
+          if (!pw) return;
+          const earners = getKnownEarners();
+          const earner = earners.find(function (e) { return e.name === state.simEarnerKey; }) || earners[0];
+          const simSet = new Set(state.simOverrideMap[earner.name] || []);
+          const ev = evaluateEarnerOnPathway(earner, pw, simSet);
+          const capArt = byId(state.artworks, pw.capstoneArtworkId);
+
+          if (!ev.eligibleForCapstone) {
+            toast(earner.name + ' is at ' + ev.pct + '% — complete remaining prerequisites to unlock capstone.', 'warning');
+            return;
+          }
+
+          if (window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function') {
+            window.rapiderApi.startWorkflow('stackablePathwayEvaluationWorkflow', {
+              pathwayId: pw.id,
+              earnerName: earner.name,
+              capstoneArtworkId: pw.capstoneArtworkId
+            }).catch(function () {});
+          }
+
+          const existingCap = state.assertions.find(function (a) {
+            return a.recipientFullName === earner.name && a.artworkId === pw.capstoneArtworkId;
+          });
+          if (!existingCap && pw.autoIssueCapstone && capArt) {
+            const serial = 'CRD-2026-' + String(950 + state.assertions.length);
+            state.assertions.push({
+              id: 'asrt-sim-' + Date.now().toString(36),
+              publicSerialCode: serial,
+              recipientFullName: earner.name,
+              artworkId: capArt.id,
+              lrnCredentialId: pw.capstoneLrnCredentialId,
+              studentId: earner.studentId,
+              hrEmployeeId: earner.hrEmployeeId,
+              assertionStatus: 'ACTIVE_VALID',
+              statusListIndex: 1210 + state.assertions.length,
+              walletVisibility: earner.ferpaOptOut ? 'UNLISTED_LINK_ONLY' : 'PUBLIC',
+              issuedAt: new Date().toISOString(),
+              isDeleted: false
+            });
+            renderAll();
+            toast('Auto-awarded "' + capArt.name + '" (' + serial + ') to ' + earner.name + '!', 'success');
+          } else {
+            toast('100% DAG completion verified for ' + earner.name + (pw.autoIssueCapstone ? ' (capstone already awarded).' : ' — ready for manual Registrar sign-off.'), 'success');
+          }
+        });
+
+        /* Hero Quick Actions */
+        document.getElementById('btnHeroSimulate').addEventListener('click', function () {
+          state.activeTab = 'dag';
+          renderActiveTab();
+          const el = document.getElementById('dagSimulatorSection');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        document.getElementById('btnHeroOpenClr').addEventListener('click', function () {
+          state.activeTab = 'clr';
+          renderActiveTab();
+        });
+
+        document.getElementById('btnHeroTestCycle').addEventListener('click', function () {
+          const pw = byId(state.pathways, state.selectedPathwayId) || state.pathways[0];
+          if (!pw) return;
+          const proposed = Object.assign({}, pw, {
+            requiredArtworkIds: (pw.requiredArtworkIds || []).concat([pw.capstoneArtworkId])
+          });
+          const check = validateProposedPathway(proposed);
+          state.forcedCycleAlert = check;
+          renderPathwayHeaderAndBanner(pw);
+          toast('DAG Cycle-Detection Guard blocked simulated circular edge!', 'warning');
+        });
+
+        /* Ask Rapider Modal */
+        const askDlg = document.getElementById('askRapiderModal');
+        function runAskAnalysis(promptText) {
+          const pw = byId(state.pathways, state.selectedPathwayId) || state.pathways[0];
+          const dagCheck = detectDagCycle(state.pathways);
+          const out = document.getElementById('askRapiderOutput');
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'digital-credential-and-certificate-issuance',
+              route: 'stackable-pathways',
+              recordId: pw ? pw.id : null,
+              prompt: promptText
+            });
+          }
+          const capArt = pw ? byId(state.artworks, pw.capstoneArtworkId) : null;
+          out.innerHTML =
+            '<strong>Grounded Pathway &amp; CLR Analysis</strong>' +
+            '<ul style="margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px;">' +
+              '<li><strong>DAG Topology (' + esc(pw ? pw.name : 'Catalog') + '):</strong> ' + (dagCheck.hasCycle ? esc(dagCheck.reason) : 'Verified acyclic across ' + esc(dagCheck.nodeCount) + ' nodes and ' + esc(dagCheck.edgeCount) + ' edges.') + '</li>' +
+              '<li><strong>Capstone Target:</strong> ' + esc(capArt ? capArt.name : 'N/A') + ' (' + esc(resolveLrnCode(pw ? pw.capstoneLrnCredentialId : '')) + ', auto-issue: ' + (pw && pw.autoIssueCapstone ? 'ON' : 'OFF') + ').</li>' +
+              '<li><strong>Next-Step Recommendation:</strong> Maya Patel is 1 required streaming badge (<em>Real-Time Streaming Pipelines Specialist</em>) + Lakehouse completion away from unlocking the 1EdTech CLR v2.0 capstone.</li>' +
+            '</ul>';
+        }
+
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          runAskAnalysis(document.getElementById('askRapiderPrompt').value);
+          askDlg.showModal();
+        });
+        document.getElementById('btnCloseAskRapider').addEventListener('click', function () { askDlg.close(); });
+        document.getElementById('btnCancelAskRapider').addEventListener('click', function () { askDlg.close(); });
+        document.querySelectorAll('.ask-preset').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const p = btn.getAttribute('data-prompt');
+            document.getElementById('askRapiderPrompt').value = p;
+            runAskAnalysis(p);
+          });
+        });
+        document.getElementById('askRapiderForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          runAskAnalysis(document.getElementById('askRapiderPrompt').value);
+          toast('Rapider Pathway Copilot refreshed analysis.', 'info');
+        });
+      }
+
+      async function bootstrap() {
+        const results = await Promise.all([
+          safeFindSWR('EduCredentialPathway', PREVIEW_DATA.EduCredentialPathway),
+          safeFindSWR('EduCredentialArtwork', PREVIEW_DATA.EduCredentialArtwork),
+          safeFindSWR('EduCredentialIssuer', PREVIEW_DATA.EduCredentialIssuer),
+          safeFindSWR('LrnSkillDefinition', PREVIEW_DATA.LrnSkillDefinition),
+          safeFindSWR('LrnCourse', PREVIEW_DATA.LrnCourse),
+          safeFindSWR('LrnCredential', PREVIEW_DATA.LrnCredential),
+          safeFindSWR('EduVerifiableAssertion', PREVIEW_DATA.EduVerifiableAssertion),
+          safeFindSWR('EduAcademicProgram', PREVIEW_DATA.EduAcademicProgram),
+          safeFindSWR('EduStudentProfile', PREVIEW_DATA.EduStudentProfile),
+          safeFindSWR('EduTranscriptRecord', PREVIEW_DATA.EduTranscriptRecord),
+          safeFindSWR('EduExamSession', PREVIEW_DATA.EduExamSession),
+          safeFindSWR('EduExamAttempt', PREVIEW_DATA.EduExamAttempt),
+          safeFindSWR('HrEmployee', PREVIEW_DATA.HrEmployee),
+          safeFindSWR('LrnEnrollment', PREVIEW_DATA.LrnEnrollment)
+        ]);
+
+        state.pathways = results[0];
+        state.artworks = results[1];
+        state.issuers = results[2];
+        state.skills = results[3];
+        state.courses = results[4];
+        state.lrnCredentials = results[5];
+        state.assertions = results[6];
+        state.programs = results[7];
+        state.students = results[8];
+        state.transcripts = results[9];
+        state.examSessions = results[10];
+        state.examAttempts = results[11];
+        state.employees = results[12];
+        state.enrollments = results[13];
+
+        state.selectedPathwayId = state.pathways[0] ? state.pathways[0].id : null;
+        bindEvents();
+        renderAll();
+      }
+
+      bootstrap();
+    })();
+  </script>
+</body>
+</html>
