@@ -1,1340 +1,3481 @@
 {
   "EduAcademicProgram": [
     {
-      "id": "00000000-0167-0001-0000-000000000001",
-      "code": "EAP-2026-0001",
-      "title": "Academic Program #1 — Enterprise Primary Record",
-      "level": "Academic Program level configuration (1)",
-      "requiredTotalCredits": 10,
-      "minGraduationGpa": 10,
+      "id": "00000000-def0-4c4d-a7f6-707cd223ee3b",
+      "code": "NB-CS-BS-2026",
+      "title": "Bachelor of Science in Computer Science",
+      "level": "UNDERGRADUATE",
+      "requiredTotalCredits": 120,
+      "minGraduationGpa": 2,
       "requirementGroupsJson": {
-        "configured": true,
-        "tier": 1
+        "coreCredits": 64,
+        "systemsTrackCredits": 24,
+        "capstoneCredits": 8,
+        "generalEdCredits": 24
       },
-      "status": "ACTIVE",
-      "version": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "00000000-0167-0001-0000-000000000002",
-      "code": "EAP-2026-0002",
-      "title": "Academic Program #2 — Enterprise Operations Record",
-      "level": "Academic Program level configuration (2)",
-      "requiredTotalCredits": 20,
-      "minGraduationGpa": 20,
-      "requirementGroupsJson": {
-        "configured": true,
-        "tier": 2
-      },
-      "status": "IN_PROGRESS",
-      "version": 2,
-      "isDeleted": false
-    },
-    {
-      "id": "00000000-0167-0001-0000-000000000003",
-      "code": "EAP-2026-0003",
-      "title": "Academic Program #3 — Enterprise Compliance Record",
-      "level": "Academic Program level configuration (3)",
-      "requiredTotalCredits": 30,
-      "minGraduationGpa": 30,
-      "requirementGroupsJson": {
-        "configured": true,
-        "tier": 3
-      },
-      "status": "COMPLETED",
+      "status": "PUBLISHED",
       "version": 3,
-      "isDeleted": false
-    }
-  ],
-  "EduExamAttempt": [
-    {
-      "id": "00000000-0167-0002-0000-000000000001",
-      "anonymousCandidateCode": "EEA-2026-0001",
-      "formVariantKey": "EEA-2026-0001",
-      "effectiveDurationMinutes": 10,
-      "startedAt": "2026-11-01T10:00:00Z",
-      "submittedAt": "2026-11-01T10:00:00Z",
-      "extraEmergencyMinutesGranted": 10,
-      "honorPledgeSignedAt": "2026-11-01T10:00:00Z",
-      "focusLossCount": 10,
-      "encryptedResponsesJson": {
-        "configured": true,
-        "tier": 1
-      },
-      "submissionReceiptHash": "Exam Attempt submissionReceiptHash configuration (1)",
-      "objectiveScore": 85,
-      "rubricScore": 85,
-      "totalScaledScore": 85,
-      "passedCutScore": true,
-      "status": "ACTIVE",
-      "version": 1,
-      "isDeleted": false
+      "isDeleted": false,
+      "departmentId": "00000000-4379-4239-8f17-8f22a82012eb"
     },
     {
-      "id": "00000000-0167-0002-0000-000000000002",
-      "anonymousCandidateCode": "EEA-2026-0002",
-      "formVariantKey": "EEA-2026-0002",
-      "effectiveDurationMinutes": 20,
-      "startedAt": "2026-11-02T10:00:00Z",
-      "submittedAt": "2026-11-02T10:00:00Z",
-      "extraEmergencyMinutesGranted": 20,
-      "honorPledgeSignedAt": "2026-11-02T10:00:00Z",
-      "focusLossCount": 20,
-      "encryptedResponsesJson": {
-        "configured": true,
-        "tier": 2
+      "id": "00000000-e42f-4c97-8a39-485e2471ab0d",
+      "code": "NB-DE-CERT-2026",
+      "title": "Graduate Certificate in Data Architecture & Streaming",
+      "level": "GRADUATE_CERTIFICATE",
+      "requiredTotalCredits": 12,
+      "minGraduationGpa": 3,
+      "requirementGroupsJson": {
+        "requiredMicroBadges": 2,
+        "electiveMicroBadges": 1,
+        "capstoneProject": 1
       },
-      "submissionReceiptHash": "Exam Attempt submissionReceiptHash configuration (2)",
-      "objectiveScore": 90,
-      "rubricScore": 90,
-      "totalScaledScore": 90,
-      "passedCutScore": true,
-      "status": "IN_PROGRESS",
+      "status": "PUBLISHED",
       "version": 2,
-      "isDeleted": false
+      "isDeleted": false,
+      "departmentId": "00000000-4379-4239-8f17-8f22a82012eb"
     },
     {
-      "id": "00000000-0167-0002-0000-000000000003",
-      "anonymousCandidateCode": "EEA-2026-0003",
-      "formVariantKey": "EEA-2026-0003",
-      "effectiveDurationMinutes": 30,
-      "startedAt": "2026-11-03T10:00:00Z",
-      "submittedAt": "2026-11-03T10:00:00Z",
-      "extraEmergencyMinutesGranted": 30,
-      "honorPledgeSignedAt": "2026-11-03T10:00:00Z",
-      "focusLossCount": 30,
-      "encryptedResponsesJson": {
-        "configured": true,
-        "tier": 3
+      "id": "00000000-3e82-4f76-8ace-0716daaa059f",
+      "code": "NCESB-CCSBO-LIC",
+      "title": "Clinical Safety & Biosafety Officer Licensure Track",
+      "level": "PROFESSIONAL_LICENSE",
+      "requiredTotalCredits": 4.5,
+      "minGraduationGpa": 3.25,
+      "requirementGroupsJson": {
+        "proctoredExamRequired": true,
+        "biennialRenewalCeus": 20
       },
-      "submissionReceiptHash": "Exam Attempt submissionReceiptHash configuration (3)",
-      "objectiveScore": 95,
-      "rubricScore": 95,
-      "totalScaledScore": 95,
-      "passedCutScore": false,
-      "status": "COMPLETED",
-      "version": 3,
-      "isDeleted": false
+      "status": "PUBLISHED",
+      "version": 4,
+      "isDeleted": false,
+      "departmentId": "00000000-131c-4984-a686-f283e28a9908"
+    },
+    {
+      "id": "00000000-d546-449c-a342-18b1ede07f0d",
+      "code": "RPD-CLD-2026",
+      "title": "Rapider Enterprise Cloud Builder Academy",
+      "level": "CONTINUING_EDUCATION",
+      "requiredTotalCredits": 3,
+      "minGraduationGpa": 2.5,
+      "requirementGroupsJson": {
+        "labPracticumPassPct": 80,
+        "renewalPeriodMonths": 24
+      },
+      "status": "PUBLISHED",
+      "version": 1,
+      "isDeleted": false,
+      "departmentId": "00000000-7b99-4f2d-b368-3497e462be13"
     }
   ],
   "EduExamSession": [
     {
-      "id": "00000000-0167-0003-0000-000000000001",
-      "sessionCode": "EES-2026-0001",
-      "title": "Exam Session #1 — Enterprise Primary Record",
-      "windowOpenAt": "2026-11-01T10:00:00Z",
-      "windowCloseAt": "2026-11-01T10:00:00Z",
-      "baseDurationMinutes": 10,
-      "lockdownLevel": "Exam Session lockdownLevel configuration (1)",
+      "id": "00000000-04b7-4648-b2f0-19135058b8af",
+      "sessionCode": "NCESB-2026-FALL-01",
+      "title": "NCESB National Biosafety Officer Board Exam — Fall 2026",
+      "windowOpenAt": "2026-10-20T08:00:00Z",
+      "windowCloseAt": "2026-10-25T20:00:00Z",
+      "baseDurationMinutes": 150,
+      "lockdownLevel": "PROCTORED_BIOMETRIC_STRICT",
       "shuffleItems": true,
       "shuffleChoices": true,
       "doubleBlindGrading": true,
-      "maxPoints": 10,
-      "passingCutScorePct": 85,
-      "examFeeAmount": 1250,
-      "proctorDeskPhoneE164": "+1-555-019-2801",
-      "status": "ACTIVE",
-      "version": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "00000000-0167-0003-0000-000000000002",
-      "sessionCode": "EES-2026-0002",
-      "title": "Exam Session #2 — Enterprise Operations Record",
-      "windowOpenAt": "2026-11-02T10:00:00Z",
-      "windowCloseAt": "2026-11-02T10:00:00Z",
-      "baseDurationMinutes": 20,
-      "lockdownLevel": "Exam Session lockdownLevel configuration (2)",
-      "shuffleItems": true,
-      "shuffleChoices": true,
-      "doubleBlindGrading": true,
-      "maxPoints": 20,
-      "passingCutScorePct": 90,
-      "examFeeAmount": 2500,
-      "proctorDeskPhoneE164": "+1-555-019-2802",
-      "status": "IN_PROGRESS",
+      "maxPoints": 100,
+      "passingCutScorePct": 78,
+      "examFeeAmount": 275,
+      "proctorDeskPhoneE164": "+12025550188",
+      "status": "SCORES_RELEASED",
       "version": 2,
-      "isDeleted": false
+      "isDeleted": false,
+      "blueprintId": "00000000-0edf-40a6-aa6d-710fd38386b0"
     },
     {
-      "id": "00000000-0167-0003-0000-000000000003",
-      "sessionCode": "EES-2026-0003",
-      "title": "Exam Session #3 — Enterprise Compliance Record",
-      "windowOpenAt": "2026-11-03T10:00:00Z",
-      "windowCloseAt": "2026-11-03T10:00:00Z",
-      "baseDurationMinutes": 30,
-      "lockdownLevel": "Exam Session lockdownLevel configuration (3)",
+      "id": "00000000-63ca-4da5-a9d1-c32ea9af7a8e",
+      "sessionCode": "RPD-CLD-EXM-2026-11",
+      "title": "Rapider Certified Cloud Builder Practical Exam",
+      "windowOpenAt": "2026-11-01T00:00:00Z",
+      "windowCloseAt": "2026-11-15T23:59:59Z",
+      "baseDurationMinutes": 120,
+      "lockdownLevel": "REMOTE_PROCTORED_STANDARD",
+      "shuffleItems": true,
+      "shuffleChoices": true,
+      "doubleBlindGrading": false,
+      "maxPoints": 100,
+      "passingCutScorePct": 75,
+      "examFeeAmount": 150,
+      "proctorDeskPhoneE164": "+16505550194",
+      "status": "SCORES_RELEASED",
+      "version": 1,
+      "isDeleted": false,
+      "blueprintId": "00000000-1e47-490c-90a1-855d67525d47"
+    },
+    {
+      "id": "00000000-53c3-47a5-9694-a374c9538a18",
+      "sessionCode": "NB-CS490-CAP-2026",
+      "title": "Computer Science Senior Systems Capstone Defense",
+      "windowOpenAt": "2026-11-10T09:00:00Z",
+      "windowCloseAt": "2026-11-12T17:00:00Z",
+      "baseDurationMinutes": 90,
+      "lockdownLevel": "IN_PERSON_PANEL",
       "shuffleItems": false,
       "shuffleChoices": false,
       "doubleBlindGrading": false,
-      "maxPoints": 30,
-      "passingCutScorePct": 95,
-      "examFeeAmount": 3750,
-      "proctorDeskPhoneE164": "+1-555-019-2803",
-      "status": "COMPLETED",
-      "version": 3,
-      "isDeleted": false
+      "maxPoints": 100,
+      "passingCutScorePct": 70,
+      "examFeeAmount": 0,
+      "proctorDeskPhoneE164": "+14155550148",
+      "status": "SCORES_RELEASED",
+      "version": 1,
+      "isDeleted": false,
+      "blueprintId": "00000000-cfd7-477a-909f-c2513867664c"
+    },
+    {
+      "id": "00000000-97dc-4f4c-9ea3-955112578035",
+      "sessionCode": "NCESB-2027-WIN-01",
+      "title": "NCESB National Biosafety Officer Board Exam — Winter 2027",
+      "windowOpenAt": "2027-01-18T08:00:00Z",
+      "windowCloseAt": "2027-01-22T20:00:00Z",
+      "baseDurationMinutes": 150,
+      "lockdownLevel": "PROCTORED_BIOMETRIC_STRICT",
+      "shuffleItems": true,
+      "shuffleChoices": true,
+      "doubleBlindGrading": true,
+      "maxPoints": 100,
+      "passingCutScorePct": 78,
+      "examFeeAmount": 275,
+      "proctorDeskPhoneE164": "+12025550188",
+      "status": "SCHEDULED",
+      "version": 1,
+      "isDeleted": false,
+      "blueprintId": "00000000-cf70-4c5f-83c4-484e06e5c15e"
+    }
+  ],
+  "EduExamAttempt": [
+    {
+      "id": "00000000-b122-4c81-8873-02ee5eaaaea9",
+      "anonymousCandidateCode": "CAND-NCESB-8841",
+      "formVariantKey": "FORM-B-2026",
+      "effectiveDurationMinutes": 138,
+      "startedAt": "2026-10-22T14:00:00Z",
+      "submittedAt": "2026-10-22T16:18:00Z",
+      "extraEmergencyMinutesGranted": 0,
+      "honorPledgeSignedAt": "2026-10-22T13:58:12Z",
+      "focusLossCount": 0,
+      "encryptedResponsesJson": {
+        "cipher": "AES-256-GCM",
+        "itemCount": 85,
+        "verifiedIntegrity": true
+      },
+      "submissionReceiptHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "objectiveScore": 91.5,
+      "rubricScore": 94,
+      "totalScaledScore": 92.4,
+      "passedCutScore": true,
+      "status": "SCORED",
+      "version": 2,
+      "isDeleted": false,
+      "examSessionId": "00000000-04b7-4648-b2f0-19135058b8af"
+    },
+    {
+      "id": "00000000-f76b-4863-9efa-24d4761c3298",
+      "anonymousCandidateCode": "CAND-NCESB-8854",
+      "formVariantKey": "FORM-A-2026",
+      "effectiveDurationMinutes": 147,
+      "startedAt": "2026-10-23T09:00:00Z",
+      "submittedAt": "2026-10-23T11:27:00Z",
+      "extraEmergencyMinutesGranted": 0,
+      "honorPledgeSignedAt": "2026-10-23T08:59:04Z",
+      "focusLossCount": 1,
+      "encryptedResponsesJson": {
+        "cipher": "AES-256-GCM",
+        "itemCount": 85,
+        "verifiedIntegrity": true
+      },
+      "submissionReceiptHash": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4",
+      "objectiveScore": 84,
+      "rubricScore": 86.5,
+      "totalScaledScore": 85.1,
+      "passedCutScore": true,
+      "status": "SCORED",
+      "version": 2,
+      "isDeleted": false,
+      "examSessionId": "00000000-04b7-4648-b2f0-19135058b8af"
+    },
+    {
+      "id": "00000000-1db9-44da-99e7-04cc62002f63",
+      "anonymousCandidateCode": "CAND-RPD-4412",
+      "formVariantKey": "LAB-V4-A",
+      "effectiveDurationMinutes": 109,
+      "startedAt": "2026-11-10T16:00:00Z",
+      "submittedAt": "2026-11-10T17:49:00Z",
+      "extraEmergencyMinutesGranted": 0,
+      "honorPledgeSignedAt": "2026-11-10T15:58:40Z",
+      "focusLossCount": 0,
+      "encryptedResponsesJson": {
+        "cipher": "AES-256-GCM",
+        "labTasks": 6,
+        "verifiedIntegrity": true
+      },
+      "submissionReceiptHash": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+      "objectiveScore": 88,
+      "rubricScore": 92,
+      "totalScaledScore": 90,
+      "passedCutScore": true,
+      "status": "SCORED",
+      "version": 1,
+      "isDeleted": false,
+      "examSessionId": "00000000-63ca-4da5-a9d1-c32ea9af7a8e"
+    },
+    {
+      "id": "00000000-2904-43c7-ba71-6d5177f441c0",
+      "anonymousCandidateCode": "CAND-NB-1029",
+      "formVariantKey": "CAP-2026-F",
+      "effectiveDurationMinutes": 85,
+      "startedAt": "2026-11-11T10:00:00Z",
+      "submittedAt": "2026-11-11T11:25:00Z",
+      "extraEmergencyMinutesGranted": 0,
+      "honorPledgeSignedAt": "2026-11-11T09:59:11Z",
+      "focusLossCount": 0,
+      "encryptedResponsesJson": {
+        "cipher": "AES-256-GCM",
+        "panelRubrics": 4,
+        "verifiedIntegrity": true
+      },
+      "submissionReceiptHash": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "objectiveScore": 96,
+      "rubricScore": 95.5,
+      "totalScaledScore": 95.8,
+      "passedCutScore": true,
+      "status": "SCORED",
+      "version": 1,
+      "isDeleted": false,
+      "examSessionId": "00000000-53c3-47a5-9694-a374c9538a18"
+    },
+    {
+      "id": "00000000-ef0e-4582-bb62-fafdf7c9be18",
+      "anonymousCandidateCode": "CAND-NCESB-8902",
+      "formVariantKey": "FORM-A-2026",
+      "effectiveDurationMinutes": 150,
+      "startedAt": "2026-10-24T13:00:00Z",
+      "submittedAt": "2026-10-24T15:30:00Z",
+      "extraEmergencyMinutesGranted": 0,
+      "honorPledgeSignedAt": "2026-10-24T12:58:55Z",
+      "focusLossCount": 2,
+      "encryptedResponsesJson": {
+        "cipher": "AES-256-GCM",
+        "itemCount": 85,
+        "verifiedIntegrity": true
+      },
+      "submissionReceiptHash": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+      "objectiveScore": 68,
+      "rubricScore": 71,
+      "totalScaledScore": 69.2,
+      "passedCutScore": false,
+      "status": "SCORED",
+      "version": 1,
+      "isDeleted": false,
+      "examSessionId": "00000000-04b7-4648-b2f0-19135058b8af"
     }
   ],
   "EduStudentProfile": [
     {
-      "id": "00000000-0167-0004-0000-000000000001",
-      "studentNumber": "ESP-2026-0001",
-      "dateOfBirth": "2026-11-01T10:00:00Z",
-      "gradeLevelOrYear": "Student Profile gradeLevelOrYear configuration (1)",
-      "enrollmentStatus": "Student Profile enrollmentStatus configuration (1)",
-      "ferpaDirectoryOptOut": true,
-      "custodyAlertFlag": true,
-      "specialProgramCodes": [
-        "item-1-a",
-        "item-1-b"
-      ],
-      "cumulativeUnweightedGpa": 10,
-      "cumulativeWeightedGpa": 10,
-      "earnedCredits": 10,
-      "academicStanding": "Student Profile academicStanding configuration (1)",
-      "version": 1,
-      "status": "ACTIVE",
-      "isDeleted": false
-    },
-    {
-      "id": "00000000-0167-0004-0000-000000000002",
-      "studentNumber": "ESP-2026-0002",
-      "dateOfBirth": "2026-11-02T10:00:00Z",
-      "gradeLevelOrYear": "Student Profile gradeLevelOrYear configuration (2)",
-      "enrollmentStatus": "Student Profile enrollmentStatus configuration (2)",
-      "ferpaDirectoryOptOut": true,
-      "custodyAlertFlag": true,
-      "specialProgramCodes": [
-        "item-2-a",
-        "item-2-b"
-      ],
-      "cumulativeUnweightedGpa": 20,
-      "cumulativeWeightedGpa": 20,
-      "earnedCredits": 20,
-      "academicStanding": "Student Profile academicStanding configuration (2)",
-      "version": 2,
-      "status": "IN_PROGRESS",
-      "isDeleted": false
-    },
-    {
-      "id": "00000000-0167-0004-0000-000000000003",
-      "studentNumber": "ESP-2026-0003",
-      "dateOfBirth": "2026-11-03T10:00:00Z",
-      "gradeLevelOrYear": "Student Profile gradeLevelOrYear configuration (3)",
-      "enrollmentStatus": "Student Profile enrollmentStatus configuration (3)",
+      "id": "00000000-77da-4045-a803-2e2bd1867a16",
+      "studentNumber": "NBU-2022-40819",
+      "dateOfBirth": "2003-04-14T00:00:00Z",
+      "gradeLevelOrYear": "SENIOR_GRADUATING",
+      "enrollmentStatus": "GRADUATED",
       "ferpaDirectoryOptOut": false,
       "custodyAlertFlag": false,
       "specialProgramCodes": [
-        "item-3-a",
-        "item-3-b"
+        "HONORS_MAGNA_CUM_LAUDE",
+        "STEM_RESEARCH"
       ],
-      "cumulativeUnweightedGpa": 30,
-      "cumulativeWeightedGpa": 30,
-      "earnedCredits": 30,
-      "academicStanding": "Student Profile academicStanding configuration (3)",
+      "cumulativeUnweightedGpa": 3.87,
+      "cumulativeWeightedGpa": 3.92,
+      "earnedCredits": 124,
+      "academicStanding": "DEANS_HONORS_LIST",
+      "version": 4,
+      "status": "GRADUATED",
+      "isDeleted": false,
+      "primaryCampusLocationId": "00000000-5f6f-4471-85e7-78c816c906d5"
+    },
+    {
+      "id": "00000000-c8d9-4580-8c6b-a5111d2f699f",
+      "studentNumber": "NBU-2022-41102",
+      "dateOfBirth": "2003-09-22T00:00:00Z",
+      "gradeLevelOrYear": "SENIOR_GRADUATING",
+      "enrollmentStatus": "GRADUATED",
+      "ferpaDirectoryOptOut": true,
+      "custodyAlertFlag": false,
+      "specialProgramCodes": [
+        "PHI_BETA_KAPPA",
+        "FERPA_RESTRICTED"
+      ],
+      "cumulativeUnweightedGpa": 3.94,
+      "cumulativeWeightedGpa": 3.98,
+      "earnedCredits": 122,
+      "academicStanding": "SUMMA_CUM_LAUDE",
       "version": 3,
-      "status": "COMPLETED",
-      "isDeleted": false
+      "status": "GRADUATED",
+      "isDeleted": false,
+      "primaryCampusLocationId": "00000000-5f6f-4471-85e7-78c816c906d5"
+    },
+    {
+      "id": "00000000-c8e5-414e-b882-72f6d169abf8",
+      "studentNumber": "NBU-2023-52014",
+      "dateOfBirth": "2004-02-08T00:00:00Z",
+      "gradeLevelOrYear": "SENIOR",
+      "enrollmentStatus": "ACTIVE",
+      "ferpaDirectoryOptOut": false,
+      "custodyAlertFlag": false,
+      "specialProgramCodes": [
+        "DATA_SCIENCE_FELLOW"
+      ],
+      "cumulativeUnweightedGpa": 3.68,
+      "cumulativeWeightedGpa": 3.74,
+      "earnedCredits": 108,
+      "academicStanding": "GOOD_STANDING",
+      "version": 2,
+      "isDeleted": false,
+      "primaryCampusLocationId": "00000000-5f6f-4471-85e7-78c816c906d5"
+    },
+    {
+      "id": "00000000-8dff-4358-8e15-ee54045a2d0b",
+      "studentNumber": "NBU-2022-40977",
+      "dateOfBirth": "2002-11-30T00:00:00Z",
+      "gradeLevelOrYear": "ALUMNI",
+      "enrollmentStatus": "GRADUATED",
+      "ferpaDirectoryOptOut": false,
+      "custodyAlertFlag": false,
+      "specialProgramCodes": [
+        "CUM_LAUDE"
+      ],
+      "cumulativeUnweightedGpa": 3.55,
+      "cumulativeWeightedGpa": 3.59,
+      "earnedCredits": 120,
+      "academicStanding": "GOOD_STANDING",
+      "version": 3,
+      "isDeleted": false,
+      "primaryCampusLocationId": "00000000-5f6f-4471-85e7-78c816c906d5"
+    },
+    {
+      "id": "00000000-f240-418d-b89e-eb9bf3424f6f",
+      "studentNumber": "NBU-2024-60311",
+      "dateOfBirth": "2005-06-19T00:00:00Z",
+      "gradeLevelOrYear": "JUNIOR",
+      "enrollmentStatus": "ACTIVE",
+      "ferpaDirectoryOptOut": true,
+      "custodyAlertFlag": false,
+      "specialProgramCodes": [
+        "FERPA_RESTRICTED"
+      ],
+      "cumulativeUnweightedGpa": 3.79,
+      "cumulativeWeightedGpa": 3.81,
+      "earnedCredits": 88,
+      "academicStanding": "DEANS_HONORS_LIST",
+      "version": 1,
+      "isDeleted": false,
+      "primaryCampusLocationId": "00000000-5f6f-4471-85e7-78c816c906d5"
     }
   ],
   "EduTranscriptRecord": [
     {
-      "id": "00000000-0167-0005-0000-000000000001",
-      "attemptedCredits": 10,
-      "earnedCredits": 10,
-      "officialGrade": "Transcript Record officialGrade configuration (1)",
-      "gradePoints": 10,
-      "qualityPoints": 10,
-      "postedAt": "2026-11-01T10:00:00Z",
-      "amendmentParentId": "00000000-0167-0001-0000-000000000001",
+      "id": "00000000-5db2-4c1d-bdcd-298e10b43fcc",
+      "attemptedCredits": 4,
+      "earnedCredits": 4,
+      "officialGrade": "A",
+      "gradePoints": 4,
+      "qualityPoints": 16,
+      "postedAt": "2026-05-18T12:00:00Z",
+      "amendmentParentId": null,
       "isImmutablePosted": true,
-      "alertSource": "Transcript Record alertSource configuration (1)",
-      "stage": "Transcript Record stage configuration (1)",
-      "severity": "Transcript Record severity configuration (1)",
-      "summary": "Transcript Record summary configuration (1)",
-      "version": 1,
-      "status": "ACTIVE",
-      "isDeleted": false
+      "alertSource": "SIS_FINAL_GRADE",
+      "stage": "POSTED",
+      "severity": "NONE",
+      "summary": "CS-440 Distributed Systems & Consensus — Final Official Grade Posted",
+      "version": "1",
+      "status": "POSTED",
+      "isDeleted": false,
+      "studentId": "00000000-77da-4045-a803-2e2bd1867a16"
     },
     {
-      "id": "00000000-0167-0005-0000-000000000002",
-      "attemptedCredits": 20,
-      "earnedCredits": 20,
-      "officialGrade": "Transcript Record officialGrade configuration (2)",
-      "gradePoints": 20,
-      "qualityPoints": 20,
-      "postedAt": "2026-11-02T10:00:00Z",
-      "amendmentParentId": "00000000-0167-0001-0000-000000000002",
+      "id": "00000000-d113-4dcf-93e9-d9ba73f92810",
+      "attemptedCredits": 4,
+      "earnedCredits": 4,
+      "officialGrade": "A",
+      "gradePoints": 4,
+      "qualityPoints": 16,
+      "postedAt": "2026-05-18T12:05:00Z",
+      "amendmentParentId": null,
       "isImmutablePosted": true,
-      "alertSource": "Transcript Record alertSource configuration (2)",
-      "stage": "Transcript Record stage configuration (2)",
-      "severity": "Transcript Record severity configuration (2)",
-      "summary": "Transcript Record summary configuration (2)",
-      "version": 2,
-      "status": "IN_PROGRESS",
-      "isDeleted": false
+      "alertSource": "SIS_FINAL_GRADE",
+      "stage": "POSTED",
+      "severity": "NONE",
+      "summary": "CS-490 Senior Architecture Capstone — Summa Distinction Cleared",
+      "version": "1",
+      "status": "POSTED",
+      "isDeleted": false,
+      "studentId": "00000000-c8d9-4580-8c6b-a5111d2f699f"
     },
     {
-      "id": "00000000-0167-0005-0000-000000000003",
-      "attemptedCredits": 30,
-      "earnedCredits": 30,
-      "officialGrade": "Transcript Record officialGrade configuration (3)",
-      "gradePoints": 30,
-      "qualityPoints": 30,
-      "postedAt": "2026-11-03T10:00:00Z",
-      "amendmentParentId": "00000000-0167-0001-0000-000000000003",
-      "isImmutablePosted": false,
-      "alertSource": "Transcript Record alertSource configuration (3)",
-      "stage": "Transcript Record stage configuration (3)",
-      "severity": "Transcript Record severity configuration (3)",
-      "summary": "Transcript Record summary configuration (3)",
-      "version": 3,
-      "status": "COMPLETED",
-      "isDeleted": false
+      "id": "00000000-6d32-43a8-9a98-93eb10262b01",
+      "attemptedCredits": 3,
+      "earnedCredits": 3,
+      "officialGrade": "A-",
+      "gradePoints": 3.7,
+      "qualityPoints": 11.1,
+      "postedAt": "2026-10-12T10:30:00Z",
+      "amendmentParentId": null,
+      "isImmutablePosted": true,
+      "alertSource": "SIS_FINAL_GRADE",
+      "stage": "POSTED",
+      "severity": "NONE",
+      "summary": "DE-510 Apache Iceberg & Lakehouse Architecture — Completed",
+      "version": "1",
+      "status": "POSTED",
+      "isDeleted": false,
+      "studentId": "00000000-c8e5-414e-b882-72f6d169abf8"
+    },
+    {
+      "id": "00000000-bc44-4398-a939-4c465b310393",
+      "attemptedCredits": 4,
+      "earnedCredits": 4,
+      "officialGrade": "B+",
+      "gradePoints": 3.3,
+      "qualityPoints": 13.2,
+      "postedAt": "2026-05-19T09:15:00Z",
+      "amendmentParentId": null,
+      "isImmutablePosted": true,
+      "alertSource": "SIS_FINAL_GRADE",
+      "stage": "POSTED",
+      "severity": "NONE",
+      "summary": "CS-412 Operating Systems Kernel Design — Final Official Grade Posted",
+      "version": "1",
+      "status": "POSTED",
+      "isDeleted": false,
+      "studentId": "00000000-8dff-4358-8e15-ee54045a2d0b"
+    },
+    {
+      "id": "00000000-a276-4d75-b3c6-ec6d570f2d7c",
+      "attemptedCredits": 3,
+      "earnedCredits": 3,
+      "officialGrade": "A",
+      "gradePoints": 4,
+      "qualityPoints": 12,
+      "postedAt": "2026-10-14T15:40:00Z",
+      "amendmentParentId": null,
+      "isImmutablePosted": true,
+      "alertSource": "SIS_FINAL_GRADE",
+      "stage": "POSTED",
+      "severity": "NONE",
+      "summary": "SEC-380 Applied Cryptography & Zero-Trust Identity — Completed",
+      "version": "1",
+      "status": "POSTED",
+      "isDeleted": false,
+      "studentId": "00000000-f240-418d-b89e-eb9bf3424f6f"
     }
   ],
   "FinInvoice": [
     {
-      "id": "00000000-0167-0006-0000-000000000001",
-      "legalEntityId": "00000000-0167-0001-0000-000000000001",
-      "type": "Invoice type configuration (1)",
-      "partnerName": "Invoice #1 — Enterprise Primary Record",
-      "invoiceDate": "2026-11-01T10:00:00Z",
-      "dueDate": "2026-11-01T10:00:00Z",
-      "totalAmount": 1250,
+      "id": "00000000-ce32-4fe7-b36c-00edaa2186b6",
+      "legalEntityId": "00000000-c933-4fd0-9f28-25bb29bed76f",
+      "type": "DUPLICATE_DIPLOMA_AND_APOSTILLE",
+      "partnerName": "Elena Kowalski",
+      "invoiceDate": "2026-11-22T11:00:00Z",
+      "dueDate": "2026-12-07T23:59:59Z",
+      "totalAmount": 35,
       "currency": "USD",
-      "status": "ACTIVE",
+      "status": "PAID",
       "isDeleted": false,
-      "invoiceNumber": "FI-2026-0001",
-      "accountId": "00000000-0167-0001-0000-000000000001",
-      "billingProfileId": "00000000-0167-0001-0000-000000000001",
-      "subscriptionId": "00000000-0167-0001-0000-000000000001",
-      "customerOrderId": "00000000-0167-0001-0000-000000000001",
-      "issueDate": "2026-11-01T10:00:00Z",
-      "subtotalAmount": 1250,
-      "taxAmount": 1250,
-      "openAmount": 1250,
-      "currencyCode": "FI-2026-0001",
-      "disputeStatus": "Invoice disputeStatus configuration (1)",
-      "eInvoiceClearanceStatus": "Invoice eInvoiceClearanceStatus configuration (1)",
-      "customerName": "Invoice #1 — Enterprise Primary Record",
-      "createdAt": "2026-11-01T10:00:00Z",
-      "updatedAt": "2026-11-01T10:00:00Z"
+      "invoiceNumber": "FIN-CRD-2026-0412",
+      "accountId": "00000000-77da-4045-a803-2e2bd1867a16",
+      "billingProfileId": "00000000-cbe8-4276-8916-72f376cd4052",
+      "subscriptionId": null,
+      "customerOrderId": "00000000-f3a4-4a65-a34e-dffe07653867",
+      "issueDate": "2026-11-22T11:00:00Z",
+      "subtotalAmount": 35,
+      "taxAmount": 0,
+      "openAmount": 0,
+      "currencyCode": "USD",
+      "disputeStatus": "NONE",
+      "eInvoiceClearanceStatus": "CLEARED",
+      "customerName": "Elena Kowalski",
+      "createdAt": "2026-11-22T11:00:00Z",
+      "updatedAt": "2026-11-22T11:04:19Z"
     },
     {
-      "id": "00000000-0167-0006-0000-000000000002",
-      "legalEntityId": "00000000-0167-0001-0000-000000000002",
-      "type": "Invoice type configuration (2)",
-      "partnerName": "Invoice #2 — Enterprise Operations Record",
-      "invoiceDate": "2026-11-02T10:00:00Z",
-      "dueDate": "2026-11-02T10:00:00Z",
-      "totalAmount": 2500,
+      "id": "00000000-8d30-4038-b972-3af53b897ef3",
+      "legalEntityId": "00000000-c933-4fd0-9f28-25bb29bed76f",
+      "type": "CEU_RECERTIFICATION_FEE",
+      "partnerName": "Dr. Amara Okafor",
+      "invoiceDate": "2026-11-25T09:30:00Z",
+      "dueDate": "2026-12-25T23:59:59Z",
+      "totalAmount": 95,
       "currency": "USD",
-      "status": "IN_PROGRESS",
+      "status": "PAID",
       "isDeleted": false,
-      "invoiceNumber": "FI-2026-0002",
-      "accountId": "00000000-0167-0001-0000-000000000002",
-      "billingProfileId": "00000000-0167-0001-0000-000000000002",
-      "subscriptionId": "00000000-0167-0001-0000-000000000002",
-      "customerOrderId": "00000000-0167-0001-0000-000000000002",
-      "issueDate": "2026-11-02T10:00:00Z",
-      "subtotalAmount": 2500,
-      "taxAmount": 2500,
-      "openAmount": 2500,
-      "currencyCode": "FI-2026-0002",
-      "disputeStatus": "Invoice disputeStatus configuration (2)",
-      "eInvoiceClearanceStatus": "Invoice eInvoiceClearanceStatus configuration (2)",
-      "customerName": "Invoice #2 — Enterprise Operations Record",
-      "createdAt": "2026-11-02T10:00:00Z",
-      "updatedAt": "2026-11-02T10:00:00Z"
+      "invoiceNumber": "FIN-CRD-2026-0428",
+      "accountId": "00000000-6c69-4e7a-a2b1-bf666aa5458e",
+      "billingProfileId": "00000000-5d7d-428a-8c04-06706e6c78f1",
+      "subscriptionId": null,
+      "customerOrderId": "00000000-7094-42aa-8065-523f04fccee2",
+      "issueDate": "2026-11-25T09:30:00Z",
+      "subtotalAmount": 95,
+      "taxAmount": 0,
+      "openAmount": 0,
+      "currencyCode": "USD",
+      "disputeStatus": "NONE",
+      "eInvoiceClearanceStatus": "CLEARED",
+      "customerName": "Dr. Amara Okafor",
+      "createdAt": "2026-11-25T09:30:00Z",
+      "updatedAt": "2026-11-25T09:33:05Z"
     },
     {
-      "id": "00000000-0167-0006-0000-000000000003",
-      "legalEntityId": "00000000-0167-0001-0000-000000000003",
-      "type": "Invoice type configuration (3)",
-      "partnerName": "Invoice #3 — Enterprise Compliance Record",
-      "invoiceDate": "2026-11-03T10:00:00Z",
-      "dueDate": "2026-11-03T10:00:00Z",
-      "totalAmount": 3750,
+      "id": "00000000-6754-47e5-a20f-4d8892c8c61e",
+      "legalEntityId": "00000000-c933-4fd0-9f28-25bb29bed76f",
+      "type": "DUPLICATE_DIPLOMA_AND_APOSTILLE",
+      "partnerName": "Sora Takahashi",
+      "invoiceDate": "2026-11-29T16:15:00Z",
+      "dueDate": "2026-12-14T23:59:59Z",
+      "totalAmount": 45,
       "currency": "USD",
-      "status": "COMPLETED",
+      "status": "OPEN",
       "isDeleted": false,
-      "invoiceNumber": "FI-2026-0003",
-      "accountId": "00000000-0167-0001-0000-000000000003",
-      "billingProfileId": "00000000-0167-0001-0000-000000000003",
-      "subscriptionId": "00000000-0167-0001-0000-000000000003",
-      "customerOrderId": "00000000-0167-0001-0000-000000000003",
-      "issueDate": "2026-11-03T10:00:00Z",
-      "subtotalAmount": 3750,
-      "taxAmount": 3750,
-      "openAmount": 3750,
-      "currencyCode": "FI-2026-0003",
-      "disputeStatus": "Invoice disputeStatus configuration (3)",
-      "eInvoiceClearanceStatus": "Invoice eInvoiceClearanceStatus configuration (3)",
-      "customerName": "Invoice #3 — Enterprise Compliance Record",
-      "createdAt": "2026-11-03T10:00:00Z",
-      "updatedAt": "2026-11-03T10:00:00Z"
+      "invoiceNumber": "FIN-CRD-2026-0441",
+      "accountId": "00000000-c8d9-4580-8c6b-a5111d2f699f",
+      "billingProfileId": "00000000-f9a0-4d60-8dbe-b2042a5f2628",
+      "subscriptionId": null,
+      "customerOrderId": "00000000-cceb-4816-a6d8-9e86f33bb8d3",
+      "issueDate": "2026-11-29T16:15:00Z",
+      "subtotalAmount": 45,
+      "taxAmount": 0,
+      "openAmount": 45,
+      "currencyCode": "USD",
+      "disputeStatus": "NONE",
+      "eInvoiceClearanceStatus": "PENDING",
+      "customerName": "Sora Takahashi",
+      "createdAt": "2026-11-29T16:15:00Z",
+      "updatedAt": "2026-11-29T16:15:00Z"
+    },
+    {
+      "id": "00000000-bcc2-4a73-b1fc-ec558b916e1f",
+      "legalEntityId": "00000000-c933-4fd0-9f28-25bb29bed76f",
+      "type": "CEU_RECERTIFICATION_FEE",
+      "partnerName": "Nadia Benali",
+      "invoiceDate": "2026-12-01T10:20:00Z",
+      "dueDate": "2026-12-31T23:59:59Z",
+      "totalAmount": 95,
+      "currency": "USD",
+      "status": "PAID",
+      "isDeleted": false,
+      "invoiceNumber": "FIN-CRD-2026-0459",
+      "accountId": "00000000-26d2-4b65-98f5-72aa5385e6bb",
+      "billingProfileId": "00000000-eb5a-439e-bd14-ad8f02557155",
+      "subscriptionId": null,
+      "customerOrderId": "00000000-6b92-4b33-9508-5fa4ff67e17d",
+      "issueDate": "2026-12-01T10:20:00Z",
+      "subtotalAmount": 95,
+      "taxAmount": 0,
+      "openAmount": 0,
+      "currencyCode": "USD",
+      "disputeStatus": "NONE",
+      "eInvoiceClearanceStatus": "CLEARED",
+      "customerName": "Nadia Benali",
+      "createdAt": "2026-12-01T10:20:00Z",
+      "updatedAt": "2026-12-01T10:22:41Z"
     }
   ],
   "HrEmployee": [
     {
-      "id": "00000000-0167-0007-0000-000000000001",
-      "employeeNumber": "HE-2026-0001",
-      "firstName": "Employee #1 — Enterprise Primary Record",
-      "lastName": "Employee #1 — Enterprise Primary Record",
-      "preferredName": "Employee #1 — Enterprise Primary Record",
-      "email": "ops-team-1@rapider-enterprise.io",
-      "personalEmail": "ops-team-1@rapider-enterprise.io",
-      "phone": "+1-555-019-2801",
-      "jobTitle": "Employee #1 — Enterprise Primary Record",
+      "id": "00000000-0e9d-4ad7-931b-2bfc5f038851",
+      "employeeNumber": "EMP-NBU-0104",
+      "firstName": "Helena",
+      "lastName": "Vance",
+      "preferredName": "Dr. Helena Vance",
+      "email": "helena.vance@northbridge.edu",
+      "personalEmail": "helena.vance.phd@gmail.com",
+      "phone": "+14155550142",
+      "jobTitle": "University Registrar & Chief Credential Officer",
       "status": "ACTIVE",
-      "workerType": "Employee workerType configuration (1)",
-      "employmentType": "Employee employmentType configuration (1)",
-      "hireDate": "2026-11-01T10:00:00Z",
-      "startDate": "2026-11-01T10:00:00Z",
-      "endDate": "2026-11-01T10:00:00Z",
-      "departmentId": "00000000-0167-0001-0000-000000000001",
-      "managerId": "00000000-0167-0001-0000-000000000001",
-      "positionId": "00000000-0167-0001-0000-000000000001",
-      "jobProfileId": "00000000-0167-0001-0000-000000000001",
-      "locationId": "00000000-0167-0001-0000-000000000001",
-      "legalEntityId": "00000000-0167-0001-0000-000000000001",
-      "weeklyHours": 10,
-      "timeZone": "Employee timeZone configuration (1)",
-      "avatarColor": "Employee avatarColor configuration (1)",
-      "notes": "Employee notes configuration (1)",
+      "workerType": "FULL_TIME",
+      "employmentType": "SALARIED_EXEMPT",
+      "hireDate": "2019-08-15T00:00:00Z",
+      "startDate": "2019-08-15T00:00:00Z",
+      "endDate": null,
+      "departmentId": "00000000-c396-42e7-b1d2-83bbb2ed6290",
+      "managerId": null,
+      "positionId": "00000000-7085-4f85-9b7b-1459eeeae74b",
+      "jobProfileId": "00000000-080f-4cc3-99c1-96e73bc121c1",
+      "locationId": "00000000-5f6f-4471-85e7-78c816c906d5",
+      "legalEntityId": "00000000-c933-4fd0-9f28-25bb29bed76f",
+      "weeklyHours": 40,
+      "timeZone": "America/Los_Angeles",
+      "avatarColor": "#6854df",
+      "notes": "Authorized dual-control registrar signatory for ACADEMIC_DIPLOMA issuance.",
       "isDeleted": false
     },
     {
-      "id": "00000000-0167-0007-0000-000000000002",
-      "employeeNumber": "HE-2026-0002",
-      "firstName": "Employee #2 — Enterprise Operations Record",
-      "lastName": "Employee #2 — Enterprise Operations Record",
-      "preferredName": "Employee #2 — Enterprise Operations Record",
-      "email": "ops-team-2@rapider-enterprise.io",
-      "personalEmail": "ops-team-2@rapider-enterprise.io",
-      "phone": "+1-555-019-2802",
-      "jobTitle": "Employee #2 — Enterprise Operations Record",
-      "status": "IN_PROGRESS",
-      "workerType": "Employee workerType configuration (2)",
-      "employmentType": "Employee employmentType configuration (2)",
-      "hireDate": "2026-11-02T10:00:00Z",
-      "startDate": "2026-11-02T10:00:00Z",
-      "endDate": "2026-11-02T10:00:00Z",
-      "departmentId": "00000000-0167-0001-0000-000000000002",
-      "managerId": "00000000-0167-0001-0000-000000000002",
-      "positionId": "00000000-0167-0001-0000-000000000002",
-      "jobProfileId": "00000000-0167-0001-0000-000000000002",
-      "locationId": "00000000-0167-0001-0000-000000000002",
-      "legalEntityId": "00000000-0167-0001-0000-000000000002",
-      "weeklyHours": 20,
-      "timeZone": "Employee timeZone configuration (2)",
-      "avatarColor": "Employee avatarColor configuration (2)",
-      "notes": "Employee notes configuration (2)",
+      "id": "00000000-546b-4be8-905a-a43f23f5afd4",
+      "employeeNumber": "EMP-NBU-0118",
+      "firstName": "Marcus",
+      "lastName": "Chen",
+      "preferredName": "Prof. Marcus Chen",
+      "email": "marcus.chen@northbridge.edu",
+      "personalEmail": "mchen.systems@gmail.com",
+      "phone": "+14155550148",
+      "jobTitle": "Dean of Engineering & Data Science",
+      "status": "ACTIVE",
+      "workerType": "FULL_TIME",
+      "employmentType": "SALARIED_EXEMPT",
+      "hireDate": "2020-01-10T00:00:00Z",
+      "startDate": "2020-01-10T00:00:00Z",
+      "endDate": null,
+      "departmentId": "00000000-4379-4239-8f17-8f22a82012eb",
+      "managerId": "00000000-0e9d-4ad7-931b-2bfc5f038851",
+      "positionId": "00000000-e2f8-48dd-97d8-e2b6dd75e54c",
+      "jobProfileId": "00000000-22ca-43fc-8d04-e17630cf14ee",
+      "locationId": "00000000-5f6f-4471-85e7-78c816c906d5",
+      "legalEntityId": "00000000-c933-4fd0-9f28-25bb29bed76f",
+      "weeklyHours": 40,
+      "timeZone": "America/Los_Angeles",
+      "avatarColor": "#2563eb",
+      "notes": "Faculty co-signer for Engineering badges and CLR v2.0 achievement bundles.",
       "isDeleted": false
     },
     {
-      "id": "00000000-0167-0007-0000-000000000003",
-      "employeeNumber": "HE-2026-0003",
-      "firstName": "Employee #3 — Enterprise Compliance Record",
-      "lastName": "Employee #3 — Enterprise Compliance Record",
-      "preferredName": "Employee #3 — Enterprise Compliance Record",
-      "email": "ops-team-3@rapider-enterprise.io",
-      "personalEmail": "ops-team-3@rapider-enterprise.io",
-      "phone": "+1-555-019-2803",
-      "jobTitle": "Employee #3 — Enterprise Compliance Record",
-      "status": "COMPLETED",
-      "workerType": "Employee workerType configuration (3)",
-      "employmentType": "Employee employmentType configuration (3)",
-      "hireDate": "2026-11-03T10:00:00Z",
-      "startDate": "2026-11-03T10:00:00Z",
-      "endDate": "2026-11-03T10:00:00Z",
-      "departmentId": "00000000-0167-0001-0000-000000000003",
-      "managerId": "00000000-0167-0001-0000-000000000003",
-      "positionId": "00000000-0167-0001-0000-000000000003",
-      "jobProfileId": "00000000-0167-0001-0000-000000000003",
-      "locationId": "00000000-0167-0001-0000-000000000003",
-      "legalEntityId": "00000000-0167-0001-0000-000000000003",
-      "weeklyHours": 30,
-      "timeZone": "Employee timeZone configuration (3)",
-      "avatarColor": "Employee avatarColor configuration (3)",
-      "notes": "Employee notes configuration (3)",
+      "id": "00000000-d583-49d4-b0c3-099aebfac18d",
+      "employeeNumber": "EMP-NCESB-0027",
+      "firstName": "Priya",
+      "lastName": "Subramanian",
+      "preferredName": "Dr. Priya Subramanian",
+      "email": "priya.subramanian@ncesb.org",
+      "personalEmail": "priya.sub@proton.me",
+      "phone": "+12025550188",
+      "jobTitle": "Lead CEU Recertification Auditor & Board Chair",
+      "status": "ACTIVE",
+      "workerType": "FULL_TIME",
+      "employmentType": "SALARIED_EXEMPT",
+      "hireDate": "2021-03-01T00:00:00Z",
+      "startDate": "2021-03-01T00:00:00Z",
+      "endDate": null,
+      "departmentId": "00000000-131c-4984-a686-f283e28a9908",
+      "managerId": null,
+      "positionId": "00000000-7a08-42bf-ad83-a5e17ca98054",
+      "jobProfileId": "00000000-3ac2-43d4-b765-d2d8424b04c8",
+      "locationId": "00000000-5f6f-4471-85e7-78c816c906d5",
+      "legalEntityId": "00000000-c933-4fd0-9f28-25bb29bed76f",
+      "weeklyHours": 40,
+      "timeZone": "America/New_York",
+      "avatarColor": "#0f9d58",
+      "notes": "Primary auditor for EduRenewalSubmission CEU verification and StatusList2021 board revocations.",
+      "isDeleted": false
+    },
+    {
+      "id": "00000000-7591-44c9-8717-7a0fd95c5233",
+      "employeeNumber": "EMP-RPD-0412",
+      "firstName": "Mateo",
+      "lastName": "Alvarez",
+      "preferredName": "Mateo Alvarez",
+      "email": "mateo.alvarez@northbridge.edu",
+      "personalEmail": "mateo.alvarez.arch@gmail.com",
+      "phone": "+16505550171",
+      "jobTitle": "Principal Cloud Infrastructure Architect",
+      "status": "ACTIVE",
+      "workerType": "FULL_TIME",
+      "employmentType": "SALARIED_EXEMPT",
+      "hireDate": "2023-05-08T00:00:00Z",
+      "startDate": "2023-05-08T00:00:00Z",
+      "endDate": null,
+      "departmentId": "00000000-7b99-4f2d-b368-3497e462be13",
+      "managerId": "00000000-546b-4be8-905a-a43f23f5afd4",
+      "positionId": "00000000-a645-45a7-9b17-ff519b91ad52",
+      "jobProfileId": "00000000-8702-45da-a2af-b570dd84c0e4",
+      "locationId": "00000000-5f6f-4471-85e7-78c816c906d5",
+      "legalEntityId": "00000000-c933-4fd0-9f28-25bb29bed76f",
+      "weeklyHours": 40,
+      "timeZone": "America/Los_Angeles",
+      "avatarColor": "#0ea5e9",
+      "notes": "Synced compliance profile: holds internal Cloud Builder VC and imported AWS Solutions Architect OB 3.0.",
+      "isDeleted": false
+    },
+    {
+      "id": "00000000-6c69-4e7a-a2b1-bf666aa5458e",
+      "employeeNumber": "EMP-NBU-0295",
+      "firstName": "Amara",
+      "lastName": "Okafor",
+      "preferredName": "Dr. Amara Okafor",
+      "email": "amara.okafor@northbridge.edu",
+      "personalEmail": "amara.okafor.md@gmail.com",
+      "phone": "+14155550165",
+      "jobTitle": "Director of Laboratory & Clinical Biosafety",
+      "status": "ACTIVE",
+      "workerType": "FULL_TIME",
+      "employmentType": "SALARIED_EXEMPT",
+      "hireDate": "2022-09-01T00:00:00Z",
+      "startDate": "2022-09-01T00:00:00Z",
+      "endDate": null,
+      "departmentId": "00000000-131c-4984-a686-f283e28a9908",
+      "managerId": "00000000-d583-49d4-b0c3-099aebfac18d",
+      "positionId": "00000000-ea2d-492e-975b-f89f099f2dd2",
+      "jobProfileId": "00000000-47b3-4221-b34e-e77efd484a35",
+      "locationId": "00000000-5f6f-4471-85e7-78c816c906d5",
+      "legalEntityId": "00000000-c933-4fd0-9f28-25bb29bed76f",
+      "weeklyHours": 40,
+      "timeZone": "America/New_York",
+      "avatarColor": "#d97706",
+      "notes": "CCSBO license renewal currently UNDER_AUDIT (22.50 CEUs submitted).",
+      "isDeleted": false
+    },
+    {
+      "id": "00000000-e02e-4497-a122-5af2e5e8f8b6",
+      "employeeNumber": "EMP-NBU-0511",
+      "firstName": "Liam",
+      "lastName": "O'Connor",
+      "preferredName": "Liam O'Connor",
+      "email": "liam.oconnor@northbridge.edu",
+      "personalEmail": "liam.oconnor.data@gmail.com",
+      "phone": "+14155550189",
+      "jobTitle": "Staff Data Platform Engineer",
+      "status": "ACTIVE",
+      "workerType": "FULL_TIME",
+      "employmentType": "SALARIED_EXEMPT",
+      "hireDate": "2024-02-12T00:00:00Z",
+      "startDate": "2024-02-12T00:00:00Z",
+      "endDate": null,
+      "departmentId": "00000000-4379-4239-8f17-8f22a82012eb",
+      "managerId": "00000000-546b-4be8-905a-a43f23f5afd4",
+      "positionId": "00000000-d2fb-469f-9d87-1b1af5c4feaa",
+      "jobProfileId": "00000000-2bee-4ed6-9e9e-4fc2465fbda7",
+      "locationId": "00000000-5f6f-4471-85e7-78c816c906d5",
+      "legalEntityId": "00000000-c933-4fd0-9f28-25bb29bed76f",
+      "weeklyHours": 40,
+      "timeZone": "America/Los_Angeles",
+      "avatarColor": "#7c3aed",
+      "notes": "Completed Master Data Architect stackable pathway capstone CLR v2.0 bundle.",
       "isDeleted": false
     }
   ],
   "LrnCourse": [
     {
-      "id": "00000000-0167-0008-0000-000000000001",
-      "courseCode": "LC-2026-0001",
-      "title": "Course #1 — Enterprise Primary Record",
-      "summary": "Course summary configuration (1)",
-      "description": "Course description configuration (1)",
-      "audienceRuleRef": "Course audienceRuleRef configuration (1)",
-      "ownerUserRef": "Course ownerUserRef configuration (1)",
+      "id": "00000000-5d21-4bcf-8a6e-6f002a891545",
+      "courseCode": "RPD-CLD-301",
+      "title": "Cloud Infrastructure & Zero-Trust Deployment",
+      "summary": "Hands-on enterprise architecture course covering multi-region Kubernetes, IAM, and KMS signing.",
+      "description": "Learners build resilient multi-region cloud environments and pass a 120-minute practical lab assessment.",
+      "audienceRuleRef": "ALL_CLOUD_ENGINEERS",
+      "ownerUserRef": "00000000-7591-44c9-8717-7a0fd95c5233",
       "deliveryModes": [
-        "item-1-a",
-        "item-1-b"
+        "SELF_PACED",
+        "VIRTUAL_LAB"
       ],
-      "language": "Course language configuration (1)",
+      "language": "en-US",
       "tags": [
-        "item-1-a",
-        "item-1-b"
+        "cloud",
+        "zero-trust",
+        "kubernetes"
       ],
-      "visibility": "Course visibility configuration (1)",
-      "status": "ACTIVE",
-      "currentVersionRef": "Course currentVersionRef configuration (1)",
+      "visibility": "PUBLIC_CATALOG",
+      "status": "PUBLISHED",
+      "currentVersionRef": "v4.2",
       "isDeleted": false,
       "competencies": [
-        "item-1-a",
-        "item-1-b"
+        "Multi-Region Cloud Architecture",
+        "Zero-Trust IAM"
       ],
       "learningObjectives": [
-        "item-1-a",
-        "item-1-b"
+        "Design fault-tolerant VPC topologies",
+        "Automate KMS credential signing"
       ],
-      "targetAudienceProfile": "Course targetAudienceProfile configuration (1)",
-      "methodology": "Course methodology configuration (1)",
-      "modality": "Course modality configuration (1)",
-      "navigationMode": "Course navigationMode configuration (1)",
+      "targetAudienceProfile": "Cloud Engineers & Solutions Architects",
+      "methodology": "LAB_PRACTICUM",
+      "modality": "ONLINE_HYBRID",
+      "navigationMode": "SEQUENTIAL",
+      "userCanLeave": true,
+      "isRequired": false,
+      "isRequestable": true,
+      "haveExamination": true,
+      "haveCertificate": true,
+      "defaultParticipantQuota": 250,
+      "defaultAttendancePercentage": 85,
+      "defaultMinSuccessGrade": 75
+    },
+    {
+      "id": "00000000-d37d-4f98-8738-2a79fc9ea41f",
+      "courseCode": "NB-DE-510",
+      "title": "Data Engineering I: Lakehouse Foundations",
+      "summary": "Design ACID Apache Iceberg tables, medallion schemas, and partitioning compaction pipelines.",
+      "description": "Core foundational module in the Northbridge Master Data Architect stackable pathway.",
+      "audienceRuleRef": "DATA_PLATFORM_COHORT",
+      "ownerUserRef": "00000000-546b-4be8-905a-a43f23f5afd4",
+      "deliveryModes": [
+        "COHORT_LIVE",
+        "LAB_SANDBOX"
+      ],
+      "language": "en-US",
+      "tags": [
+        "data-engineering",
+        "iceberg",
+        "lakehouse"
+      ],
+      "visibility": "PUBLIC_CATALOG",
+      "status": "PUBLISHED",
+      "currentVersionRef": "v2.1",
+      "isDeleted": false,
+      "competencies": [
+        "Apache Iceberg & Lakehouse Modeling"
+      ],
+      "learningObjectives": [
+        "Eliminate small-file skew via compaction",
+        "Implement schema evolution contracts"
+      ],
+      "targetAudienceProfile": "Data Engineers & Analytics Architects",
+      "methodology": "PROJECT_BASED",
+      "modality": "ONLINE_COHORT",
+      "navigationMode": "FREE",
+      "userCanLeave": true,
+      "isRequired": false,
+      "isRequestable": true,
+      "haveExamination": true,
+      "haveCertificate": true,
+      "defaultParticipantQuota": 120,
+      "defaultAttendancePercentage": 80,
+      "defaultMinSuccessGrade": 80
+    },
+    {
+      "id": "00000000-71e4-4df7-b7a0-2a4c509a73ac",
+      "courseCode": "NB-DE-520",
+      "title": "Real-Time Streaming Pipelines with Kafka",
+      "summary": "Build exactly-once event streaming topologies, schema registries, and dead-letter recovery.",
+      "description": "Second core milestone in the Master Data Architect stackable pathway.",
+      "audienceRuleRef": "DATA_PLATFORM_COHORT",
+      "ownerUserRef": "00000000-546b-4be8-905a-a43f23f5afd4",
+      "deliveryModes": [
+        "COHORT_LIVE",
+        "LAB_SANDBOX"
+      ],
+      "language": "en-US",
+      "tags": [
+        "kafka",
+        "streaming",
+        "event-driven"
+      ],
+      "visibility": "PUBLIC_CATALOG",
+      "status": "PUBLISHED",
+      "currentVersionRef": "v2.0",
+      "isDeleted": false,
+      "competencies": [
+        "Event Streaming & Kafka Pipelines"
+      ],
+      "learningObjectives": [
+        "Configure idempotent producers and transactional consumers",
+        "Handle backpressure cleanly"
+      ],
+      "targetAudienceProfile": "Data Engineers & Distributed Systems Developers",
+      "methodology": "PROJECT_BASED",
+      "modality": "ONLINE_COHORT",
+      "navigationMode": "SEQUENTIAL",
+      "userCanLeave": true,
+      "isRequired": false,
+      "isRequestable": true,
+      "haveExamination": true,
+      "haveCertificate": true,
+      "defaultParticipantQuota": 100,
+      "defaultAttendancePercentage": 80,
+      "defaultMinSuccessGrade": 80
+    },
+    {
+      "id": "00000000-87e2-4aed-af3f-37c1e5e0bfe3",
+      "courseCode": "RPD-GOV-340",
+      "title": "Cloud Governance, FERPA & Cryptographic Compliance",
+      "summary": "Enterprise compliance course covering W3C StatusList2021, FERPA opt-out rules, and SOC2.",
+      "description": "Elective badge module supporting both Cloud Security and Data Architect pathways.",
+      "audienceRuleRef": "COMPLIANCE_AND_SECURITY",
+      "ownerUserRef": "00000000-0e9d-4ad7-931b-2bfc5f038851",
+      "deliveryModes": [
+        "SELF_PACED"
+      ],
+      "language": "en-US",
+      "tags": [
+        "governance",
+        "ferpa",
+        "compliance"
+      ],
+      "visibility": "PUBLIC_CATALOG",
+      "status": "PUBLISHED",
+      "currentVersionRef": "v1.4",
+      "isDeleted": false,
+      "competencies": [
+        "Zero-Trust IAM & Cryptography",
+        "Responsible AI & Algorithmic Governance"
+      ],
+      "learningObjectives": [
+        "Enforce FERPA directory opt-outs",
+        "Audit StatusList2021 revocation bitmaps"
+      ],
+      "targetAudienceProfile": "Security Architects & Registrars",
+      "methodology": "CASE_STUDY",
+      "modality": "ONLINE_SELF_PACED",
+      "navigationMode": "FREE",
       "userCanLeave": true,
       "isRequired": true,
       "isRequestable": true,
       "haveExamination": true,
       "haveCertificate": true,
-      "defaultParticipantQuota": 10,
-      "defaultAttendancePercentage": 10,
-      "defaultMinSuccessGrade": 10
+      "defaultParticipantQuota": 500,
+      "defaultAttendancePercentage": 90,
+      "defaultMinSuccessGrade": 85
     },
     {
-      "id": "00000000-0167-0008-0000-000000000002",
-      "courseCode": "LC-2026-0002",
-      "title": "Course #2 — Enterprise Operations Record",
-      "summary": "Course summary configuration (2)",
-      "description": "Course description configuration (2)",
-      "audienceRuleRef": "Course audienceRuleRef configuration (2)",
-      "ownerUserRef": "Course ownerUserRef configuration (2)",
+      "id": "00000000-ba01-43f5-8ca4-6bf2936f9140",
+      "courseCode": "NB-AI-405",
+      "title": "Applied AI Ethics & Governance Practicum",
+      "summary": "Evaluate grounded AI workflows, human-in-the-loop sign-off, and algorithmic transparency.",
+      "description": "Practicum preparing academic and enterprise teams to deploy verifiable AI governance controls.",
+      "audienceRuleRef": "AI_LEADERS",
+      "ownerUserRef": "00000000-546b-4be8-905a-a43f23f5afd4",
       "deliveryModes": [
-        "item-2-a",
-        "item-2-b"
+        "SEMINAR",
+        "CAPSTONE"
       ],
-      "language": "Course language configuration (2)",
+      "language": "en-US",
       "tags": [
-        "item-2-a",
-        "item-2-b"
+        "ai-ethics",
+        "governance",
+        "audit"
       ],
-      "visibility": "Course visibility configuration (2)",
-      "status": "IN_PROGRESS",
-      "currentVersionRef": "Course currentVersionRef configuration (2)",
+      "visibility": "INTERNAL_PREVIEW",
+      "status": "DRAFT",
+      "currentVersionRef": "v0.9",
       "isDeleted": false,
       "competencies": [
-        "item-2-a",
-        "item-2-b"
+        "Responsible AI & Algorithmic Governance"
       ],
       "learningObjectives": [
-        "item-2-a",
-        "item-2-b"
+        "Design human confirmation gates for AI recommendations"
       ],
-      "targetAudienceProfile": "Course targetAudienceProfile configuration (2)",
-      "methodology": "Course methodology configuration (2)",
-      "modality": "Course modality configuration (2)",
-      "navigationMode": "Course navigationMode configuration (2)",
+      "targetAudienceProfile": "AI Product & Governance Leads",
+      "methodology": "WORKSHOP",
+      "modality": "HYBRID",
+      "navigationMode": "SEQUENTIAL",
       "userCanLeave": true,
-      "isRequired": true,
-      "isRequestable": true,
-      "haveExamination": true,
-      "haveCertificate": true,
-      "defaultParticipantQuota": 20,
-      "defaultAttendancePercentage": 20,
-      "defaultMinSuccessGrade": 20
-    },
-    {
-      "id": "00000000-0167-0008-0000-000000000003",
-      "courseCode": "LC-2026-0003",
-      "title": "Course #3 — Enterprise Compliance Record",
-      "summary": "Course summary configuration (3)",
-      "description": "Course description configuration (3)",
-      "audienceRuleRef": "Course audienceRuleRef configuration (3)",
-      "ownerUserRef": "Course ownerUserRef configuration (3)",
-      "deliveryModes": [
-        "item-3-a",
-        "item-3-b"
-      ],
-      "language": "Course language configuration (3)",
-      "tags": [
-        "item-3-a",
-        "item-3-b"
-      ],
-      "visibility": "Course visibility configuration (3)",
-      "status": "COMPLETED",
-      "currentVersionRef": "Course currentVersionRef configuration (3)",
-      "isDeleted": false,
-      "competencies": [
-        "item-3-a",
-        "item-3-b"
-      ],
-      "learningObjectives": [
-        "item-3-a",
-        "item-3-b"
-      ],
-      "targetAudienceProfile": "Course targetAudienceProfile configuration (3)",
-      "methodology": "Course methodology configuration (3)",
-      "modality": "Course modality configuration (3)",
-      "navigationMode": "Course navigationMode configuration (3)",
-      "userCanLeave": false,
       "isRequired": false,
       "isRequestable": false,
       "haveExamination": false,
-      "haveCertificate": false,
-      "defaultParticipantQuota": 30,
-      "defaultAttendancePercentage": 30,
-      "defaultMinSuccessGrade": 30
-    }
-  ],
-  "LrnCredential": [
-    {
-      "id": "00000000-0167-0009-0000-000000000001",
-      "learnerRef": "Learning Credential learnerRef configuration (1)",
-      "courseRef": "Learning Credential courseRef configuration (1)",
-      "enrollmentRef": "Learning Credential enrollmentRef configuration (1)",
-      "type": "Learning Credential type configuration (1)",
-      "issuedAt": "2026-11-01T10:00:00Z",
-      "expiresAt": "2026-11-01T10:00:00Z",
-      "verificationCode": "LC-2026-0001",
-      "templateVersion": "Learning Credential templateVersion configuration (1)",
-      "revokedAt": "2026-11-01T10:00:00Z",
-      "isDeleted": false,
-      "completionDecisionRef": "Learning Credential completionDecisionRef configuration (1)",
-      "status": "ACTIVE"
-    },
-    {
-      "id": "00000000-0167-0009-0000-000000000002",
-      "learnerRef": "Learning Credential learnerRef configuration (2)",
-      "courseRef": "Learning Credential courseRef configuration (2)",
-      "enrollmentRef": "Learning Credential enrollmentRef configuration (2)",
-      "type": "Learning Credential type configuration (2)",
-      "issuedAt": "2026-11-02T10:00:00Z",
-      "expiresAt": "2026-11-02T10:00:00Z",
-      "verificationCode": "LC-2026-0002",
-      "templateVersion": "Learning Credential templateVersion configuration (2)",
-      "revokedAt": "2026-11-02T10:00:00Z",
-      "isDeleted": false,
-      "completionDecisionRef": "Learning Credential completionDecisionRef configuration (2)",
-      "status": "IN_PROGRESS"
-    },
-    {
-      "id": "00000000-0167-0009-0000-000000000003",
-      "learnerRef": "Learning Credential learnerRef configuration (3)",
-      "courseRef": "Learning Credential courseRef configuration (3)",
-      "enrollmentRef": "Learning Credential enrollmentRef configuration (3)",
-      "type": "Learning Credential type configuration (3)",
-      "issuedAt": "2026-11-03T10:00:00Z",
-      "expiresAt": "2026-11-03T10:00:00Z",
-      "verificationCode": "LC-2026-0003",
-      "templateVersion": "Learning Credential templateVersion configuration (3)",
-      "revokedAt": "2026-11-03T10:00:00Z",
-      "isDeleted": false,
-      "completionDecisionRef": "Learning Credential completionDecisionRef configuration (3)",
-      "status": "COMPLETED"
+      "haveCertificate": true,
+      "defaultParticipantQuota": 60,
+      "defaultAttendancePercentage": 85,
+      "defaultMinSuccessGrade": 80
     }
   ],
   "LrnEnrollment": [
     {
-      "id": "00000000-0167-0010-0000-000000000001",
-      "learnerRef": "Course Enrollment learnerRef configuration (1)",
-      "courseRef": "Course Enrollment courseRef configuration (1)",
-      "courseVersionRef": "Course Enrollment courseVersionRef configuration (1)",
-      "assignmentRef": "Course Enrollment assignmentRef configuration (1)",
-      "state": "Course Enrollment state configuration (1)",
-      "startedAt": "2026-11-01T10:00:00Z",
-      "lastActivityAt": "2026-11-01T10:00:00Z",
-      "completedAt": "2026-11-01T10:00:00Z",
-      "finalScore": 85,
-      "completionEvidenceRef": "Course Enrollment completionEvidenceRef configuration (1)",
-      "source": "Course Enrollment source configuration (1)",
+      "id": "00000000-6333-4907-8b1c-d7917671922a",
+      "learnerRef": "00000000-7591-44c9-8717-7a0fd95c5233",
+      "courseRef": "00000000-5d21-4bcf-8a6e-6f002a891545",
+      "courseVersionRef": "v4.2",
+      "assignmentRef": "COHORT-2026-Q4-CLOUD",
+      "state": "COMPLETED",
+      "startedAt": "2026-10-01T08:00:00Z",
+      "lastActivityAt": "2026-11-18T14:00:00Z",
+      "completedAt": "2026-11-18T14:15:00Z",
+      "finalScore": 94,
+      "completionEvidenceRef": "examAttempt:00000000-1db9-44da-99e7-04cc62002f63",
+      "source": "SELF_ENROLL",
       "isDeleted": false,
-      "adminNotes": "Course Enrollment adminNotes configuration (1)",
-      "attendancePercentage": 10,
+      "adminNotes": "Passed practical cloud architecture lab on first attempt.",
+      "attendancePercentage": 100,
       "evaluationCompleted": true,
-      "cohortRef": "Course Enrollment cohortRef configuration (1)",
-      "completionPolicySnapshot": "Course Enrollment completionPolicySnapshot configuration (1)",
-      "status": "ACTIVE"
-    },
-    {
-      "id": "00000000-0167-0010-0000-000000000002",
-      "learnerRef": "Course Enrollment learnerRef configuration (2)",
-      "courseRef": "Course Enrollment courseRef configuration (2)",
-      "courseVersionRef": "Course Enrollment courseVersionRef configuration (2)",
-      "assignmentRef": "Course Enrollment assignmentRef configuration (2)",
-      "state": "Course Enrollment state configuration (2)",
-      "startedAt": "2026-11-02T10:00:00Z",
-      "lastActivityAt": "2026-11-02T10:00:00Z",
-      "completedAt": "2026-11-02T10:00:00Z",
-      "finalScore": 90,
-      "completionEvidenceRef": "Course Enrollment completionEvidenceRef configuration (2)",
-      "source": "Course Enrollment source configuration (2)",
-      "isDeleted": false,
-      "adminNotes": "Course Enrollment adminNotes configuration (2)",
-      "attendancePercentage": 20,
-      "evaluationCompleted": true,
-      "cohortRef": "Course Enrollment cohortRef configuration (2)",
-      "completionPolicySnapshot": "Course Enrollment completionPolicySnapshot configuration (2)",
-      "status": "IN_PROGRESS"
-    },
-    {
-      "id": "00000000-0167-0010-0000-000000000003",
-      "learnerRef": "Course Enrollment learnerRef configuration (3)",
-      "courseRef": "Course Enrollment courseRef configuration (3)",
-      "courseVersionRef": "Course Enrollment courseVersionRef configuration (3)",
-      "assignmentRef": "Course Enrollment assignmentRef configuration (3)",
-      "state": "Course Enrollment state configuration (3)",
-      "startedAt": "2026-11-03T10:00:00Z",
-      "lastActivityAt": "2026-11-03T10:00:00Z",
-      "completedAt": "2026-11-03T10:00:00Z",
-      "finalScore": 95,
-      "completionEvidenceRef": "Course Enrollment completionEvidenceRef configuration (3)",
-      "source": "Course Enrollment source configuration (3)",
-      "isDeleted": false,
-      "adminNotes": "Course Enrollment adminNotes configuration (3)",
-      "attendancePercentage": 30,
-      "evaluationCompleted": false,
-      "cohortRef": "Course Enrollment cohortRef configuration (3)",
-      "completionPolicySnapshot": "Course Enrollment completionPolicySnapshot configuration (3)",
+      "cohortRef": "2026-Q4-CLOUD-04",
+      "completionPolicySnapshot": "MIN_SCORE_75_LAB_PASS",
       "status": "COMPLETED"
+    },
+    {
+      "id": "00000000-b95f-4aa5-811d-c229a013da33",
+      "learnerRef": "00000000-e02e-4497-a122-5af2e5e8f8b6",
+      "courseRef": "00000000-d37d-4f98-8738-2a79fc9ea41f",
+      "courseVersionRef": "v2.1",
+      "assignmentRef": "PATHWAY-MDA-2026",
+      "state": "COMPLETED",
+      "startedAt": "2026-09-02T09:00:00Z",
+      "lastActivityAt": "2026-10-12T15:30:00Z",
+      "completedAt": "2026-10-12T15:45:00Z",
+      "finalScore": 96.5,
+      "completionEvidenceRef": "capstone:lakehouse-compaction-v2",
+      "source": "MANAGER_ASSIGNED",
+      "isDeleted": false,
+      "adminNotes": "Completed Lakehouse Foundations badge; triggered pathway evaluation.",
+      "attendancePercentage": 95,
+      "evaluationCompleted": true,
+      "cohortRef": "NB-DE-COHORT-19",
+      "completionPolicySnapshot": "MIN_SCORE_80",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "00000000-a99e-4498-80b7-d5265612e93e",
+      "learnerRef": "00000000-e02e-4497-a122-5af2e5e8f8b6",
+      "courseRef": "00000000-71e4-4df7-b7a0-2a4c509a73ac",
+      "courseVersionRef": "v2.0",
+      "assignmentRef": "PATHWAY-MDA-2026",
+      "state": "COMPLETED",
+      "startedAt": "2026-10-15T09:00:00Z",
+      "lastActivityAt": "2026-11-14T16:20:00Z",
+      "completedAt": "2026-11-14T16:30:00Z",
+      "finalScore": 92,
+      "completionEvidenceRef": "capstone:kafka-exactly-once",
+      "source": "PATHWAY_AUTO",
+      "isDeleted": false,
+      "adminNotes": "Completed Real-Time Streaming Pipelines badge.",
+      "attendancePercentage": 92,
+      "evaluationCompleted": true,
+      "cohortRef": "NB-STREAM-COHORT-07",
+      "completionPolicySnapshot": "MIN_SCORE_80",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "00000000-e31d-4ea1-bf40-3f320b2b63e3",
+      "learnerRef": "00000000-77da-4045-a803-2e2bd1867a16",
+      "courseRef": "00000000-87e2-4aed-af3f-37c1e5e0bfe3",
+      "courseVersionRef": "v1.4",
+      "assignmentRef": "NBU-SENIOR-GOV",
+      "state": "COMPLETED",
+      "startedAt": "2026-09-10T10:00:00Z",
+      "lastActivityAt": "2026-11-04T11:10:00Z",
+      "completedAt": "2026-11-04T11:20:00Z",
+      "finalScore": 95.8,
+      "completionEvidenceRef": "examAttempt:00000000-2904-43c7-ba71-6d5177f441c0",
+      "source": "PROGRAM_REQUIREMENT",
+      "isDeleted": false,
+      "adminNotes": "Magna Cum Laude distinction verified.",
+      "attendancePercentage": 100,
+      "evaluationCompleted": true,
+      "cohortRef": "2026-SPRING-BS",
+      "completionPolicySnapshot": "MIN_SCORE_85",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "00000000-ca27-410d-b689-a8f656e7735d",
+      "learnerRef": "00000000-c8e5-414e-b882-72f6d169abf8",
+      "courseRef": "00000000-d37d-4f98-8738-2a79fc9ea41f",
+      "courseVersionRef": "v2.1",
+      "assignmentRef": "PATHWAY-MDA-2026",
+      "state": "IN_PROGRESS",
+      "startedAt": "2026-11-01T09:00:00Z",
+      "lastActivityAt": "2026-12-02T17:45:00Z",
+      "completedAt": null,
+      "finalScore": 84.5,
+      "completionEvidenceRef": null,
+      "source": "SELF_ENROLL",
+      "isDeleted": false,
+      "adminNotes": "Module 4 of 5 complete; eligible for badge issuance upon final quiz.",
+      "attendancePercentage": 90,
+      "evaluationCompleted": false,
+      "cohortRef": "NB-DE-COHORT-20",
+      "completionPolicySnapshot": "MIN_SCORE_80",
+      "status": "IN_PROGRESS"
+    }
+  ],
+  "LrnCredential": [
+    {
+      "id": "00000000-9c80-42bb-a4f5-32ced18ceabe",
+      "learnerRef": "00000000-77da-4045-a803-2e2bd1867a16",
+      "courseRef": "00000000-87e2-4aed-af3f-37c1e5e0bfe3",
+      "enrollmentRef": "00000000-e31d-4ea1-bf40-3f320b2b63e3",
+      "type": "ACADEMIC_DIPLOMA",
+      "issuedAt": "2026-11-20T10:00:00Z",
+      "expiresAt": null,
+      "verificationCode": "LRN-NBU-CS-BS-2026",
+      "templateVersion": "v3.0",
+      "revokedAt": null,
+      "isDeleted": false,
+      "completionDecisionRef": "SIS_GRADUATION_CLEARANCE_2026",
+      "status": "EARNED"
+    },
+    {
+      "id": "00000000-7ca5-40b7-92f1-3b1472756c0c",
+      "learnerRef": "00000000-7591-44c9-8717-7a0fd95c5233",
+      "courseRef": "00000000-5d21-4bcf-8a6e-6f002a891545",
+      "enrollmentRef": "00000000-6333-4907-8b1c-d7917671922a",
+      "type": "COURSE_CERTIFICATE",
+      "issuedAt": "2026-11-18T14:30:00Z",
+      "expiresAt": "2028-11-18T14:30:00Z",
+      "verificationCode": "LRN-RPD-CLD-2026",
+      "templateVersion": "v4.2",
+      "revokedAt": null,
+      "isDeleted": false,
+      "completionDecisionRef": "LRN_COURSE_PASS_94",
+      "status": "EARNED"
+    },
+    {
+      "id": "00000000-7227-4ec0-a273-4a6c0c63d1e5",
+      "learnerRef": "00000000-6c69-4e7a-a2b1-bf666aa5458e",
+      "courseRef": "00000000-87e2-4aed-af3f-37c1e5e0bfe3",
+      "enrollmentRef": "00000000-e31d-4ea1-bf40-3f320b2b63e3",
+      "type": "PROFESSIONAL_LICENSE",
+      "issuedAt": "2025-01-25T12:00:00Z",
+      "expiresAt": "2027-01-25T23:59:59Z",
+      "verificationCode": "LRN-NCESB-CCSBO-2025",
+      "templateVersion": "v2.0",
+      "revokedAt": null,
+      "isDeleted": false,
+      "completionDecisionRef": "EXAM_164_PASS_92",
+      "status": "EARNED"
+    },
+    {
+      "id": "00000000-ded2-44d5-9615-0816d51a8333",
+      "learnerRef": "00000000-e02e-4497-a122-5af2e5e8f8b6",
+      "courseRef": "00000000-d37d-4f98-8738-2a79fc9ea41f",
+      "enrollmentRef": "00000000-b95f-4aa5-811d-c229a013da33",
+      "type": "MICRO_BADGE",
+      "issuedAt": "2026-10-12T16:00:00Z",
+      "expiresAt": "2029-10-12T16:00:00Z",
+      "verificationCode": "LRN-NB-DE1-2026",
+      "templateVersion": "v2.1",
+      "revokedAt": null,
+      "isDeleted": false,
+      "completionDecisionRef": "LRN_COURSE_PASS_96",
+      "status": "EARNED"
+    },
+    {
+      "id": "00000000-eb2d-465e-9ff7-affca514a756",
+      "learnerRef": "00000000-e02e-4497-a122-5af2e5e8f8b6",
+      "courseRef": "00000000-71e4-4df7-b7a0-2a4c509a73ac",
+      "enrollmentRef": "00000000-a99e-4498-80b7-d5265612e93e",
+      "type": "MICRO_BADGE",
+      "issuedAt": "2026-11-14T16:30:00Z",
+      "expiresAt": "2029-11-14T16:30:00Z",
+      "verificationCode": "LRN-NB-STR-2026",
+      "templateVersion": "v2.0",
+      "revokedAt": null,
+      "isDeleted": false,
+      "completionDecisionRef": "LRN_COURSE_PASS_92",
+      "status": "EARNED"
+    },
+    {
+      "id": "00000000-f44f-420a-981d-d5649c99971c",
+      "learnerRef": "00000000-e02e-4497-a122-5af2e5e8f8b6",
+      "courseRef": "00000000-d37d-4f98-8738-2a79fc9ea41f",
+      "enrollmentRef": "00000000-b95f-4aa5-811d-c229a013da33",
+      "type": "CLR_BUNDLE",
+      "issuedAt": "2026-11-28T12:00:00Z",
+      "expiresAt": null,
+      "verificationCode": "LRN-NB-MDA-CLR-2026",
+      "templateVersion": "v2.0",
+      "revokedAt": null,
+      "isDeleted": false,
+      "completionDecisionRef": "PATHWAY_CAPSTONE_AUTO",
+      "status": "EARNED"
     }
   ],
   "LrnSkillDefinition": [
     {
-      "id": "00000000-0167-0011-0000-000000000001",
-      "taxonomyRef": "Skill Definition taxonomyRef configuration (1)",
-      "code": "LSD-2026-0001",
-      "label": "Skill Definition #1 — Enterprise Primary Record",
-      "description": "Skill Definition description configuration (1)",
-      "category": "Skill Definition category configuration (1)",
-      "parentRef": "Skill Definition parentRef configuration (1)",
+      "id": "00000000-d743-4fe9-bc3f-7ab16323c542",
+      "taxonomyRef": "00000000-f150-4945-bff5-9ac49f4f4d12",
+      "code": "SKL-DIST-SYS",
+      "label": "Distributed Systems & Consensus",
+      "description": "Design fault-tolerant distributed services, consensus protocols, and replication topologies.",
+      "category": "Computer Science",
+      "parentRef": null,
       "synonyms": [
-        "item-1-a",
-        "item-1-b"
+        "Distributed",
+        "Computer Science"
       ],
       "localeLabels": {
-        "configured": true,
-        "tier": 1
+        "en": "Distributed Systems & Consensus"
       },
-      "version": 1,
-      "proficiencyScaleRef": "Skill Definition proficiencyScaleRef configuration (1)",
+      "version": "2026.1",
+      "proficiencyScaleRef": "00000000-9c9a-44f5-bcad-ee2c69f25166",
       "status": "ACTIVE",
       "canonicalExternalRef": {
-        "configured": true,
-        "tier": 1
+        "framework": "ESCO_ONET_LIGHTCAST",
+        "uri": "https://skills.rapider.io/taxonomy/SKL-DIST-SYS"
       },
       "isDeleted": false,
-      "recordVersion": 10
+      "recordVersion": 1
     },
     {
-      "id": "00000000-0167-0011-0000-000000000002",
-      "taxonomyRef": "Skill Definition taxonomyRef configuration (2)",
-      "code": "LSD-2026-0002",
-      "label": "Skill Definition #2 — Enterprise Operations Record",
-      "description": "Skill Definition description configuration (2)",
-      "category": "Skill Definition category configuration (2)",
-      "parentRef": "Skill Definition parentRef configuration (2)",
+      "id": "00000000-c47f-4343-a5ce-ed97a5ff3616",
+      "taxonomyRef": "00000000-f150-4945-bff5-9ac49f4f4d12",
+      "code": "SKL-CLOUD-ARCH",
+      "label": "Multi-Region Cloud Architecture",
+      "description": "Architect high-availability VPC, IAM, and Kubernetes workloads across cloud availability zones.",
+      "category": "Cloud Infrastructure",
+      "parentRef": null,
       "synonyms": [
-        "item-2-a",
-        "item-2-b"
+        "Multi-Region",
+        "Cloud Infrastructure"
       ],
       "localeLabels": {
-        "configured": true,
-        "tier": 2
+        "en": "Multi-Region Cloud Architecture"
       },
-      "version": 2,
-      "proficiencyScaleRef": "Skill Definition proficiencyScaleRef configuration (2)",
-      "status": "IN_PROGRESS",
+      "version": "2026.1",
+      "proficiencyScaleRef": "00000000-9c9a-44f5-bcad-ee2c69f25166",
+      "status": "ACTIVE",
       "canonicalExternalRef": {
-        "configured": true,
-        "tier": 2
+        "framework": "ESCO_ONET_LIGHTCAST",
+        "uri": "https://skills.rapider.io/taxonomy/SKL-CLOUD-ARCH"
       },
       "isDeleted": false,
-      "recordVersion": 20
+      "recordVersion": 1
     },
     {
-      "id": "00000000-0167-0011-0000-000000000003",
-      "taxonomyRef": "Skill Definition taxonomyRef configuration (3)",
-      "code": "LSD-2026-0003",
-      "label": "Skill Definition #3 — Enterprise Compliance Record",
-      "description": "Skill Definition description configuration (3)",
-      "category": "Skill Definition category configuration (3)",
-      "parentRef": "Skill Definition parentRef configuration (3)",
+      "id": "00000000-74e8-45a4-b12a-ab766f46def8",
+      "taxonomyRef": "00000000-f150-4945-bff5-9ac49f4f4d12",
+      "code": "SKL-ZERO-TRUST",
+      "label": "Zero-Trust IAM & Cryptography",
+      "description": "Implement Ed25519/W3C VC signing, OIDC federation, KMS key rotation, and least-privilege policies.",
+      "category": "Security & Governance",
+      "parentRef": null,
       "synonyms": [
-        "item-3-a",
-        "item-3-b"
+        "Zero-Trust",
+        "Security & Governance"
       ],
       "localeLabels": {
-        "configured": true,
-        "tier": 3
+        "en": "Zero-Trust IAM & Cryptography"
       },
-      "version": 3,
-      "proficiencyScaleRef": "Skill Definition proficiencyScaleRef configuration (3)",
-      "status": "COMPLETED",
+      "version": "2026.1",
+      "proficiencyScaleRef": "00000000-9c9a-44f5-bcad-ee2c69f25166",
+      "status": "ACTIVE",
       "canonicalExternalRef": {
-        "configured": true,
-        "tier": 3
+        "framework": "ESCO_ONET_LIGHTCAST",
+        "uri": "https://skills.rapider.io/taxonomy/SKL-ZERO-TRUST"
       },
       "isDeleted": false,
-      "recordVersion": 30
+      "recordVersion": 1
+    },
+    {
+      "id": "00000000-c9ce-49c0-83ee-a023e4210513",
+      "taxonomyRef": "00000000-f150-4945-bff5-9ac49f4f4d12",
+      "code": "SKL-LAKEHOUSE",
+      "label": "Apache Iceberg & Lakehouse Modeling",
+      "description": "Build ACID lakehouse pipelines, partition compaction strategies, and dimensional star schemas.",
+      "category": "Data Engineering",
+      "parentRef": null,
+      "synonyms": [
+        "Apache",
+        "Data Engineering"
+      ],
+      "localeLabels": {
+        "en": "Apache Iceberg & Lakehouse Modeling"
+      },
+      "version": "2026.1",
+      "proficiencyScaleRef": "00000000-9c9a-44f5-bcad-ee2c69f25166",
+      "status": "ACTIVE",
+      "canonicalExternalRef": {
+        "framework": "ESCO_ONET_LIGHTCAST",
+        "uri": "https://skills.rapider.io/taxonomy/SKL-LAKEHOUSE"
+      },
+      "isDeleted": false,
+      "recordVersion": 1
+    },
+    {
+      "id": "00000000-4930-4dfd-b3ee-9459b52ec64f",
+      "taxonomyRef": "00000000-f150-4945-bff5-9ac49f4f4d12",
+      "code": "SKL-STREAM-KAFKA",
+      "label": "Event Streaming & Kafka Pipelines",
+      "description": "Author idempotent Kafka consumers, dead-letter recovery, and stateful stream aggregations.",
+      "category": "Data Engineering",
+      "parentRef": null,
+      "synonyms": [
+        "Event",
+        "Data Engineering"
+      ],
+      "localeLabels": {
+        "en": "Event Streaming & Kafka Pipelines"
+      },
+      "version": "2026.1",
+      "proficiencyScaleRef": "00000000-9c9a-44f5-bcad-ee2c69f25166",
+      "status": "ACTIVE",
+      "canonicalExternalRef": {
+        "framework": "ESCO_ONET_LIGHTCAST",
+        "uri": "https://skills.rapider.io/taxonomy/SKL-STREAM-KAFKA"
+      },
+      "isDeleted": false,
+      "recordVersion": 1
+    },
+    {
+      "id": "00000000-ea32-4aca-b384-b1f5afa0df29",
+      "taxonomyRef": "00000000-f150-4945-bff5-9ac49f4f4d12",
+      "code": "SKL-BIOSAFETY",
+      "label": "Clinical & Laboratory Biosafety Compliance",
+      "description": "Enforce OSHA/CDC BSL-2/BSL-3 containment protocols, incident triage, and regulatory audits.",
+      "category": "Safety & Licensing",
+      "parentRef": null,
+      "synonyms": [
+        "Clinical",
+        "Safety & Licensing"
+      ],
+      "localeLabels": {
+        "en": "Clinical & Laboratory Biosafety Compliance"
+      },
+      "version": "2026.1",
+      "proficiencyScaleRef": "00000000-9c9a-44f5-bcad-ee2c69f25166",
+      "status": "ACTIVE",
+      "canonicalExternalRef": {
+        "framework": "ESCO_ONET_LIGHTCAST",
+        "uri": "https://skills.rapider.io/taxonomy/SKL-BIOSAFETY"
+      },
+      "isDeleted": false,
+      "recordVersion": 1
+    },
+    {
+      "id": "00000000-b112-4ea5-82de-96b921aa4aad",
+      "taxonomyRef": "00000000-f150-4945-bff5-9ac49f4f4d12",
+      "code": "SKL-HAZMAT-AUD",
+      "label": "Environmental Hazard Risk Auditing",
+      "description": "Conduct quantitative chemical/biological exposure audits and corrective action plans.",
+      "category": "Safety & Licensing",
+      "parentRef": null,
+      "synonyms": [
+        "Environmental",
+        "Safety & Licensing"
+      ],
+      "localeLabels": {
+        "en": "Environmental Hazard Risk Auditing"
+      },
+      "version": "2026.1",
+      "proficiencyScaleRef": "00000000-9c9a-44f5-bcad-ee2c69f25166",
+      "status": "ACTIVE",
+      "canonicalExternalRef": {
+        "framework": "ESCO_ONET_LIGHTCAST",
+        "uri": "https://skills.rapider.io/taxonomy/SKL-HAZMAT-AUD"
+      },
+      "isDeleted": false,
+      "recordVersion": 1
+    },
+    {
+      "id": "00000000-bc08-4e58-8d79-842c88f96eba",
+      "taxonomyRef": "00000000-f150-4945-bff5-9ac49f4f4d12",
+      "code": "SKL-AI-GOV",
+      "label": "Responsible AI & Algorithmic Governance",
+      "description": "Evaluate model fairness, FERPA/GDPR data minimization, and human-in-the-loop auditability.",
+      "category": "AI & Ethics",
+      "parentRef": null,
+      "synonyms": [
+        "Responsible",
+        "AI & Ethics"
+      ],
+      "localeLabels": {
+        "en": "Responsible AI & Algorithmic Governance"
+      },
+      "version": "2026.1",
+      "proficiencyScaleRef": "00000000-9c9a-44f5-bcad-ee2c69f25166",
+      "status": "ACTIVE",
+      "canonicalExternalRef": {
+        "framework": "ESCO_ONET_LIGHTCAST",
+        "uri": "https://skills.rapider.io/taxonomy/SKL-AI-GOV"
+      },
+      "isDeleted": false,
+      "recordVersion": 1
     }
   ],
   "MktCampaign": [
     {
-      "id": "00000000-0167-0012-0000-000000000001",
-      "name": "Marketing Campaign #1 — Enterprise Primary Record",
-      "code": "MC-2026-0001",
-      "objective": "Marketing Campaign objective configuration (1)",
-      "type": "Marketing Campaign type configuration (1)",
+      "id": "00000000-7b59-40bf-8621-46780c5c5fa9",
+      "name": "LinkedIn Graduate Badge Viral Referral 2026",
+      "code": "MKT-CRD-LINKEDIN-26",
+      "objective": "PROGRAM_ENROLLMENT_ATTRIBUTION",
+      "type": "SOCIAL_CREDENTIAL_VIRAL",
       "status": "ACTIVE",
-      "description": "Marketing Campaign description configuration (1)",
-      "ownerUserId": "00000000-0167-0001-0000-000000000001",
-      "startAt": "2026-11-01T10:00:00Z",
-      "endAt": "2026-11-01T10:00:00Z",
-      "timezone": "Marketing Campaign timezone configuration (1)",
-      "budgetAmount": "Marketing Campaign budgetAmount configuration (1)",
+      "description": "Tracks employer & peer click-through conversions from public Open Badges 3.0 verification pages to LrnCourse admissions.",
+      "ownerUserId": "00000000-0e9d-4ad7-931b-2bfc5f038851",
+      "startAt": "2026-09-01T00:00:00Z",
+      "endAt": "2027-06-30T23:59:59Z",
+      "timezone": "America/Los_Angeles",
+      "budgetAmount": "12000.00",
       "currency": "USD",
-      "brandId": "00000000-0167-0001-0000-000000000001",
-      "parentCampaignId": "00000000-0167-0001-0000-000000000001",
-      "goalDefinition": "Marketing Campaign goalDefinition configuration (1)",
-      "attributionModelId": "00000000-0167-0001-0000-000000000001",
-      "tags": "Marketing Campaign tags configuration (1)",
+      "brandId": "00000000-32df-4ab4-aec7-8442bbf21e7e",
+      "parentCampaignId": null,
+      "goalDefinition": "2.5x organic referral lift from verified LinkedIn profile embeds",
+      "attributionModelId": "00000000-e5f1-4341-85f1-e9f21dbdf8c9",
+      "tags": "open-badges,linkedin,alumni-referral",
       "isDeleted": false,
-      "startDate": "2026-11-01T10:00:00Z",
-      "endDate": "2026-11-01T10:00:00Z",
-      "budget": 1250
+      "startDate": "2026-09-01T00:00:00Z",
+      "endDate": "2027-06-30T23:59:59Z",
+      "budget": 12000
     },
     {
-      "id": "00000000-0167-0012-0000-000000000002",
-      "name": "Marketing Campaign #2 — Enterprise Operations Record",
-      "code": "MC-2026-0002",
-      "objective": "Marketing Campaign objective configuration (2)",
-      "type": "Marketing Campaign type configuration (2)",
-      "status": "IN_PROGRESS",
-      "description": "Marketing Campaign description configuration (2)",
-      "ownerUserId": "00000000-0167-0001-0000-000000000002",
-      "startAt": "2026-11-02T10:00:00Z",
-      "endAt": "2026-11-02T10:00:00Z",
-      "timezone": "Marketing Campaign timezone configuration (2)",
-      "budgetAmount": "Marketing Campaign budgetAmount configuration (2)",
+      "id": "00000000-e844-493b-8d0b-035258662810",
+      "name": "Cloud Builder Certification Employer Spotlight",
+      "code": "MKT-RPD-CLOUD-26",
+      "objective": "ACADEMY_LEAD_GENERATION",
+      "type": "SPOTLIGHT_DIRECTORY",
+      "status": "ACTIVE",
+      "description": "Drives enterprise recruiter lookups from the opt-in Spotlight Certified Directory to Rapider Cloud Academy cohorts.",
+      "ownerUserId": "00000000-7591-44c9-8717-7a0fd95c5233",
+      "startAt": "2026-10-01T00:00:00Z",
+      "endAt": "2027-03-31T23:59:59Z",
+      "timezone": "America/Los_Angeles",
+      "budgetAmount": "8500.00",
       "currency": "USD",
-      "brandId": "00000000-0167-0001-0000-000000000002",
-      "parentCampaignId": "00000000-0167-0001-0000-000000000002",
-      "goalDefinition": "Marketing Campaign goalDefinition configuration (2)",
-      "attributionModelId": "00000000-0167-0001-0000-000000000002",
-      "tags": "Marketing Campaign tags configuration (2)",
+      "brandId": "00000000-d0c1-4ad4-a33d-4df410d9d240",
+      "parentCampaignId": "00000000-7b59-40bf-8621-46780c5c5fa9",
+      "goalDefinition": "18% verification-to-course-syllabus click-through rate",
+      "attributionModelId": "00000000-e7ad-46c4-8422-7c5957eedd3b",
+      "tags": "cloud-builder,spotlight,b2b",
       "isDeleted": false,
-      "startDate": "2026-11-02T10:00:00Z",
-      "endDate": "2026-11-02T10:00:00Z",
-      "budget": 2500
+      "startDate": "2026-10-01T00:00:00Z",
+      "endDate": "2027-03-31T23:59:59Z",
+      "budget": 8500
     },
     {
-      "id": "00000000-0167-0012-0000-000000000003",
-      "name": "Marketing Campaign #3 — Enterprise Compliance Record",
-      "code": "MC-2026-0003",
-      "objective": "Marketing Campaign objective configuration (3)",
-      "type": "Marketing Campaign type configuration (3)",
-      "status": "COMPLETED",
-      "description": "Marketing Campaign description configuration (3)",
-      "ownerUserId": "00000000-0167-0001-0000-000000000003",
-      "startAt": "2026-11-03T10:00:00Z",
-      "endAt": "2026-11-03T10:00:00Z",
-      "timezone": "Marketing Campaign timezone configuration (3)",
-      "budgetAmount": "Marketing Campaign budgetAmount configuration (3)",
+      "id": "00000000-baae-4e0e-b188-7c7d4510a834",
+      "name": "NCESB Biennial CEU Renewal Outreach",
+      "code": "MKT-NCESB-CEU-26",
+      "objective": "COMPLIANCE_RETENTION",
+      "type": "LIFECYCLE_EMAIL",
+      "status": "ACTIVE",
+      "description": "90/60/30-day automated renewal reminders prompting practitioners to upload CEU evidence before expiration.",
+      "ownerUserId": "00000000-d583-49d4-b0c3-099aebfac18d",
+      "startAt": "2026-10-15T00:00:00Z",
+      "endAt": "2027-02-28T23:59:59Z",
+      "timezone": "America/New_York",
+      "budgetAmount": "4200.00",
       "currency": "USD",
-      "brandId": "00000000-0167-0001-0000-000000000003",
-      "parentCampaignId": "00000000-0167-0001-0000-000000000003",
-      "goalDefinition": "Marketing Campaign goalDefinition configuration (3)",
-      "attributionModelId": "00000000-0167-0001-0000-000000000003",
-      "tags": "Marketing Campaign tags configuration (3)",
+      "brandId": "00000000-5dae-4894-831a-35e2664aaf55",
+      "parentCampaignId": null,
+      "goalDefinition": "92% on-time CEU recertification prior to expiry",
+      "attributionModelId": "00000000-aaf1-41a1-b543-80e5cbad97e0",
+      "tags": "ceu,recertification,licensing",
       "isDeleted": false,
-      "startDate": "2026-11-03T10:00:00Z",
-      "endDate": "2026-11-03T10:00:00Z",
-      "budget": 3750
+      "startDate": "2026-10-15T00:00:00Z",
+      "endDate": "2027-02-28T23:59:59Z",
+      "budget": 4200
+    },
+    {
+      "id": "00000000-ce39-480c-ab66-5848dcd0d18e",
+      "name": "Master Data Architect Stackable Pathway Campaign",
+      "code": "MKT-NB-MDA-26",
+      "objective": "PATHWAY_COMPLETION",
+      "type": "CROSS_SELL",
+      "status": "ACTIVE",
+      "description": "Encourages single-badge holders to complete their final elective micro-credential and earn the CLR v2.0 capstone.",
+      "ownerUserId": "00000000-546b-4be8-905a-a43f23f5afd4",
+      "startAt": "2026-10-20T00:00:00Z",
+      "endAt": "2027-04-30T23:59:59Z",
+      "timezone": "America/Los_Angeles",
+      "budgetAmount": "6000.00",
+      "currency": "USD",
+      "brandId": "00000000-5137-4cd3-a9bb-466e83f32369",
+      "parentCampaignId": "00000000-7b59-40bf-8621-46780c5c5fa9",
+      "goalDefinition": "35% pathway progression to Master Data Architect CLR",
+      "attributionModelId": "00000000-9426-4b6d-a5c8-e1a850129499",
+      "tags": "stackable-pathway,clr-v2,micro-credentials",
+      "isDeleted": false,
+      "startDate": "2026-10-20T00:00:00Z",
+      "endDate": "2027-04-30T23:59:59Z",
+      "budget": 6000
     }
   ],
   "MktEmailMessage": [
     {
-      "id": "00000000-0167-0013-0000-000000000001",
-      "name": "Email Message #1 — Enterprise Primary Record",
-      "purpose": "Email Message purpose configuration (1)",
-      "status": "ACTIVE",
-      "fromName": "Email Message #1 — Enterprise Primary Record",
-      "fromAddress": "Email Message fromAddress configuration (1)",
-      "replyTo": "Email Message replyTo configuration (1)",
-      "subject": "Email Message #1 — Enterprise Primary Record",
-      "preheader": "Email Message preheader configuration (1)",
-      "htmlAssetVersionId": "00000000-0167-0001-0000-000000000001",
-      "textContentRef": "Email Message textContentRef configuration (1)",
-      "audienceId": "00000000-0167-0001-0000-000000000001",
-      "suppressionIds": "Email Message suppressionIds configuration (1)",
-      "campaignId": "00000000-0167-0001-0000-000000000001",
-      "scheduledAt": "2026-11-01T10:00:00Z",
-      "timezone": "Email Message timezone configuration (1)",
-      "providerConnectionId": "00000000-0167-0001-0000-000000000001",
-      "trackingPolicy": "Email Message trackingPolicy configuration (1)",
+      "id": "00000000-cfdf-4d97-880c-3dec5263078c",
+      "name": "Claim Your Official W3C Verifiable Diploma",
+      "purpose": "CREDENTIAL_CLAIM_DISPATCH",
+      "status": "SENT",
+      "fromName": "Northbridge Office of the Registrar",
+      "fromAddress": "credentials@northbridge.edu",
+      "replyTo": "registrar-verify@northbridge.edu",
+      "subject": "Your Official Digital Diploma & Open Badge 3.0 Is Ready to Claim",
+      "preheader": "Add your lifelong personal email, download your signed PDF, and share to LinkedIn.",
+      "htmlAssetVersionId": "00000000-9560-4051-ad0b-6b1b387c4459",
+      "textContentRef": "email-templates/diploma-claim-v3.txt",
+      "audienceId": "00000000-d212-4fca-965c-93cfb822fbc1",
+      "suppressionIds": "ferpa-opt-out-list",
+      "campaignId": "00000000-7b59-40bf-8621-46780c5c5fa9",
+      "scheduledAt": "2026-11-20T09:00:00Z",
+      "timezone": "America/Los_Angeles",
+      "providerConnectionId": "00000000-4f71-4b26-8a51-e69151d77f9b",
+      "trackingPolicy": "PRIVACY_SAFE_NO_PII_PIXEL",
       "isDeleted": false
     },
     {
-      "id": "00000000-0167-0013-0000-000000000002",
-      "name": "Email Message #2 — Enterprise Operations Record",
-      "purpose": "Email Message purpose configuration (2)",
-      "status": "IN_PROGRESS",
-      "fromName": "Email Message #2 — Enterprise Operations Record",
-      "fromAddress": "Email Message fromAddress configuration (2)",
-      "replyTo": "Email Message replyTo configuration (2)",
-      "subject": "Email Message #2 — Enterprise Operations Record",
-      "preheader": "Email Message preheader configuration (2)",
-      "htmlAssetVersionId": "00000000-0167-0001-0000-000000000002",
-      "textContentRef": "Email Message textContentRef configuration (2)",
-      "audienceId": "00000000-0167-0001-0000-000000000002",
-      "suppressionIds": "Email Message suppressionIds configuration (2)",
-      "campaignId": "00000000-0167-0001-0000-000000000002",
-      "scheduledAt": "2026-11-02T10:00:00Z",
-      "timezone": "Email Message timezone configuration (2)",
-      "providerConnectionId": "00000000-0167-0001-0000-000000000002",
-      "trackingPolicy": "Email Message trackingPolicy configuration (2)",
+      "id": "00000000-d463-446d-9b42-6be31f2ed542",
+      "name": "Rapider Cloud Builder Badge Issued",
+      "purpose": "CREDENTIAL_CLAIM_DISPATCH",
+      "status": "SENT",
+      "fromName": "Rapider Cloud Academy",
+      "fromAddress": "badges@academy.rapider.io",
+      "replyTo": "academy-badges@rapider.io",
+      "subject": "Congratulations! Claim Your Rapider Certified Cloud Builder Credential",
+      "preheader": "Cryptographically signed Open Badges 3.0 assertion ready for your LinkedIn profile.",
+      "htmlAssetVersionId": "00000000-12c2-48c6-b734-0fc84dae677e",
+      "textContentRef": "email-templates/cloud-badge-claim-v2.txt",
+      "audienceId": "00000000-c603-4233-b806-90d7f30024b3",
+      "suppressionIds": "global-unsub",
+      "campaignId": "00000000-e844-493b-8d0b-035258662810",
+      "scheduledAt": "2026-11-18T14:35:00Z",
+      "timezone": "America/Los_Angeles",
+      "providerConnectionId": "00000000-13f1-4e14-b340-8f457905bbaf",
+      "trackingPolicy": "AGGREGATE_UTM_ONLY",
       "isDeleted": false
     },
     {
-      "id": "00000000-0167-0013-0000-000000000003",
-      "name": "Email Message #3 — Enterprise Compliance Record",
-      "purpose": "Email Message purpose configuration (3)",
-      "status": "COMPLETED",
-      "fromName": "Email Message #3 — Enterprise Compliance Record",
-      "fromAddress": "Email Message fromAddress configuration (3)",
-      "replyTo": "Email Message replyTo configuration (3)",
-      "subject": "Email Message #3 — Enterprise Compliance Record",
-      "preheader": "Email Message preheader configuration (3)",
-      "htmlAssetVersionId": "00000000-0167-0001-0000-000000000003",
-      "textContentRef": "Email Message textContentRef configuration (3)",
-      "audienceId": "00000000-0167-0001-0000-000000000003",
-      "suppressionIds": "Email Message suppressionIds configuration (3)",
-      "campaignId": "00000000-0167-0001-0000-000000000003",
-      "scheduledAt": "2026-11-03T10:00:00Z",
-      "timezone": "Email Message timezone configuration (3)",
-      "providerConnectionId": "00000000-0167-0001-0000-000000000003",
-      "trackingPolicy": "Email Message trackingPolicy configuration (3)",
+      "id": "00000000-378a-480b-966e-97c8b71ebcac",
+      "name": "60-Day CCSBO License CEU Renewal Reminder",
+      "purpose": "EXPIRY_REMINDER_60D",
+      "status": "SENT",
+      "fromName": "NCESB Licensing & Compliance",
+      "fromAddress": "renewals@ncesb.org",
+      "replyTo": "licensing@ncesb.org",
+      "subject": "Action Required: Submit 20.00 CEU Hours for CCSBO Recertification",
+      "preheader": "Upload your continuing education certificates before January 25, 2027.",
+      "htmlAssetVersionId": "00000000-55eb-4fc9-9873-1d9060dfbdf9",
+      "textContentRef": "email-templates/ccsbo-ceu-60d.txt",
+      "audienceId": "00000000-3b49-445d-881b-57e6631309b1",
+      "suppressionIds": "revoked-licenses",
+      "campaignId": "00000000-baae-4e0e-b188-7c7d4510a834",
+      "scheduledAt": "2026-11-26T08:00:00Z",
+      "timezone": "America/New_York",
+      "providerConnectionId": "00000000-6cf2-4b4c-bada-fa89c757c504",
+      "trackingPolicy": "COMPLIANCE_AUDIT",
+      "isDeleted": false
+    },
+    {
+      "id": "00000000-3a82-41c9-8d9d-dff75d855691",
+      "name": "Bounced Institutional Email Recovery Notice",
+      "purpose": "BOUNCE_RECOVERY_NOTICE",
+      "status": "BOUNCED_RECOVERY_QUEUED",
+      "fromName": "Rapider Cloud Academy",
+      "fromAddress": "badges@academy.rapider.io",
+      "replyTo": "academy-badges@rapider.io",
+      "subject": "Alternate Email Required to Deliver Your Expired/Unclaimed Cloud Badge",
+      "preheader": "Institutional address returned 550 User Unknown; registrar recovery queued.",
+      "htmlAssetVersionId": "00000000-ebe8-4733-81a9-b11e2a1469fa",
+      "textContentRef": "email-templates/bounce-recovery-v1.txt",
+      "audienceId": "00000000-f815-4cef-befc-4b456009e417",
+      "suppressionIds": "",
+      "campaignId": "00000000-e844-493b-8d0b-035258662810",
+      "scheduledAt": "2026-11-19T11:00:00Z",
+      "timezone": "America/Los_Angeles",
+      "providerConnectionId": "00000000-f5b4-4899-bb89-527c2714ae9b",
+      "trackingPolicy": "COMPLIANCE_AUDIT",
       "isDeleted": false
     }
   ],
   "MktSocialPost": [
     {
-      "id": "00000000-0167-0014-0000-000000000001",
-      "campaignId": "00000000-0167-0001-0000-000000000001",
-      "socialProfileConnectionId": "00000000-0167-0001-0000-000000000001",
-      "body": "Social Media Post body configuration (1)",
-      "network": "Social Media Post network configuration (1)",
-      "mediaRefs": "Social Media Post mediaRefs configuration (1)",
-      "linkUrl": "Social Media Post linkUrl configuration (1)",
-      "altText": "Social Media Post altText configuration (1)",
-      "locale": "Social Media Post locale configuration (1)",
-      "status": "ACTIVE",
-      "scheduledAt": "2026-11-01T10:00:00Z",
-      "timezone": "Social Media Post timezone configuration (1)",
-      "publishedAt": "2026-11-01T10:00:00Z",
-      "externalPostId": "00000000-0167-0001-0000-000000000001",
+      "id": "00000000-77f7-45bd-ac8b-9bbb357cce7c",
+      "campaignId": "00000000-7b59-40bf-8621-46780c5c5fa9",
+      "socialProfileConnectionId": "00000000-4d37-4a9c-8459-d77d37aa0f38",
+      "body": "Proud to earn my Bachelor of Science in Computer Science from Northbridge University — cryptographically verified via Open Badges 3.0 & W3C did:web.",
+      "network": "LINKEDIN",
+      "mediaRefs": "badges/nbu-cs-bs-share-card.png",
+      "linkUrl": "https://verify.northbridge.edu/#/public-verifier?serial=CRD-2026-00941",
+      "altText": "Northbridge University B.S. Computer Science Open Badge 3.0 verification card",
+      "locale": "en-US",
+      "status": "PUBLISHED",
+      "scheduledAt": "2026-11-20T15:00:00Z",
+      "timezone": "America/Los_Angeles",
+      "publishedAt": "2026-11-20T15:00:12Z",
+      "externalPostId": "urn:li:share:7265190841120394240",
       "isDeleted": false
     },
     {
-      "id": "00000000-0167-0014-0000-000000000002",
-      "campaignId": "00000000-0167-0001-0000-000000000002",
-      "socialProfileConnectionId": "00000000-0167-0001-0000-000000000002",
-      "body": "Social Media Post body configuration (2)",
-      "network": "Social Media Post network configuration (2)",
-      "mediaRefs": "Social Media Post mediaRefs configuration (2)",
-      "linkUrl": "Social Media Post linkUrl configuration (2)",
-      "altText": "Social Media Post altText configuration (2)",
-      "locale": "Social Media Post locale configuration (2)",
-      "status": "IN_PROGRESS",
-      "scheduledAt": "2026-11-02T10:00:00Z",
-      "timezone": "Social Media Post timezone configuration (2)",
-      "publishedAt": "2026-11-02T10:00:00Z",
-      "externalPostId": "00000000-0167-0001-0000-000000000002",
+      "id": "00000000-10df-479e-ab49-078dc0607093",
+      "campaignId": "00000000-e844-493b-8d0b-035258662810",
+      "socialProfileConnectionId": "00000000-d380-4a75-bf8d-f49303a92e93",
+      "body": "Just certified as a Rapider Certified Cloud Builder! Verify my multi-region Kubernetes & zero-trust IAM credential live.",
+      "network": "LINKEDIN",
+      "mediaRefs": "badges/rapider-cloud-builder-card.png",
+      "linkUrl": "https://academy.rapider.io/#/public-verifier?serial=CRD-2026-00942",
+      "altText": "Rapider Certified Cloud Builder vector badge card",
+      "locale": "en-US",
+      "status": "PUBLISHED",
+      "scheduledAt": "2026-11-19T10:15:00Z",
+      "timezone": "America/Los_Angeles",
+      "publishedAt": "2026-11-19T10:15:08Z",
+      "externalPostId": "urn:li:share:7264812093341028352",
       "isDeleted": false
     },
     {
-      "id": "00000000-0167-0014-0000-000000000003",
-      "campaignId": "00000000-0167-0001-0000-000000000003",
-      "socialProfileConnectionId": "00000000-0167-0001-0000-000000000003",
-      "body": "Social Media Post body configuration (3)",
-      "network": "Social Media Post network configuration (3)",
-      "mediaRefs": "Social Media Post mediaRefs configuration (3)",
-      "linkUrl": "Social Media Post linkUrl configuration (3)",
-      "altText": "Social Media Post altText configuration (3)",
-      "locale": "Social Media Post locale configuration (3)",
-      "status": "COMPLETED",
-      "scheduledAt": "2026-11-03T10:00:00Z",
-      "timezone": "Social Media Post timezone configuration (3)",
-      "publishedAt": "2026-11-03T10:00:00Z",
-      "externalPostId": "00000000-0167-0001-0000-000000000003",
+      "id": "00000000-ee70-4f94-a4a0-8034ce250016",
+      "campaignId": "00000000-ce39-480c-ab66-5848dcd0d18e",
+      "socialProfileConnectionId": "00000000-ad87-4938-a6b5-56d5545230db",
+      "body": "Stackable milestone complete: unlocked the Master Data Architect Capstone (1EdTech CLR v2.0 Bundle) after finishing Lakehouse Foundations & Kafka Streaming!",
+      "network": "LINKEDIN",
+      "mediaRefs": "badges/nbu-master-data-clr-card.png",
+      "linkUrl": "https://verify.northbridge.edu/#/public-verifier?serial=CRD-2026-00947",
+      "altText": "Master Data Architect CLR v2.0 capstone badge",
+      "locale": "en-US",
+      "status": "PUBLISHED",
+      "scheduledAt": "2026-11-28T17:00:00Z",
+      "timezone": "America/Los_Angeles",
+      "publishedAt": "2026-11-28T17:00:05Z",
+      "externalPostId": "urn:li:share:7268011294810294400",
+      "isDeleted": false
+    },
+    {
+      "id": "00000000-ef26-4051-a05c-8cd880f5e8f5",
+      "campaignId": "00000000-baae-4e0e-b188-7c7d4510a834",
+      "socialProfileConnectionId": "00000000-6796-4576-bb38-a585ab40b2c1",
+      "body": "Maintaining high clinical biosafety standards across Northbridge Labs — CCSBO credential verified via NCESB StatusList2021.",
+      "network": "LINKEDIN",
+      "mediaRefs": "badges/ncesb-ccsbo-card.png",
+      "linkUrl": "https://verify.ncesb.org/#/public-verifier?serial=CRD-2026-00943",
+      "altText": "NCESB Certified Clinical Safety & Biosafety Officer credential card",
+      "locale": "en-US",
+      "status": "SCHEDULED",
+      "scheduledAt": "2026-12-14T14:00:00Z",
+      "timezone": "America/New_York",
+      "publishedAt": null,
+      "externalPostId": null,
       "isDeleted": false
     }
   ],
   "EduCredentialIssuer": [
     {
-      "id": "00000000-0167-0015-0000-000000000001",
-      "name": "Credential Issuer #1 — Enterprise Primary Record",
-      "didWebIdentifier": "Credential Issuer didWebIdentifier configuration (1)",
-      "did": "00000000-0167-0001-0000-000000000001",
-      "kmsSigningKeyAlias": "ECI-2026-0001",
-      "signatoryName": "Credential Issuer #1 — Enterprise Primary Record",
-      "signatoryTitle": "Credential Issuer #1 — Enterprise Primary Record",
-      "verificationDeskPhoneE164": "+1-555-019-2801",
-      "supportEmail": "ops-team-1@rapider-enterprise.io",
-      "statusListUri": "Credential Issuer statusListUri configuration (1)",
+      "id": "00000000-b641-46cd-b6c6-075e1b580872",
+      "name": "Northbridge University — Office of the Registrar",
+      "didWebIdentifier": "did:web:credentials.northbridge.edu:registrar",
+      "did": "did:web:credentials.northbridge.edu:registrar",
+      "kmsSigningKeyAlias": "kms/ed25519/nbu-registrar-2026-v3",
+      "signatoryName": "Dr. Helena Vance",
+      "signatoryTitle": "University Registrar",
+      "verificationDeskPhoneE164": "+14155550142",
+      "supportEmail": "registrar-verify@northbridge.edu",
+      "statusListUri": "https://credentials.northbridge.edu/status/2026-list-01.json",
       "status": "ACTIVE",
-      "version": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "00000000-0167-0015-0000-000000000002",
-      "name": "Credential Issuer #2 — Enterprise Operations Record",
-      "didWebIdentifier": "Credential Issuer didWebIdentifier configuration (2)",
-      "did": "00000000-0167-0001-0000-000000000002",
-      "kmsSigningKeyAlias": "ECI-2026-0002",
-      "signatoryName": "Credential Issuer #2 — Enterprise Operations Record",
-      "signatoryTitle": "Credential Issuer #2 — Enterprise Operations Record",
-      "verificationDeskPhoneE164": "+1-555-019-2802",
-      "supportEmail": "ops-team-2@rapider-enterprise.io",
-      "statusListUri": "Credential Issuer statusListUri configuration (2)",
-      "status": "IN_PROGRESS",
-      "version": 2,
-      "isDeleted": false
-    },
-    {
-      "id": "00000000-0167-0015-0000-000000000003",
-      "name": "Credential Issuer #3 — Enterprise Compliance Record",
-      "didWebIdentifier": "Credential Issuer didWebIdentifier configuration (3)",
-      "did": "00000000-0167-0001-0000-000000000003",
-      "kmsSigningKeyAlias": "ECI-2026-0003",
-      "signatoryName": "Credential Issuer #3 — Enterprise Compliance Record",
-      "signatoryTitle": "Credential Issuer #3 — Enterprise Compliance Record",
-      "verificationDeskPhoneE164": "+1-555-019-2803",
-      "supportEmail": "ops-team-3@rapider-enterprise.io",
-      "statusListUri": "Credential Issuer statusListUri configuration (3)",
-      "status": "COMPLETED",
       "version": 3,
-      "isDeleted": false
+      "isDeleted": false,
+      "departmentId": "00000000-c396-42e7-b1d2-83bbb2ed6290"
+    },
+    {
+      "id": "00000000-962a-465f-91ba-b1808c514983",
+      "name": "Northbridge School of Engineering & Data Science",
+      "didWebIdentifier": "did:web:credentials.northbridge.edu:engineering",
+      "did": "did:web:credentials.northbridge.edu:engineering",
+      "kmsSigningKeyAlias": "kms/ed25519/nbu-eng-2026-v2",
+      "signatoryName": "Prof. Marcus Chen",
+      "signatoryTitle": "Dean of Engineering",
+      "verificationDeskPhoneE164": "+14155550148",
+      "supportEmail": "eng-credentials@northbridge.edu",
+      "statusListUri": "https://credentials.northbridge.edu/status/2026-eng-list.json",
+      "status": "ACTIVE",
+      "version": 2,
+      "isDeleted": false,
+      "departmentId": "00000000-4379-4239-8f17-8f22a82012eb"
+    },
+    {
+      "id": "00000000-eb0b-4684-a5e6-4cc01ff3108c",
+      "name": "National Clinical & Environmental Safety Board (NCESB)",
+      "didWebIdentifier": "did:web:verify.ncesb.org:licensing",
+      "did": "did:web:verify.ncesb.org:licensing",
+      "kmsSigningKeyAlias": "kms/ecdsa-p256/ncesb-board-2026-v1",
+      "signatoryName": "Dr. Priya Subramanian",
+      "signatoryTitle": "Board Chair & Chief Examiner",
+      "verificationDeskPhoneE164": "+12025550188",
+      "supportEmail": "licensing@ncesb.org",
+      "statusListUri": "https://verify.ncesb.org/status/2026-licenses.json",
+      "status": "ACTIVE",
+      "version": 2,
+      "isDeleted": false,
+      "departmentId": "00000000-131c-4984-a686-f283e28a9908"
+    },
+    {
+      "id": "00000000-95ed-4dd4-b0dc-b075926c83e0",
+      "name": "Rapider Cloud & Enterprise Architecture Academy",
+      "didWebIdentifier": "did:web:academy.rapider.io:issuers:cloud",
+      "did": "did:web:academy.rapider.io:issuers:cloud",
+      "kmsSigningKeyAlias": "kms/ed25519/rapider-academy-2026-v4",
+      "signatoryName": "David Kowalczyk",
+      "signatoryTitle": "VP of Technical Education",
+      "verificationDeskPhoneE164": "+16505550194",
+      "supportEmail": "academy-badges@rapider.io",
+      "statusListUri": "https://academy.rapider.io/status/2026-badges.json",
+      "status": "ACTIVE",
+      "version": 4,
+      "isDeleted": false,
+      "departmentId": "00000000-7b99-4f2d-b368-3497e462be13"
+    },
+    {
+      "id": "00000000-d912-4137-aa16-5f269673a8bb",
+      "name": "Pacific Executive Continuing Education Institute",
+      "didWebIdentifier": "did:web:creds.pecei.org:legacy",
+      "did": "did:web:creds.pecei.org:legacy",
+      "kmsSigningKeyAlias": "kms/ed25519/pecei-archived-2024-v1",
+      "signatoryName": "Clara Lindqvist",
+      "signatoryTitle": "Interim Program Director",
+      "verificationDeskPhoneE164": "+12065550133",
+      "supportEmail": "records@pecei.org",
+      "statusListUri": "https://creds.pecei.org/status/2024-archived.json",
+      "status": "SUSPENDED",
+      "version": 5,
+      "isDeleted": false,
+      "departmentId": "00000000-0d53-44f8-832a-30ce76256569"
     }
   ],
   "EduCredentialArtwork": [
     {
-      "id": "00000000-0167-0016-0000-000000000001",
-      "name": "Credential Artwork #1 — Enterprise Primary Record",
-      "credentialCategory": "Credential Artwork credentialCategory configuration (1)",
+      "id": "00000000-a5a0-4d70-a065-333ec737410c",
+      "name": "Bachelor of Science in Computer Science Diploma",
+      "credentialCategory": "ACADEMIC_DIPLOMA",
       "pdfLayoutJson": {
-        "configured": true,
-        "tier": 1
+        "pageSize": "LETTER",
+        "orientation": "LANDSCAPE",
+        "borderStyle": "CLASSIC_ENGRAVED_GOLD",
+        "accentColor": "#252840",
+        "mergeTokens": [
+          "{{recipientName}}",
+          "{{honors}}",
+          "{{gpa}}",
+          "{{issueDate}}",
+          "{{verifyQrUrl}}"
+        ],
+        "qrPlacement": {
+          "xMm": 238,
+          "yMm": 168,
+          "sizeMm": 26
+        }
       },
-      "svgBadgeTemplate": "Credential Artwork svgBadgeTemplate configuration (1)",
-      "aceRecommendedCredits": 10,
-      "validityMonths": 10,
-      "requiredRenewalCeus": 10,
+      "svgBadgeTemplate": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#252840\"/><stop offset=\"100%\" stop-color=\"#1e2238\"/></linearGradient></defs><polygon points=\"120,10 218,65 218,175 120,230 22,175 22,65\" fill=\"url(#g)\" stroke=\"#ffffff\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"94\" r=\"34\" fill=\"rgba(255,255,255,0.14)\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"120\" y=\"102\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"18\" font-weight=\"700\">CS</text><text x=\"120\" y=\"152\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"12\" font-weight=\"700\">B.S. Computer Science</text><text x=\"120\" y=\"172\" text-anchor=\"middle\" fill=\"#dce1f7\" font-family=\"Inter,sans-serif\" font-size=\"10\">Northbridge Registrar</text></svg>",
+      "aceRecommendedCredits": 120,
+      "validityMonths": null,
+      "requiredRenewalCeus": 0,
       "requiresDualControlSignOff": true,
-      "duplicatePrintFeeAmount": 1250,
+      "duplicatePrintFeeAmount": 35,
       "currency": "USD",
-      "status": "ACTIVE",
-      "version": 1,
-      "isDeleted": false
+      "status": "PUBLISHED",
+      "version": 3,
+      "isDeleted": false,
+      "lrnCredentialId": "00000000-9c80-42bb-a4f5-32ced18ceabe",
+      "issuerId": "00000000-b641-46cd-b6c6-075e1b580872",
+      "skillIds": [
+        "00000000-d743-4fe9-bc3f-7ab16323c542",
+        "00000000-74e8-45a4-b12a-ab766f46def8"
+      ]
     },
     {
-      "id": "00000000-0167-0016-0000-000000000002",
-      "name": "Credential Artwork #2 — Enterprise Operations Record",
-      "credentialCategory": "Credential Artwork credentialCategory configuration (2)",
+      "id": "00000000-b471-48e8-899a-ac2fae9feb28",
+      "name": "Rapider Certified Cloud Builder",
+      "credentialCategory": "COURSE_CERTIFICATE",
       "pdfLayoutJson": {
-        "configured": true,
-        "tier": 2
+        "pageSize": "A4",
+        "orientation": "LANDSCAPE",
+        "borderStyle": "MODERN_LINEAR_VIOLET",
+        "accentColor": "#6854df",
+        "mergeTokens": [
+          "{{recipientName}}",
+          "{{issueDate}}",
+          "{{expiresAt}}",
+          "{{verifyQrUrl}}"
+        ],
+        "qrPlacement": {
+          "xMm": 252,
+          "yMm": 164,
+          "sizeMm": 24
+        }
       },
-      "svgBadgeTemplate": "Credential Artwork svgBadgeTemplate configuration (2)",
-      "aceRecommendedCredits": 20,
-      "validityMonths": 20,
+      "svgBadgeTemplate": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#6854df\"/><stop offset=\"100%\" stop-color=\"#1e2238\"/></linearGradient></defs><polygon points=\"120,10 218,65 218,175 120,230 22,175 22,65\" fill=\"url(#g)\" stroke=\"#ffffff\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"94\" r=\"34\" fill=\"rgba(255,255,255,0.14)\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"120\" y=\"102\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"18\" font-weight=\"700\">CLD</text><text x=\"120\" y=\"152\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"12\" font-weight=\"700\">Certified Cloud Builder</text><text x=\"120\" y=\"172\" text-anchor=\"middle\" fill=\"#dce1f7\" font-family=\"Inter,sans-serif\" font-size=\"10\">Rapider Academy</text></svg>",
+      "aceRecommendedCredits": 3,
+      "validityMonths": 24,
+      "requiredRenewalCeus": 12,
+      "requiresDualControlSignOff": false,
+      "duplicatePrintFeeAmount": 25,
+      "currency": "USD",
+      "status": "PUBLISHED",
+      "version": 2,
+      "isDeleted": false,
+      "lrnCredentialId": "00000000-7ca5-40b7-92f1-3b1472756c0c",
+      "issuerId": "00000000-95ed-4dd4-b0dc-b075926c83e0",
+      "skillIds": [
+        "00000000-c47f-4343-a5ce-ed97a5ff3616",
+        "00000000-74e8-45a4-b12a-ab766f46def8"
+      ]
+    },
+    {
+      "id": "00000000-b12e-487b-a493-ac44050aba12",
+      "name": "Certified Clinical Safety & Biosafety Officer (CCSBO)",
+      "credentialCategory": "PROFESSIONAL_LICENSE",
+      "pdfLayoutJson": {
+        "pageSize": "LETTER",
+        "orientation": "PORTRAIT",
+        "borderStyle": "OFFICIAL_BOARD_SEAL",
+        "accentColor": "#0f766e",
+        "mergeTokens": [
+          "{{recipientName}}",
+          "{{licenseSerial}}",
+          "{{expiresAt}}",
+          "{{verifyQrUrl}}"
+        ],
+        "qrPlacement": {
+          "xMm": 170,
+          "yMm": 238,
+          "sizeMm": 25
+        }
+      },
+      "svgBadgeTemplate": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#0f766e\"/><stop offset=\"100%\" stop-color=\"#1e2238\"/></linearGradient></defs><polygon points=\"120,10 218,65 218,175 120,230 22,175 22,65\" fill=\"url(#g)\" stroke=\"#ffffff\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"94\" r=\"34\" fill=\"rgba(255,255,255,0.14)\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"120\" y=\"102\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"18\" font-weight=\"700\">BIO</text><text x=\"120\" y=\"152\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"12\" font-weight=\"700\">CCSBO Licensed Officer</text><text x=\"120\" y=\"172\" text-anchor=\"middle\" fill=\"#dce1f7\" font-family=\"Inter,sans-serif\" font-size=\"10\">NCESB National Board</text></svg>",
+      "aceRecommendedCredits": 4.5,
+      "validityMonths": 24,
       "requiredRenewalCeus": 20,
       "requiresDualControlSignOff": true,
-      "duplicatePrintFeeAmount": 2500,
+      "duplicatePrintFeeAmount": 45,
       "currency": "USD",
-      "status": "IN_PROGRESS",
-      "version": 2,
-      "isDeleted": false
+      "status": "PUBLISHED",
+      "version": 4,
+      "isDeleted": false,
+      "lrnCredentialId": "00000000-7227-4ec0-a273-4a6c0c63d1e5",
+      "issuerId": "00000000-eb0b-4684-a5e6-4cc01ff3108c",
+      "skillIds": [
+        "00000000-ea32-4aca-b384-b1f5afa0df29",
+        "00000000-b112-4ea5-82de-96b921aa4aad"
+      ]
     },
     {
-      "id": "00000000-0167-0016-0000-000000000003",
-      "name": "Credential Artwork #3 — Enterprise Compliance Record",
-      "credentialCategory": "Credential Artwork credentialCategory configuration (3)",
+      "id": "00000000-1ef8-447c-818d-f1f90a2b6e80",
+      "name": "Data Engineering I: Lakehouse Foundations",
+      "credentialCategory": "MICRO_BADGE",
       "pdfLayoutJson": {
-        "configured": true,
-        "tier": 3
+        "pageSize": "LETTER",
+        "orientation": "LANDSCAPE",
+        "borderStyle": "MINIMAL_TECH_GRID",
+        "accentColor": "#2563eb",
+        "mergeTokens": [
+          "{{recipientName}}",
+          "{{issueDate}}",
+          "{{verifyQrUrl}}"
+        ],
+        "qrPlacement": {
+          "xMm": 240,
+          "yMm": 165,
+          "sizeMm": 22
+        }
       },
-      "svgBadgeTemplate": "Credential Artwork svgBadgeTemplate configuration (3)",
-      "aceRecommendedCredits": 30,
-      "validityMonths": 30,
-      "requiredRenewalCeus": 30,
+      "svgBadgeTemplate": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#2563eb\"/><stop offset=\"100%\" stop-color=\"#1e2238\"/></linearGradient></defs><polygon points=\"120,10 218,65 218,175 120,230 22,175 22,65\" fill=\"url(#g)\" stroke=\"#ffffff\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"94\" r=\"34\" fill=\"rgba(255,255,255,0.14)\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"120\" y=\"102\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"18\" font-weight=\"700\">DE1</text><text x=\"120\" y=\"152\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"12\" font-weight=\"700\">Data Engineering I</text><text x=\"120\" y=\"172\" text-anchor=\"middle\" fill=\"#dce1f7\" font-family=\"Inter,sans-serif\" font-size=\"10\">Lakehouse Foundations</text></svg>",
+      "aceRecommendedCredits": 1.5,
+      "validityMonths": 36,
+      "requiredRenewalCeus": 6,
       "requiresDualControlSignOff": false,
-      "duplicatePrintFeeAmount": 3750,
+      "duplicatePrintFeeAmount": 0,
       "currency": "USD",
-      "status": "COMPLETED",
-      "version": 3,
-      "isDeleted": false
+      "status": "PUBLISHED",
+      "version": 2,
+      "isDeleted": false,
+      "lrnCredentialId": "00000000-ded2-44d5-9615-0816d51a8333",
+      "issuerId": "00000000-962a-465f-91ba-b1808c514983",
+      "skillIds": [
+        "00000000-c9ce-49c0-83ee-a023e4210513"
+      ]
+    },
+    {
+      "id": "00000000-6758-4a65-8544-470ccaafe3d4",
+      "name": "Real-Time Streaming Pipelines Specialist",
+      "credentialCategory": "MICRO_BADGE",
+      "pdfLayoutJson": {
+        "pageSize": "LETTER",
+        "orientation": "LANDSCAPE",
+        "borderStyle": "MINIMAL_TECH_GRID",
+        "accentColor": "#4f46e5",
+        "mergeTokens": [
+          "{{recipientName}}",
+          "{{issueDate}}",
+          "{{verifyQrUrl}}"
+        ],
+        "qrPlacement": {
+          "xMm": 240,
+          "yMm": 165,
+          "sizeMm": 22
+        }
+      },
+      "svgBadgeTemplate": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#4f46e5\"/><stop offset=\"100%\" stop-color=\"#1e2238\"/></linearGradient></defs><polygon points=\"120,10 218,65 218,175 120,230 22,175 22,65\" fill=\"url(#g)\" stroke=\"#ffffff\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"94\" r=\"34\" fill=\"rgba(255,255,255,0.14)\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"120\" y=\"102\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"18\" font-weight=\"700\">STR</text><text x=\"120\" y=\"152\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"12\" font-weight=\"700\">Streaming Pipelines</text><text x=\"120\" y=\"172\" text-anchor=\"middle\" fill=\"#dce1f7\" font-family=\"Inter,sans-serif\" font-size=\"10\">Kafka & Event Mesh</text></svg>",
+      "aceRecommendedCredits": 1.5,
+      "validityMonths": 36,
+      "requiredRenewalCeus": 6,
+      "requiresDualControlSignOff": false,
+      "duplicatePrintFeeAmount": 0,
+      "currency": "USD",
+      "status": "PUBLISHED",
+      "version": 2,
+      "isDeleted": false,
+      "lrnCredentialId": "00000000-eb2d-465e-9ff7-affca514a756",
+      "issuerId": "00000000-962a-465f-91ba-b1808c514983",
+      "skillIds": [
+        "00000000-4930-4dfd-b3ee-9459b52ec64f",
+        "00000000-d743-4fe9-bc3f-7ab16323c542"
+      ]
+    },
+    {
+      "id": "00000000-0496-41c0-8336-3bbcee17a3ae",
+      "name": "Cloud Governance & Zero-Trust Compliance",
+      "credentialCategory": "MICRO_BADGE",
+      "pdfLayoutJson": {
+        "pageSize": "A4",
+        "orientation": "LANDSCAPE",
+        "borderStyle": "SECURITY_SHIELD",
+        "accentColor": "#0284c7",
+        "mergeTokens": [
+          "{{recipientName}}",
+          "{{issueDate}}",
+          "{{verifyQrUrl}}"
+        ],
+        "qrPlacement": {
+          "xMm": 250,
+          "yMm": 164,
+          "sizeMm": 22
+        }
+      },
+      "svgBadgeTemplate": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#0284c7\"/><stop offset=\"100%\" stop-color=\"#1e2238\"/></linearGradient></defs><polygon points=\"120,10 218,65 218,175 120,230 22,175 22,65\" fill=\"url(#g)\" stroke=\"#ffffff\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"94\" r=\"34\" fill=\"rgba(255,255,255,0.14)\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"120\" y=\"102\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"18\" font-weight=\"700\">GOV</text><text x=\"120\" y=\"152\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"12\" font-weight=\"700\">Cloud Governance</text><text x=\"120\" y=\"172\" text-anchor=\"middle\" fill=\"#dce1f7\" font-family=\"Inter,sans-serif\" font-size=\"10\">Zero-Trust Compliance</text></svg>",
+      "aceRecommendedCredits": 1.5,
+      "validityMonths": 24,
+      "requiredRenewalCeus": 8,
+      "requiresDualControlSignOff": false,
+      "duplicatePrintFeeAmount": 0,
+      "currency": "USD",
+      "status": "PUBLISHED",
+      "version": 1,
+      "isDeleted": false,
+      "lrnCredentialId": "00000000-7ca5-40b7-92f1-3b1472756c0c",
+      "issuerId": "00000000-95ed-4dd4-b0dc-b075926c83e0",
+      "skillIds": [
+        "00000000-74e8-45a4-b12a-ab766f46def8",
+        "00000000-bc08-4e58-8d79-842c88f96eba"
+      ]
+    },
+    {
+      "id": "00000000-91c1-4050-b3a5-d7cb0a4d7888",
+      "name": "Master Data Architect Capstone (CLR v2.0 Bundle)",
+      "credentialCategory": "CLR_BUNDLE",
+      "pdfLayoutJson": {
+        "pageSize": "LETTER",
+        "orientation": "LANDSCAPE",
+        "borderStyle": "CAPSTONE_EXECUTIVE_FOIL",
+        "accentColor": "#7c3aed",
+        "mergeTokens": [
+          "{{recipientName}}",
+          "{{clrAchievementCount}}",
+          "{{issueDate}}",
+          "{{verifyQrUrl}}"
+        ],
+        "qrPlacement": {
+          "xMm": 238,
+          "yMm": 168,
+          "sizeMm": 26
+        }
+      },
+      "svgBadgeTemplate": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#7c3aed\"/><stop offset=\"100%\" stop-color=\"#1e2238\"/></linearGradient></defs><polygon points=\"120,10 218,65 218,175 120,230 22,175 22,65\" fill=\"url(#g)\" stroke=\"#ffffff\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"94\" r=\"34\" fill=\"rgba(255,255,255,0.14)\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"120\" y=\"102\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"18\" font-weight=\"700\">MDA</text><text x=\"120\" y=\"152\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"12\" font-weight=\"700\">Master Data Architect</text><text x=\"120\" y=\"172\" text-anchor=\"middle\" fill=\"#dce1f7\" font-family=\"Inter,sans-serif\" font-size=\"10\">1EdTech CLR v2.0 Capstone</text></svg>",
+      "aceRecommendedCredits": 6,
+      "validityMonths": null,
+      "requiredRenewalCeus": 0,
+      "requiresDualControlSignOff": true,
+      "duplicatePrintFeeAmount": 35,
+      "currency": "USD",
+      "status": "PUBLISHED",
+      "version": 2,
+      "isDeleted": false,
+      "lrnCredentialId": "00000000-f44f-420a-981d-d5649c99971c",
+      "issuerId": "00000000-962a-465f-91ba-b1808c514983",
+      "skillIds": [
+        "00000000-c9ce-49c0-83ee-a023e4210513",
+        "00000000-4930-4dfd-b3ee-9459b52ec64f",
+        "00000000-d743-4fe9-bc3f-7ab16323c542",
+        "00000000-74e8-45a4-b12a-ab766f46def8"
+      ]
+    },
+    {
+      "id": "00000000-fe8a-4551-bac9-ca8a9cec06ca",
+      "name": "Applied AI Ethics & Governance Practicum",
+      "credentialCategory": "COURSE_CERTIFICATE",
+      "pdfLayoutJson": {
+        "pageSize": "A4",
+        "orientation": "LANDSCAPE",
+        "borderStyle": "EDITORIAL_CLEAN",
+        "accentColor": "#475569",
+        "mergeTokens": [
+          "{{recipientName}}",
+          "{{issueDate}}",
+          "{{verifyQrUrl}}"
+        ],
+        "qrPlacement": {
+          "xMm": 250,
+          "yMm": 164,
+          "sizeMm": 24
+        }
+      },
+      "svgBadgeTemplate": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#475569\"/><stop offset=\"100%\" stop-color=\"#1e2238\"/></linearGradient></defs><polygon points=\"120,10 218,65 218,175 120,230 22,175 22,65\" fill=\"url(#g)\" stroke=\"#ffffff\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"94\" r=\"34\" fill=\"rgba(255,255,255,0.14)\" stroke=\"#ffffff\" stroke-width=\"2\"/><text x=\"120\" y=\"102\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"18\" font-weight=\"700\">AI</text><text x=\"120\" y=\"152\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Inter,sans-serif\" font-size=\"12\" font-weight=\"700\">AI Ethics & Gov</text><text x=\"120\" y=\"172\" text-anchor=\"middle\" fill=\"#dce1f7\" font-family=\"Inter,sans-serif\" font-size=\"10\">Practicum Draft</text></svg>",
+      "aceRecommendedCredits": 2,
+      "validityMonths": 24,
+      "requiredRenewalCeus": 10,
+      "requiresDualControlSignOff": false,
+      "duplicatePrintFeeAmount": 20,
+      "currency": "USD",
+      "status": "DRAFT",
+      "version": 1,
+      "isDeleted": false,
+      "lrnCredentialId": "00000000-9c80-42bb-a4f5-32ced18ceabe",
+      "issuerId": "00000000-962a-465f-91ba-b1808c514983",
+      "skillIds": [
+        "00000000-bc08-4e58-8d79-842c88f96eba",
+        "00000000-74e8-45a4-b12a-ab766f46def8"
+      ]
     }
   ],
   "EduIssuanceBatch": [
     {
-      "id": "00000000-0167-0017-0000-000000000001",
-      "batchCode": "EIB-2026-0001",
-      "sourceTrigger": "Issuance Batch sourceTrigger configuration (1)",
-      "candidateCount": 10,
-      "bouncedEmailCount": 10,
-      "status": "ACTIVE",
-      "issuedAt": "2026-11-01T10:00:00Z",
-      "version": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "00000000-0167-0017-0000-000000000002",
-      "batchCode": "EIB-2026-0002",
-      "sourceTrigger": "Issuance Batch sourceTrigger configuration (2)",
-      "candidateCount": 20,
-      "bouncedEmailCount": 20,
-      "status": "IN_PROGRESS",
-      "issuedAt": "2026-11-02T10:00:00Z",
+      "id": "00000000-f1ed-4549-b9fe-4b857b74adeb",
+      "batchCode": "2026-SPRING-BS",
+      "sourceTrigger": "SIS_GRADUATION",
+      "candidateCount": 320,
+      "bouncedEmailCount": 4,
+      "status": "PENDING_REGISTRAR_SIGN_OFF",
+      "issuedAt": null,
       "version": 2,
-      "isDeleted": false
+      "isDeleted": false,
+      "artworkId": "00000000-a5a0-4d70-a065-333ec737410c",
+      "issuerId": "00000000-b641-46cd-b6c6-075e1b580872",
+      "approvedByEmployeeId": null
     },
     {
-      "id": "00000000-0167-0017-0000-000000000003",
-      "batchCode": "EIB-2026-0003",
-      "sourceTrigger": "Issuance Batch sourceTrigger configuration (3)",
-      "candidateCount": 30,
-      "bouncedEmailCount": 30,
-      "status": "COMPLETED",
-      "issuedAt": "2026-11-03T10:00:00Z",
+      "id": "00000000-4d8b-4e9d-ad20-861e1cd35f2e",
+      "batchCode": "2026-Q4-CLOUD-04",
+      "sourceTrigger": "LRN_COURSE",
+      "candidateCount": 84,
+      "bouncedEmailCount": 0,
+      "status": "ISSUED",
+      "issuedAt": "2026-11-18T14:30:00Z",
       "version": 3,
-      "isDeleted": false
+      "isDeleted": false,
+      "artworkId": "00000000-b471-48e8-899a-ac2fae9feb28",
+      "issuerId": "00000000-95ed-4dd4-b0dc-b075926c83e0",
+      "approvedByEmployeeId": "00000000-0e9d-4ad7-931b-2bfc5f038851"
+    },
+    {
+      "id": "00000000-ee4f-4ab5-90e9-d270895f822d",
+      "batchCode": "NCESB-2026-FALL",
+      "sourceTrigger": "EXAM_PASSED",
+      "candidateCount": 46,
+      "bouncedEmailCount": 2,
+      "status": "ISSUED",
+      "issuedAt": "2026-11-05T18:00:00Z",
+      "version": 3,
+      "isDeleted": false,
+      "artworkId": "00000000-b12e-487b-a493-ac44050aba12",
+      "issuerId": "00000000-eb0b-4684-a5e6-4cc01ff3108c",
+      "approvedByEmployeeId": "00000000-d583-49d4-b0c3-099aebfac18d"
+    },
+    {
+      "id": "00000000-c6b7-43bd-b893-9c0822829b8a",
+      "batchCode": "NB-DE-COHORT-19",
+      "sourceTrigger": "LRN_COURSE",
+      "candidateCount": 62,
+      "bouncedEmailCount": 1,
+      "status": "ISSUED",
+      "issuedAt": "2026-10-12T16:00:00Z",
+      "version": 2,
+      "isDeleted": false,
+      "artworkId": "00000000-1ef8-447c-818d-f1f90a2b6e80",
+      "issuerId": "00000000-962a-465f-91ba-b1808c514983",
+      "approvedByEmployeeId": "00000000-546b-4be8-905a-a43f23f5afd4"
+    },
+    {
+      "id": "00000000-e46d-4178-91c2-6a6a3ac58625",
+      "batchCode": "NB-CLR-FALL26",
+      "sourceTrigger": "MANUAL_COHORT",
+      "candidateCount": 18,
+      "bouncedEmailCount": 0,
+      "status": "PREFLIGHT_VALIDATED",
+      "issuedAt": null,
+      "version": 1,
+      "isDeleted": false,
+      "artworkId": "00000000-91c1-4050-b3a5-d7cb0a4d7888",
+      "issuerId": "00000000-962a-465f-91ba-b1808c514983",
+      "approvedByEmployeeId": null
+    },
+    {
+      "id": "00000000-0c05-4499-a153-e33fa59c8580",
+      "batchCode": "2026-WINTER-BS-DRAFT",
+      "sourceTrigger": "SIS_GRADUATION",
+      "candidateCount": 145,
+      "bouncedEmailCount": 0,
+      "status": "DRAFT",
+      "issuedAt": null,
+      "version": 1,
+      "isDeleted": false,
+      "artworkId": "00000000-a5a0-4d70-a065-333ec737410c",
+      "issuerId": "00000000-b641-46cd-b6c6-075e1b580872",
+      "approvedByEmployeeId": null
     }
   ],
   "EduVerifiableAssertion": [
     {
-      "id": "00000000-0167-0018-0000-000000000001",
-      "publicSerialCode": "EVA-2026-0001",
-      "isExternalImported": true,
-      "externalIssuerDid": "00000000-0167-0001-0000-000000000001",
-      "recipientFullName": "Verifiable Assertion #1 — Enterprise Primary Record",
-      "recipientInstitutionalEmail": "ops-team-1@rapider-enterprise.io",
-      "recipientPersonalEmail": "ops-team-1@rapider-enterprise.io",
-      "issuedAt": "2026-11-01T10:00:00Z",
-      "expiresAt": "2026-11-01T10:00:00Z",
-      "w3cVcJsonLd": {
-        "configured": true,
-        "tier": 1
-      },
-      "pdfDriveFileId": "00000000-0167-0001-0000-000000000001",
-      "bakedBadgeDriveFileId": "00000000-0167-0001-0000-000000000001",
-      "statusListIndex": 10,
-      "assertionStatus": "Verifiable Assertion assertionStatus configuration (1)",
-      "revocationReasonCode": "EVA-2026-0001",
-      "walletVisibility": "Verifiable Assertion walletVisibility configuration (1)",
-      "claimedAt": "2026-11-01T10:00:00Z",
-      "version": 1,
-      "status": "ACTIVE",
-      "isDeleted": false
-    },
-    {
-      "id": "00000000-0167-0018-0000-000000000002",
-      "publicSerialCode": "EVA-2026-0002",
-      "isExternalImported": true,
-      "externalIssuerDid": "00000000-0167-0001-0000-000000000002",
-      "recipientFullName": "Verifiable Assertion #2 — Enterprise Operations Record",
-      "recipientInstitutionalEmail": "ops-team-2@rapider-enterprise.io",
-      "recipientPersonalEmail": "ops-team-2@rapider-enterprise.io",
-      "issuedAt": "2026-11-02T10:00:00Z",
-      "expiresAt": "2026-11-02T10:00:00Z",
-      "w3cVcJsonLd": {
-        "configured": true,
-        "tier": 2
-      },
-      "pdfDriveFileId": "00000000-0167-0001-0000-000000000002",
-      "bakedBadgeDriveFileId": "00000000-0167-0001-0000-000000000002",
-      "statusListIndex": 20,
-      "assertionStatus": "Verifiable Assertion assertionStatus configuration (2)",
-      "revocationReasonCode": "EVA-2026-0002",
-      "walletVisibility": "Verifiable Assertion walletVisibility configuration (2)",
-      "claimedAt": "2026-11-02T10:00:00Z",
-      "version": 2,
-      "status": "IN_PROGRESS",
-      "isDeleted": false
-    },
-    {
-      "id": "00000000-0167-0018-0000-000000000003",
-      "publicSerialCode": "EVA-2026-0003",
+      "id": "00000000-7b39-4450-bdff-23a576a311ed",
+      "publicSerialCode": "CRD-2026-00941",
       "isExternalImported": false,
-      "externalIssuerDid": "00000000-0167-0001-0000-000000000003",
-      "recipientFullName": "Verifiable Assertion #3 — Enterprise Compliance Record",
-      "recipientInstitutionalEmail": "ops-team-3@rapider-enterprise.io",
-      "recipientPersonalEmail": "ops-team-3@rapider-enterprise.io",
-      "issuedAt": "2026-11-03T10:00:00Z",
-      "expiresAt": "2026-11-03T10:00:00Z",
+      "externalIssuerDid": null,
+      "recipientFullName": "Elena Kowalski",
+      "recipientInstitutionalEmail": "elena.kowalski@northbridge.edu",
+      "recipientPersonalEmail": "elena.kowalski.dev@gmail.com",
+      "issuedAt": "2026-11-20T10:00:00Z",
+      "expiresAt": null,
       "w3cVcJsonLd": {
-        "configured": true,
-        "tier": 3
+        "@context": [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+        ],
+        "id": "https://verify.northbridge.edu/assertions/CRD-2026-00941",
+        "type": [
+          "VerifiableCredential",
+          "OpenBadgeCredential"
+        ],
+        "issuer": {
+          "id": "did:web:credentials.northbridge.edu:registrar",
+          "type": [
+            "Profile"
+          ],
+          "name": "Northbridge University — Office of the Registrar"
+        },
+        "issuanceDate": "2026-11-20T10:00:00Z",
+        "credentialSubject": {
+          "id": "urn:uuid:00000000-bbe2-4ef5-a637-56eed86498de",
+          "type": [
+            "AchievementSubject"
+          ],
+          "name": "Elena Kowalski",
+          "achievement": {
+            "id": "https://verify.northbridge.edu/achievements/CRD-2026-00941",
+            "type": [
+              "Achievement"
+            ],
+            "name": "Bachelor of Science in Computer Science Diploma",
+            "alignment": [
+              {
+                "targetName": "Distributed Systems & Consensus",
+                "targetCode": "SKL-DIST-SYS",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              },
+              {
+                "targetName": "Zero-Trust IAM & Cryptography",
+                "targetCode": "SKL-ZERO-TRUST",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              }
+            ]
+          }
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2026-11-20T10:00:00Z",
+          "verificationMethod": "did:web:credentials.northbridge.edu:registrar#keys-2026",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "zYTJnjOPPVekvPZfHRbSGWp91SaF1N1Fz"
+        },
+        "credentialStatus": {
+          "id": "https://credentials.northbridge.edu/status/2026-list-01.json#1042",
+          "type": "StatusList2021Entry",
+          "statusPurpose": "revocation",
+          "statusListIndex": "1042",
+          "statusListCredential": "https://credentials.northbridge.edu/status/2026-list-01.json"
+        }
       },
-      "pdfDriveFileId": "00000000-0167-0001-0000-000000000003",
-      "bakedBadgeDriveFileId": "00000000-0167-0001-0000-000000000003",
-      "statusListIndex": 30,
-      "assertionStatus": "Verifiable Assertion assertionStatus configuration (3)",
-      "revocationReasonCode": "EVA-2026-0003",
-      "walletVisibility": "Verifiable Assertion walletVisibility configuration (3)",
-      "claimedAt": "2026-11-03T10:00:00Z",
+      "pdfDriveFileId": "drv/diplomas/CRD-2026-00941.pdf",
+      "bakedBadgeDriveFileId": "drv/badges/CRD-2026-00941.png",
+      "statusListIndex": 1042,
+      "assertionStatus": "ACTIVE_VALID",
+      "revocationReasonCode": null,
+      "walletVisibility": "PUBLIC",
+      "claimedAt": "2026-11-20T14:22:00Z",
+      "version": 2,
+      "status": "ACTIVE_VALID",
+      "isDeleted": false,
+      "batchId": "00000000-f1ed-4549-b9fe-4b857b74adeb",
+      "artworkId": "00000000-a5a0-4d70-a065-333ec737410c",
+      "lrnCredentialId": "00000000-9c80-42bb-a4f5-32ced18ceabe",
+      "studentId": "00000000-77da-4045-a803-2e2bd1867a16",
+      "hrEmployeeId": null,
+      "supersededByAssertionId": null
+    },
+    {
+      "id": "00000000-2b3f-42fd-9674-254d2a798ccb",
+      "publicSerialCode": "CRD-2026-00942",
+      "isExternalImported": false,
+      "externalIssuerDid": null,
+      "recipientFullName": "Mateo Alvarez",
+      "recipientInstitutionalEmail": "mateo.alvarez@northbridge.edu",
+      "recipientPersonalEmail": "mateo.alvarez.arch@gmail.com",
+      "issuedAt": "2026-11-18T14:30:00Z",
+      "expiresAt": "2028-11-18T14:30:00Z",
+      "w3cVcJsonLd": {
+        "@context": [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+        ],
+        "id": "https://verify.northbridge.edu/assertions/CRD-2026-00942",
+        "type": [
+          "VerifiableCredential",
+          "OpenBadgeCredential"
+        ],
+        "issuer": {
+          "id": "did:web:academy.rapider.io:issuers:cloud",
+          "type": [
+            "Profile"
+          ],
+          "name": "Rapider Cloud & Enterprise Architecture Academy"
+        },
+        "issuanceDate": "2026-11-18T14:30:00Z",
+        "credentialSubject": {
+          "id": "urn:uuid:00000000-0a3b-4ba2-a41a-4409ba444bc8",
+          "type": [
+            "AchievementSubject"
+          ],
+          "name": "Mateo Alvarez",
+          "achievement": {
+            "id": "https://verify.northbridge.edu/achievements/CRD-2026-00942",
+            "type": [
+              "Achievement"
+            ],
+            "name": "Rapider Certified Cloud Builder",
+            "alignment": [
+              {
+                "targetName": "Multi-Region Cloud Architecture",
+                "targetCode": "SKL-CLOUD-ARCH",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              },
+              {
+                "targetName": "Zero-Trust IAM & Cryptography",
+                "targetCode": "SKL-ZERO-TRUST",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              }
+            ]
+          }
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2026-11-18T14:30:00Z",
+          "verificationMethod": "did:web:academy.rapider.io:issuers:cloud#keys-2026",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "zWh2lhHBYsSjscAP4VQEG7s9vFOgnwvhu"
+        },
+        "expirationDate": "2028-11-18T14:30:00Z",
+        "credentialStatus": {
+          "id": "https://academy.rapider.io/status/2026-badges.json#1088",
+          "type": "StatusList2021Entry",
+          "statusPurpose": "revocation",
+          "statusListIndex": "1088",
+          "statusListCredential": "https://academy.rapider.io/status/2026-badges.json"
+        }
+      },
+      "pdfDriveFileId": "drv/diplomas/CRD-2026-00942.pdf",
+      "bakedBadgeDriveFileId": "drv/badges/CRD-2026-00942.png",
+      "statusListIndex": 1088,
+      "assertionStatus": "ACTIVE_VALID",
+      "revocationReasonCode": null,
+      "walletVisibility": "PUBLIC",
+      "claimedAt": "2026-11-19T09:14:00Z",
+      "version": 2,
+      "status": "ACTIVE_VALID",
+      "isDeleted": false,
+      "batchId": "00000000-4d8b-4e9d-ad20-861e1cd35f2e",
+      "artworkId": "00000000-b471-48e8-899a-ac2fae9feb28",
+      "lrnCredentialId": "00000000-7ca5-40b7-92f1-3b1472756c0c",
+      "studentId": null,
+      "hrEmployeeId": "00000000-7591-44c9-8717-7a0fd95c5233",
+      "supersededByAssertionId": null
+    },
+    {
+      "id": "00000000-d38b-473a-bd4a-dbf0e3e27df7",
+      "publicSerialCode": "CRD-2026-00943",
+      "isExternalImported": false,
+      "externalIssuerDid": null,
+      "recipientFullName": "Dr. Amara Okafor",
+      "recipientInstitutionalEmail": "amara.okafor@northbridge.edu",
+      "recipientPersonalEmail": "amara.okafor.md@gmail.com",
+      "issuedAt": "2025-01-25T12:00:00Z",
+      "expiresAt": "2027-01-25T23:59:59Z",
+      "w3cVcJsonLd": {
+        "@context": [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+        ],
+        "id": "https://verify.northbridge.edu/assertions/CRD-2026-00943",
+        "type": [
+          "VerifiableCredential",
+          "OpenBadgeCredential"
+        ],
+        "issuer": {
+          "id": "did:web:verify.ncesb.org:licensing",
+          "type": [
+            "Profile"
+          ],
+          "name": "National Clinical & Environmental Safety Board (NCESB)"
+        },
+        "issuanceDate": "2025-01-25T12:00:00Z",
+        "credentialSubject": {
+          "id": "urn:uuid:00000000-05fd-41bd-ab61-1d6d9b1c211c",
+          "type": [
+            "AchievementSubject"
+          ],
+          "name": "Dr. Amara Okafor",
+          "achievement": {
+            "id": "https://verify.northbridge.edu/achievements/CRD-2026-00943",
+            "type": [
+              "Achievement"
+            ],
+            "name": "Certified Clinical Safety & Biosafety Officer (CCSBO)",
+            "alignment": [
+              {
+                "targetName": "Clinical & Laboratory Biosafety Compliance",
+                "targetCode": "SKL-BIOSAFETY",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              },
+              {
+                "targetName": "Environmental Hazard Risk Auditing",
+                "targetCode": "SKL-HAZMAT-AUD",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              }
+            ]
+          }
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2025-01-25T12:00:00Z",
+          "verificationMethod": "did:web:verify.ncesb.org:licensing#keys-2026",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "zfNYPBK5HGE_zgb3LEbIJPWHP5gvjDz-_"
+        },
+        "expirationDate": "2027-01-25T23:59:59Z",
+        "credentialStatus": {
+          "id": "https://verify.ncesb.org/status/2026-licenses.json#1104",
+          "type": "StatusList2021Entry",
+          "statusPurpose": "revocation",
+          "statusListIndex": "1104",
+          "statusListCredential": "https://verify.ncesb.org/status/2026-licenses.json"
+        }
+      },
+      "pdfDriveFileId": "drv/diplomas/CRD-2026-00943.pdf",
+      "bakedBadgeDriveFileId": "drv/badges/CRD-2026-00943.png",
+      "statusListIndex": 1104,
+      "assertionStatus": "EXPIRING_SOON",
+      "revocationReasonCode": null,
+      "walletVisibility": "PUBLIC",
+      "claimedAt": "2025-01-26T08:40:00Z",
       "version": 3,
-      "status": "COMPLETED",
-      "isDeleted": false
+      "status": "EXPIRING_SOON",
+      "isDeleted": false,
+      "batchId": "00000000-ee4f-4ab5-90e9-d270895f822d",
+      "artworkId": "00000000-b12e-487b-a493-ac44050aba12",
+      "lrnCredentialId": "00000000-7227-4ec0-a273-4a6c0c63d1e5",
+      "studentId": null,
+      "hrEmployeeId": "00000000-6c69-4e7a-a2b1-bf666aa5458e",
+      "supersededByAssertionId": null
+    },
+    {
+      "id": "00000000-cbee-485a-8283-6e69e78897f3",
+      "publicSerialCode": "CRD-2026-00944",
+      "isExternalImported": false,
+      "externalIssuerDid": null,
+      "recipientFullName": "Sora Takahashi",
+      "recipientInstitutionalEmail": "sora.takahashi@northbridge.edu",
+      "recipientPersonalEmail": "sora.takahashi@proton.me",
+      "issuedAt": "2026-11-20T10:00:00Z",
+      "expiresAt": null,
+      "w3cVcJsonLd": {
+        "@context": [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+        ],
+        "id": "https://verify.northbridge.edu/assertions/CRD-2026-00944",
+        "type": [
+          "VerifiableCredential",
+          "OpenBadgeCredential"
+        ],
+        "issuer": {
+          "id": "did:web:credentials.northbridge.edu:registrar",
+          "type": [
+            "Profile"
+          ],
+          "name": "Northbridge University — Office of the Registrar"
+        },
+        "issuanceDate": "2026-11-20T10:00:00Z",
+        "credentialSubject": {
+          "id": "urn:uuid:00000000-d53b-47c8-ad70-7581517e8976",
+          "type": [
+            "AchievementSubject"
+          ],
+          "name": "Sora Takahashi",
+          "achievement": {
+            "id": "https://verify.northbridge.edu/achievements/CRD-2026-00944",
+            "type": [
+              "Achievement"
+            ],
+            "name": "Bachelor of Science in Computer Science Diploma",
+            "alignment": [
+              {
+                "targetName": "Distributed Systems & Consensus",
+                "targetCode": "SKL-DIST-SYS",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              },
+              {
+                "targetName": "Zero-Trust IAM & Cryptography",
+                "targetCode": "SKL-ZERO-TRUST",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              }
+            ]
+          }
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2026-11-20T10:00:00Z",
+          "verificationMethod": "did:web:credentials.northbridge.edu:registrar#keys-2026",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "zRwzpgGqZ-PVTRYvlKPIp6t3xEjwfprmW"
+        },
+        "credentialStatus": {
+          "id": "https://credentials.northbridge.edu/status/2026-list-01.json#1119",
+          "type": "StatusList2021Entry",
+          "statusPurpose": "revocation",
+          "statusListIndex": "1119",
+          "statusListCredential": "https://credentials.northbridge.edu/status/2026-list-01.json"
+        }
+      },
+      "pdfDriveFileId": "drv/diplomas/CRD-2026-00944.pdf",
+      "bakedBadgeDriveFileId": "drv/badges/CRD-2026-00944.png",
+      "statusListIndex": 1119,
+      "assertionStatus": "ACTIVE_VALID",
+      "revocationReasonCode": null,
+      "walletVisibility": "UNLISTED_LINK_ONLY",
+      "claimedAt": "2026-11-21T16:10:00Z",
+      "version": 2,
+      "status": "ACTIVE_VALID",
+      "isDeleted": false,
+      "batchId": "00000000-f1ed-4549-b9fe-4b857b74adeb",
+      "artworkId": "00000000-a5a0-4d70-a065-333ec737410c",
+      "lrnCredentialId": "00000000-9c80-42bb-a4f5-32ced18ceabe",
+      "studentId": "00000000-c8d9-4580-8c6b-a5111d2f699f",
+      "hrEmployeeId": null,
+      "supersededByAssertionId": null
+    },
+    {
+      "id": "00000000-8524-4ba8-b351-72f394ae71f8",
+      "publicSerialCode": "CRD-2026-00945",
+      "isExternalImported": false,
+      "externalIssuerDid": null,
+      "recipientFullName": "Liam O'Connor",
+      "recipientInstitutionalEmail": "liam.oconnor@northbridge.edu",
+      "recipientPersonalEmail": "liam.oconnor.data@gmail.com",
+      "issuedAt": "2026-10-12T16:00:00Z",
+      "expiresAt": "2029-10-12T16:00:00Z",
+      "w3cVcJsonLd": {
+        "@context": [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+        ],
+        "id": "https://verify.northbridge.edu/assertions/CRD-2026-00945",
+        "type": [
+          "VerifiableCredential",
+          "OpenBadgeCredential"
+        ],
+        "issuer": {
+          "id": "did:web:credentials.northbridge.edu:engineering",
+          "type": [
+            "Profile"
+          ],
+          "name": "Northbridge School of Engineering & Data Science"
+        },
+        "issuanceDate": "2026-10-12T16:00:00Z",
+        "credentialSubject": {
+          "id": "urn:uuid:00000000-2c5b-40cb-a3ef-6863b2a307ab",
+          "type": [
+            "AchievementSubject"
+          ],
+          "name": "Liam O'Connor",
+          "achievement": {
+            "id": "https://verify.northbridge.edu/achievements/CRD-2026-00945",
+            "type": [
+              "Achievement"
+            ],
+            "name": "Data Engineering I: Lakehouse Foundations",
+            "alignment": [
+              {
+                "targetName": "Apache Iceberg & Lakehouse Modeling",
+                "targetCode": "SKL-LAKEHOUSE",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              }
+            ]
+          }
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2026-10-12T16:00:00Z",
+          "verificationMethod": "did:web:credentials.northbridge.edu:engineering#keys-2026",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "zLTCIxo4SPA0gSvn5LLL2dkVYxXsach6Z"
+        },
+        "expirationDate": "2029-10-12T16:00:00Z",
+        "credentialStatus": {
+          "id": "https://credentials.northbridge.edu/status/2026-eng-list.json#1152",
+          "type": "StatusList2021Entry",
+          "statusPurpose": "revocation",
+          "statusListIndex": "1152",
+          "statusListCredential": "https://credentials.northbridge.edu/status/2026-eng-list.json"
+        }
+      },
+      "pdfDriveFileId": "drv/diplomas/CRD-2026-00945.pdf",
+      "bakedBadgeDriveFileId": "drv/badges/CRD-2026-00945.png",
+      "statusListIndex": 1152,
+      "assertionStatus": "ACTIVE_VALID",
+      "revocationReasonCode": null,
+      "walletVisibility": "PUBLIC",
+      "claimedAt": "2026-10-12T19:05:00Z",
+      "version": 2,
+      "status": "ACTIVE_VALID",
+      "isDeleted": false,
+      "batchId": "00000000-c6b7-43bd-b893-9c0822829b8a",
+      "artworkId": "00000000-1ef8-447c-818d-f1f90a2b6e80",
+      "lrnCredentialId": "00000000-ded2-44d5-9615-0816d51a8333",
+      "studentId": null,
+      "hrEmployeeId": "00000000-e02e-4497-a122-5af2e5e8f8b6",
+      "supersededByAssertionId": null
+    },
+    {
+      "id": "00000000-38c6-47b4-b112-8fa838275ad9",
+      "publicSerialCode": "CRD-2026-00946",
+      "isExternalImported": false,
+      "externalIssuerDid": null,
+      "recipientFullName": "Liam O'Connor",
+      "recipientInstitutionalEmail": "liam.oconnor@northbridge.edu",
+      "recipientPersonalEmail": "liam.oconnor.data@gmail.com",
+      "issuedAt": "2026-11-14T16:30:00Z",
+      "expiresAt": "2029-11-14T16:30:00Z",
+      "w3cVcJsonLd": {
+        "@context": [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+        ],
+        "id": "https://verify.northbridge.edu/assertions/CRD-2026-00946",
+        "type": [
+          "VerifiableCredential",
+          "OpenBadgeCredential"
+        ],
+        "issuer": {
+          "id": "did:web:credentials.northbridge.edu:engineering",
+          "type": [
+            "Profile"
+          ],
+          "name": "Northbridge School of Engineering & Data Science"
+        },
+        "issuanceDate": "2026-11-14T16:30:00Z",
+        "credentialSubject": {
+          "id": "urn:uuid:00000000-7da2-4206-9c93-e234dd8db4a0",
+          "type": [
+            "AchievementSubject"
+          ],
+          "name": "Liam O'Connor",
+          "achievement": {
+            "id": "https://verify.northbridge.edu/achievements/CRD-2026-00946",
+            "type": [
+              "Achievement"
+            ],
+            "name": "Real-Time Streaming Pipelines Specialist",
+            "alignment": [
+              {
+                "targetName": "Event Streaming & Kafka Pipelines",
+                "targetCode": "SKL-STREAM-KAFKA",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              },
+              {
+                "targetName": "Distributed Systems & Consensus",
+                "targetCode": "SKL-DIST-SYS",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              }
+            ]
+          }
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2026-11-14T16:30:00Z",
+          "verificationMethod": "did:web:credentials.northbridge.edu:engineering#keys-2026",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "ztXGc1eHRFGdiRqRz553z-Fz4YrmdIv42"
+        },
+        "expirationDate": "2029-11-14T16:30:00Z",
+        "credentialStatus": {
+          "id": "https://credentials.northbridge.edu/status/2026-eng-list.json#1153",
+          "type": "StatusList2021Entry",
+          "statusPurpose": "revocation",
+          "statusListIndex": "1153",
+          "statusListCredential": "https://credentials.northbridge.edu/status/2026-eng-list.json"
+        }
+      },
+      "pdfDriveFileId": "drv/diplomas/CRD-2026-00946.pdf",
+      "bakedBadgeDriveFileId": "drv/badges/CRD-2026-00946.png",
+      "statusListIndex": 1153,
+      "assertionStatus": "ACTIVE_VALID",
+      "revocationReasonCode": null,
+      "walletVisibility": "PUBLIC",
+      "claimedAt": "2026-11-14T18:10:00Z",
+      "version": 1,
+      "status": "ACTIVE_VALID",
+      "isDeleted": false,
+      "batchId": "00000000-c6b7-43bd-b893-9c0822829b8a",
+      "artworkId": "00000000-6758-4a65-8544-470ccaafe3d4",
+      "lrnCredentialId": "00000000-eb2d-465e-9ff7-affca514a756",
+      "studentId": null,
+      "hrEmployeeId": "00000000-e02e-4497-a122-5af2e5e8f8b6",
+      "supersededByAssertionId": null
+    },
+    {
+      "id": "00000000-d0d3-43b4-a678-41203280aa0d",
+      "publicSerialCode": "CRD-2026-00947",
+      "isExternalImported": false,
+      "externalIssuerDid": null,
+      "recipientFullName": "Liam O'Connor",
+      "recipientInstitutionalEmail": "liam.oconnor@northbridge.edu",
+      "recipientPersonalEmail": "liam.oconnor.data@gmail.com",
+      "issuedAt": "2026-11-28T12:00:00Z",
+      "expiresAt": null,
+      "w3cVcJsonLd": {
+        "@context": [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+        ],
+        "id": "https://verify.northbridge.edu/assertions/CRD-2026-00947",
+        "type": [
+          "VerifiableCredential",
+          "OpenBadgeCredential"
+        ],
+        "issuer": {
+          "id": "did:web:credentials.northbridge.edu:engineering",
+          "type": [
+            "Profile"
+          ],
+          "name": "Northbridge School of Engineering & Data Science"
+        },
+        "issuanceDate": "2026-11-28T12:00:00Z",
+        "credentialSubject": {
+          "id": "urn:uuid:00000000-8d24-46a6-9ded-5dbfde888949",
+          "type": [
+            "AchievementSubject"
+          ],
+          "name": "Liam O'Connor",
+          "achievement": {
+            "id": "https://verify.northbridge.edu/achievements/CRD-2026-00947",
+            "type": [
+              "Achievement"
+            ],
+            "name": "Master Data Architect Capstone (CLR v2.0 Bundle)",
+            "alignment": [
+              {
+                "targetName": "Apache Iceberg & Lakehouse Modeling",
+                "targetCode": "SKL-LAKEHOUSE",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              },
+              {
+                "targetName": "Event Streaming & Kafka Pipelines",
+                "targetCode": "SKL-STREAM-KAFKA",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              },
+              {
+                "targetName": "Distributed Systems & Consensus",
+                "targetCode": "SKL-DIST-SYS",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              },
+              {
+                "targetName": "Zero-Trust IAM & Cryptography",
+                "targetCode": "SKL-ZERO-TRUST",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              }
+            ]
+          }
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2026-11-28T12:00:00Z",
+          "verificationMethod": "did:web:credentials.northbridge.edu:engineering#keys-2026",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "zp2LUqy0umyiJM7BoUqO57YKPSPeqnEZe"
+        },
+        "credentialStatus": {
+          "id": "https://credentials.northbridge.edu/status/2026-eng-list.json#1201",
+          "type": "StatusList2021Entry",
+          "statusPurpose": "revocation",
+          "statusListIndex": "1201",
+          "statusListCredential": "https://credentials.northbridge.edu/status/2026-eng-list.json"
+        }
+      },
+      "pdfDriveFileId": "drv/diplomas/CRD-2026-00947.pdf",
+      "bakedBadgeDriveFileId": "drv/badges/CRD-2026-00947.png",
+      "statusListIndex": 1201,
+      "assertionStatus": "ACTIVE_VALID",
+      "revocationReasonCode": null,
+      "walletVisibility": "PUBLIC",
+      "claimedAt": "2026-11-28T13:15:00Z",
+      "version": 1,
+      "status": "ACTIVE_VALID",
+      "isDeleted": false,
+      "batchId": "00000000-e46d-4178-91c2-6a6a3ac58625",
+      "artworkId": "00000000-91c1-4050-b3a5-d7cb0a4d7888",
+      "lrnCredentialId": "00000000-f44f-420a-981d-d5649c99971c",
+      "studentId": null,
+      "hrEmployeeId": "00000000-e02e-4497-a122-5af2e5e8f8b6",
+      "supersededByAssertionId": null
+    },
+    {
+      "id": "00000000-c664-4df1-b7f1-bfcb0ff960ac",
+      "publicSerialCode": "CRD-2026-00812",
+      "isExternalImported": false,
+      "externalIssuerDid": null,
+      "recipientFullName": "Nadia Benali",
+      "recipientInstitutionalEmail": "n.benali@metrohealth-lab.org",
+      "recipientPersonalEmail": "nadia.benali.lab@gmail.com",
+      "issuedAt": "2025-02-10T10:00:00Z",
+      "expiresAt": "2027-02-10T23:59:59Z",
+      "w3cVcJsonLd": {
+        "@context": [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+        ],
+        "id": "https://verify.northbridge.edu/assertions/CRD-2026-00812",
+        "type": [
+          "VerifiableCredential",
+          "OpenBadgeCredential"
+        ],
+        "issuer": {
+          "id": "did:web:verify.ncesb.org:licensing",
+          "type": [
+            "Profile"
+          ],
+          "name": "National Clinical & Environmental Safety Board (NCESB)"
+        },
+        "issuanceDate": "2025-02-10T10:00:00Z",
+        "credentialSubject": {
+          "id": "urn:uuid:00000000-103f-4d2e-9741-52d97b6f2548",
+          "type": [
+            "AchievementSubject"
+          ],
+          "name": "Nadia Benali",
+          "achievement": {
+            "id": "https://verify.northbridge.edu/achievements/CRD-2026-00812",
+            "type": [
+              "Achievement"
+            ],
+            "name": "Certified Clinical Safety & Biosafety Officer (CCSBO)",
+            "alignment": [
+              {
+                "targetName": "Clinical & Laboratory Biosafety Compliance",
+                "targetCode": "SKL-BIOSAFETY",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              },
+              {
+                "targetName": "Environmental Hazard Risk Auditing",
+                "targetCode": "SKL-HAZMAT-AUD",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              }
+            ]
+          }
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2025-02-10T10:00:00Z",
+          "verificationMethod": "did:web:verify.ncesb.org:licensing#keys-2026",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "zg-prR-sSZmcEkkHYdFIAGO0Lxz7uqCnm"
+        },
+        "expirationDate": "2027-02-10T23:59:59Z",
+        "credentialStatus": {
+          "id": "https://verify.ncesb.org/status/2026-licenses.json#812",
+          "type": "StatusList2021Entry",
+          "statusPurpose": "revocation",
+          "statusListIndex": "812",
+          "statusListCredential": "https://verify.ncesb.org/status/2026-licenses.json"
+        }
+      },
+      "pdfDriveFileId": "drv/diplomas/CRD-2026-00812.pdf",
+      "bakedBadgeDriveFileId": "drv/badges/CRD-2026-00812.png",
+      "statusListIndex": 812,
+      "assertionStatus": "EXPIRING_SOON",
+      "revocationReasonCode": null,
+      "walletVisibility": "UNLISTED_LINK_ONLY",
+      "claimedAt": "2025-02-11T09:00:00Z",
+      "version": 2,
+      "status": "EXPIRING_SOON",
+      "isDeleted": false,
+      "batchId": "00000000-ee4f-4ab5-90e9-d270895f822d",
+      "artworkId": "00000000-b12e-487b-a493-ac44050aba12",
+      "lrnCredentialId": "00000000-7227-4ec0-a273-4a6c0c63d1e5",
+      "studentId": null,
+      "hrEmployeeId": null,
+      "supersededByAssertionId": null
+    },
+    {
+      "id": "00000000-fe0b-4890-b48c-40cf1158b513",
+      "publicSerialCode": "CRD-2025-00419",
+      "isExternalImported": false,
+      "externalIssuerDid": null,
+      "recipientFullName": "Victor Petrov",
+      "recipientInstitutionalEmail": "v.petrov@biochem-works.io",
+      "recipientPersonalEmail": "victor.petrov77@outlook.com",
+      "issuedAt": "2025-05-14T11:00:00Z",
+      "expiresAt": "2027-05-14T23:59:59Z",
+      "w3cVcJsonLd": {
+        "@context": [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+        ],
+        "id": "https://verify.northbridge.edu/assertions/CRD-2025-00419",
+        "type": [
+          "VerifiableCredential",
+          "OpenBadgeCredential"
+        ],
+        "issuer": {
+          "id": "did:web:verify.ncesb.org:licensing",
+          "type": [
+            "Profile"
+          ],
+          "name": "National Clinical & Environmental Safety Board (NCESB)"
+        },
+        "issuanceDate": "2025-05-14T11:00:00Z",
+        "credentialSubject": {
+          "id": "urn:uuid:00000000-bcba-4b04-9e62-db7d51391cf3",
+          "type": [
+            "AchievementSubject"
+          ],
+          "name": "Victor Petrov",
+          "achievement": {
+            "id": "https://verify.northbridge.edu/achievements/CRD-2025-00419",
+            "type": [
+              "Achievement"
+            ],
+            "name": "Certified Clinical Safety & Biosafety Officer (CCSBO)",
+            "alignment": [
+              {
+                "targetName": "Clinical & Laboratory Biosafety Compliance",
+                "targetCode": "SKL-BIOSAFETY",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              },
+              {
+                "targetName": "Environmental Hazard Risk Auditing",
+                "targetCode": "SKL-HAZMAT-AUD",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              }
+            ]
+          }
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2025-05-14T11:00:00Z",
+          "verificationMethod": "did:web:verify.ncesb.org:licensing#keys-2026",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "zHsydS-7cEXTLJy6OYnJklnAtzHI5UMmq"
+        },
+        "expirationDate": "2027-05-14T23:59:59Z",
+        "credentialStatus": {
+          "id": "https://verify.ncesb.org/status/2026-licenses.json#419",
+          "type": "StatusList2021Entry",
+          "statusPurpose": "revocation",
+          "statusListIndex": "419",
+          "statusListCredential": "https://verify.ncesb.org/status/2026-licenses.json"
+        }
+      },
+      "pdfDriveFileId": "drv/diplomas/CRD-2025-00419.pdf",
+      "bakedBadgeDriveFileId": "drv/badges/CRD-2025-00419.png",
+      "statusListIndex": 419,
+      "assertionStatus": "REVOKED",
+      "revocationReasonCode": "LICENSE_SUSPENDED_BOARD_ORDER",
+      "walletVisibility": "UNLISTED_LINK_ONLY",
+      "claimedAt": "2025-05-15T10:12:00Z",
+      "version": 4,
+      "status": "REVOKED",
+      "isDeleted": false,
+      "batchId": "00000000-ee4f-4ab5-90e9-d270895f822d",
+      "artworkId": "00000000-b12e-487b-a493-ac44050aba12",
+      "lrnCredentialId": "00000000-7227-4ec0-a273-4a6c0c63d1e5",
+      "studentId": null,
+      "hrEmployeeId": null,
+      "supersededByAssertionId": null
+    },
+    {
+      "id": "00000000-48f4-4e8d-bfb9-91d47a0f6bfe",
+      "publicSerialCode": "CRD-2025-00305",
+      "isExternalImported": false,
+      "externalIssuerDid": null,
+      "recipientFullName": "Elena Novak",
+      "recipientInstitutionalEmail": "elena.novak@northbridge.edu",
+      "recipientPersonalEmail": "elena.kowalski.dev@gmail.com",
+      "issuedAt": "2025-05-20T10:00:00Z",
+      "expiresAt": null,
+      "w3cVcJsonLd": {
+        "@context": [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+        ],
+        "id": "https://verify.northbridge.edu/assertions/CRD-2025-00305",
+        "type": [
+          "VerifiableCredential",
+          "OpenBadgeCredential"
+        ],
+        "issuer": {
+          "id": "did:web:credentials.northbridge.edu:registrar",
+          "type": [
+            "Profile"
+          ],
+          "name": "Northbridge University — Office of the Registrar"
+        },
+        "issuanceDate": "2025-05-20T10:00:00Z",
+        "credentialSubject": {
+          "id": "urn:uuid:00000000-ac6b-4fd8-8402-a86be118e1c7",
+          "type": [
+            "AchievementSubject"
+          ],
+          "name": "Elena Novak",
+          "achievement": {
+            "id": "https://verify.northbridge.edu/achievements/CRD-2025-00305",
+            "type": [
+              "Achievement"
+            ],
+            "name": "Bachelor of Science in Computer Science Diploma",
+            "alignment": [
+              {
+                "targetName": "Distributed Systems & Consensus",
+                "targetCode": "SKL-DIST-SYS",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              },
+              {
+                "targetName": "Zero-Trust IAM & Cryptography",
+                "targetCode": "SKL-ZERO-TRUST",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              }
+            ]
+          }
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2025-05-20T10:00:00Z",
+          "verificationMethod": "did:web:credentials.northbridge.edu:registrar#keys-2026",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "zGWrksm7FYjFXFWr4dnyF4kT_STdgDtwl"
+        },
+        "credentialStatus": {
+          "id": "https://credentials.northbridge.edu/status/2026-list-01.json#305",
+          "type": "StatusList2021Entry",
+          "statusPurpose": "revocation",
+          "statusListIndex": "305",
+          "statusListCredential": "https://credentials.northbridge.edu/status/2026-list-01.json"
+        }
+      },
+      "pdfDriveFileId": "drv/diplomas/CRD-2025-00305.pdf",
+      "bakedBadgeDriveFileId": "drv/badges/CRD-2025-00305.png",
+      "statusListIndex": 305,
+      "assertionStatus": "SUPERSEDED_NAME_CHANGE",
+      "revocationReasonCode": "LEGAL_NAME_CHANGE_SUPERSEDED",
+      "walletVisibility": "PRIVATE",
+      "claimedAt": "2025-05-20T13:00:00Z",
+      "version": 3,
+      "status": "SUPERSEDED_NAME_CHANGE",
+      "isDeleted": false,
+      "batchId": "00000000-f1ed-4549-b9fe-4b857b74adeb",
+      "artworkId": "00000000-a5a0-4d70-a065-333ec737410c",
+      "lrnCredentialId": "00000000-9c80-42bb-a4f5-32ced18ceabe",
+      "studentId": "00000000-77da-4045-a803-2e2bd1867a16",
+      "hrEmployeeId": null,
+      "supersededByAssertionId": "00000000-7b39-4450-bdff-23a576a311ed"
+    },
+    {
+      "id": "00000000-ed89-45b3-b11d-6437611a99e9",
+      "publicSerialCode": "EXT-AWS-2026-7741",
+      "isExternalImported": true,
+      "externalIssuerDid": "did:web:credly.com:issuers:aws-training",
+      "recipientFullName": "Mateo Alvarez",
+      "recipientInstitutionalEmail": "mateo.alvarez@northbridge.edu",
+      "recipientPersonalEmail": "mateo.alvarez.arch@gmail.com",
+      "issuedAt": "2026-08-14T12:00:00Z",
+      "expiresAt": "2029-08-14T12:00:00Z",
+      "w3cVcJsonLd": {
+        "@context": [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+        ],
+        "id": "https://verify.northbridge.edu/assertions/EXT-AWS-2026-7741",
+        "type": [
+          "VerifiableCredential",
+          "OpenBadgeCredential"
+        ],
+        "issuer": {
+          "id": "did:web:credly.com:issuers:aws-training",
+          "type": [
+            "Profile"
+          ],
+          "name": "AWS Training & Certification"
+        },
+        "issuanceDate": "2026-08-14T12:00:00Z",
+        "credentialSubject": {
+          "id": "urn:uuid:00000000-d254-491f-8b7d-488abe9a1f1f",
+          "type": [
+            "AchievementSubject"
+          ],
+          "name": "Mateo Alvarez",
+          "achievement": {
+            "id": "https://verify.northbridge.edu/achievements/EXT-AWS-2026-7741",
+            "type": [
+              "Achievement"
+            ],
+            "name": "AWS Certified Solutions Architect — Professional",
+            "alignment": [
+              {
+                "targetName": "Multi-Region Cloud Architecture",
+                "targetCode": "SKL-CLOUD-ARCH",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              },
+              {
+                "targetName": "Zero-Trust IAM & Cryptography",
+                "targetCode": "SKL-ZERO-TRUST",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              }
+            ]
+          }
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2026-08-14T12:00:00Z",
+          "verificationMethod": "did:web:credly.com:issuers:aws-training#keys-2026",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "z2pMK1gegy6eCc0NurOdJJhtnrQB1mhg2"
+        },
+        "expirationDate": "2029-08-14T12:00:00Z"
+      },
+      "pdfDriveFileId": null,
+      "bakedBadgeDriveFileId": "drv/external-badges/EXT-AWS-2026-7741.png",
+      "statusListIndex": null,
+      "assertionStatus": "ACTIVE_VALID",
+      "revocationReasonCode": null,
+      "walletVisibility": "PUBLIC",
+      "claimedAt": "2026-08-15T10:25:00Z",
+      "version": 1,
+      "status": "ACTIVE_VALID",
+      "isDeleted": false,
+      "batchId": null,
+      "artworkId": "00000000-b471-48e8-899a-ac2fae9feb28",
+      "lrnCredentialId": "00000000-7ca5-40b7-92f1-3b1472756c0c",
+      "studentId": null,
+      "hrEmployeeId": "00000000-7591-44c9-8717-7a0fd95c5233",
+      "supersededByAssertionId": null
+    },
+    {
+      "id": "00000000-4958-41f3-b018-8387b2d8ee71",
+      "publicSerialCode": "CRD-2024-00188",
+      "isExternalImported": false,
+      "externalIssuerDid": null,
+      "recipientFullName": "Hannah Lindstrom",
+      "recipientInstitutionalEmail": "h.lindstrom@legacy-alumni.northbridge.edu",
+      "recipientPersonalEmail": null,
+      "issuedAt": "2024-10-01T10:00:00Z",
+      "expiresAt": "2026-10-01T23:59:59Z",
+      "w3cVcJsonLd": {
+        "@context": [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+        ],
+        "id": "https://verify.northbridge.edu/assertions/CRD-2024-00188",
+        "type": [
+          "VerifiableCredential",
+          "OpenBadgeCredential"
+        ],
+        "issuer": {
+          "id": "did:web:academy.rapider.io:issuers:cloud",
+          "type": [
+            "Profile"
+          ],
+          "name": "Rapider Cloud & Enterprise Architecture Academy"
+        },
+        "issuanceDate": "2024-10-01T10:00:00Z",
+        "credentialSubject": {
+          "id": "urn:uuid:00000000-7fc6-462e-8610-62e568cc6c31",
+          "type": [
+            "AchievementSubject"
+          ],
+          "name": "Hannah Lindstrom",
+          "achievement": {
+            "id": "https://verify.northbridge.edu/achievements/CRD-2024-00188",
+            "type": [
+              "Achievement"
+            ],
+            "name": "Rapider Certified Cloud Builder",
+            "alignment": [
+              {
+                "targetName": "Multi-Region Cloud Architecture",
+                "targetCode": "SKL-CLOUD-ARCH",
+                "targetFramework": "Rapider LrnSkillDefinition"
+              }
+            ]
+          }
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2024-10-01T10:00:00Z",
+          "verificationMethod": "did:web:academy.rapider.io:issuers:cloud#keys-2026",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "zV0uWGflz0RvMLQW-kJclnJbAXGdbOHou"
+        },
+        "expirationDate": "2026-10-01T23:59:59Z",
+        "credentialStatus": {
+          "id": "https://academy.rapider.io/status/2026-badges.json#188",
+          "type": "StatusList2021Entry",
+          "statusPurpose": "revocation",
+          "statusListIndex": "188",
+          "statusListCredential": "https://academy.rapider.io/status/2026-badges.json"
+        }
+      },
+      "pdfDriveFileId": "drv/diplomas/CRD-2024-00188.pdf",
+      "bakedBadgeDriveFileId": "drv/badges/CRD-2024-00188.png",
+      "statusListIndex": 188,
+      "assertionStatus": "EXPIRED",
+      "revocationReasonCode": null,
+      "walletVisibility": "PRIVATE",
+      "claimedAt": null,
+      "version": 2,
+      "status": "EXPIRED",
+      "isDeleted": false,
+      "batchId": "00000000-4d8b-4e9d-ad20-861e1cd35f2e",
+      "artworkId": "00000000-b471-48e8-899a-ac2fae9feb28",
+      "lrnCredentialId": "00000000-7ca5-40b7-92f1-3b1472756c0c",
+      "studentId": null,
+      "hrEmployeeId": null,
+      "supersededByAssertionId": null
     }
   ],
   "EduCredentialPathway": [
     {
-      "id": "00000000-0167-0019-0000-000000000001",
-      "name": "Credential Pathway #1 — Enterprise Primary Record",
-      "description": "Credential Pathway description configuration (1)",
+      "id": "00000000-65be-4218-8b58-bbdfd1615822",
+      "name": "Master Data Architect Stackable Pathway",
+      "description": "Combine core Lakehouse Foundations and Real-Time Streaming Pipelines plus 1 governance/cloud elective to auto-unlock the 1EdTech CLR v2.0 capstone.",
       "requiredArtworkIds": [
-        "item-1-a",
-        "item-1-b"
+        "00000000-1ef8-447c-818d-f1f90a2b6e80",
+        "00000000-6758-4a65-8544-470ccaafe3d4"
       ],
       "electiveArtworkIds": [
-        "item-1-a",
-        "item-1-b"
+        "00000000-0496-41c0-8336-3bbcee17a3ae",
+        "00000000-b471-48e8-899a-ac2fae9feb28"
       ],
-      "minElectiveCount": 10,
-      "capstoneArtworkId": "00000000-0167-0001-0000-000000000001",
+      "minElectiveCount": 1,
+      "capstoneArtworkId": "00000000-91c1-4050-b3a5-d7cb0a4d7888",
+      "autoIssueCapstone": true,
+      "status": "ACTIVE",
+      "version": 2,
+      "isDeleted": false,
+      "capstoneLrnCredentialId": "00000000-f44f-420a-981d-d5649c99971c"
+    },
+    {
+      "id": "00000000-a89c-476b-beb0-931845d1ca8a",
+      "name": "Enterprise Cloud Security & Compliance Track",
+      "description": "Validates hands-on multi-region cloud architecture paired with zero-trust FERPA & StatusList2021 cryptographic governance.",
+      "requiredArtworkIds": [
+        "00000000-b471-48e8-899a-ac2fae9feb28",
+        "00000000-0496-41c0-8336-3bbcee17a3ae"
+      ],
+      "electiveArtworkIds": [
+        "00000000-1ef8-447c-818d-f1f90a2b6e80"
+      ],
+      "minElectiveCount": 0,
+      "capstoneArtworkId": "00000000-91c1-4050-b3a5-d7cb0a4d7888",
       "autoIssueCapstone": true,
       "status": "ACTIVE",
       "version": 1,
-      "isDeleted": false
+      "isDeleted": false,
+      "capstoneLrnCredentialId": "00000000-f44f-420a-981d-d5649c99971c"
     },
     {
-      "id": "00000000-0167-0019-0000-000000000002",
-      "name": "Credential Pathway #2 — Enterprise Operations Record",
-      "description": "Credential Pathway description configuration (2)",
+      "id": "00000000-1d8e-466e-a4be-df68d0a081d6",
+      "name": "Undergraduate Honors Computer Science CLR Bundle",
+      "description": "Packages B.S. Computer Science degree honors with graduate-level data engineering micro-credentials into a verifiable transfer bundle.",
       "requiredArtworkIds": [
-        "item-2-a",
-        "item-2-b"
+        "00000000-a5a0-4d70-a065-333ec737410c",
+        "00000000-1ef8-447c-818d-f1f90a2b6e80"
       ],
       "electiveArtworkIds": [
-        "item-2-a",
-        "item-2-b"
+        "00000000-6758-4a65-8544-470ccaafe3d4",
+        "00000000-fe8a-4551-bac9-ca8a9cec06ca"
       ],
-      "minElectiveCount": 20,
-      "capstoneArtworkId": "00000000-0167-0001-0000-000000000002",
-      "autoIssueCapstone": true,
-      "status": "IN_PROGRESS",
-      "version": 2,
-      "isDeleted": false
-    },
-    {
-      "id": "00000000-0167-0019-0000-000000000003",
-      "name": "Credential Pathway #3 — Enterprise Compliance Record",
-      "description": "Credential Pathway description configuration (3)",
-      "requiredArtworkIds": [
-        "item-3-a",
-        "item-3-b"
-      ],
-      "electiveArtworkIds": [
-        "item-3-a",
-        "item-3-b"
-      ],
-      "minElectiveCount": 30,
-      "capstoneArtworkId": "00000000-0167-0001-0000-000000000003",
+      "minElectiveCount": 1,
+      "capstoneArtworkId": "00000000-91c1-4050-b3a5-d7cb0a4d7888",
       "autoIssueCapstone": false,
-      "status": "COMPLETED",
+      "status": "ACTIVE",
+      "version": 1,
+      "isDeleted": false,
+      "capstoneLrnCredentialId": "00000000-f44f-420a-981d-d5649c99971c"
+    },
+    {
+      "id": "00000000-fdf2-4fde-ad37-74d1f3e5f527",
+      "name": "Legacy Cloud Operations Track (2024 Catalog)",
+      "description": "Archived 2024 catalog track replaced by the 2026 Enterprise Cloud Security & Compliance Track.",
+      "requiredArtworkIds": [
+        "00000000-b471-48e8-899a-ac2fae9feb28"
+      ],
+      "electiveArtworkIds": [],
+      "minElectiveCount": 0,
+      "capstoneArtworkId": "00000000-91c1-4050-b3a5-d7cb0a4d7888",
+      "autoIssueCapstone": false,
+      "status": "ARCHIVED",
       "version": 3,
-      "isDeleted": false
+      "isDeleted": false,
+      "capstoneLrnCredentialId": "00000000-7ca5-40b7-92f1-3b1472756c0c"
     }
   ],
   "EduRenewalSubmission": [
     {
-      "id": "00000000-0167-0020-0000-000000000001",
-      "claimedCeuCredits": 10,
-      "verifiedCeuCredits": 10,
-      "evidenceDriveFileIds": [
-        "item-1-a",
-        "item-1-b"
-      ],
-      "activitySummary": "Renewal Submission activitySummary configuration (1)",
-      "stage": "Renewal Submission stage configuration (1)",
-      "auditedAt": "2026-11-01T10:00:00Z",
-      "version": 1,
-      "status": "ACTIVE",
-      "isDeleted": false
-    },
-    {
-      "id": "00000000-0167-0020-0000-000000000002",
-      "claimedCeuCredits": 20,
+      "id": "00000000-6ecb-4e70-8c0d-2cb380c0568b",
+      "claimedCeuCredits": 22.5,
       "verifiedCeuCredits": 20,
       "evidenceDriveFileIds": [
-        "item-2-a",
-        "item-2-b"
+        "drv/ceu/amara-cdc-bsl3-workshop-12h.pdf",
+        "drv/ceu/amara-osha-hazmat-symposium-10.5h.pdf"
       ],
-      "activitySummary": "Renewal Submission activitySummary configuration (2)",
-      "stage": "Renewal Submission stage configuration (2)",
-      "auditedAt": "2026-11-02T10:00:00Z",
+      "activitySummary": "CDC BSL-3 Containment Refresher (12.00 CEUs) + Annual OSHA Laboratory Hazmat Symposium (10.50 CEUs). AI Pre-Auditor verified 20.00 qualifying hours.",
+      "stage": "UNDER_AUDIT",
+      "auditedAt": null,
       "version": 2,
-      "status": "IN_PROGRESS",
-      "isDeleted": false
+      "status": "UNDER_AUDIT",
+      "isDeleted": false,
+      "assertionId": "00000000-d38b-473a-bd4a-dbf0e3e27df7",
+      "auditorEmployeeId": "00000000-d583-49d4-b0c3-099aebfac18d",
+      "renewalFeeInvoiceId": "00000000-8d30-4038-b972-3af53b897ef3"
     },
     {
-      "id": "00000000-0167-0020-0000-000000000003",
-      "claimedCeuCredits": 30,
-      "verifiedCeuCredits": 30,
+      "id": "00000000-8a61-41bb-bca5-b0375c573754",
+      "claimedCeuCredits": 20,
+      "verifiedCeuCredits": 0,
       "evidenceDriveFileIds": [
-        "item-3-a",
-        "item-3-b"
+        "drv/ceu/nadia-metrohealth-audit-practicum-20h.pdf"
       ],
-      "activitySummary": "Renewal Submission activitySummary configuration (3)",
-      "stage": "Renewal Submission stage configuration (3)",
-      "auditedAt": "2026-11-03T10:00:00Z",
+      "activitySummary": "MetroHealth Clinical Biosafety Peer Audit Practicum (20.00 CEUs) submitted ahead of Feb 2027 deadline.",
+      "stage": "SUBMITTED",
+      "auditedAt": null,
+      "version": 1,
+      "status": "SUBMITTED",
+      "isDeleted": false,
+      "assertionId": "00000000-c664-4df1-b7f1-bfcb0ff960ac",
+      "auditorEmployeeId": null,
+      "renewalFeeInvoiceId": "00000000-bcc2-4a73-b1fc-ec558b916e1f"
+    },
+    {
+      "id": "00000000-6d8a-43e7-ab18-a50f88af71d1",
+      "claimedCeuCredits": 12.5,
+      "verifiedCeuCredits": 8,
+      "evidenceDriveFileIds": [
+        "drv/ceu/hannah-cloud-sec-webinar-8h.pdf"
+      ],
+      "activitySummary": "Submitted 8.00 verifiable cloud security lab hours; remaining 4.50 CEU workshop attendance certificate missing issuer signature.",
+      "stage": "NEEDS_EVIDENCE",
+      "auditedAt": "2026-12-01T14:15:00Z",
+      "version": 2,
+      "status": "NEEDS_EVIDENCE",
+      "isDeleted": false,
+      "assertionId": "00000000-4958-41f3-b018-8387b2d8ee71",
+      "auditorEmployeeId": "00000000-d583-49d4-b0c3-099aebfac18d",
+      "renewalFeeInvoiceId": null
+    },
+    {
+      "id": "00000000-4f23-42b9-b23e-785524fb7cb6",
+      "claimedCeuCredits": 15,
+      "verifiedCeuCredits": 15,
+      "evidenceDriveFileIds": [
+        "drv/ceu/mateo-kubecon-arch-track-15h.pdf"
+      ],
+      "activitySummary": "CloudNative Architecture Summit & Zero-Trust Workshop (15.00 CEUs >= 12.00 required). Extended validity +24 months and synced to HrEmployee.",
+      "stage": "RENEWED",
+      "auditedAt": "2026-11-22T15:10:00Z",
       "version": 3,
-      "status": "COMPLETED",
-      "isDeleted": false
+      "isDeleted": false,
+      "assertionId": "00000000-2b3f-42fd-9674-254d2a798ccb",
+      "auditorEmployeeId": "00000000-d583-49d4-b0c3-099aebfac18d",
+      "renewalFeeInvoiceId": null
+    },
+    {
+      "id": "00000000-aeba-4784-afc7-f3ea3f8b7779",
+      "claimedCeuCredits": 8.5,
+      "verifiedCeuCredits": 8.5,
+      "evidenceDriveFileIds": [
+        "drv/ceu/liam-iceberg-summit-8.5h.pdf"
+      ],
+      "activitySummary": "Apache Iceberg Community Summit & Compaction Lab (8.50 CEUs >= 6.00 required). Renewed cleanly.",
+      "stage": "RENEWED",
+      "auditedAt": "2026-11-28T11:45:00Z",
+      "version": 2,
+      "isDeleted": false,
+      "assertionId": "00000000-8524-4ba8-b351-72f394ae71f8",
+      "auditorEmployeeId": "00000000-d583-49d4-b0c3-099aebfac18d",
+      "renewalFeeInvoiceId": null
+    },
+    {
+      "id": "00000000-fe69-4d46-8189-4a1a30fc9ed6",
+      "claimedCeuCredits": 10,
+      "verifiedCeuCredits": 4,
+      "evidenceDriveFileIds": [
+        "drv/ceu/victor-unaccredited-seminar.pdf"
+      ],
+      "activitySummary": "Declined: 6.00 claimed hours from unaccredited vendor + active board suspension order on CRD-2025-00419.",
+      "stage": "DECLINED",
+      "auditedAt": "2026-10-19T09:20:00Z",
+      "version": 2,
+      "isDeleted": false,
+      "assertionId": "00000000-fe0b-4890-b48c-40cf1158b513",
+      "auditorEmployeeId": "00000000-d583-49d4-b0c3-099aebfac18d",
+      "renewalFeeInvoiceId": null
     }
   ],
   "EduVerificationLog": [
     {
-      "id": "00000000-0167-0021-0000-000000000001",
-      "checkedSerialCode": "EVL-2026-0001",
-      "verificationOutcome": "Verification Log verificationOutcome configuration (1)",
-      "verifierRegionCountry": "Verification Log verifierRegionCountry configuration (1)",
-      "referralSource": "Verification Log referralSource configuration (1)",
+      "id": "00000000-af75-4f98-a1e7-5b36181e8121",
+      "checkedSerialCode": "CRD-2026-00941",
+      "verificationOutcome": "VALID",
+      "verifierRegionCountry": "US",
+      "referralSource": "LINKEDIN",
       "clickedProgramCta": true,
-      "anomalyFlagged": true,
-      "verifiedAt": "2026-11-01T10:00:00Z",
-      "status": "ACTIVE",
-      "isDeleted": false
+      "anomalyFlagged": false,
+      "verifiedAt": "2026-12-09T14:22:10Z",
+      "status": "LOGGED",
+      "isDeleted": false,
+      "assertionId": "00000000-7b39-4450-bdff-23a576a311ed",
+      "attributedCampaignId": "00000000-7b59-40bf-8621-46780c5c5fa9"
     },
     {
-      "id": "00000000-0167-0021-0000-000000000002",
-      "checkedSerialCode": "EVL-2026-0002",
-      "verificationOutcome": "Verification Log verificationOutcome configuration (2)",
-      "verifierRegionCountry": "Verification Log verifierRegionCountry configuration (2)",
-      "referralSource": "Verification Log referralSource configuration (2)",
+      "id": "00000000-c688-42e2-8e23-8ec1e540716e",
+      "checkedSerialCode": "CRD-2026-00941",
+      "verificationOutcome": "VALID",
+      "verifierRegionCountry": "GB",
+      "referralSource": "DIRECT_QR",
       "clickedProgramCta": true,
-      "anomalyFlagged": true,
-      "verifiedAt": "2026-11-02T10:00:00Z",
-      "status": "IN_PROGRESS",
-      "isDeleted": false
+      "anomalyFlagged": false,
+      "verifiedAt": "2026-12-08T10:15:44Z",
+      "status": "LOGGED",
+      "isDeleted": false,
+      "assertionId": "00000000-7b39-4450-bdff-23a576a311ed",
+      "attributedCampaignId": "00000000-7b59-40bf-8621-46780c5c5fa9"
     },
     {
-      "id": "00000000-0167-0021-0000-000000000003",
-      "checkedSerialCode": "EVL-2026-0003",
-      "verificationOutcome": "Verification Log verificationOutcome configuration (3)",
-      "verifierRegionCountry": "Verification Log verifierRegionCountry configuration (3)",
-      "referralSource": "Verification Log referralSource configuration (3)",
+      "id": "00000000-804b-4b64-b155-af99c87da8d7",
+      "checkedSerialCode": "CRD-2026-00942",
+      "verificationOutcome": "VALID",
+      "verifierRegionCountry": "DE",
+      "referralSource": "SPOTLIGHT_DIRECTORY",
+      "clickedProgramCta": true,
+      "anomalyFlagged": false,
+      "verifiedAt": "2026-12-08T16:40:02Z",
+      "status": "LOGGED",
+      "isDeleted": false,
+      "assertionId": "00000000-2b3f-42fd-9674-254d2a798ccb",
+      "attributedCampaignId": "00000000-e844-493b-8d0b-035258662810"
+    },
+    {
+      "id": "00000000-c774-4ac9-80df-049443ddcd3d",
+      "checkedSerialCode": "CRD-2026-00947",
+      "verificationOutcome": "VALID",
+      "verifierRegionCountry": "CA",
+      "referralSource": "LINKEDIN",
+      "clickedProgramCta": true,
+      "anomalyFlagged": false,
+      "verifiedAt": "2026-12-07T19:05:31Z",
+      "status": "LOGGED",
+      "isDeleted": false,
+      "assertionId": "00000000-d0d3-43b4-a678-41203280aa0d",
+      "attributedCampaignId": "00000000-ce39-480c-ab66-5848dcd0d18e"
+    },
+    {
+      "id": "00000000-defa-442f-8c1d-a2750bbc3d2d",
+      "checkedSerialCode": "CRD-2026-00943",
+      "verificationOutcome": "VALID",
+      "verifierRegionCountry": "US",
+      "referralSource": "DIRECT_QR",
       "clickedProgramCta": false,
       "anomalyFlagged": false,
-      "verifiedAt": "2026-11-03T10:00:00Z",
-      "status": "COMPLETED",
-      "isDeleted": false
+      "verifiedAt": "2026-12-06T11:30:18Z",
+      "status": "LOGGED",
+      "isDeleted": false,
+      "assertionId": "00000000-d38b-473a-bd4a-dbf0e3e27df7",
+      "attributedCampaignId": "00000000-baae-4e0e-b188-7c7d4510a834"
+    },
+    {
+      "id": "00000000-5f5d-495c-ba66-0bf064a961f1",
+      "checkedSerialCode": "CRD-2025-00419",
+      "verificationOutcome": "REVOKED",
+      "verifierRegionCountry": "US",
+      "referralSource": "DIRECT_QR",
+      "clickedProgramCta": false,
+      "anomalyFlagged": false,
+      "verifiedAt": "2026-12-05T13:12:55Z",
+      "status": "LOGGED",
+      "isDeleted": false,
+      "assertionId": "00000000-fe0b-4890-b48c-40cf1158b513",
+      "attributedCampaignId": null
+    },
+    {
+      "id": "00000000-2907-4f56-87ea-9153b8913425",
+      "checkedSerialCode": "CRD-2024-00188",
+      "verificationOutcome": "EXPIRED",
+      "verifierRegionCountry": "SG",
+      "referralSource": "JSON_UPLOAD",
+      "clickedProgramCta": false,
+      "anomalyFlagged": false,
+      "verifiedAt": "2026-12-04T08:47:19Z",
+      "status": "LOGGED",
+      "isDeleted": false,
+      "assertionId": "00000000-4958-41f3-b018-8387b2d8ee71",
+      "attributedCampaignId": "00000000-e844-493b-8d0b-035258662810"
+    },
+    {
+      "id": "00000000-3446-4308-93e4-8d1947cbbeeb",
+      "checkedSerialCode": "CRD-2026-00942",
+      "verificationOutcome": "INVALID_SIGNATURE",
+      "verifierRegionCountry": "NL",
+      "referralSource": "JSON_UPLOAD",
+      "clickedProgramCta": false,
+      "anomalyFlagged": true,
+      "verifiedAt": "2026-12-09T03:11:04Z",
+      "status": "FLAGGED",
+      "isDeleted": false,
+      "assertionId": "00000000-2b3f-42fd-9674-254d2a798ccb",
+      "attributedCampaignId": null
+    },
+    {
+      "id": "00000000-0a63-481e-a6a3-887e44aacf7f",
+      "checkedSerialCode": "CRD-2026-99901",
+      "verificationOutcome": "NOT_FOUND",
+      "verifierRegionCountry": "US",
+      "referralSource": "DIRECT_QR",
+      "clickedProgramCta": false,
+      "anomalyFlagged": true,
+      "verifiedAt": "2026-12-10T02:19:48Z",
+      "status": "FLAGGED",
+      "isDeleted": false,
+      "assertionId": null,
+      "attributedCampaignId": null
+    },
+    {
+      "id": "00000000-b768-4318-af5e-378c1a22ef2a",
+      "checkedSerialCode": "CRD-2026-00945",
+      "verificationOutcome": "VALID",
+      "verifierRegionCountry": "US",
+      "referralSource": "LINKEDIN",
+      "clickedProgramCta": true,
+      "anomalyFlagged": false,
+      "verifiedAt": "2026-12-03T15:28:09Z",
+      "status": "LOGGED",
+      "isDeleted": false,
+      "assertionId": "00000000-8524-4ba8-b351-72f394ae71f8",
+      "attributedCampaignId": "00000000-ce39-480c-ab66-5848dcd0d18e"
+    },
+    {
+      "id": "00000000-4160-4f16-bc3e-718b0ac7e8b8",
+      "checkedSerialCode": "CRD-2026-00946",
+      "verificationOutcome": "VALID",
+      "verifierRegionCountry": "GB",
+      "referralSource": "SPOTLIGHT_DIRECTORY",
+      "clickedProgramCta": false,
+      "anomalyFlagged": false,
+      "verifiedAt": "2026-12-02T12:04:33Z",
+      "status": "LOGGED",
+      "isDeleted": false,
+      "assertionId": "00000000-38c6-47b4-b112-8fa838275ad9",
+      "attributedCampaignId": "00000000-ce39-480c-ab66-5848dcd0d18e"
+    },
+    {
+      "id": "00000000-7204-49e8-9eb5-bd625ca063da",
+      "checkedSerialCode": "CRD-2026-00944",
+      "verificationOutcome": "VALID",
+      "verifierRegionCountry": "US",
+      "referralSource": "DIRECT_QR",
+      "clickedProgramCta": true,
+      "anomalyFlagged": false,
+      "verifiedAt": "2026-12-01T17:50:12Z",
+      "status": "LOGGED",
+      "isDeleted": false,
+      "assertionId": "00000000-cbee-485a-8283-6e69e78897f3",
+      "attributedCampaignId": "00000000-7b59-40bf-8621-46780c5c5fa9"
     }
   ]
 }
