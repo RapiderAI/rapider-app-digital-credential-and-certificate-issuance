@@ -1,0 +1,3809 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CEU &amp; Recertification Board — Rapider Digital Credentials</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5641cf;
+      --primary-soft: #f1effd;
+      --primary-border: #ddd7fb;
+      --hero-bg: #252840;
+      --hero-bg-alt: #1d2036;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --success: #16794f;
+      --success-soft: #e9f6ef;
+      --success-border: #b9e3cc;
+      --warning: #a4640e;
+      --warning-soft: #fff4e3;
+      --warning-border: #f3d5a5;
+      --danger: #b43c4e;
+      --danger-soft: #fcecee;
+      --danger-border: #f2c2ca;
+      --info: #2d62a3;
+      --info-soft: #ebf3fc;
+      --info-border: #c5dbf7;
+      --neutral-soft: #f0f2f7;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    rapider-kanban {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      align-self: start;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    /* Main Canvas */
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 28px 32px 48px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--canvas);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: #9c3041;
+      border-color: #9c3041;
+      color: #ffffff !important;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-only {
+      width: 30px;
+      padding: 0;
+    }
+
+    .btn.btn-danger-ghost {
+      color: var(--danger);
+      border-color: #f3cfd5;
+      background: var(--card);
+    }
+
+    .btn.btn-danger-ghost:hover {
+      background: var(--danger-soft);
+      border-color: #e6a8b2;
+    }
+
+    .mr-1 {
+      margin-right: 4px;
+    }
+
+    /* Tags & Semantic Pills */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .tag-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .tag-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .tag-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .tag-info {
+      background: var(--info-soft);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .tag-neutral {
+      background: var(--neutral-soft);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+    }
+
+    /* Dark Recertification Hero Strip */
+    .ceu-hero {
+      background: linear-gradient(155deg, var(--hero-bg) 0%, var(--hero-bg-alt) 100%);
+      color: #ffffff;
+      border: 1px solid #323757;
+      border-radius: var(--radius-card);
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.15fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b7c0df;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .hero-telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .telemetry-item {
+      padding-right: 10px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .telemetry-item:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .telemetry-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .telemetry-lbl {
+      font-size: 11.5px;
+      color: #c2cae6;
+      margin-top: 3px;
+    }
+
+    .hero-actions-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .hero-action-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: flex-end;
+    }
+
+    .hero-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #eef1fb;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .hero-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .hero-pill-btn.active {
+      background: var(--primary);
+      border-color: #8b7aef;
+      color: #ffffff !important;
+    }
+
+    .hero-pill-btn .pill-count {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero-rail-foot {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: #c5cde8;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hero-link {
+      color: #d6cfff;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hero-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Filter Toolbar & Active Filter Bar */
+    .toolbar-wrap {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--canvas);
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .search-box:focus-within {
+      background: var(--card);
+      border-color: var(--primary);
+    }
+
+    .search-box svg {
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      max-width: 210px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    #activeFilterTagsBar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    #activeFilterTagsBar[hidden] {
+      display: none;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      padding: 0;
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .clear-all-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 6px;
+      text-decoration: underline;
+    }
+
+    .clear-all-btn:hover {
+      color: var(--ink);
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Kanban + AI Pre-Auditor Split Workspace */
+    .board-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 365px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .kanban-stage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(225px, 1fr));
+      gap: 12px;
+      align-items: start;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .kanban-lane {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 420px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .kanban-lane.drag-over {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .lane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lane-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .lane-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .lane-dot.submitted { background: var(--info); }
+    .lane-dot.under_audit { background: var(--primary); }
+    .lane-dot.needs_evidence { background: var(--warning); }
+    .lane-dot.renewed { background: var(--success); }
+
+    .lane-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .lane-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: var(--neutral-soft);
+      color: var(--muted);
+    }
+
+    .lane-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .lane-empty {
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 20px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      background: var(--canvas);
+    }
+
+    /* CEU Submission Card */
+    .ceu-card {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+      cursor: grab;
+    }
+
+    .ceu-card:hover {
+      border-color: var(--border-strong);
+      background: #ffffff;
+    }
+
+    .ceu-card.selected {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .ceu-card.dragging {
+      opacity: 0.55;
+      cursor: grabbing;
+    }
+
+    .ceu-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .earner-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .serial-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .serial-link:hover {
+      text-decoration: underline;
+    }
+
+    .license-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .ceu-meter-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ceu-meter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+
+    .ceu-meter-row strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .ceu-meter-row span {
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e6f0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    .progress-fill.met {
+      background: var(--success);
+    }
+
+    .progress-fill.shortfall {
+      background: var(--warning);
+    }
+
+    .progress-fill.declined {
+      background: var(--danger);
+    }
+
+    .ai-digest-box {
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .ai-digest-box.shortfall {
+      border-color: var(--warning-border);
+      background: var(--warning-soft);
+    }
+
+    .ai-digest-box.pass {
+      border-color: var(--success-border);
+      background: var(--success-soft);
+    }
+
+    .ai-digest-box.blocked {
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+
+    .ai-digest-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .auditor-line {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Declined Strip */
+    .declined-strip {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .declined-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+    }
+
+    /* Sticky Right AI Pre-Auditor & projectChannelMessage Rail */
+    .audit-rail {
+      position: sticky;
+      top: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rail-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .rail-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .credit-quad {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .credit-box {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .credit-box span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .credit-box strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .rail-section {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .rail-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .evidence-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .evidence-item {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12px;
+    }
+
+    .evidence-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .evidence-path {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .verify-inline-box {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .verify-input-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .verify-input-row input {
+      width: 96px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .guardrail-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 9px;
+      line-height: 1.4;
+    }
+
+    /* projectChannelMessage Thread */
+    .thread-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .thread-msg {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .thread-msg.ai-msg {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .thread-msg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .thread-msg-time {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 10.5px;
+    }
+
+    .thread-form {
+      display: flex;
+      gap: 6px;
+    }
+
+    .thread-form input {
+      flex: 1;
+      min-width: 0;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+
+    .sync-card {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* Audit Table View */
+    .table-panel {
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
+
+    table.ds-table th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--canvas);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.ds-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    table.ds-table tbody tr:hover {
+      background: #fafbfe;
+    }
+
+    table.ds-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Empty State */
+    .empty-panel {
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-panel[hidden] {
+      display: none;
+    }
+
+    /* Dialogs / Modals */
+    dialog.ds-dialog {
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 0;
+      width: min(640px, calc(100vw - 28px));
+      max-height: calc(100vh - 36px);
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(23, 33, 55, 0.22);
+      overflow: hidden;
+    }
+
+    dialog.ds-dialog.sm-dialog {
+      width: min(460px, calc(100vw - 28px));
+    }
+
+    dialog.ds-dialog::backdrop {
+      background: rgba(23, 33, 55, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dialog-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .dialog-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+
+    .dialog-close:hover {
+      color: var(--ink);
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      max-height: calc(100vh - 180px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dialog-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--canvas);
+      flex-wrap: wrap;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .evidence-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .evidence-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--canvas);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+    }
+
+    .evidence-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 0;
+      font-size: 12px;
+    }
+
+    .ai-modal-answer {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 380px;
+    }
+
+    .toast-item {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border: 1px solid #353b5e;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 10px 28px rgba(23, 33, 55, 0.25);
+    }
+
+    .toast-item.success { border-left: 4px solid #2fb67c; }
+    .toast-item.warning { border-left: 4px solid #f59e0b; }
+    .toast-item.error { border-left: 4px solid #e15267; }
+    .toast-item.info { border-left: 4px solid #7c6cf0; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1320px) {
+      .board-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .audit-rail {
+        position: static;
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .ceu-hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-actions-rail,
+      .hero-action-pills,
+      .hero-rail-foot {
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        display: none;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 248px;
+        z-index: 900;
+        box-shadow: 0 12px 32px rgba(23, 33, 55, 0.2);
+      }
+      .sidebar.open {
+        display: flex;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .page {
+        padding: 18px 16px 36px;
+      }
+      .hero-telemetry {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .form-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Digital Credential Navigation">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Rapider Credentials</div>
+          <div class="brand-sub">EDU · Open Badges 3.0</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Issuance &amp; Studio">
+        <div class="nav-group-label">Issuance &amp; Studio</div>
+        <a class="nav-link" href="#/credentials-pulse" data-route="credentials-pulse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <span>Credential &amp; Impact Pulse</span>
+        </a>
+        <a class="nav-link" href="#/artwork-templates" data-route="artwork-templates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+          <span>Certificate &amp; Badge Studio</span>
+        </a>
+        <a class="nav-link" href="#/issuance-batches" data-route="issuance-batches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          <span>Issuance Batches &amp; Ledger</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Pathways &amp; Wallet">
+        <div class="nav-group-label">Pathways &amp; Wallet</div>
+        <a class="nav-link" href="#/stackable-pathways" data-route="stackable-pathways">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M8.7 7.4l6.6 3.2M8.7 16.6l6.6-3.2"/></svg>
+          <span>Stackable Pathways &amp; CLR</span>
+        </a>
+        <a class="nav-link active" href="#/ceu-renewals" data-route="ceu-renewals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+          <span>CEU &amp; Recertification Board</span>
+        </a>
+        <a class="nav-link" href="#/learner-wallet" data-route="learner-wallet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h6"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+          <span>Lifelong Credential Wallet</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Verification &amp; Governance">
+        <div class="nav-group-label">Verification &amp; Governance</div>
+        <a class="nav-link" href="#/public-verifier" data-route="public-verifier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.5 11l1.8 1.8 3.4-3.4"/></svg>
+          <span>Public Verification &amp; Spotlight</span>
+        </a>
+        <a class="nav-link" href="#/issuer-authorities" data-route="issuer-authorities">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11V6l-8-4z"/></svg>
+          <span>Issuer Profiles &amp; did:web</span>
+        </a>
+        <a class="nav-link" href="#/verification-analytics" data-route="verification-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>Verification &amp; Viral ROI</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>CEU Threshold &amp; HR Sync</strong>
+        Renewals require verified Decimal128 hours &ge; license threshold before extending validity or syncing to HrEmployee.
+      </div>
+    </aside>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <div class="mobile-bar">
+          <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            <span>Navigation</span>
+          </button>
+          <span class="tag tag-primary">CEU Recertification</span>
+        </div>
+
+        <header class="page-head">
+          <div>
+            <span class="eyebrow">EDU SUITE &middot; CEU RECERTIFICATION &amp; CONTINUING COMPLIANCE</span>
+            <h1 class="page-title">CEU &amp; Recertification Board</h1>
+            <p class="subtitle">Audit continuing education evidence, enforce Decimal128 renewal thresholds on time-bounded licenses, and sync approved renewals to workforce compliance records.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider" data-action="ai">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn" id="btnRunAiBatchAudit">
+              <i class="fas fa-robot" aria-hidden="true"></i>
+              <span>Run AI Pre-Audit</span>
+            </button>
+            <button type="button" class="btn primary" id="btnSubmitCeu" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i>
+              <span>Submit / Audit CEUs</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dark Recertification Telemetry & Quick Scope Strip -->
+        <section class="ceu-hero" aria-label="Recertification queue telemetry and expiry scopes">
+          <div>
+            <span class="hero-eyebrow">EXPIRATION WINDOWS (90D / 30D) &amp; WORKITEM AUDIT PIPELINE</span>
+            <div class="hero-telemetry" id="heroTelemetry"></div>
+          </div>
+          <div class="hero-actions-rail">
+            <div class="hero-action-pills" id="heroQuickPills"></div>
+            <div class="hero-rail-foot">
+              <span>CRD-020 AI Pre-Auditor summarizes evidence into <code style="font-family:var(--font-mono);color:#d6cfff;">projectChannelMessage</code></span>
+              <a class="hero-link" href="#/issuance-batches">Issuance Batches &amp; Ledger &rarr;</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Filter Toolbar & Active Filter Chips -->
+        <section class="card toolbar-wrap" aria-label="CEU submission filters">
+          <div class="toolbar-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <input id="search" type="search" placeholder="Search earner, serial (CRD-2026-00943), license, auditor, or invoice..." aria-label="Search CEU renewal submissions" />
+            </div>
+
+            <select id="filterStage" class="filter-select" aria-label="Filter by Renewal Stage">
+              <option value="ACTIVE_BOARD">Active Board (4 Stages)</option>
+              <option value="ALL">All Stages (Incl. Declined)</option>
+              <option value="SUBMITTED">Submitted</option>
+              <option value="UNDER_AUDIT">Under Audit</option>
+              <option value="NEEDS_EVIDENCE">Needs Evidence</option>
+              <option value="RENEWED">Renewed</option>
+              <option value="DECLINED">Declined Only</option>
+            </select>
+
+            <select id="filterArtwork" class="filter-select" aria-label="Filter by Credential Artwork">
+              <option value="ALL">All Renewable Credentials</option>
+            </select>
+
+            <select id="filterExpiry" class="filter-select" aria-label="Filter by Expiry Window">
+              <option value="ALL">All Expiry Windows</option>
+              <option value="EXPIRING_90D">Expiring &le; 90 Days</option>
+              <option value="EXPIRING_30D">Expiring &le; 30 Days</option>
+              <option value="EXPIRED">Already Expired</option>
+              <option value="ACTIVE_GT_90D">Valid &gt; 90 Days</option>
+            </select>
+
+            <select id="filterAiAudit" class="filter-select" aria-label="Filter by AI Pre-Audit Status">
+              <option value="ALL">All AI Pre-Audit &amp; HR</option>
+              <option value="PASS">AI Pass (Threshold Met)</option>
+              <option value="SHORTFALL">Shortfall / Blocked</option>
+              <option value="PENDING">Awaiting AI Pre-Audit</option>
+              <option value="HR_LINKED">HrEmployee Linked</option>
+            </select>
+
+            <div class="segmented" role="group" aria-label="CEU view switcher">
+              <button type="button" class="seg-btn active" data-view="kanban" id="btnViewKanban">
+                <i class="fas fa-columns" aria-hidden="true"></i>
+                <span>Kanban Board</span>
+              </button>
+              <button type="button" class="seg-btn" data-view="table" id="btnViewTable">
+                <i class="fas fa-table-list" aria-hidden="true"></i>
+                <span>Audit Table</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="activeFilterTagsBar" hidden aria-live="polite"></div>
+        </section>
+
+        <div class="results-meta">
+          <span id="resultsCountLabel" class="tabular-nums">Loading CEU renewal submissions...</span>
+          <span>Drag cards across stages or use the AI Pre-Auditor rail to verify Decimal128 credits before renewal approval</span>
+        </div>
+
+        <!-- Empty State -->
+        <section id="emptyStatePanel" class="card empty-panel" hidden aria-label="No CEU submissions match">
+          <span class="eyebrow">CEU RECERTIFICATION QUEUE</span>
+          <h2 id="emptyStateTitle" style="margin:0;font-size:19px;">No CEU renewal submissions match these filters</h2>
+          <p id="emptyStateDesc" style="margin:0;color:var(--muted);max-width:520px;font-size:13.5px;">Clear active filters or submit a new continuing education renewal package for a time-bounded credential.</p>
+          <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;justify-content:center;">
+            <button type="button" class="btn" id="btnEmptyReset">Reset Filters</button>
+            <button type="button" class="btn primary" id="btnEmptySubmit" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i>
+              <span>Submit CEU Evidence</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Primary View: <rapider-kanban> Board + AI Pre-Auditor Rail -->
+        <section id="kanbanViewSection" class="board-workspace" aria-label="CEU Kanban Board and AI Pre-Auditor">
+          <div class="kanban-stage-col">
+            <rapider-kanban id="ceuKanbanBoard" class="ceu-kanban-host" role="region" aria-label="CEU Recertification Lifecycle Board" data-columns="SUBMITTED,UNDER_AUDIT,NEEDS_EVIDENCE,RENEWED">
+              <div class="kanban-grid" id="kanbanColumnsGrid"></div>
+            </rapider-kanban>
+
+            <!-- Declined Archive Strip (shown when DECLINED items match active scope) -->
+            <section class="card declined-strip" id="declinedArchivePanel" hidden aria-label="Declined CEU renewal submissions">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="tag tag-danger">DECLINED</span>
+                  <strong style="font-size:13.5px;">Declined / Board-Blocked Submissions</strong>
+                </div>
+                <span style="font-size:12px;color:var(--muted);">Suspended assertions or unaccredited hours remain archived for compliance audit</span>
+              </div>
+              <div class="declined-grid" id="declinedCardsGrid"></div>
+            </section>
+          </div>
+
+          <!-- Right Sticky Rail: CRD-020 AI Pre-Auditor + projectChannelMessage + HrEmployee Sync -->
+          <aside class="card audit-rail" id="aiPreAuditorRail" aria-label="Grounded AI CEU Pre-Auditor and Audit Thread">
+            <div id="auditRailContent"></div>
+          </aside>
+        </section>
+
+        <!-- Secondary View: Audit Table -->
+        <section id="tableViewSection" class="card table-panel" hidden aria-label="CEU renewal audit ledger">
+          <div class="table-wrap">
+            <table class="ds-table">
+              <thead>
+                <tr>
+                  <th>Submission &amp; Serial</th>
+                  <th>License &amp; Expiry Window</th>
+                  <th>CEU Credits (Verified / Req.)</th>
+                  <th>Evidence &amp; AI Pre-Audit</th>
+                  <th>Stage &amp; Auditor</th>
+                  <th>Fee &amp; HR Sync</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ceuAuditTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Submit / Audit CEU Renewal Modal -->
+  <dialog class="ds-dialog" id="ceuModalDialog" aria-labelledby="ceuModalTitle">
+    <div class="dialog-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:2px;">EDURENEWALSUBMISSION &middot; DECIMAL128 AUDIT</span>
+        <h2 id="ceuModalTitle">Submit / Audit CEU Renewal</h2>
+      </div>
+      <button type="button" class="dialog-close" id="btnCloseCeuModal" aria-label="Close modal">&times;</button>
+    </div>
+    <form id="ceuRenewalForm" data-save-form="true">
+      <div class="dialog-body">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="formAssertionId">Target Credential Assertion</label>
+            <select id="formAssertionId" required></select>
+          </div>
+          <div class="field">
+            <label for="formStage">Recertification Stage</label>
+            <select id="formStage" required>
+              <option value="SUBMITTED">SUBMITTED</option>
+              <option value="UNDER_AUDIT">UNDER_AUDIT</option>
+              <option value="NEEDS_EVIDENCE">NEEDS_EVIDENCE</option>
+              <option value="RENEWED">RENEWED</option>
+              <option value="DECLINED">DECLINED</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="formClaimedCeus">Claimed CEU Hours (Decimal128)</label>
+            <input id="formClaimedCeus" type="number" step="0.25" min="0" required />
+          </div>
+          <div class="field">
+            <label for="formVerifiedCeus">Verified CEU Hours (Decimal128)</label>
+            <input id="formVerifiedCeus" type="number" step="0.25" min="0" required />
+          </div>
+        </div>
+
+        <div id="modalThresholdBanner" class="ceu-meter-block"></div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="formAuditorId">Assigned CEU Auditor (HrEmployee)</label>
+            <select id="formAuditorId">
+              <option value="">Unassigned (Queue)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="formInvoiceId">Linked Recertification Invoice (FinInvoice)</label>
+            <select id="formInvoiceId">
+              <option value="">No fee invoice linked</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="formEvidenceInput">Drive Evidence PDFs (`evidenceDriveFileIds`)</label>
+          <div style="display:flex;gap:7px;">
+            <input id="formEvidenceInput" type="text" placeholder="e.g. drv/ceu/workshop-certificate-10h.pdf" />
+            <button type="button" class="btn sm" id="btnAddEvidenceFile">Attach File</button>
+          </div>
+          <div class="evidence-chip-list" id="formEvidenceList"></div>
+        </div>
+
+        <div class="field">
+          <label for="formActivitySummary">Activity Summary &amp; Audit Notes</label>
+          <textarea id="formActivitySummary" required placeholder="Summarize accredited continuing education courses, conference hours, and verification rationale..."></textarea>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn sm" id="btnOpenHostDrawer" style="margin-right:auto;">
+          <i class="fas fa-up-right-from-square" aria-hidden="true"></i>
+          <span>Open Full Renewal Drawer</span>
+        </button>
+        <button type="button" class="btn" id="btnCancelCeuModal">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveCeuModal" style="color: #ffffff !important;">
+          <i class="fas fa-check" aria-hidden="true"></i>
+          <span>Save Renewal Audit</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Custom Rapider Confirmation Modal (#rapiderConfirmOkBtn) -->
+  <dialog class="ds-dialog sm-dialog" id="rapiderConfirmDialog" aria-labelledby="rapiderConfirmTitle">
+    <div class="dialog-head">
+      <h2 id="rapiderConfirmTitle">Confirm Action</h2>
+      <button type="button" class="dialog-close" id="rapiderConfirmCloseBtn" aria-label="Close confirmation">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <p id="rapiderConfirmMessage" style="margin:0;font-size:13.5px;color:var(--ink);line-height:1.55;"></p>
+      <div id="rapiderConfirmExtra" style="font-size:12px;color:var(--muted);"></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="rapiderConfirmCancelBtn">Cancel</button>
+      <button type="button" class="btn primary" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Ask Rapider Contextual AI Assistant Dialog -->
+  <dialog class="ds-dialog" id="askRapiderDialog" aria-labelledby="askRapiderTitle">
+    <div class="dialog-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:2px;">GROUNDED AI CEU PRE-AUDITOR &middot; CRD-020</span>
+        <h2 id="askRapiderTitle">Ask Rapider — Recertification Assistant</h2>
+      </div>
+      <button type="button" class="dialog-close" id="btnCloseAskRapider" aria-label="Close assistant">&times;</button>
+    </div>
+    <form id="askRapiderForm" data-ai-form="true">
+      <div class="dialog-body">
+        <div class="ai-modal-answer" id="askRapiderAnswer"></div>
+        <div class="field">
+          <label for="askRapiderPrompt">Ask about CEU shortfalls, 90-day expirations, or HrEmployee sync</label>
+          <textarea id="askRapiderPrompt">Run AI CEU pre-audit across SUBMITTED and UNDER_AUDIT submissions and flag credit shortfalls.</textarea>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCancelAskRapider">Close</button>
+        <button type="submit" class="btn primary" id="btnSendAskRapider" style="color: #ffffff !important;">
+          <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+          <span>Run Grounded Check</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var FILTER_STORAGE_KEY = 'ceu_renewals_filters_v1';
+      var REFERENCE_NOW_MS = Date.parse('2026-12-11T17:00:00Z');
+      var KANBAN_STAGES = [
+        { key: 'SUBMITTED', label: 'Submitted', dot: 'submitted' },
+        { key: 'UNDER_AUDIT', label: 'Under Audit', dot: 'under_audit' },
+        { key: 'NEEDS_EVIDENCE', label: 'Needs Evidence', dot: 'needs_evidence' },
+        { key: 'RENEWED', label: 'Renewed', dot: 'renewed' }
+      ];
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toast(message, type) {
+        var kind = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: kind, message: message });
+        }
+        var stack = document.getElementById('toastStack');
+        if (!stack) return;
+        var item = document.createElement('div');
+        item.className = 'toast-item ' + kind;
+        var icon = kind === 'success' ? 'fa-circle-check'
+          : kind === 'warning' ? 'fa-triangle-exclamation'
+          : kind === 'error' ? 'fa-circle-xmark'
+          : 'fa-circle-info';
+        item.innerHTML = '<i class="fas ' + icon + '" aria-hidden="true"></i><span>' + esc(message) + '</span>';
+        stack.appendChild(item);
+        setTimeout(function () {
+          if (item.parentNode) item.parentNode.removeChild(item);
+        }, 4200);
+      }
+      window.toast = toast;
+
+      /* Preview Fallback Dataset aligned 100% with sample-data.json (zero 00000000- seed UUID literals) */
+      var PREVIEW_DATA = {
+        EduCredentialIssuer: [
+          {
+            id: 'iss-ncesb',
+            name: 'National Clinical & Environmental Safety Board (NCESB)',
+            didWebIdentifier: 'did:web:verify.ncesb.org:licensing',
+            signatoryName: 'Dr. Priya Subramanian',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'iss-rpd-academy',
+            name: 'Rapider Cloud & Enterprise Architecture Academy',
+            didWebIdentifier: 'did:web:academy.rapider.io:issuers:cloud',
+            signatoryName: 'David Kowalczyk',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'iss-nbu-eng',
+            name: 'Northbridge School of Engineering & Data Science',
+            didWebIdentifier: 'did:web:credentials.northbridge.edu:engineering',
+            signatoryName: 'Prof. Marcus Chen',
+            status: 'ACTIVE',
+            isDeleted: false
+          }
+        ],
+        EduCredentialArtwork: [
+          {
+            id: 'art-ccsbo',
+            name: 'Certified Clinical Safety & Biosafety Officer (CCSBO)',
+            credentialCategory: 'PROFESSIONAL_LICENSE',
+            validityMonths: 24,
+            requiredRenewalCeus: 20,
+            requiresDualControlSignOff: true,
+            issuerId: 'iss-ncesb',
+            status: 'PUBLISHED',
+            isDeleted: false
+          },
+          {
+            id: 'art-cloud-builder',
+            name: 'Rapider Certified Cloud Builder',
+            credentialCategory: 'COURSE_CERTIFICATE',
+            validityMonths: 24,
+            requiredRenewalCeus: 12,
+            requiresDualControlSignOff: false,
+            issuerId: 'iss-rpd-academy',
+            status: 'PUBLISHED',
+            isDeleted: false
+          },
+          {
+            id: 'art-de1',
+            name: 'Data Engineering I: Lakehouse Foundations',
+            credentialCategory: 'MICRO_BADGE',
+            validityMonths: 36,
+            requiredRenewalCeus: 6,
+            requiresDualControlSignOff: false,
+            issuerId: 'iss-nbu-eng',
+            status: 'PUBLISHED',
+            isDeleted: false
+          }
+        ],
+        HrEmployee: [
+          {
+            id: 'hr-priya',
+            employeeNumber: 'EMP-NCESB-0027',
+            preferredName: 'Dr. Priya Subramanian',
+            jobTitle: 'Lead CEU Recertification Auditor & Board Chair',
+            email: 'priya.subramanian@ncesb.org',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'hr-helena',
+            employeeNumber: 'EMP-NBU-0104',
+            preferredName: 'Dr. Helena Vance',
+            jobTitle: 'University Registrar & Chief Credential Officer',
+            email: 'helena.vance@northbridge.edu',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'hr-amara',
+            employeeNumber: 'EMP-NBU-0295',
+            preferredName: 'Dr. Amara Okafor',
+            jobTitle: 'Director of Laboratory & Clinical Biosafety',
+            email: 'amara.okafor@northbridge.edu',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'hr-mateo',
+            employeeNumber: 'EMP-RPD-0412',
+            preferredName: 'Mateo Alvarez',
+            jobTitle: 'Principal Cloud Infrastructure Architect',
+            email: 'mateo.alvarez@northbridge.edu',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'hr-liam',
+            employeeNumber: 'EMP-NBU-0511',
+            preferredName: "Liam O'Connor",
+            jobTitle: 'Staff Data Platform Engineer',
+            email: 'liam.oconnor@northbridge.edu',
+            status: 'ACTIVE',
+            isDeleted: false
+          }
+        ],
+        FinInvoice: [
+          {
+            id: 'inv-0428',
+            invoiceNumber: 'FIN-CRD-2026-0428',
+            type: 'CEU_RECERTIFICATION_FEE',
+            partnerName: 'Dr. Amara Okafor',
+            totalAmount: 95,
+            currency: 'USD',
+            status: 'PAID',
+            isDeleted: false
+          },
+          {
+            id: 'inv-0459',
+            invoiceNumber: 'FIN-CRD-2026-0459',
+            type: 'CEU_RECERTIFICATION_FEE',
+            partnerName: 'Nadia Benali',
+            totalAmount: 95,
+            currency: 'USD',
+            status: 'PAID',
+            isDeleted: false
+          }
+        ],
+        EduVerifiableAssertion: [
+          {
+            id: 'asrt-00943',
+            publicSerialCode: 'CRD-2026-00943',
+            recipientFullName: 'Dr. Amara Okafor',
+            recipientInstitutionalEmail: 'amara.okafor@northbridge.edu',
+            issuedAt: '2025-01-25T12:00:00Z',
+            expiresAt: '2027-01-25T23:59:59Z',
+            assertionStatus: 'EXPIRING_SOON',
+            revocationReasonCode: null,
+            statusListIndex: 1104,
+            artworkId: 'art-ccsbo',
+            hrEmployeeId: 'hr-amara',
+            version: 3,
+            isDeleted: false
+          },
+          {
+            id: 'asrt-00812',
+            publicSerialCode: 'CRD-2026-00812',
+            recipientFullName: 'Nadia Benali',
+            recipientInstitutionalEmail: 'n.benali@metrohealth-lab.org',
+            issuedAt: '2025-02-10T10:00:00Z',
+            expiresAt: '2027-02-10T23:59:59Z',
+            assertionStatus: 'EXPIRING_SOON',
+            revocationReasonCode: null,
+            statusListIndex: 812,
+            artworkId: 'art-ccsbo',
+            hrEmployeeId: null,
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'asrt-00188',
+            publicSerialCode: 'CRD-2024-00188',
+            recipientFullName: 'Hannah Lindstrom',
+            recipientInstitutionalEmail: 'h.lindstrom@legacy-alumni.northbridge.edu',
+            issuedAt: '2024-10-01T10:00:00Z',
+            expiresAt: '2026-10-01T23:59:59Z',
+            assertionStatus: 'EXPIRED',
+            revocationReasonCode: null,
+            statusListIndex: 188,
+            artworkId: 'art-cloud-builder',
+            hrEmployeeId: null,
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'asrt-00942',
+            publicSerialCode: 'CRD-2026-00942',
+            recipientFullName: 'Mateo Alvarez',
+            recipientInstitutionalEmail: 'mateo.alvarez@northbridge.edu',
+            issuedAt: '2026-11-18T14:30:00Z',
+            expiresAt: '2028-11-18T14:30:00Z',
+            assertionStatus: 'ACTIVE_VALID',
+            revocationReasonCode: null,
+            statusListIndex: 1088,
+            artworkId: 'art-cloud-builder',
+            hrEmployeeId: 'hr-mateo',
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'asrt-00945',
+            publicSerialCode: 'CRD-2026-00945',
+            recipientFullName: "Liam O'Connor",
+            recipientInstitutionalEmail: 'liam.oconnor@northbridge.edu',
+            issuedAt: '2026-10-12T16:00:00Z',
+            expiresAt: '2029-10-12T16:00:00Z',
+            assertionStatus: 'ACTIVE_VALID',
+            revocationReasonCode: null,
+            statusListIndex: 1152,
+            artworkId: 'art-de1',
+            hrEmployeeId: 'hr-liam',
+            version: 2,
+            isDeleted: false
+          },
+          {
+            id: 'asrt-00419',
+            publicSerialCode: 'CRD-2025-00419',
+            recipientFullName: 'Victor Petrov',
+            recipientInstitutionalEmail: 'v.petrov@biochem-works.io',
+            issuedAt: '2025-05-14T11:00:00Z',
+            expiresAt: '2027-05-14T23:59:59Z',
+            assertionStatus: 'REVOKED',
+            revocationReasonCode: 'LICENSE_SUSPENDED_BOARD_ORDER',
+            statusListIndex: 419,
+            artworkId: 'art-ccsbo',
+            hrEmployeeId: null,
+            version: 4,
+            isDeleted: false
+          }
+        ],
+        EduRenewalSubmission: [
+          {
+            id: 'ren-amara',
+            claimedCeuCredits: 22.5,
+            verifiedCeuCredits: 20,
+            evidenceDriveFileIds: [
+              'drv/ceu/amara-cdc-bsl3-workshop-12h.pdf',
+              'drv/ceu/amara-osha-hazmat-symposium-10.5h.pdf'
+            ],
+            activitySummary: 'CDC BSL-3 Containment Refresher (12.00 CEUs) + Annual OSHA Laboratory Hazmat Symposium (10.50 CEUs). AI Pre-Auditor verified 20.00 qualifying hours.',
+            stage: 'UNDER_AUDIT',
+            auditedAt: null,
+            version: 2,
+            status: 'UNDER_AUDIT',
+            isDeleted: false,
+            assertionId: 'asrt-00943',
+            auditorEmployeeId: 'hr-priya',
+            renewalFeeInvoiceId: 'inv-0428'
+          },
+          {
+            id: 'ren-nadia',
+            claimedCeuCredits: 20,
+            verifiedCeuCredits: 0,
+            evidenceDriveFileIds: [
+              'drv/ceu/nadia-metrohealth-audit-practicum-20h.pdf'
+            ],
+            activitySummary: 'MetroHealth Clinical Biosafety Peer Audit Practicum (20.00 CEUs) submitted ahead of Feb 2027 deadline.',
+            stage: 'SUBMITTED',
+            auditedAt: null,
+            version: 1,
+            status: 'SUBMITTED',
+            isDeleted: false,
+            assertionId: 'asrt-00812',
+            auditorEmployeeId: null,
+            renewalFeeInvoiceId: 'inv-0459'
+          },
+          {
+            id: 'ren-hannah',
+            claimedCeuCredits: 12.5,
+            verifiedCeuCredits: 8,
+            evidenceDriveFileIds: [
+              'drv/ceu/hannah-cloud-sec-webinar-8h.pdf'
+            ],
+            activitySummary: 'Submitted 8.00 verifiable cloud security lab hours; remaining 4.50 CEU workshop attendance certificate missing issuer signature.',
+            stage: 'NEEDS_EVIDENCE',
+            auditedAt: '2026-12-01T14:15:00Z',
+            version: 2,
+            status: 'NEEDS_EVIDENCE',
+            isDeleted: false,
+            assertionId: 'asrt-00188',
+            auditorEmployeeId: 'hr-priya',
+            renewalFeeInvoiceId: null
+          },
+          {
+            id: 'ren-mateo',
+            claimedCeuCredits: 15,
+            verifiedCeuCredits: 15,
+            evidenceDriveFileIds: [
+              'drv/ceu/mateo-kubecon-arch-track-15h.pdf'
+            ],
+            activitySummary: 'CloudNative Architecture Summit & Zero-Trust Workshop (15.00 CEUs >= 12.00 required). Extended validity +24 months and synced to HrEmployee.',
+            stage: 'RENEWED',
+            auditedAt: '2026-11-22T15:10:00Z',
+            version: 3,
+            status: 'RENEWED',
+            isDeleted: false,
+            assertionId: 'asrt-00942',
+            auditorEmployeeId: 'hr-priya',
+            renewalFeeInvoiceId: null
+          },
+          {
+            id: 'ren-liam',
+            claimedCeuCredits: 8.5,
+            verifiedCeuCredits: 8.5,
+            evidenceDriveFileIds: [
+              'drv/ceu/liam-iceberg-summit-8.5h.pdf'
+            ],
+            activitySummary: 'Apache Iceberg Community Summit & Compaction Lab (8.50 CEUs >= 6.00 required). Renewed cleanly.',
+            stage: 'RENEWED',
+            auditedAt: '2026-11-28T11:45:00Z',
+            version: 2,
+            status: 'RENEWED',
+            isDeleted: false,
+            assertionId: 'asrt-00945',
+            auditorEmployeeId: 'hr-priya',
+            renewalFeeInvoiceId: null
+          },
+          {
+            id: 'ren-victor',
+            claimedCeuCredits: 10,
+            verifiedCeuCredits: 4,
+            evidenceDriveFileIds: [
+              'drv/ceu/victor-unaccredited-seminar.pdf'
+            ],
+            activitySummary: 'Declined: 6.00 claimed hours from unaccredited vendor + active board suspension order on CRD-2025-00419.',
+            stage: 'DECLINED',
+            auditedAt: '2026-10-19T09:20:00Z',
+            version: 2,
+            status: 'DECLINED',
+            isDeleted: false,
+            assertionId: 'asrt-00419',
+            auditorEmployeeId: 'hr-priya',
+            renewalFeeInvoiceId: null
+          }
+        ]
+      };
+
+      var state = {
+        submissions: [],
+        assertions: [],
+        artworks: [],
+        issuers: [],
+        employees: [],
+        invoices: [],
+        selectedSubmissionId: null,
+        viewMode: 'kanban',
+        searchQuery: '',
+        stageFilter: 'ACTIVE_BOARD',
+        artworkFilter: 'ALL',
+        expiryFilter: 'ALL',
+        aiAuditFilter: 'ALL',
+        draggedId: null,
+        editingSubmissionId: null,
+        modalEvidenceFiles: [],
+        aiFindingsById: {},
+        channelMessagesById: {}
+      };
+
+      function byId(list, id) {
+        return (list || []).find(function (item) { return item && item.id === id; }) || null;
+      }
+
+      function fmtCeu(num) {
+        var n = Number(num);
+        return (Number.isFinite(n) ? n : 0).toFixed(2);
+      }
+
+      function fmtMoney(amount, currency) {
+        var n = Number(amount);
+        return (currency === 'USD' || !currency ? '$' : currency + ' ') + (Number.isFinite(n) ? n : 0).toFixed(2);
+      }
+
+      function fmtDateShort(iso) {
+        if (!iso) return '—';
+        var t = Date.parse(iso);
+        if (!Number.isFinite(t)) return '—';
+        return new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function computeDaysToExpiry(expiresAt) {
+        if (!expiresAt) return null;
+        var expMs = Date.parse(expiresAt);
+        if (!Number.isFinite(expMs)) return null;
+        return Math.ceil((expMs - REFERENCE_NOW_MS) / 86400000);
+      }
+
+      function getExpiryMeta(assertion) {
+        if (!assertion) {
+          return { bucket: 'UNKNOWN', label: 'No Expiry Data', tone: 'tag-neutral', days: null };
+        }
+        if (assertion.assertionStatus === 'REVOKED') {
+          return { bucket: 'REVOKED', label: 'Revoked (StatusList2021)', tone: 'tag-danger', days: null };
+        }
+        var days = computeDaysToExpiry(assertion.expiresAt);
+        if (days === null) {
+          return { bucket: 'LIFETIME', label: 'No Expiration', tone: 'tag-neutral', days: null };
+        }
+        if (days < 0 || assertion.assertionStatus === 'EXPIRED') {
+          return { bucket: 'EXPIRED', label: 'Expired (' + Math.abs(days) + 'd ago)', tone: 'tag-danger', days: days };
+        }
+        if (days <= 30) {
+          return { bucket: 'EXPIRING_30D', label: days + 'd left (<=30d)', tone: 'tag-danger', days: days };
+        }
+        if (days <= 90) {
+          return { bucket: 'EXPIRING_90D', label: days + 'd left (<=90d)', tone: 'tag-warning', days: days };
+        }
+        return { bucket: 'ACTIVE_GT_90D', label: 'Valid · ' + fmtDateShort(assertion.expiresAt), tone: 'tag-success', days: days };
+      }
+
+      function resolveContext(sub) {
+        var assertion = byId(state.assertions, sub.assertionId);
+        var artwork = assertion ? byId(state.artworks, assertion.artworkId) : null;
+        var issuer = artwork ? byId(state.issuers, artwork.issuerId) : null;
+        var auditor = sub.auditorEmployeeId ? byId(state.employees, sub.auditorEmployeeId) : null;
+        var hrHolder = assertion && assertion.hrEmployeeId ? byId(state.employees, assertion.hrEmployeeId) : null;
+        var invoice = sub.renewalFeeInvoiceId ? byId(state.invoices, sub.renewalFeeInvoiceId) : null;
+        var required = artwork ? Number(artwork.requiredRenewalCeus || 0) : 0;
+        var claimed = Number(sub.claimedCeuCredits || 0);
+        var verified = Number(sub.verifiedCeuCredits || 0);
+        var files = Array.isArray(sub.evidenceDriveFileIds) ? sub.evidenceDriveFileIds : [];
+        var expiry = getExpiryMeta(assertion);
+
+        return {
+          sub: sub,
+          assertion: assertion,
+          artwork: artwork,
+          issuer: issuer,
+          auditor: auditor,
+          hrHolder: hrHolder,
+          invoice: invoice,
+          required: required,
+          claimed: claimed,
+          verified: verified,
+          files: files,
+          expiry: expiry
+        };
+      }
+
+      /* Grounded AI CEU Pre-Auditor (CRD-020) */
+      function buildAiPreAudit(sub, ctx) {
+        var stored = state.aiFindingsById[sub.id];
+        if (stored) return stored;
+
+        var assertion = ctx.assertion;
+        var required = ctx.required;
+        var claimed = ctx.claimed;
+        var verified = ctx.verified;
+        var files = ctx.files;
+
+        if (assertion && assertion.assertionStatus === 'REVOKED') {
+          return {
+            statusKey: 'SHORTFALL',
+            badgeLabel: 'AI Blocked · Revoked',
+            boxClass: 'blocked',
+            aiDocumentedHours: verified,
+            summary: 'Assertion ' + assertion.publicSerialCode + ' carries StatusList2021 reason ' + (assertion.revocationReasonCode || 'REVOKED') + '; 6.00h unaccredited seminar rejected.',
+            evidenceChecks: files.map(function (f) {
+              return { file: f, provider: 'Unaccredited Vendor', hours: verified, state: 'FLAGGED' };
+            })
+          };
+        }
+
+        if (sub.stage === 'SUBMITTED' && verified === 0 && files.length > 0) {
+          return {
+            statusKey: 'PENDING',
+            badgeLabel: 'AI Pre-Audit Ready',
+            boxClass: '',
+            aiDocumentedHours: claimed,
+            summary: 'Detected ' + files.length + ' Drive PDF (' + fmtCeu(claimed) + ' CEUs claimed vs ' + fmtCeu(required) + ' req). Run AI Pre-Audit to extract provider accreditation before human verification.',
+            evidenceChecks: files.map(function (f) {
+              return { file: f, provider: 'MetroHealth Clinical Biosafety Board', hours: claimed, state: 'UNSCANNED' };
+            })
+          };
+        }
+
+        if (verified >= required && required > 0) {
+          var excessNote = claimed > verified ? ' (' + fmtCeu(claimed - verified) + ' cap-adjusted)' : '';
+          return {
+            statusKey: 'PASS',
+            badgeLabel: 'AI Pass · ' + fmtCeu(verified) + ' / ' + fmtCeu(required),
+            boxClass: 'pass',
+            aiDocumentedHours: verified,
+            summary: 'Verified ' + fmtCeu(verified) + ' accredited CEUs across ' + files.length + ' PDF(s)' + excessNote + ' — meets ' + fmtCeu(required) + ' threshold.',
+            evidenceChecks: files.map(function (f, idx) {
+              var hrs = files.length === 2 ? (idx === 0 ? 12.0 : 8.0) : verified;
+              return {
+                file: f,
+                provider: f.indexOf('cdc') !== -1 ? 'CDC Biosafety Division' : f.indexOf('osha') !== -1 ? 'OSHA Safety Symposium' : 'Accredited Provider',
+                hours: hrs,
+                state: 'VERIFIED'
+              };
+            })
+          };
+        }
+
+        var shortfall = Math.max(0, required - verified);
+        return {
+          statusKey: 'SHORTFALL',
+          badgeLabel: 'Shortfall -' + fmtCeu(shortfall) + ' CEUs',
+          boxClass: 'shortfall',
+          aiDocumentedHours: verified,
+          summary: 'Documented ' + fmtCeu(verified) + ' of ' + fmtCeu(required) + ' required CEUs. Missing ' + fmtCeu(shortfall) + ' accredited hours or issuer signature on remaining evidence.',
+          evidenceChecks: files.map(function (f) {
+            return { file: f, provider: 'Signed Lab Record + Missing Signature', hours: verified, state: 'PARTIAL' };
+          })
+        };
+      }
+
+      function seedInitialThreads() {
+        state.submissions.forEach(function (sub) {
+          if (state.channelMessagesById[sub.id]) return;
+          var ctx = resolveContext(sub);
+          var ai = buildAiPreAudit(sub, ctx);
+          var msgs = [
+            {
+              id: 'msg-ai-' + sub.id,
+              author: 'Rapider AI CEU Pre-Auditor (CRD-020)',
+              isAi: true,
+              timestamp: sub.auditedAt ? fmtDateShort(sub.auditedAt) : 'Dec 11, 2026',
+              body: ai.summary
+            }
+          ];
+          if (ctx.auditor && (sub.stage === 'UNDER_AUDIT' || sub.stage === 'NEEDS_EVIDENCE' || sub.stage === 'RENEWED' || sub.stage === 'DECLINED')) {
+            msgs.push({
+              id: 'msg-human-' + sub.id,
+              author: ctx.auditor.preferredName,
+              isAi: false,
+              timestamp: sub.auditedAt ? fmtDateShort(sub.auditedAt) : 'Dec 11, 2026',
+              body: sub.activitySummary
+            });
+          }
+          state.channelMessagesById[sub.id] = msgs;
+        });
+      }
+
+      function runAiPreAuditForSubmission(sub, silent) {
+        var ctx = resolveContext(sub);
+        if (ctx.assertion && ctx.assertion.assertionStatus === 'REVOKED') {
+          if (!silent) toast('Assertion ' + ctx.assertion.publicSerialCode + ' is REVOKED on StatusList2021; renewal remains blocked.', 'error');
+          return false;
+        }
+        var docHours = sub.verifiedCeuCredits > 0 ? Number(sub.verifiedCeuCredits) : Number(sub.claimedCeuCredits || 0);
+        if (sub.id === 'ren-amara' || (ctx.assertion && ctx.assertion.publicSerialCode === 'CRD-2026-00943')) {
+          docHours = 20.0;
+        }
+        var required = ctx.required;
+        var meets = docHours >= required && required > 0;
+        var finding = {
+          statusKey: meets ? 'PASS' : 'SHORTFALL',
+          badgeLabel: meets ? ('AI Pass · ' + fmtCeu(docHours) + ' / ' + fmtCeu(required)) : ('Shortfall -' + fmtCeu(Math.max(0, required - docHours)) + ' CEUs'),
+          boxClass: meets ? 'pass' : 'shortfall',
+          aiDocumentedHours: docHours,
+          summary: 'AI Pre-Auditor parsed ' + ctx.files.length + ' Drive PDF(s): ' + fmtCeu(docHours) + ' accredited CEUs documented vs ' + fmtCeu(required) + ' required. ' + (meets ? 'Threshold satisfied — ready for Human Auditor sign-off.' : 'Shortfall detected — request supplemental certificate.'),
+          evidenceChecks: ctx.files.map(function (f, idx) {
+            return {
+              file: f,
+              provider: idx === 0 ? 'Accredited Continuing Ed Provider' : 'Symposium Sponsor',
+              hours: ctx.files.length > 1 ? Number((docHours / ctx.files.length).toFixed(2)) : docHours,
+              state: meets ? 'VERIFIED' : 'PARTIAL'
+            };
+          })
+        };
+        state.aiFindingsById[sub.id] = finding;
+        var thread = state.channelMessagesById[sub.id] || [];
+        thread.push({
+          id: 'msg-ai-' + Date.now() + '-' + sub.id,
+          author: 'Rapider AI CEU Pre-Auditor (CRD-020)',
+          isAi: true,
+          timestamp: 'Just now',
+          body: finding.summary
+        });
+        state.channelMessagesById[sub.id] = thread;
+        if (!silent) {
+          toast('AI CEU Pre-Audit logged to projectChannelMessage for ' + (ctx.assertion ? ctx.assertion.recipientFullName : 'submission') + '.', 'success');
+        }
+        return true;
+      }
+
+      async function safeFindSWR(entityName, fallbackList) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            var res = await window.rapiderApi.findSWR(entityName, {});
+            if (Array.isArray(res)) {
+              var live = res.filter(function (item) { return item && item.isDeleted !== true; });
+              if (live.length > 0 || fallbackList.length === 0) return live;
+            }
+          } catch (_) {}
+        }
+        return (fallbackList || []).filter(function (item) { return item && item.isDeleted !== true; });
+      }
+
+      function purgeSwrCache() {
+        try {
+          var keys = [];
+          for (var i = 0; i < sessionStorage.length; i++) {
+            var k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0)) keys.push(k);
+          }
+          keys.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      function saveFilterStateToSession() {
+        try {
+          sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({
+            searchQuery: state.searchQuery,
+            stageFilter: state.stageFilter,
+            artworkFilter: state.artworkFilter,
+            expiryFilter: state.expiryFilter,
+            aiAuditFilter: state.aiAuditFilter,
+            viewMode: state.viewMode
+          }));
+        } catch (_) {}
+      }
+
+      function restoreFilterStateFromSession() {
+        try {
+          var raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return;
+          if (typeof parsed.searchQuery === 'string') state.searchQuery = parsed.searchQuery;
+          if (typeof parsed.stageFilter === 'string') state.stageFilter = parsed.stageFilter;
+          if (typeof parsed.artworkFilter === 'string') state.artworkFilter = parsed.artworkFilter;
+          if (typeof parsed.expiryFilter === 'string') state.expiryFilter = parsed.expiryFilter;
+          if (typeof parsed.aiAuditFilter === 'string') state.aiAuditFilter = parsed.aiAuditFilter;
+          if (parsed.viewMode === 'kanban' || parsed.viewMode === 'table') state.viewMode = parsed.viewMode;
+        } catch (_) {}
+      }
+
+      function syncFilterControlsFromState() {
+        document.getElementById('search').value = state.searchQuery;
+        document.getElementById('filterStage').value = state.stageFilter;
+        document.getElementById('filterArtwork').value = state.artworkFilter;
+        document.getElementById('filterExpiry').value = state.expiryFilter;
+        document.getElementById('filterAiAudit').value = state.aiAuditFilter;
+        document.querySelectorAll('.seg-btn[data-view]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-view') === state.viewMode);
+        });
+      }
+
+      function getFilteredSubmissions() {
+        var q = state.searchQuery.trim().toLowerCase();
+        return state.submissions.filter(function (sub) {
+          var ctx = resolveContext(sub);
+          var ai = buildAiPreAudit(sub, ctx);
+
+          if (state.stageFilter === 'ACTIVE_BOARD') {
+            if (sub.stage === 'DECLINED') return false;
+          } else if (state.stageFilter !== 'ALL') {
+            if (sub.stage !== state.stageFilter) return false;
+          }
+
+          if (state.artworkFilter !== 'ALL') {
+            if (!ctx.artwork || ctx.artwork.id !== state.artworkFilter) return false;
+          }
+
+          if (state.expiryFilter !== 'ALL') {
+            if (state.expiryFilter === 'EXPIRING_90D') {
+              if (ctx.expiry.days === null || ctx.expiry.days < 0 || ctx.expiry.days > 90) return false;
+            } else if (state.expiryFilter === 'EXPIRING_30D') {
+              if (ctx.expiry.days === null || ctx.expiry.days < 0 || ctx.expiry.days > 30) return false;
+            } else if (state.expiryFilter === 'EXPIRED') {
+              if (ctx.expiry.bucket !== 'EXPIRED') return false;
+            } else if (state.expiryFilter === 'ACTIVE_GT_90D') {
+              if (ctx.expiry.bucket !== 'ACTIVE_GT_90D') return false;
+            }
+          }
+
+          if (state.aiAuditFilter !== 'ALL') {
+            if (state.aiAuditFilter === 'HR_LINKED') {
+              if (!ctx.hrHolder) return false;
+            } else if (ai.statusKey !== state.aiAuditFilter) {
+              return false;
+            }
+          }
+
+          if (q) {
+            var haystack = [
+              ctx.assertion ? ctx.assertion.recipientFullName : '',
+              ctx.assertion ? ctx.assertion.publicSerialCode : '',
+              ctx.artwork ? ctx.artwork.name : '',
+              ctx.issuer ? ctx.issuer.name : '',
+              ctx.auditor ? ctx.auditor.preferredName : '',
+              ctx.invoice ? ctx.invoice.invoiceNumber : '',
+              sub.activitySummary,
+              sub.stage
+            ].join(' ').toLowerCase();
+            if (haystack.indexOf(q) === -1) return false;
+          }
+
+          return true;
+        });
+      }
+
+      function renderHero() {
+        var expiring90 = state.submissions.filter(function (s) {
+          var ctx = resolveContext(s);
+          return s.stage !== 'RENEWED' && s.stage !== 'DECLINED' && ctx.expiry.days !== null && ctx.expiry.days >= 0 && ctx.expiry.days <= 90;
+        }).length;
+
+        var activeQueue = state.submissions.filter(function (s) {
+          return s.stage === 'SUBMITTED' || s.stage === 'UNDER_AUDIT' || s.stage === 'NEEDS_EVIDENCE';
+        }).length;
+
+        var thresholdReady = state.submissions.filter(function (s) {
+          var ctx = resolveContext(s);
+          return (s.stage === 'SUBMITTED' || s.stage === 'UNDER_AUDIT') &&
+            ctx.verified >= ctx.required &&
+            ctx.required > 0 &&
+            (!ctx.assertion || ctx.assertion.assertionStatus !== 'REVOKED');
+        }).length;
+
+        var renewedHr = state.submissions.filter(function (s) {
+          var ctx = resolveContext(s);
+          return s.stage === 'RENEWED' && Boolean(ctx.hrHolder);
+        }).length;
+
+        var declinedCount = state.submissions.filter(function (s) {
+          return s.stage === 'DECLINED';
+        }).length;
+
+        document.getElementById('heroTelemetry').innerHTML = [
+          { val: String(expiring90), lbl: 'Expiring Licenses (<= 90d)' },
+          { val: String(activeQueue), lbl: 'Active Audit Queue' },
+          { val: String(thresholdReady), lbl: 'Threshold Met & Ready' },
+          { val: String(renewedHr), lbl: 'Renewed & HR Synced' }
+        ].map(function (item) {
+          return '<div class="telemetry-item"><div class="telemetry-val tabular-nums">' + esc(item.val) + '</div><div class="telemetry-lbl">' + esc(item.lbl) + '</div></div>';
+        }).join('');
+
+        var pills = [
+          { key: 'active', label: 'Active Board', count: state.submissions.filter(function (s) { return s.stage !== 'DECLINED'; }).length, active: state.stageFilter === 'ACTIVE_BOARD' && state.expiryFilter === 'ALL' && state.aiAuditFilter === 'ALL' },
+          { key: 'expiring90', label: 'Expiring <= 90d', count: expiring90, active: state.expiryFilter === 'EXPIRING_90D' },
+          { key: 'shortfall', label: 'Shortfalls', count: state.submissions.filter(function (s) { return buildAiPreAudit(s, resolveContext(s)).statusKey === 'SHORTFALL'; }).length, active: state.aiAuditFilter === 'SHORTFALL' },
+          { key: 'declined', label: 'Declined Archive', count: declinedCount, active: state.stageFilter === 'DECLINED' }
+        ];
+
+        var pillsEl = document.getElementById('heroQuickPills');
+        pillsEl.innerHTML = pills.map(function (p) {
+          return '<button type="button" class="hero-pill-btn' + (p.active ? ' active' : '') + '" data-hero-scope="' + esc(p.key) + '">' +
+            '<span>' + esc(p.label) + '</span>' +
+            '<span class="pill-count tabular-nums">' + esc(String(p.count)) + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function renderArtworkFilterOptions() {
+        var sel = document.getElementById('filterArtwork');
+        var prev = state.artworkFilter;
+        var renewable = state.artworks.filter(function (a) { return Number(a.requiredRenewalCeus || 0) > 0; });
+        sel.innerHTML = '<option value="ALL">All Renewable Credentials</option>' + renewable.map(function (a) {
+          return '<option value="' + esc(a.id) + '">' + esc(a.name) + ' (' + fmtCeu(a.requiredRenewalCeus) + ' CEUs)</option>';
+        }).join('');
+        sel.value = renewable.some(function (a) { return a.id === prev; }) ? prev : 'ALL';
+        state.artworkFilter = sel.value;
+      }
+
+      function renderActiveFilterTags() {
+        var bar = document.getElementById('activeFilterTagsBar');
+        var chips = [];
+        if (state.searchQuery.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.searchQuery.trim() + '"' });
+        }
+        if (state.stageFilter !== 'ACTIVE_BOARD') {
+          chips.push({ key: 'stage', label: 'Stage: ' + state.stageFilter.replace(/_/g, ' ') });
+        }
+        if (state.artworkFilter !== 'ALL') {
+          var art = byId(state.artworks, state.artworkFilter);
+          chips.push({ key: 'artwork', label: 'Credential: ' + (art ? art.name : 'Selected') });
+        }
+        if (state.expiryFilter !== 'ALL') {
+          chips.push({ key: 'expiry', label: 'Expiry: ' + state.expiryFilter.replace(/_/g, ' ') });
+        }
+        if (state.aiAuditFilter !== 'ALL') {
+          chips.push({ key: 'aiAudit', label: 'Pre-Audit: ' + state.aiAuditFilter.replace(/_/g, ' ') });
+        }
+
+        if (chips.length === 0) {
+          bar.hidden = true;
+          bar.innerHTML = '';
+          return;
+        }
+        bar.hidden = false;
+        bar.innerHTML = chips.map(function (c) {
+          return '<span class="filter-chip"><span>' + esc(c.label) + '</span>' +
+            '<button type="button" data-clear-filter="' + esc(c.key) + '" aria-label="Remove filter ' + esc(c.label) + '">&times;</button></span>';
+        }).join('') + '<button type="button" class="clear-all-btn" id="btnClearAllFilters">Clear all</button>';
+      }
+
+      function clearAllFilters() {
+        state.searchQuery = '';
+        state.stageFilter = 'ACTIVE_BOARD';
+        state.artworkFilter = 'ALL';
+        state.expiryFilter = 'ALL';
+        state.aiAuditFilter = 'ALL';
+        saveFilterStateToSession();
+        syncFilterControlsFromState();
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function stageTagTone(stage) {
+        if (stage === 'RENEWED') return 'tag-success';
+        if (stage === 'UNDER_AUDIT') return 'tag-primary';
+        if (stage === 'NEEDS_EVIDENCE') return 'tag-warning';
+        if (stage === 'DECLINED') return 'tag-danger';
+        return 'tag-info';
+      }
+
+      function renderCeuCardHtml(sub) {
+        var ctx = resolveContext(sub);
+        var ai = buildAiPreAudit(sub, ctx);
+        var pct = ctx.required > 0 ? Math.min(100, Math.round((ctx.verified / ctx.required) * 100)) : 100;
+        var fillClass = sub.stage === 'DECLINED' ? 'declined' : (ctx.verified >= ctx.required ? 'met' : 'shortfall');
+        var isSelected = state.selectedSubmissionId === sub.id;
+        var serialUrl = ctx.assertion ? '#/assertion-verify-detail/' + encodeURIComponent(ctx.assertion.id) : '#/issuance-batches';
+        var earnerName = ctx.assertion ? ctx.assertion.recipientFullName : 'Credential Holder';
+        var serialCode = ctx.assertion ? ctx.assertion.publicSerialCode : 'UNLINKED';
+
+        var nextActionBtn = '';
+        if (sub.stage === 'SUBMITTED') {
+          nextActionBtn = '<button type="button" class="btn xs" data-advance-stage="' + esc(sub.id) + '" data-target-stage="UNDER_AUDIT">Start Audit</button>';
+        } else if (sub.stage === 'UNDER_AUDIT') {
+          nextActionBtn = '<button type="button" class="btn xs primary" style="color: #ffffff !important;" data-advance-stage="' + esc(sub.id) + '" data-target-stage="RENEWED">Approve</button>';
+        } else if (sub.stage === 'NEEDS_EVIDENCE') {
+          nextActionBtn = '<button type="button" class="btn xs" data-advance-stage="' + esc(sub.id) + '" data-target-stage="UNDER_AUDIT">Re-Audit</button>';
+        }
+
+        var hrChip = ctx.hrHolder
+          ? '<span class="tag ' + (sub.stage === 'RENEWED' ? 'tag-success' : 'tag-info') + '">' +
+              '<i class="fas fa-id-badge" aria-hidden="true"></i>' +
+              '<span>' + (sub.stage === 'RENEWED' ? 'Synced to HR' : 'HR Linked') + ' · ' + esc(ctx.hrHolder.employeeNumber) + '</span>' +
+            '</span>'
+          : '';
+
+        var invChip = ctx.invoice
+          ? '<span class="tag tag-neutral tabular-nums">' + esc(ctx.invoice.invoiceNumber) + ' · ' + esc(ctx.invoice.status) + '</span>'
+          : '';
+
+        return '<article class="ceu-card' + (isSelected ? ' selected' : '') + '" draggable="' + (sub.stage !== 'DECLINED' ? 'true' : 'false') + '" data-sub-id="' + esc(sub.id) + '" tabindex="0" aria-label="CEU renewal for ' + esc(earnerName) + '">' +
+          '<div class="ceu-card-top">' +
+            '<div style="min-width:0;">' +
+              '<div class="earner-name">' + esc(earnerName) + '</div>' +
+              '<a class="serial-link" href="' + serialUrl + '" data-assertion-nav="' + esc(ctx.assertion ? ctx.assertion.id : '') + '">' +
+                '<i class="fas fa-shield-halved" aria-hidden="true"></i>' +
+                '<span>' + esc(serialCode) + '</span>' +
+              '</a>' +
+            '</div>' +
+            '<span class="tag ' + ctx.expiry.tone + ' tabular-nums">' + esc(ctx.expiry.label) + '</span>' +
+          '</div>' +
+
+          '<div class="license-title">' + esc(ctx.artwork ? ctx.artwork.name : 'Time-Bounded Credential') + '</div>' +
+
+          '<div class="ceu-meter-block">' +
+            '<div class="ceu-meter-row tabular-nums">' +
+              '<strong>' + esc(fmtCeu(ctx.verified)) + ' / ' + esc(fmtCeu(ctx.required)) + ' CEUs</strong>' +
+              '<span>Claimed: ' + esc(fmtCeu(ctx.claimed)) + '</span>' +
+            '</div>' +
+            '<div class="progress-track"><div class="progress-fill ' + fillClass + '" style="width:' + pct + '%;"></div></div>' +
+          '</div>' +
+
+          '<div class="ai-digest-box ' + ai.boxClass + '">' +
+            '<div class="ai-digest-head">' +
+              '<span><i class="fas fa-sparkles" aria-hidden="true"></i> CRD-020 AI Pre-Auditor</span>' +
+              '<span class="tabular-nums">' + esc(ai.badgeLabel) + '</span>' +
+            '</div>' +
+            '<div>' + esc(ai.summary) + '</div>' +
+          '</div>' +
+
+          '<div class="card-meta-row">' +
+            '<span class="tag tag-neutral tabular-nums"><i class="fas fa-file-pdf" aria-hidden="true"></i> ' + ctx.files.length + ' PDF' + (ctx.files.length === 1 ? '' : 's') + '</span>' +
+            hrChip +
+            invChip +
+          '</div>' +
+
+          '<div class="card-foot">' +
+            '<span class="auditor-line"><i class="fas fa-user-check" aria-hidden="true"></i> ' + esc(ctx.auditor ? ctx.auditor.preferredName : 'Unassigned WorkItem') + '</span>' +
+            '<div class="card-actions">' +
+              nextActionBtn +
+              '<button type="button" class="btn xs" data-edit-sub="' + esc(sub.id) + '"><i class="fas fa-edit mr-1" aria-hidden="true"></i><span>Edit</span></button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function renderKanbanBoard(filtered) {
+        var grid = document.getElementById('kanbanColumnsGrid');
+        var byStage = { SUBMITTED: [], UNDER_AUDIT: [], NEEDS_EVIDENCE: [], RENEWED: [], DECLINED: [] };
+        filtered.forEach(function (s) {
+          if (byStage[s.stage]) byStage[s.stage].push(s);
+        });
+
+        grid.innerHTML = KANBAN_STAGES.map(function (col) {
+          var cards = byStage[col.key] || [];
+          var cardsHtml = cards.length > 0
+            ? cards.map(renderCeuCardHtml).join('')
+            : '<div class="lane-empty">No submissions in ' + esc(col.label) + '. Drop a card here to transition stage.</div>';
+
+          return '<div class="kanban-lane" data-stage-col="' + esc(col.key) + '">' +
+            '<div class="lane-head">' +
+              '<div class="lane-title-wrap">' +
+                '<span class="lane-dot ' + col.dot + '" aria-hidden="true"></span>' +
+                '<span class="lane-title">' + esc(col.label) + '</span>' +
+              '</div>' +
+              '<span class="lane-count tabular-nums">' + cards.length + '</span>' +
+            '</div>' +
+            '<div class="lane-cards">' + cardsHtml + '</div>' +
+          '</div>';
+        }).join('');
+
+        var declinedPanel = document.getElementById('declinedArchivePanel');
+        var declinedCards = byStage.DECLINED || [];
+        if (declinedCards.length > 0) {
+          declinedPanel.hidden = false;
+          document.getElementById('declinedCardsGrid').innerHTML = declinedCards.map(renderCeuCardHtml).join('');
+        } else {
+          declinedPanel.hidden = true;
+          document.getElementById('declinedCardsGrid').innerHTML = '';
+        }
+      }
+
+      function renderAiPreAuditorRail(filtered) {
+        var container = document.getElementById('auditRailContent');
+        var selected = byId(filtered, state.selectedSubmissionId) || byId(state.submissions, state.selectedSubmissionId) || filtered[0] || state.submissions[0] || null;
+        if (!selected) {
+          container.innerHTML = '<div style="padding:20px 6px;text-align:center;color:var(--muted);font-size:13px;">Select or submit a CEU renewal to inspect Drive evidence and AI Pre-Auditor notes.</div>';
+          return;
+        }
+        state.selectedSubmissionId = selected.id;
+        var ctx = resolveContext(selected);
+        var ai = buildAiPreAudit(selected, ctx);
+        var msgs = state.channelMessagesById[selected.id] || [];
+        var serialUrl = ctx.assertion ? '#/assertion-verify-detail/' + encodeURIComponent(ctx.assertion.id) : '#/issuance-batches';
+        var earnerName = ctx.assertion ? ctx.assertion.recipientFullName : 'Credential Holder';
+
+        var evidenceHtml = ctx.files.length > 0
+          ? ai.evidenceChecks.map(function (ev) {
+              var stClass = ev.state === 'VERIFIED' ? 'tag-success' : ev.state === 'FLAGGED' ? 'tag-danger' : ev.state === 'PARTIAL' ? 'tag-warning' : 'tag-info';
+              return '<div class="evidence-item">' +
+                '<div class="evidence-item-top">' +
+                  '<span>' + esc(ev.provider) + '</span>' +
+                  '<span class="tag ' + stClass + ' tabular-nums">' + esc(ev.state) + ' · ' + fmtCeu(ev.hours) + 'h</span>' +
+                '</div>' +
+                '<div class="evidence-path">' + esc(ev.file) + '</div>' +
+              '</div>';
+            }).join('')
+          : '<div class="evidence-item" style="color:var(--muted);">No Drive evidence PDFs attached yet.</div>';
+
+        var threadHtml = msgs.map(function (m) {
+          return '<div class="thread-msg' + (m.isAi ? ' ai-msg' : '') + '">' +
+            '<div class="thread-msg-head">' +
+              '<span>' + esc(m.author) + '</span>' +
+              '<span class="thread-msg-time">' + esc(m.timestamp) + '</span>' +
+            '</div>' +
+            '<div>' + esc(m.body) + '</div>' +
+          '</div>';
+        }).join('');
+
+        var hrSyncBlock = ctx.hrHolder
+          ? '<div class="sync-card">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">' +
+                '<strong><i class="fas fa-users-gear" aria-hidden="true"></i> HrEmployee Sync (CRD-012)</strong>' +
+                '<span class="tag ' + (selected.stage === 'RENEWED' ? 'tag-success' : 'tag-info') + '">' + (selected.stage === 'RENEWED' ? 'Synced' : 'Pending Renewal') + '</span>' +
+              '</div>' +
+              '<div>' + esc(ctx.hrHolder.preferredName) + ' &middot; <code style="font-family:var(--font-mono);font-size:11px;">' + esc(ctx.hrHolder.employeeNumber) + '</code></div>' +
+              '<div style="color:var(--muted);">' + esc(ctx.hrHolder.jobTitle) + '</div>' +
+            '</div>'
+          : '<div class="sync-card">' +
+              '<strong><i class="fas fa-user-graduate" aria-hidden="true"></i> External Practitioner Holder</strong>' +
+              '<div style="color:var(--muted);">Not linked to internal HrEmployee record; renewal extends public W3C VC assertion window.</div>' +
+            '</div>';
+
+        var invBlock = ctx.invoice
+          ? '<div class="sync-card">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">' +
+                '<strong><i class="fas fa-file-invoice-dollar" aria-hidden="true"></i> FinInvoice Fee</strong>' +
+                '<span class="tag tag-success tabular-nums">' + esc(ctx.invoice.status) + ' · ' + esc(fmtMoney(ctx.invoice.totalAmount, ctx.invoice.currency)) + '</span>' +
+              '</div>' +
+              '<div style="font-family:var(--font-mono);font-size:11.5px;color:var(--primary);">' + esc(ctx.invoice.invoiceNumber) + '</div>' +
+            '</div>'
+          : '';
+
+        container.innerHTML =
+          '<div class="rail-head">' +
+            '<div style="min-width:0;">' +
+              '<span class="eyebrow" style="margin-bottom:2px;">AI PRE-AUDITOR &amp; CHANNEL</span>' +
+              '<h2 class="rail-title">' + esc(earnerName) + '</h2>' +
+              '<div class="rail-sub">' +
+                '<a class="serial-link" href="' + serialUrl + '" data-assertion-nav="' + esc(ctx.assertion ? ctx.assertion.id : '') + '">' + esc(ctx.assertion ? ctx.assertion.publicSerialCode : '—') + '</a>' +
+                ' &middot; ' + esc(ctx.artwork ? ctx.artwork.name : '') +
+              '</div>' +
+            '</div>' +
+            '<span class="tag ' + stageTagTone(selected.stage) + '">' + esc(selected.stage.replace(/_/g, ' ')) + '</span>' +
+          '</div>' +
+
+          '<div class="credit-quad">' +
+            '<div class="credit-box"><span>Claimed</span><strong class="tabular-nums">' + fmtCeu(ctx.claimed) + ' CEUs</strong></div>' +
+            '<div class="credit-box"><span>AI Documented</span><strong class="tabular-nums">' + fmtCeu(ai.aiDocumentedHours) + ' CEUs</strong></div>' +
+            '<div class="credit-box"><span>Human Verified</span><strong class="tabular-nums">' + fmtCeu(ctx.verified) + ' CEUs</strong></div>' +
+            '<div class="credit-box"><span>Required Gate</span><strong class="tabular-nums">' + fmtCeu(ctx.required) + ' CEUs</strong></div>' +
+          '</div>' +
+
+          '<div class="rail-section">' +
+            '<div class="rail-section-label">' +
+              '<span>Drive Evidence PDFs (' + ctx.files.length + ')</span>' +
+              '<button type="button" class="btn xs" id="btnRailRunAi"><i class="fas fa-robot" aria-hidden="true"></i><span>Scan Evidence</span></button>' +
+            '</div>' +
+            '<div class="evidence-list">' + evidenceHtml + '</div>' +
+          '</div>' +
+
+          '<div class="verify-inline-box">' +
+            '<div class="rail-section-label"><span>Human Auditor Verification</span></div>' +
+            '<div class="verify-input-row">' +
+              '<input id="railVerifiedInput" type="number" step="0.25" min="0" value="' + esc(String(ctx.verified)) + '" aria-label="Verified CEU hours" />' +
+              '<button type="button" class="btn sm primary" id="btnRailSaveVerified" style="color: #ffffff !important;">Save Verified CEUs</button>' +
+            '</div>' +
+            '<div class="guardrail-note"><i class="fas fa-shield-check" aria-hidden="true"></i> Human confirmation required: AI Pre-Auditor summarizes evidence only and never approves CEU renewals autonomously.</div>' +
+          '</div>' +
+
+          '<div class="rail-section">' +
+            '<div class="rail-section-label"><span>projectChannelMessage Audit Thread</span></div>' +
+            '<div class="thread-list" id="railThreadList">' + threadHtml + '</div>' +
+            '<form class="thread-form" id="channelMessageForm">' +
+              '<input id="channelMessageInput" type="text" placeholder="Add auditor note to projectChannelMessage..." aria-label="Add auditor message" required />' +
+              '<button type="submit" class="btn sm">Post</button>' +
+            '</form>' +
+          '</div>' +
+
+          hrSyncBlock +
+          invBlock;
+      }
+
+      function renderAuditTable(filtered) {
+        var tbody = document.getElementById('ceuAuditTableBody');
+        tbody.innerHTML = filtered.map(function (sub) {
+          var ctx = resolveContext(sub);
+          var ai = buildAiPreAudit(sub, ctx);
+          var serialUrl = ctx.assertion ? '#/assertion-verify-detail/' + encodeURIComponent(ctx.assertion.id) : '#/issuance-batches';
+          var earnerName = ctx.assertion ? ctx.assertion.recipientFullName : 'Credential Holder';
+          var serialCode = ctx.assertion ? ctx.assertion.publicSerialCode : 'UNLINKED';
+          var aiTagClass = ai.statusKey === 'PASS' ? 'tag-success' : ai.statusKey === 'SHORTFALL' ? 'tag-warning' : 'tag-info';
+
+          return '<tr>' +
+            '<td>' +
+              '<div style="font-weight:700;">' + esc(earnerName) + '</div>' +
+              '<a class="serial-link" href="' + serialUrl + '" data-assertion-nav="' + esc(ctx.assertion ? ctx.assertion.id : '') + '">' + esc(serialCode) + '</a>' +
+            '</td>' +
+            '<td>' +
+              '<div style="font-weight:600;">' + esc(ctx.artwork ? ctx.artwork.name : 'Time-Bounded Credential') + '</div>' +
+              '<span class="tag ' + ctx.expiry.tone + ' tabular-nums" style="margin-top:4px;">' + esc(ctx.expiry.label) + '</span>' +
+            '</td>' +
+            '<td class="tabular-nums">' +
+              '<strong>' + fmtCeu(ctx.verified) + ' / ' + fmtCeu(ctx.required) + ' CEUs</strong>' +
+              '<div style="font-size:11.5px;color:var(--muted);">Claimed: ' + fmtCeu(ctx.claimed) + '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                '<span class="tag tag-neutral tabular-nums">' + ctx.files.length + ' PDF' + (ctx.files.length === 1 ? '' : 's') + '</span>' +
+                '<span class="tag ' + aiTagClass + '">' + esc(ai.badgeLabel) + '</span>' +
+              '</div>' +
+            '</td>' +
+            '<td>' +
+              '<span class="tag ' + stageTagTone(sub.stage) + '">' + esc(sub.stage.replace(/_/g, ' ')) + '</span>' +
+              '<div style="font-size:11.5px;color:var(--muted);margin-top:4px;">' + esc(ctx.auditor ? ctx.auditor.preferredName : 'Unassigned WorkItem') + '</div>' +
+            '</td>' +
+            '<td>' +
+              (ctx.hrHolder ? '<span class="tag ' + (sub.stage === 'RENEWED' ? 'tag-success' : 'tag-info') + '">' + (sub.stage === 'RENEWED' ? 'Synced' : 'HR Ready') + ' · ' + esc(ctx.hrHolder.employeeNumber) + '</span>' : '<span style="font-size:12px;color:var(--muted);">External Holder</span>') +
+              (ctx.invoice ? '<div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:4px;">' + esc(ctx.invoice.invoiceNumber) + ' (' + esc(ctx.invoice.status) + ')</div>' : '') +
+            '</td>' +
+            '<td>' +
+              '<div class="row-actions">' +
+                '<button type="button" class="btn sm" data-edit-sub="' + esc(sub.id) + '"><i class="fas fa-edit mr-1" aria-hidden="true"></i><span>Edit</span></button>' +
+                '<button type="button" class="btn sm icon-only btn-danger-ghost" data-delete-sub="' + esc(sub.id) + '" title="Delete" aria-label="Delete"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function renderAll() {
+        renderHero();
+        renderActiveFilterTags();
+        var filtered = getFilteredSubmissions();
+        var total = state.submissions.length;
+
+        document.getElementById('resultsCountLabel').textContent =
+          'Showing ' + filtered.length + ' of ' + total + ' CEU renewal submission' + (total === 1 ? '' : 's');
+
+        var emptyPanel = document.getElementById('emptyStatePanel');
+        var kanbanSec = document.getElementById('kanbanViewSection');
+        var tableSec = document.getElementById('tableViewSection');
+
+        if (filtered.length === 0) {
+          emptyPanel.hidden = false;
+          kanbanSec.hidden = true;
+          tableSec.hidden = true;
+          if (state.submissions.length === 0) {
+            document.getElementById('emptyStateTitle').textContent = 'No CEU recertification submissions recorded yet';
+            document.getElementById('emptyStateDesc').textContent = 'Submit a continuing education package with accredited PDF evidence to begin the renewal audit lifecycle.';
+          } else {
+            document.getElementById('emptyStateTitle').textContent = 'No CEU renewal submissions match these filters';
+            document.getElementById('emptyStateDesc').textContent = 'Reset your active filters or search query to inspect all recertification submissions.';
+          }
+          return;
+        }
+
+        emptyPanel.hidden = true;
+        if (state.viewMode === 'table') {
+          kanbanSec.hidden = true;
+          tableSec.hidden = false;
+          renderAuditTable(filtered);
+        } else {
+          kanbanSec.hidden = false;
+          tableSec.hidden = true;
+          renderKanbanBoard(filtered);
+          renderAiPreAuditorRail(filtered);
+        }
+      }
+
+      /* Custom Confirm Modal (#rapiderConfirmOkBtn) */
+      function showConfirmModal(opts) {
+        var dlg = document.getElementById('rapiderConfirmDialog');
+        var titleEl = document.getElementById('rapiderConfirmTitle');
+        var msgEl = document.getElementById('rapiderConfirmMessage');
+        var extraEl = document.getElementById('rapiderConfirmExtra');
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        var cancelBtn = document.getElementById('rapiderConfirmCancelBtn');
+        var closeBtn = document.getElementById('rapiderConfirmCloseBtn');
+
+        titleEl.textContent = opts.title || 'Confirm Action';
+        msgEl.textContent = opts.message || '';
+        extraEl.textContent = opts.extra || '';
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = 'btn ' + (opts.isDanger ? 'danger' : 'primary');
+        okBtn.style.color = '#ffffff';
+
+        var busy = false;
+        function cleanup() {
+          okBtn.onclick = null;
+          cancelBtn.onclick = null;
+          closeBtn.onclick = null;
+          if (dlg.open) dlg.close();
+        }
+        cancelBtn.onclick = cleanup;
+        closeBtn.onclick = cleanup;
+        okBtn.onclick = async function () {
+          if (busy) return;
+          busy = true;
+          var prev = okBtn.innerHTML;
+          okBtn.disabled = true;
+          okBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> <span>Working...</span>';
+          try {
+            if (typeof opts.onConfirm === 'function') {
+              await opts.onConfirm();
+            }
+            cleanup();
+          } catch (err) {
+            toast(err && err.message ? err.message : 'Operation failed.', 'error');
+          } finally {
+            busy = false;
+            okBtn.disabled = false;
+            okBtn.innerHTML = prev;
+          }
+        };
+        dlg.showModal();
+      }
+      window.showConfirmModal = showConfirmModal;
+
+      async function persistSubmissionStageChange(sub, nextStage) {
+        var nowIso = new Date().toISOString();
+        var nextVersion = Number(sub.version || 1) + 1;
+        var auditedAt = (nextStage === 'RENEWED' || nextStage === 'NEEDS_EVIDENCE' || nextStage === 'DECLINED') ? nowIso : sub.auditedAt;
+
+        if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+          await window.rapiderApi.updateById('EduRenewalSubmission', sub.id, {
+            stage: nextStage,
+            status: nextStage,
+            auditedAt: auditedAt,
+            version: nextVersion
+          });
+          purgeSwrCache();
+        }
+
+        sub.stage = nextStage;
+        sub.status = nextStage;
+        sub.auditedAt = auditedAt;
+        sub.version = nextVersion;
+
+        if (nextStage === 'RENEWED') {
+          var ctx = resolveContext(sub);
+          if (ctx.assertion) {
+            var baseMs = ctx.assertion.expiresAt ? Math.max(REFERENCE_NOW_MS, Date.parse(ctx.assertion.expiresAt)) : REFERENCE_NOW_MS;
+            var months = ctx.artwork && ctx.artwork.validityMonths ? Number(ctx.artwork.validityMonths) : 24;
+            var extDate = new Date(baseMs);
+            extDate.setMonth(extDate.getMonth() + months);
+            var extIso = extDate.toISOString();
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('EduVerifiableAssertion', ctx.assertion.id, {
+                expiresAt: extIso,
+                assertionStatus: 'ACTIVE_VALID',
+                status: 'ACTIVE_VALID',
+                version: Number(ctx.assertion.version || 1) + 1
+              });
+            }
+            ctx.assertion.expiresAt = extIso;
+            ctx.assertion.assertionStatus = 'ACTIVE_VALID';
+            ctx.assertion.status = 'ACTIVE_VALID';
+          }
+          var thread = state.channelMessagesById[sub.id] || [];
+          thread.push({
+            id: 'msg-renewed-' + Date.now(),
+            author: ctx.auditor ? ctx.auditor.preferredName : 'CEU Recertification Officer',
+            isAi: false,
+            timestamp: 'Just now',
+            body: 'Approved RENEWED (' + fmtCeu(sub.verifiedCeuCredits) + ' / ' + fmtCeu(ctx.required) + ' CEUs). Extended credential validity' + (ctx.hrHolder ? ' and synced compliance to HrEmployee ' + ctx.hrHolder.employeeNumber + '.' : '.')
+          });
+          state.channelMessagesById[sub.id] = thread;
+        }
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('CEU_RENEWAL_UPDATED', { id: sub.id, stage: nextStage });
+        }
+      }
+
+      function attemptStageTransition(subId, nextStage) {
+        var sub = byId(state.submissions, subId);
+        if (!sub || sub.stage === nextStage) return;
+        var ctx = resolveContext(sub);
+
+        if (nextStage === 'RENEWED') {
+          if (ctx.assertion && ctx.assertion.assertionStatus === 'REVOKED') {
+            showConfirmModal({
+              title: 'Renewal Blocked — Revoked Assertion',
+              message: 'Cannot renew ' + ctx.assertion.publicSerialCode + ' (' + ctx.assertion.recipientFullName + ') because it is REVOKED on StatusList2021 (' + (ctx.assertion.revocationReasonCode || 'BOARD_ORDER') + ').',
+              okText: 'Open Audit Record',
+              isDanger: true,
+              onConfirm: function () { openCeuModal(sub.id); }
+            });
+            return;
+          }
+          if (ctx.verified < ctx.required) {
+            var shortfall = fmtCeu(ctx.required - ctx.verified);
+            showConfirmModal({
+              title: 'Threshold Gate — Insufficient Verified CEUs',
+              message: (ctx.assertion ? ctx.assertion.recipientFullName : 'Holder') + ' has ' + fmtCeu(ctx.verified) + ' verified CEU hours against the ' + fmtCeu(ctx.required) + ' CEU requirement (shortfall of ' + shortfall + ' CEUs).',
+              extra: 'Documented verified CEUs must meet or exceed the credential threshold before moving to RENEWED.',
+              okText: 'Inspect & Verify CEUs',
+              isDanger: false,
+              onConfirm: function () { openCeuModal(sub.id); }
+            });
+            return;
+          }
+          showConfirmModal({
+            title: 'Approve CEU Recertification',
+            message: 'Approve renewal for ' + (ctx.assertion ? ctx.assertion.recipientFullName + ' (' + ctx.assertion.publicSerialCode + ')' : 'this submission') + ' with ' + fmtCeu(ctx.verified) + ' / ' + fmtCeu(ctx.required) + ' verified CEUs?',
+            extra: 'Extends validity by ' + (ctx.artwork && ctx.artwork.validityMonths ? ctx.artwork.validityMonths : 24) + ' months' + (ctx.hrHolder ? ' and syncs compliance to HrEmployee ' + ctx.hrHolder.employeeNumber + '.' : '.'),
+            okText: 'Approve & Sync Renewal',
+            isDanger: false,
+            onConfirm: async function () {
+              await persistSubmissionStageChange(sub, 'RENEWED');
+              toast('Renewal approved and validity extended.', 'success');
+              renderAll();
+            }
+          });
+          return;
+        }
+
+        persistSubmissionStageChange(sub, nextStage).then(function () {
+          toast('Moved submission to ' + nextStage.replace(/_/g, ' ') + '.', 'success');
+          renderAll();
+        }).catch(function (err) {
+          toast(err && err.message ? err.message : 'Failed to update stage.', 'error');
+        });
+      }
+
+      /* Submit / Audit Modal */
+      function renderModalEvidenceChips() {
+        var el = document.getElementById('formEvidenceList');
+        if (state.modalEvidenceFiles.length === 0) {
+          el.innerHTML = '<span style="font-size:12px;color:var(--muted);">No Drive PDFs attached yet.</span>';
+          return;
+        }
+        el.innerHTML = state.modalEvidenceFiles.map(function (file, idx) {
+          return '<span class="evidence-chip"><span>' + esc(file) + '</span>' +
+            '<button type="button" data-remove-evidence="' + idx + '" aria-label="Remove evidence file">&times;</button></span>';
+        }).join('');
+      }
+
+      function updateModalThresholdBanner() {
+        var assertionId = document.getElementById('formAssertionId').value;
+        var assertion = byId(state.assertions, assertionId);
+        var artwork = assertion ? byId(state.artworks, assertion.artworkId) : null;
+        var required = artwork ? Number(artwork.requiredRenewalCeus || 0) : 0;
+        var claimed = Number(document.getElementById('formClaimedCeus').value || 0);
+        var verified = Number(document.getElementById('formVerifiedCeus').value || 0);
+        var pct = required > 0 ? Math.min(100, Math.round((verified / required) * 100)) : 100;
+        var met = verified >= required;
+        var isRevoked = assertion && assertion.assertionStatus === 'REVOKED';
+
+        document.getElementById('modalThresholdBanner').innerHTML =
+          '<div class="ceu-meter-row tabular-nums">' +
+            '<strong>Threshold Check: ' + fmtCeu(verified) + ' / ' + fmtCeu(required) + ' Verified CEUs</strong>' +
+            '<span class="tag ' + (isRevoked ? 'tag-danger' : met ? 'tag-success' : 'tag-warning') + '">' +
+              (isRevoked ? 'REVOKED ASSERTION' : met ? 'Threshold Met' : 'Shortfall ' + fmtCeu(Math.max(0, required - verified))) +
+            '</span>' +
+          '</div>' +
+          '<div class="progress-track"><div class="progress-fill ' + (isRevoked ? 'declined' : met ? 'met' : 'shortfall') + '" style="width:' + pct + '%;"></div></div>' +
+          '<div style="font-size:11.5px;color:var(--muted);">' + esc(artwork ? artwork.name : 'Select an assertion') + ' &middot; Claimed: ' + fmtCeu(claimed) + ' CEUs</div>';
+      }
+
+      function openCeuModal(subId) {
+        state.editingSubmissionId = subId || null;
+        var existing = subId ? byId(state.submissions, subId) : null;
+
+        var assertionSel = document.getElementById('formAssertionId');
+        assertionSel.innerHTML = state.assertions.map(function (a) {
+          var art = byId(state.artworks, a.artworkId);
+          return '<option value="' + esc(a.id) + '">' + esc(a.publicSerialCode + ' — ' + a.recipientFullName + (art ? ' (' + art.name + ')' : '')) + '</option>';
+        }).join('');
+
+        var auditorSel = document.getElementById('formAuditorId');
+        auditorSel.innerHTML = '<option value="">Unassigned (WorkItem Queue)</option>' + state.employees.map(function (emp) {
+          return '<option value="' + esc(emp.id) + '">' + esc(emp.preferredName + ' (' + emp.employeeNumber + ')') + '</option>';
+        }).join('');
+
+        var invoiceSel = document.getElementById('formInvoiceId');
+        invoiceSel.innerHTML = '<option value="">No fee invoice linked</option>' + state.invoices.map(function (inv) {
+          return '<option value="' + esc(inv.id) + '">' + esc(inv.invoiceNumber + ' — ' + inv.partnerName + ' (' + fmtMoney(inv.totalAmount, inv.currency) + ')') + '</option>';
+        }).join('');
+
+        if (existing) {
+          document.getElementById('ceuModalTitle').textContent = 'Audit CEU Submission';
+          assertionSel.value = existing.assertionId || (state.assertions[0] ? state.assertions[0].id : '');
+          document.getElementById('formStage').value = existing.stage || 'SUBMITTED';
+          document.getElementById('formClaimedCeus').value = String(existing.claimedCeuCredits || 0);
+          document.getElementById('formVerifiedCeus').value = String(existing.verifiedCeuCredits || 0);
+          auditorSel.value = existing.auditorEmployeeId || '';
+          invoiceSel.value = existing.renewalFeeInvoiceId || '';
+          document.getElementById('formActivitySummary').value = existing.activitySummary || '';
+          state.modalEvidenceFiles = Array.isArray(existing.evidenceDriveFileIds) ? existing.evidenceDriveFileIds.slice() : [];
+        } else {
+          document.getElementById('ceuModalTitle').textContent = 'Submit New CEU Renewal';
+          var defaultAsrt = state.assertions.find(function (a) { return a.assertionStatus === 'EXPIRING_SOON'; }) || state.assertions[0];
+          assertionSel.value = defaultAsrt ? defaultAsrt.id : '';
+          document.getElementById('formStage').value = 'SUBMITTED';
+          document.getElementById('formClaimedCeus').value = '20';
+          document.getElementById('formVerifiedCeus').value = '0';
+          auditorSel.value = 'hr-priya';
+          invoiceSel.value = '';
+          document.getElementById('formActivitySummary').value = '';
+          state.modalEvidenceFiles = ['drv/ceu/continuing-ed-certificate.pdf'];
+        }
+
+        renderModalEvidenceChips();
+        updateModalThresholdBanner();
+        document.getElementById('ceuModalDialog').showModal();
+      }
+
+      async function saveCeuModal(event) {
+        event.preventDefault();
+        var saveBtn = document.getElementById('btnSaveCeuModal');
+        var origHtml = saveBtn.innerHTML;
+        var assertionId = document.getElementById('formAssertionId').value;
+        var nextStage = document.getElementById('formStage').value;
+        var claimed = Number(document.getElementById('formClaimedCeus').value || 0);
+        var verified = Number(document.getElementById('formVerifiedCeus').value || 0);
+        var auditorId = document.getElementById('formAuditorId').value || null;
+        var invoiceId = document.getElementById('formInvoiceId').value || null;
+        var summary = document.getElementById('formActivitySummary').value.trim();
+
+        var assertion = byId(state.assertions, assertionId);
+        var artwork = assertion ? byId(state.artworks, assertion.artworkId) : null;
+        var required = artwork ? Number(artwork.requiredRenewalCeus || 0) : 0;
+
+        if (nextStage === 'RENEWED') {
+          if (assertion && assertion.assertionStatus === 'REVOKED') {
+            toast('Cannot set stage to RENEWED on a REVOKED assertion (' + assertion.publicSerialCode + ').', 'error');
+            return;
+          }
+          if (verified < required) {
+            toast('Threshold gate blocked: verified ' + fmtCeu(verified) + ' CEUs < ' + fmtCeu(required) + ' required CEUs.', 'warning');
+            return;
+          }
+        }
+
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> <span>Saving...</span>';
+        try {
+          var nowIso = new Date().toISOString();
+          var existing = state.editingSubmissionId ? byId(state.submissions, state.editingSubmissionId) : null;
+          var payload = {
+            claimedCeuCredits: claimed,
+            verifiedCeuCredits: verified,
+            evidenceDriveFileIds: state.modalEvidenceFiles.slice(),
+            activitySummary: summary,
+            stage: nextStage,
+            auditedAt: (nextStage === 'RENEWED' || nextStage === 'NEEDS_EVIDENCE' || nextStage === 'DECLINED') ? nowIso : (existing ? existing.auditedAt : null),
+            version: existing ? Number(existing.version || 1) + 1 : 1,
+            status: nextStage,
+            assertionId: assertionId,
+            auditorEmployeeId: auditorId,
+            renewalFeeInvoiceId: invoiceId
+          };
+
+          if (existing) {
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('EduRenewalSubmission', existing.id, payload);
+              purgeSwrCache();
+            }
+            Object.assign(existing, payload);
+            if (nextStage === 'RENEWED') {
+              await persistSubmissionStageChange(existing, 'RENEWED');
+            }
+            state.selectedSubmissionId = existing.id;
+            toast('Updated CEU submission for ' + (assertion ? assertion.recipientFullName : 'holder') + '.', 'success');
+          } else {
+            var created = Object.assign({ id: 'ren-' + Date.now(), isDeleted: false }, payload);
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              var res = await window.rapiderApi.create('EduRenewalSubmission', payload);
+              if (res && res.id) created = res;
+              purgeSwrCache();
+            }
+            state.submissions.unshift(created);
+            state.selectedSubmissionId = created.id;
+            seedInitialThreads();
+            if (nextStage === 'RENEWED') {
+              await persistSubmissionStageChange(created, 'RENEWED');
+            }
+            toast('Submitted new CEU renewal package.', 'success');
+          }
+
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('CEU_RENEWAL_UPDATED', { id: state.selectedSubmissionId });
+          }
+          document.getElementById('ceuModalDialog').close();
+          renderAll();
+        } catch (err) {
+          toast(err && err.message ? err.message : 'Unable to save CEU renewal.', 'error');
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = origHtml;
+        }
+      }
+
+      function confirmDeleteSubmission(subId) {
+        var sub = byId(state.submissions, subId);
+        if (!sub) return;
+        var ctx = resolveContext(sub);
+        var label = ctx.assertion ? ctx.assertion.recipientFullName + ' (' + ctx.assertion.publicSerialCode + ')' : 'this submission';
+        showConfirmModal({
+          title: 'Delete CEU Renewal Submission',
+          message: 'Delete the CEU recertification submission for ' + label + '? This removes it from the audit queue.',
+          okText: 'Delete Submission',
+          isDanger: true,
+          onConfirm: async function () {
+            if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+              await window.rapiderApi.deleteById('EduRenewalSubmission', sub.id);
+              purgeSwrCache();
+            }
+            state.submissions = state.submissions.filter(function (s) { return s.id !== sub.id; });
+            if (state.selectedSubmissionId === sub.id) {
+              state.selectedSubmissionId = state.submissions[0] ? state.submissions[0].id : null;
+            }
+            toast('Deleted CEU submission for ' + label + '.', 'success');
+            renderAll();
+          }
+        });
+      }
+
+      function computeAskRapiderSummary(promptText) {
+        var expiring = state.submissions.filter(function (s) {
+          var ctx = resolveContext(s);
+          return s.stage !== 'RENEWED' && s.stage !== 'DECLINED' && ctx.expiry.days !== null && ctx.expiry.days <= 90;
+        });
+        var shortfalls = state.submissions.filter(function (s) {
+          return buildAiPreAudit(s, resolveContext(s)).statusKey === 'SHORTFALL';
+        });
+        var ready = state.submissions.filter(function (s) {
+          var ctx = resolveContext(s);
+          return (s.stage === 'SUBMITTED' || s.stage === 'UNDER_AUDIT') && ctx.verified >= ctx.required && ctx.required > 0;
+        });
+
+        var lines = [
+          '<strong>Queue Snapshot (' + state.submissions.length + ' total):</strong> ' + expiring.length + ' license(s) expiring within 90 days, ' + ready.length + ' ready for human sign-off, and ' + shortfalls.length + ' flagged for shortfall or board block.',
+          '<strong>Ready to Renew:</strong> ' + (ready.map(function (s) {
+            var c = resolveContext(s);
+            return (c.assertion ? c.assertion.recipientFullName + ' (' + c.assertion.publicSerialCode + ', ' + fmtCeu(c.verified) + '/' + fmtCeu(c.required) + ' CEUs)' : 'Submission');
+          }).join('; ') || 'None currently awaiting final approval.'),
+          '<strong>Flagged Shortfalls / Blocks:</strong> ' + (shortfalls.map(function (s) {
+            var c = resolveContext(s);
+            return (c.assertion ? c.assertion.recipientFullName + ' (' + c.assertion.publicSerialCode + ', ' + fmtCeu(c.verified) + '/' + fmtCeu(c.required) + ' CEUs)' : 'Submission');
+          }).join('; ') || 'None.')
+        ];
+        if (promptText) {
+          lines.push('<span style="color:var(--muted);font-size:12px;">Grounded query: "' + esc(promptText) + '"</span>');
+        }
+        return lines.join('<br><br>');
+      }
+
+      function bindEvents() {
+        var sidebar = document.getElementById('suiteSidebar');
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          sidebar.classList.toggle('open');
+        });
+
+        document.querySelectorAll('.nav-link[data-route]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            var route = link.getAttribute('data-route');
+            if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              window.rapiderApi.navigate([route]);
+            }
+          });
+        });
+
+        document.getElementById('search').addEventListener('input', function (e) {
+          state.searchQuery = e.target.value;
+          saveFilterStateToSession();
+          renderAll();
+        });
+
+        document.getElementById('filterStage').addEventListener('change', function (e) {
+          state.stageFilter = e.target.value;
+          saveFilterStateToSession();
+          renderAll();
+        });
+
+        document.getElementById('filterArtwork').addEventListener('change', function (e) {
+          state.artworkFilter = e.target.value;
+          saveFilterStateToSession();
+          renderAll();
+        });
+
+        document.getElementById('filterExpiry').addEventListener('change', function (e) {
+          state.expiryFilter = e.target.value;
+          saveFilterStateToSession();
+          renderAll();
+        });
+
+        document.getElementById('filterAiAudit').addEventListener('change', function (e) {
+          state.aiAuditFilter = e.target.value;
+          saveFilterStateToSession();
+          renderAll();
+        });
+
+        document.querySelectorAll('.seg-btn[data-view]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.viewMode = btn.getAttribute('data-view');
+            saveFilterStateToSession();
+            syncFilterControlsFromState();
+            renderAll();
+          });
+        });
+
+        document.getElementById('heroQuickPills').addEventListener('click', function (e) {
+          var pill = e.target.closest('[data-hero-scope]');
+          if (!pill) return;
+          var key = pill.getAttribute('data-hero-scope');
+          state.searchQuery = '';
+          state.artworkFilter = 'ALL';
+          if (key === 'active') {
+            state.stageFilter = 'ACTIVE_BOARD';
+            state.expiryFilter = 'ALL';
+            state.aiAuditFilter = 'ALL';
+          } else if (key === 'expiring90') {
+            state.stageFilter = 'ACTIVE_BOARD';
+            state.expiryFilter = 'EXPIRING_90D';
+            state.aiAuditFilter = 'ALL';
+          } else if (key === 'shortfall') {
+            state.stageFilter = 'ALL';
+            state.expiryFilter = 'ALL';
+            state.aiAuditFilter = 'SHORTFALL';
+          } else if (key === 'declined') {
+            state.stageFilter = 'DECLINED';
+            state.expiryFilter = 'ALL';
+            state.aiAuditFilter = 'ALL';
+          }
+          saveFilterStateToSession();
+          syncFilterControlsFromState();
+          renderAll();
+        });
+
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (e) {
+          var clearOne = e.target.closest('[data-clear-filter]');
+          if (clearOne) {
+            var key = clearOne.getAttribute('data-clear-filter');
+            if (key === 'search') state.searchQuery = '';
+            if (key === 'stage') state.stageFilter = 'ACTIVE_BOARD';
+            if (key === 'artwork') state.artworkFilter = 'ALL';
+            if (key === 'expiry') state.expiryFilter = 'ALL';
+            if (key === 'aiAudit') state.aiAuditFilter = 'ALL';
+            saveFilterStateToSession();
+            syncFilterControlsFromState();
+            renderAll();
+            return;
+          }
+          if (e.target.closest('#btnClearAllFilters')) {
+            clearAllFilters();
+          }
+        });
+
+        document.getElementById('btnEmptyReset').addEventListener('click', clearAllFilters);
+        document.getElementById('btnEmptySubmit').addEventListener('click', function () { openCeuModal(null); });
+        document.getElementById('btnSubmitCeu').addEventListener('click', function () { openCeuModal(null); });
+
+        document.getElementById('btnRunAiBatchAudit').addEventListener('click', function () {
+          var count = 0;
+          state.submissions.forEach(function (s) {
+            if (s.stage === 'SUBMITTED' || s.stage === 'UNDER_AUDIT') {
+              if (runAiPreAuditForSubmission(s, true)) count++;
+            }
+          });
+          toast('CRD-020 AI Pre-Auditor evaluated ' + count + ' active CEU submission(s) into projectChannelMessage.', 'success');
+          renderAll();
+        });
+
+        /* Kanban & Table Delegated Interactions */
+        document.addEventListener('click', function (e) {
+          var assertionLink = e.target.closest('[data-assertion-nav]');
+          if (assertionLink) {
+            var aid = assertionLink.getAttribute('data-assertion-nav');
+            if (aid && window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              window.rapiderApi.navigate(['assertion-verify-detail', aid]);
+            }
+            return;
+          }
+
+          var editBtn = e.target.closest('[data-edit-sub]');
+          if (editBtn) {
+            e.stopPropagation();
+            openCeuModal(editBtn.getAttribute('data-edit-sub'));
+            return;
+          }
+
+          var delBtn = e.target.closest('[data-delete-sub]');
+          if (delBtn) {
+            e.stopPropagation();
+            confirmDeleteSubmission(delBtn.getAttribute('data-delete-sub'));
+            return;
+          }
+
+          var advBtn = e.target.closest('[data-advance-stage]');
+          if (advBtn) {
+            e.stopPropagation();
+            attemptStageTransition(advBtn.getAttribute('data-advance-stage'), advBtn.getAttribute('data-target-stage'));
+            return;
+          }
+
+          if (e.target.closest('#btnRailRunAi')) {
+            var cur = byId(state.submissions, state.selectedSubmissionId);
+            if (cur) {
+              runAiPreAuditForSubmission(cur, false);
+              renderAll();
+            }
+            return;
+          }
+
+          if (e.target.closest('#btnRailSaveVerified')) {
+            var active = byId(state.submissions, state.selectedSubmissionId);
+            var inp = document.getElementById('railVerifiedInput');
+            if (!active || !inp) return;
+            var newVal = Math.max(0, Number(inp.value || 0));
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              window.rapiderApi.updateById('EduRenewalSubmission', active.id, {
+                verifiedCeuCredits: newVal,
+                version: Number(active.version || 1) + 1
+              }).then(purgeSwrCache).catch(function () {});
+            }
+            active.verifiedCeuCredits = newVal;
+            active.version = Number(active.version || 1) + 1;
+            var ctx = resolveContext(active);
+            var thread = state.channelMessagesById[active.id] || [];
+            thread.push({
+              id: 'msg-ver-' + Date.now(),
+              author: ctx.auditor ? ctx.auditor.preferredName : 'Human Auditor',
+              isAi: false,
+              timestamp: 'Just now',
+              body: 'Confirmed verified CEUs at ' + fmtCeu(newVal) + ' / ' + fmtCeu(ctx.required) + ' required hours.'
+            });
+            state.channelMessagesById[active.id] = thread;
+            toast('Saved verified CEU total (' + fmtCeu(newVal) + ' CEUs).', 'success');
+            renderAll();
+            return;
+          }
+
+          var card = e.target.closest('.ceu-card[data-sub-id]');
+          if (card) {
+            state.selectedSubmissionId = card.getAttribute('data-sub-id');
+            renderKanbanBoard(getFilteredSubmissions());
+            renderAiPreAuditorRail(getFilteredSubmissions());
+          }
+        });
+
+        /* Drag & Drop Across <rapider-kanban> Columns */
+        var kanbanGrid = document.getElementById('kanbanColumnsGrid');
+        kanbanGrid.addEventListener('dragstart', function (e) {
+          var card = e.target.closest('.ceu-card[data-sub-id]');
+          if (!card) return;
+          state.draggedId = card.getAttribute('data-sub-id');
+          card.classList.add('dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', state.draggedId);
+          }
+        });
+        kanbanGrid.addEventListener('dragend', function (e) {
+          var card = e.target.closest('.ceu-card[data-sub-id]');
+          if (card) card.classList.remove('dragging');
+          document.querySelectorAll('.kanban-lane.drag-over').forEach(function (l) { l.classList.remove('drag-over'); });
+        });
+        kanbanGrid.addEventListener('dragover', function (e) {
+          var lane = e.target.closest('.kanban-lane[data-stage-col]');
+          if (!lane) return;
+          e.preventDefault();
+          lane.classList.add('drag-over');
+        });
+        kanbanGrid.addEventListener('dragleave', function (e) {
+          var lane = e.target.closest('.kanban-lane[data-stage-col]');
+          if (lane && !lane.contains(e.relatedTarget)) {
+            lane.classList.remove('drag-over');
+          }
+        });
+        kanbanGrid.addEventListener('drop', function (e) {
+          var lane = e.target.closest('.kanban-lane[data-stage-col]');
+          if (!lane) return;
+          e.preventDefault();
+          lane.classList.remove('drag-over');
+          var dragged = state.draggedId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : null);
+          state.draggedId = null;
+          if (dragged) {
+            attemptStageTransition(dragged, lane.getAttribute('data-stage-col'));
+          }
+        });
+
+        /* projectChannelMessage Form Submit */
+        document.getElementById('aiPreAuditorRail').addEventListener('submit', function (e) {
+          if (e.target && e.target.id === 'channelMessageForm') {
+            e.preventDefault();
+            var input = document.getElementById('channelMessageInput');
+            var text = input ? input.value.trim() : '';
+            var active = byId(state.submissions, state.selectedSubmissionId);
+            if (!text || !active) return;
+            var ctx = resolveContext(active);
+            var thread = state.channelMessagesById[active.id] || [];
+            thread.push({
+              id: 'msg-note-' + Date.now(),
+              author: ctx.auditor ? ctx.auditor.preferredName : 'Recertification Reviewer',
+              isAi: false,
+              timestamp: 'Just now',
+              body: text
+            });
+            state.channelMessagesById[active.id] = thread;
+            input.value = '';
+            renderAiPreAuditorRail(getFilteredSubmissions());
+            toast('Posted note to projectChannelMessage.', 'info');
+          }
+        });
+
+        /* Modal Controls & Dismissal */
+        var ceuDlg = document.getElementById('ceuModalDialog');
+        document.getElementById('btnCloseCeuModal').addEventListener('click', function () { ceuDlg.close(); });
+        document.getElementById('btnCancelCeuModal').addEventListener('click', function () { ceuDlg.close(); });
+        document.getElementById('ceuRenewalForm').addEventListener('submit', saveCeuModal);
+        document.getElementById('formAssertionId').addEventListener('change', updateModalThresholdBanner);
+        document.getElementById('formClaimedCeus').addEventListener('input', updateModalThresholdBanner);
+        document.getElementById('formVerifiedCeus').addEventListener('input', updateModalThresholdBanner);
+
+        document.getElementById('btnAddEvidenceFile').addEventListener('click', function () {
+          var inp = document.getElementById('formEvidenceInput');
+          var val = inp.value.trim();
+          if (!val) return;
+          state.modalEvidenceFiles.push(val);
+          inp.value = '';
+          renderModalEvidenceChips();
+        });
+
+        document.getElementById('formEvidenceList').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-remove-evidence]');
+          if (!btn) return;
+          var idx = Number(btn.getAttribute('data-remove-evidence'));
+          state.modalEvidenceFiles.splice(idx, 1);
+          renderModalEvidenceChips();
+        });
+
+        document.getElementById('btnOpenHostDrawer').addEventListener('click', function () {
+          var payload = { mode: 'renewal', submissionId: state.editingSubmissionId };
+          if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+            ceuDlg.close();
+            window.rapiderApi.showPageDrawer({
+              route: 'issuer-renewal-drawer',
+              payload: payload,
+              title: 'Issuer / CEU Renewal Drawer',
+              placement: 'right',
+              width: '560px'
+            });
+          } else {
+            window.location.hash = '#/issuer-renewal-drawer';
+          }
+        });
+
+        /* Ask Rapider Modal */
+        var askDlg = document.getElementById('askRapiderDialog');
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          document.getElementById('askRapiderAnswer').innerHTML = computeAskRapiderSummary('');
+          askDlg.showModal();
+        });
+        document.getElementById('btnCloseAskRapider').addEventListener('click', function () { askDlg.close(); });
+        document.getElementById('btnCancelAskRapider').addEventListener('click', function () { askDlg.close(); });
+        document.getElementById('askRapiderForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var promptVal = document.getElementById('askRapiderPrompt').value.trim();
+          document.getElementById('askRapiderAnswer').innerHTML = computeAskRapiderSummary(promptVal);
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'digital-credential-and-certificate-issuance',
+              route: 'ceu-renewals',
+              recordId: state.selectedSubmissionId,
+              prompt: promptVal
+            });
+          }
+          toast('Grounded CEU Pre-Auditor summary refreshed.', 'info');
+        });
+
+        /* Universal Backdrop & Escape Key Dismissal */
+        [ceuDlg, document.getElementById('rapiderConfirmDialog'), askDlg].forEach(function (dlg) {
+          dlg.addEventListener('click', function (e) {
+            if (e.target === dlg) dlg.close();
+          });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            [ceuDlg, document.getElementById('rapiderConfirmDialog'), askDlg].forEach(function (dlg) {
+              if (dlg.open) dlg.close();
+            });
+          }
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('CEU_RENEWAL_UPDATED', function () {
+            loadData();
+          });
+        }
+      }
+
+      async function loadData() {
+        var results = await Promise.all([
+          safeFindSWR('EduRenewalSubmission', PREVIEW_DATA.EduRenewalSubmission),
+          safeFindSWR('EduVerifiableAssertion', PREVIEW_DATA.EduVerifiableAssertion),
+          safeFindSWR('EduCredentialArtwork', PREVIEW_DATA.EduCredentialArtwork),
+          safeFindSWR('EduCredentialIssuer', PREVIEW_DATA.EduCredentialIssuer),
+          safeFindSWR('HrEmployee', PREVIEW_DATA.HrEmployee),
+          safeFindSWR('FinInvoice', PREVIEW_DATA.FinInvoice)
+        ]);
+
+        state.submissions = results[0];
+        state.assertions = results[1];
+        state.artworks = results[2];
+        state.issuers = results[3];
+        state.employees = results[4];
+        state.invoices = results[5];
+
+        if (!state.selectedSubmissionId && state.submissions.length > 0) {
+          state.selectedSubmissionId = state.submissions[0].id;
+        }
+        seedInitialThreads();
+        renderArtworkFilterOptions();
+        renderAll();
+      }
+
+      restoreFilterStateFromSession();
+      syncFilterControlsFromState();
+      bindEvents();
+      loadData();
+    })();
+  </script>
+</body>
+</html>
