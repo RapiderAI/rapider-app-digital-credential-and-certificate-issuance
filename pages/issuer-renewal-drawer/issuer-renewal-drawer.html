@@ -1,0 +1,3521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Issuer / CEU Renewal Drawer — Rapider Digital Credentials</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5641cf;
+      --primary-soft: #f1effd;
+      --primary-border: #ddd7fb;
+      --hero-bg: #252840;
+      --hero-bg-alt: #1d2036;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d7dce8;
+      --success: #16794f;
+      --success-soft: #e9f6ef;
+      --success-border: #b9e3cc;
+      --warning: #a4640e;
+      --warning-soft: #fff4e3;
+      --warning-border: #f3d5a5;
+      --danger: #b43c4e;
+      --danger-soft: #fcecee;
+      --danger-border: #f2c2ca;
+      --info: #2d62a3;
+      --info-soft: #ebf3fc;
+      --info-border: #c5dbf7;
+      --neutral-soft: #f0f2f7;
+      --radius-card: 14px;
+      --radius-tag: 5px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      align-self: start;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    /* Main Canvas */
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 24px 30px 48px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Top Drawer Utility Bar */
+    .drawer-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .back-link:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--canvas);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff !important;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      background: #9c3041;
+      border-color: #9c3041;
+      color: #ffffff !important;
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn.xs {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-only {
+      width: 30px;
+      padding: 0;
+    }
+
+    .record-select {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      max-width: 280px;
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-success { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); border-color: var(--warning-border); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .tag-info { background: var(--info-soft); color: var(--info); border-color: var(--info-border); }
+    .tag-neutral { background: var(--neutral-soft); color: var(--muted); border-color: var(--border); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+    }
+
+    /* Dark Dual-Context Hero Switcher */
+    .context-hero {
+      background: linear-gradient(155deg, var(--hero-bg) 0%, var(--hero-bg-alt) 100%);
+      color: #ffffff;
+      border: 1px solid #323757;
+      border-radius: var(--radius-card);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 0;
+      background: transparent;
+      color: #c7d0ec;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .mode-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .mode-count {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero-telemetry {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      min-width: 130px;
+    }
+
+    .hero-pill-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #b7c0df;
+    }
+
+    .hero-pill-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Standalone Receipt Banner */
+    .receipt-banner {
+      padding: 16px 20px;
+      border-radius: var(--radius-card);
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Split Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.95fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .workspace-main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .sticky-rail {
+      position: sticky;
+      top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Panels & Form Controls */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .panel-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
+
+    .panel-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field-hint {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="url"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .field input,
+    .field select {
+      height: 36px;
+    }
+
+    .field textarea {
+      min-height: 78px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .field .mono {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-row > input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .field-subnote {
+      font-size: 11.5px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    /* Custom Phone Input Styling */
+    rapider-phone-input {
+      display: block;
+      width: 100%;
+    }
+
+    .rpi-wrap {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 6px;
+    }
+
+    .rpi-country,
+    .rpi-input {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .rpi-country:focus,
+    .rpi-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .callout.info { background: var(--info-soft); border-color: var(--info-border); color: var(--info); }
+    .callout.warning { background: var(--warning-soft); border-color: var(--warning-border); color: var(--warning); }
+    .callout.danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .callout.success { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+    .callout.primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--ink); }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    /* Assertion Context Summary Card */
+    .assertion-summary-card {
+      padding: 13px 14px;
+      border-radius: 11px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .assertion-summary-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .serial-link {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .serial-link:hover {
+      text-decoration: underline;
+    }
+
+    .meta-kv-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .meta-kv-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .meta-kv-val {
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+
+    /* CEU Threshold Meter */
+    .meter-card {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .meter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #e4e8f2;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    /* Drive Evidence List */
+    .evidence-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .evidence-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      font-size: 12px;
+    }
+
+    .evidence-path {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    /* Stage Selector Grid */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .stage-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .stage-btn:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .stage-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .stage-btn.active[data-stage="RENEWED"] {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .stage-btn.active[data-stage="DECLINED"] {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .stage-btn.active[data-stage="NEEDS_EVIDENCE"] {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    /* Footer Submit Bar */
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-card);
+      background: var(--card);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Right Rail Components */
+    .rail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rail-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #e4e9fc;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.48;
+      max-height: 220px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .quick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quick-item-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .quick-item-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--card);
+    }
+
+    .quick-item-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .channel-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .channel-msg {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .channel-msg.ai {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .channel-msg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: var(--ink);
+    }
+
+    /* Dialogs */
+    dialog.rapider-dialog {
+      margin: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 0;
+      max-width: 540px;
+      width: calc(100% - 28px);
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(23, 33, 55, 0.24);
+    }
+
+    dialog.rapider-dialog::backdrop {
+      background: rgba(23, 33, 55, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dialog-head h3 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dialog-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .dialog-close:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .dialog-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .dialog-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--canvas);
+    }
+
+    .ai-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    /* Toast Region */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast-item {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid #3c4266;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(23, 33, 55, 0.22);
+    }
+
+    .toast-item.success { border-left: 4px solid #34d399; }
+    .toast-item.error { border-left: 4px solid #f87171; }
+    .toast-item.warning { border-left: 4px solid #fbbf24; }
+    .toast-item.info { border-left: 4px solid #8b7aef; }
+
+    /* Responsive & Slide-Over Drawer Sizing */
+    @media (max-width: 1120px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sticky-rail {
+        position: static;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        display: none;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 248px;
+        z-index: 60;
+        box-shadow: 0 20px 50px rgba(23, 33, 55, 0.28);
+      }
+      .sidebar.open {
+        display: flex;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .page {
+        padding: 18px 18px 36px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .form-grid-2,
+      .meta-kv-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stage-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .rpi-wrap {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="suiteSidebar" aria-label="Digital Credential Navigation">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Rapider Credentials</div>
+          <div class="brand-sub">EDU · Open Badges 3.0</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Issuance &amp; Studio">
+        <div class="nav-group-label">Issuance &amp; Studio</div>
+        <a class="nav-link" href="#/credentials-pulse" data-route="credentials-pulse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <span>Credential &amp; Impact Pulse</span>
+        </a>
+        <a class="nav-link" href="#/artwork-templates" data-route="artwork-templates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+          <span>Certificate &amp; Badge Studio</span>
+        </a>
+        <a class="nav-link" href="#/issuance-batches" data-route="issuance-batches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          <span>Issuance Batches &amp; Ledger</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Pathways &amp; Wallet">
+        <div class="nav-group-label">Pathways &amp; Wallet</div>
+        <a class="nav-link" href="#/stackable-pathways" data-route="stackable-pathways">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/><path d="M8.7 7.4l6.6 3.2M8.7 16.6l6.6-3.2"/></svg>
+          <span>Stackable Pathways &amp; CLR</span>
+        </a>
+        <a class="nav-link" href="#/ceu-renewals" data-route="ceu-renewals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+          <span>CEU &amp; Recertification Board</span>
+        </a>
+        <a class="nav-link" href="#/learner-wallet" data-route="learner-wallet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h6"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+          <span>Lifelong Credential Wallet</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Verification &amp; Governance">
+        <div class="nav-group-label">Verification &amp; Governance</div>
+        <a class="nav-link" href="#/public-verifier" data-route="public-verifier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.5 11l1.8 1.8 3.4-3.4"/></svg>
+          <span>Public Verification &amp; Spotlight</span>
+        </a>
+        <a class="nav-link active" href="#/issuer-authorities" data-route="issuer-authorities">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11V6l-8-4z"/></svg>
+          <span>Issuer Profiles &amp; did:web</span>
+        </a>
+        <a class="nav-link" href="#/verification-analytics" data-route="verification-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>Verification &amp; Viral ROI</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>Trust &amp; CEU Guardrails</strong>
+        <span>Platform KMS handles all signing keys. CEU renewals enforce verified &ge; required thresholds and sync to HrEmployee.</span>
+      </div>
+    </aside>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+        <div class="mobile-bar">
+          <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            <span>Navigation</span>
+          </button>
+          <span class="tag tag-primary" id="mobileContextTag">Authority &amp; CEU Drawer</span>
+        </div>
+
+        <div class="drawer-topbar">
+          <a class="back-link" href="#/issuer-authorities" id="linkBackParent">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            <span id="backParentLabel">Back to Issuer Profiles &amp; did:web</span>
+          </a>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="tag tag-neutral" id="drawerModePill">Dual-Context Drawer</span>
+            <button type="button" class="btn sm" id="btnCloseDrawerTop" title="Close drawer">
+              <i class="fas fa-times" aria-hidden="true"></i>
+              <span>Close Drawer</span>
+            </button>
+          </div>
+        </div>
+
+        <header class="page-head">
+          <div>
+            <span class="eyebrow">EDU SUITE &middot; AUTHORITY TRUST &amp; CEU RECERTIFICATION</span>
+            <h1 class="page-title">Issuer / CEU Renewal Drawer</h1>
+            <p class="subtitle">Configure verified did:web issuing authorities with platform KMS key custody, or audit Decimal128 CEU recertification evidence and sync renewed licenses to HR.</p>
+          </div>
+          <div class="head-actions">
+            <select id="selectLoadRecord" class="record-select" aria-label="Switch active record"></select>
+            <button type="button" class="btn" id="btnAskRapider">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span>Ask Rapider</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Standalone Persistence Receipt (when opened outside host drawer) -->
+        <section class="receipt-banner" id="submissionReceipt" hidden>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+              <span class="tag tag-success"><i class="fas fa-check-circle" aria-hidden="true"></i> Persisted &amp; Synced</span>
+              <strong id="receiptTitle" style="font-size:15px;color:var(--ink);"></strong>
+            </div>
+            <p id="receiptDesc" style="margin:0;font-size:13px;color:var(--ink);"></p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="btn sm" id="receiptReturnLink" href="#/issuer-authorities">
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              <span id="receiptReturnLabel">Open Issuer Registry</span>
+            </a>
+            <button type="button" class="btn sm primary" id="btnCreateAnother" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i>
+              <span>Create / Audit Another</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Dark Dual-Context Hero Switcher -->
+        <section class="context-hero" aria-label="Drawer mode switcher and live telemetry">
+          <div class="mode-switch" role="tablist" aria-label="Drawer Context">
+            <button type="button" class="mode-btn active" id="btnModeIssuer" role="tab" aria-selected="true">
+              <i class="fas fa-shield-halved" aria-hidden="true"></i>
+              <span>Configure Issuer Authority</span>
+              <span class="mode-count tabular-nums" id="issuerCountBadge">0</span>
+            </button>
+            <button type="button" class="mode-btn" id="btnModeRenewal" role="tab" aria-selected="false">
+              <i class="fas fa-award" aria-hidden="true"></i>
+              <span>Submit / Audit CEU Renewal</span>
+              <span class="mode-count tabular-nums" id="renewalCountBadge">0</span>
+            </button>
+          </div>
+
+          <div class="hero-telemetry" id="heroTelemetryStrip"></div>
+        </section>
+
+        <!-- MODE A: Configure EduCredentialIssuer -->
+        <div class="workspace-grid" id="issuerModeWorkspace">
+          <form id="issuerForm" class="workspace-main" novalidate>
+            <section class="panel" aria-label="did:web Identity and KMS Custody">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-kicker">MODE A &middot; CRD-001 &amp; SHARED-02</span>
+                  <h2 class="panel-title">did:web Identity &amp; Platform KMS Binding</h2>
+                  <p class="panel-desc">Manage Decentralized Identifier metadata and KMS signing alias without ever storing private cryptographic keys.</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="tag tag-primary" id="issuerFormBadge">Editing Authority</span>
+                  <button type="button" class="btn xs" id="btnNewBlankIssuer">
+                    <i class="fas fa-plus" aria-hidden="true"></i>
+                    <span>New Authority</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field span-2">
+                  <label for="issuerName">
+                    <span>Issuing Authority Display Name</span>
+                    <span class="field-hint">Appears in Open Badges 3.0 issuer profile</span>
+                  </label>
+                  <input id="issuerName" type="text" placeholder="e.g., Northbridge University — Office of the Registrar" required />
+                </div>
+
+                <div class="field span-2">
+                  <label for="issuerDidWeb">
+                    <span>did:web Decentralized Identifier</span>
+                    <span class="field-hint">Must start with did:web:</span>
+                  </label>
+                  <input id="issuerDidWeb" type="text" class="mono" placeholder="did:web:credentials.northbridge.edu:registrar" required />
+                  <div class="field-subnote" id="issuerDidHttpsPreview">Resolves to https://credentials.northbridge.edu/registrar/did.json</div>
+                </div>
+
+                <div class="field span-2">
+                  <label for="issuerKmsAlias">
+                    <span>Platform KMS Signing Key Alias</span>
+                    <span class="field-hint">Ed25519 / ECDSA KMS alias only</span>
+                  </label>
+                  <div class="input-row">
+                    <input id="issuerKmsAlias" type="text" class="mono" placeholder="kms/ed25519/nbu-registrar-2026-v3" required />
+                    <button type="button" class="btn sm" id="btnGenKmsAlias" title="Derive KMS key alias">
+                      <i class="fas fa-key" aria-hidden="true"></i>
+                      <span>Derive Alias</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="issuerDepartment">
+                    <span>Organizational Unit</span>
+                    <span class="field-hint">HrDepartment binding</span>
+                  </label>
+                  <select id="issuerDepartment">
+                    <option value="dept-registrar">Office of the Registrar</option>
+                    <option value="dept-engineering">School of Engineering &amp; Data Science</option>
+                    <option value="dept-ncesb">NCESB National Licensing Directorate</option>
+                    <option value="dept-cloud-academy">Rapider Cloud &amp; Architecture Academy</option>
+                    <option value="dept-pecei">Continuing Education Institute</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="issuerStatus">
+                    <span>Authority Issuance Status</span>
+                    <span class="field-hint">Controls new KMS signing</span>
+                  </label>
+                  <select id="issuerStatus">
+                    <option value="ACTIVE">ACTIVE (Authorized to Sign)</option>
+                    <option value="SUSPENDED">SUSPENDED (Paused; Historical JWKs Retained)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="callout info">
+                <i class="fas fa-lock" style="margin-top:2px;" aria-hidden="true"></i>
+                <div>
+                  <div class="callout-title">KMS-Only Key Custody Enforced</div>
+                  <div>Private signing keys reside strictly inside platform KMS and never touch database rows or client bundles. Raw PEM or secret key pastes are blocked automatically.</div>
+                </div>
+              </div>
+
+              <div class="callout warning" id="issuerSuspendedCallout" hidden>
+                <i class="fas fa-pause-circle" style="margin-top:2px;" aria-hidden="true"></i>
+                <div>
+                  <div class="callout-title">Authority Suspended — New Signing Blocked</div>
+                  <div>New batches and assertions cannot be signed under this profile while SUSPENDED, while previously issued public JWKs remain permanently resolvable for employer verifiers.</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel" aria-label="Signatory and Verification Desk">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-kicker">SIGNATORY &amp; STATUSLIST2021 &middot; AC-05</span>
+                  <h2 class="panel-title">Authorized Signatory, Verification Desk &amp; Revocation Registry</h2>
+                  <p class="panel-desc">Configure the co-signer displayed on diplomas and the international E.164 employer verification desk phone.</p>
+                </div>
+                <span class="tag tag-neutral">&lt;rapider-phone-input&gt;</span>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field span-2">
+                  <label for="selectSignatoryPreset">
+                    <span>Autofill Signatory from HrEmployee Directory</span>
+                    <span class="field-hint">Optional quick-fill</span>
+                  </label>
+                  <select id="selectSignatoryPreset">
+                    <option value="">Select staff signatory to autofill...</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="issuerSignatoryName">Primary Signatory Name</label>
+                  <input id="issuerSignatoryName" type="text" placeholder="Dr. Helena Vance" required />
+                </div>
+
+                <div class="field">
+                  <label for="issuerSignatoryTitle">Signatory Title</label>
+                  <input id="issuerSignatoryTitle" type="text" placeholder="University Registrar" required />
+                </div>
+
+                <div class="field">
+                  <label for="issuerDeskPhone">
+                    <span>Verification Desk Phone (E.164)</span>
+                    <span class="field-hint">Employer escalation line</span>
+                  </label>
+                  <rapider-phone-input id="issuerDeskPhone" default-country="US"></rapider-phone-input>
+                </div>
+
+                <div class="field">
+                  <label for="issuerSupportEmail">Support &amp; Verification Email</label>
+                  <input id="issuerSupportEmail" type="email" placeholder="registrar-verify@northbridge.edu" required />
+                </div>
+
+                <div class="field span-2">
+                  <label for="issuerStatusListUri">
+                    <span>W3C StatusList2021 Registry URI</span>
+                    <span class="field-hint">Privacy-preserving revocation bitmap</span>
+                  </label>
+                  <div class="input-row">
+                    <input id="issuerStatusListUri" type="url" class="mono" placeholder="https://credentials.northbridge.edu/status/2026-list-01.json" required />
+                    <button type="button" class="btn sm" id="btnDeriveStatusUri" title="Derive StatusList2021 URI from did:web">
+                      <i class="fas fa-link" aria-hidden="true"></i>
+                      <span>Derive URI</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <footer class="composer-footer">
+              <div style="font-size:12px;color:var(--muted);" id="issuerFooterSummary">Ready to save EduCredentialIssuer profile and broadcast update.</div>
+              <div class="footer-actions">
+                <button type="button" class="btn" id="btnCancelIssuer">Cancel</button>
+                <button type="button" class="btn" id="btnResetIssuer">Reset</button>
+                <button type="submit" class="btn primary" id="btnSaveIssuer" style="color: #ffffff !important;">
+                  <i class="fas fa-check" aria-hidden="true"></i>
+                  <span>Save Issuer Authority</span>
+                </button>
+              </div>
+            </footer>
+          </form>
+
+          <aside class="sticky-rail" id="issuerRightRail" aria-label="did:web Document and Authority Preview">
+            <div class="rail-card">
+              <div class="rail-head">
+                <h3 class="rail-title">Live did:web Document Preview</h3>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="tag tag-info" id="railCipherTag">Ed25519</span>
+                  <button type="button" class="btn xs" id="btnCopyDidJson">
+                    <i class="fas fa-copy" aria-hidden="true"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </div>
+              <pre class="code-pre" id="railDidJsonPre"></pre>
+              <div style="display:flex;flex-direction:column;gap:6px;" id="railIssuerChecks"></div>
+            </div>
+
+            <div class="rail-card">
+              <div class="rail-head">
+                <h3 class="rail-title">Verification Desk Card</h3>
+                <span class="tag tag-neutral">Employer Facing</span>
+              </div>
+              <div style="font-size:12.5px;display:flex;flex-direction:column;gap:4px;" id="railDeskSummary"></div>
+            </div>
+
+            <div class="rail-card">
+              <div class="rail-head">
+                <h3 class="rail-title">Configured Authorities</h3>
+                <span class="tag tag-neutral tabular-nums" id="railIssuerListCount">0</span>
+              </div>
+              <div class="quick-list" id="railIssuerQuickList"></div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- MODE B: Submit / Audit EduRenewalSubmission -->
+        <div class="workspace-grid" id="renewalModeWorkspace" hidden>
+          <form id="renewalForm" class="workspace-main" novalidate>
+            <section class="panel" aria-label="Target Verifiable Assertion and Expiry">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-kicker">MODE B &middot; CRD-011 &amp; CRD-012</span>
+                  <h2 class="panel-title">Target License &amp; Recertification Eligibility</h2>
+                  <p class="panel-desc">Bind a time-bounded EduVerifiableAssertion license and inspect expiration windows and workforce compliance linkage.</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="tag tag-primary" id="renewalFormBadge">Auditing Submission</span>
+                  <button type="button" class="btn xs" id="btnNewBlankRenewal">
+                    <i class="fas fa-plus" aria-hidden="true"></i>
+                    <span>New Submission</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field span-2">
+                  <label for="renewalAssertionSelect">
+                    <span>Target Verifiable Assertion</span>
+                    <span class="field-hint">Renewable credential or license</span>
+                  </label>
+                  <select id="renewalAssertionSelect" required></select>
+                </div>
+              </div>
+
+              <div class="assertion-summary-card" id="renewalAssertionSummary"></div>
+
+              <div class="callout danger" id="renewalRevokedBanner" hidden>
+                <i class="fas fa-ban" style="margin-top:2px;" aria-hidden="true"></i>
+                <div>
+                  <div class="callout-title">Active Revocation / Supersede Lock</div>
+                  <div id="renewalRevokedMsg">This assertion is REVOKED or SUPERSEDED and cannot transition to RENEWED.</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel" aria-label="Decimal128 CEU Credits and Drive Evidence">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-kicker">DECIMAL128 CEU LEDGER &middot; SHARED-03</span>
+                  <h2 class="panel-title">Continuing Education Hours &amp; Evidence Pack</h2>
+                  <p class="panel-desc">Record claimed vs. auditor-verified Decimal128 CEU hours and attach Files/Drive evidence certificates.</p>
+                </div>
+                <span class="tag tag-info tabular-nums" id="requiredCeuBadge">Req: 20.00 CEUs</span>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="renewalClaimedCeus">
+                    <span>Claimed CEU Credits (Decimal128)</span>
+                    <span class="field-hint">Earner submitted</span>
+                  </label>
+                  <input id="renewalClaimedCeus" type="number" class="tabular-nums" step="0.25" min="0" max="500" required />
+                </div>
+
+                <div class="field">
+                  <label for="renewalVerifiedCeus">
+                    <span>Verified CEU Credits (Decimal128)</span>
+                    <span class="field-hint">Auditor confirmed</span>
+                  </label>
+                  <div class="input-row">
+                    <input id="renewalVerifiedCeus" type="number" class="tabular-nums" step="0.25" min="0" max="500" required />
+                    <button type="button" class="btn sm" id="btnMatchClaimedCeus" title="Set verified CEUs equal to claimed CEUs">Match</button>
+                    <button type="button" class="btn sm" id="btnApplyAiVerified" title="Apply AI Pre-Auditor verified CEU calculation">Apply AI</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="meter-card" id="ceuThresholdMeter"></div>
+
+              <div class="field">
+                <label for="inputNewEvidenceFile">
+                  <span>Drive Evidence Files (<span id="evidenceFileCount" class="tabular-nums">0</span> attached)</span>
+                  <span class="field-hint">Files/Drive reference URIs</span>
+                </label>
+                <div class="evidence-list" id="renewalEvidenceList"></div>
+                <div class="input-row" style="margin-top:4px;">
+                  <input id="inputNewEvidenceFile" type="text" class="mono" placeholder="drv/ceu/workshop-completion-2026.pdf" />
+                  <button type="button" class="btn sm" id="btnAddEvidenceFile">
+                    <i class="fas fa-paperclip" aria-hidden="true"></i>
+                    <span>Attach File</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="renewalActivitySummary">
+                  <span>CEU Activity &amp; Audit Summary</span>
+                  <span class="field-hint">Logged to audit history</span>
+                </label>
+                <textarea id="renewalActivitySummary" placeholder="Summarize accredited courses, workshops, and auditor findings..." required></textarea>
+              </div>
+            </section>
+
+            <section class="panel" aria-label="Audit Stage, Auditor and Fee Linkage">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-kicker">WORKITEM AUDIT &amp; HR SYNC &middot; CRD-011 &amp; CRD-012</span>
+                  <h2 class="panel-title">Stage Transition, Assigned Auditor &amp; FIN Fee</h2>
+                  <p class="panel-desc">Approving to RENEWED enforces verified CEUs &ge; required threshold and extends the assertion validity window.</p>
+                </div>
+                <span class="tag tag-neutral" id="stageHeaderTag">UNDER_AUDIT</span>
+              </div>
+
+              <div>
+                <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:7px;">Recertification Stage</div>
+                <div class="stage-grid" id="renewalStageGrid" role="radiogroup" aria-label="Renewal Stage">
+                  <button type="button" class="stage-btn" data-stage="SUBMITTED">
+                    <i class="fas fa-inbox" aria-hidden="true"></i>
+                    <span>SUBMITTED</span>
+                  </button>
+                  <button type="button" class="stage-btn" data-stage="UNDER_AUDIT">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                    <span>UNDER_AUDIT</span>
+                  </button>
+                  <button type="button" class="stage-btn" data-stage="NEEDS_EVIDENCE">
+                    <i class="fas fa-file-circle-exclamation" aria-hidden="true"></i>
+                    <span>NEEDS_EVIDENCE</span>
+                  </button>
+                  <button type="button" class="stage-btn" data-stage="RENEWED">
+                    <i class="fas fa-circle-check" aria-hidden="true"></i>
+                    <span>RENEWED</span>
+                  </button>
+                  <button type="button" class="stage-btn" data-stage="DECLINED">
+                    <i class="fas fa-circle-xmark" aria-hidden="true"></i>
+                    <span>DECLINED</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="callout" id="renewalGateCallout"></div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="renewalAuditorSelect">
+                    <span>Assigned CEU Auditor (HrEmployee)</span>
+                    <span class="field-hint">Board / Registrar reviewer</span>
+                  </label>
+                  <select id="renewalAuditorSelect"></select>
+                </div>
+
+                <div class="field">
+                  <label for="renewalInvoiceSelect">
+                    <span>Renewal Fee Invoice (FIN FinInvoice)</span>
+                    <span class="field-hint">Optional recertification fee</span>
+                  </label>
+                  <select id="renewalInvoiceSelect"></select>
+                </div>
+              </div>
+            </section>
+
+            <footer class="composer-footer">
+              <div style="font-size:12px;color:var(--muted);" id="renewalFooterSummary">Ready to save EduRenewalSubmission audit decision.</div>
+              <div class="footer-actions">
+                <button type="button" class="btn" id="btnCancelRenewal">Cancel</button>
+                <button type="button" class="btn" id="btnRunAiPreAudit">
+                  <i class="fas fa-robot" aria-hidden="true"></i>
+                  <span>Run AI Pre-Audit</span>
+                </button>
+                <button type="submit" class="btn primary" id="btnSaveRenewal" style="color: #ffffff !important;">
+                  <i class="fas fa-check" aria-hidden="true"></i>
+                  <span>Save CEU Audit</span>
+                </button>
+              </div>
+            </footer>
+          </form>
+
+          <aside class="sticky-rail" id="renewalRightRail" aria-label="AI CEU Pre-Auditor and Compliance Impact">
+            <div class="rail-card">
+              <div class="rail-head">
+                <h3 class="rail-title">AI CEU Pre-Auditor (CRD-020)</h3>
+                <span class="tag tag-primary" id="railAiVerdictTag">Analyzing</span>
+              </div>
+              <div id="railAiPreAuditCard" style="font-size:12.5px;line-height:1.5;"></div>
+              <div style="border-top:1px solid var(--border);padding-top:10px;">
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:6px;">projectChannelMessage Audit Thread</div>
+                <div class="channel-thread" id="railChannelThread"></div>
+                <div class="input-row" style="margin-top:8px;">
+                  <input id="inputChannelNote" type="text" placeholder="Add auditor note to channel thread..." style="height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border-strong);font-size:12px;background:var(--card);color:var(--ink);" />
+                  <button type="button" class="btn sm" id="btnPostChannelNote">Post</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rail-card">
+              <div class="rail-head">
+                <h3 class="rail-title">Workforce HR &amp; Window Impact</h3>
+                <span class="tag tag-neutral">CRD-012</span>
+              </div>
+              <div id="railComplianceImpact" style="display:flex;flex-direction:column;gap:7px;font-size:12.5px;"></div>
+            </div>
+
+            <div class="rail-card">
+              <div class="rail-head">
+                <h3 class="rail-title">Active CEU Audit Queue</h3>
+                <span class="tag tag-neutral tabular-nums" id="railRenewalListCount">0</span>
+              </div>
+              <div class="quick-list" id="railRenewalQuickList"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom Confirmation Dialog -->
+  <dialog id="rapiderConfirmDialog" class="rapider-dialog" aria-labelledby="confirmTitle">
+    <div class="dialog-head">
+      <h3 id="confirmTitle">Confirm Action</h3>
+      <button type="button" class="dialog-close" id="btnCloseConfirmModal" aria-label="Close confirmation dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p id="confirmMessage" style="margin:0;font-size:13.5px;line-height:1.55;color:var(--ink);"></p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="rapiderConfirmCancelBtn">Cancel</button>
+      <button type="button" class="btn primary" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Ask Rapider Contextual Assistant Dialog -->
+  <dialog id="askRapiderDialog" class="rapider-dialog" aria-labelledby="askRapiderTitle">
+    <div class="dialog-head">
+      <h3 id="askRapiderTitle">
+        <i class="fas fa-wand-magic-sparkles" style="color:var(--primary);margin-right:6px;" aria-hidden="true"></i>
+        Ask Rapider &mdash; Authority &amp; CEU Assistant
+      </h3>
+      <button type="button" class="dialog-close" id="btnCloseAskModal" aria-label="Close Ask Rapider dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="askRapiderForm">
+      <div class="dialog-body">
+        <div class="ai-box" id="askRapiderDigest"></div>
+        <div class="field">
+          <label for="askRapiderInput">Ask about did:web health or CEU threshold compliance</label>
+          <input id="askRapiderInput" type="text" placeholder="e.g., Verify whether documented CEUs satisfy renewal thresholds..." />
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCloseAskFooter">Close</button>
+        <button type="submit" class="btn primary" style="color: #ffffff !important;">Analyze Context</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Progressive Enhancement for <rapider-phone-input> when rendered outside Rapider host bundle */
+      if (typeof window !== 'undefined' && window.customElements && !window.customElements.get('rapider-phone-input')) {
+        var COUNTRY_META = [
+          { code: 'US', dial: '+1', label: 'US +1' },
+          { code: 'CA', dial: '+1', label: 'CA +1' },
+          { code: 'GB', dial: '+44', label: 'UK +44' },
+          { code: 'DE', dial: '+49', label: 'DE +49' },
+          { code: 'FR', dial: '+33', label: 'FR +33' },
+          { code: 'SG', dial: '+65', label: 'SG +65' },
+          { code: 'JP', dial: '+81', label: 'JP +81' },
+          { code: 'AU', dial: '+61', label: 'AU +61' },
+          { code: 'CUSTOM', dial: '', label: 'Custom' }
+        ];
+
+        class RapiderPhoneInputFallback extends HTMLElement {
+          constructor() {
+            super();
+            this._raw = '';
+            this._country = this.getAttribute('default-country') || 'US';
+            this._mounted = false;
+          }
+
+          connectedCallback() {
+            if (this._mounted) return;
+            this._mounted = true;
+            var wrap = document.createElement('div');
+            wrap.className = 'rpi-wrap';
+
+            var sel = document.createElement('select');
+            sel.className = 'rpi-country';
+            sel.setAttribute('aria-label', 'Country dial code');
+            COUNTRY_META.forEach(function (c) {
+              var opt = document.createElement('option');
+              opt.value = c.code;
+              opt.textContent = c.label;
+              sel.appendChild(opt);
+            });
+            sel.value = this._country;
+
+            var input = document.createElement('input');
+            input.type = 'tel';
+            input.className = 'rpi-input';
+            input.placeholder = '+14155550142';
+            input.setAttribute('aria-label', 'Verification desk phone number');
+
+            wrap.appendChild(sel);
+            wrap.appendChild(input);
+            this.innerHTML = '';
+            this.appendChild(wrap);
+
+            this._sel = sel;
+            this._input = input;
+
+            if (this._raw) {
+              this._syncFromValue(this._raw);
+            }
+
+            var self = this;
+            var emit = function () {
+              self.dispatchEvent(new Event('input', { bubbles: true }));
+              self.dispatchEvent(new Event('change', { bubbles: true }));
+            };
+
+            sel.addEventListener('change', function () {
+              var meta = COUNTRY_META.find(function (c) { return c.code === sel.value; }) || COUNTRY_META[0];
+              var digits = input.value.replace(/[^\d]/g, '');
+              if (meta.dial && digits && !input.value.trim().startsWith('+')) {
+                input.value = meta.dial + digits;
+              }
+              self._raw = self.value;
+              emit();
+            });
+
+            input.addEventListener('input', function () {
+              self._raw = self.value;
+              emit();
+            });
+          }
+
+          _syncFromValue(val) {
+            var str = String(val || '').trim();
+            if (!this._input || !this._sel) return;
+            var matched = COUNTRY_META.find(function (c) { return c.dial && str.startsWith(c.dial); });
+            if (matched) this._sel.value = matched.code;
+            else if (str) this._sel.value = 'CUSTOM';
+            this._input.value = str;
+          }
+
+          get value() {
+            if (!this._input) return this._raw;
+            var raw = this._input.value.trim();
+            if (!raw) return '';
+            if (raw.startsWith('+')) return '+' + raw.slice(1).replace(/[^\d]/g, '');
+            var meta = COUNTRY_META.find(function (c) { return c.code === this._sel.value; }.bind(this));
+            var digits = raw.replace(/[^\d]/g, '');
+            return meta && meta.dial && digits ? meta.dial + digits : raw;
+          }
+
+          set value(next) {
+            this._raw = String(next == null ? '' : next).trim();
+            this._syncFromValue(this._raw);
+          }
+        }
+
+        window.customElements.define('rapider-phone-input', RapiderPhoneInputFallback);
+      }
+
+      /* Safe Escaping & Toast Helpers */
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toast(message, type) {
+        var level = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: level, message: String(message || '') });
+          } catch (_) {}
+        }
+        var container = document.getElementById('toastContainer');
+        if (!container) return;
+        var el = document.createElement('div');
+        el.className = 'toast-item ' + level;
+        var iconClass = level === 'success' ? 'fa-check-circle' : level === 'error' ? 'fa-exclamation-circle' : level === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+        el.innerHTML = '<i class="fas ' + iconClass + '" aria-hidden="true"></i><span>' + esc(message) + '</span>';
+        container.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3800);
+      }
+      window.toast = toast;
+
+      var ORG_UNITS = {
+        'dept-registrar': 'Office of the Registrar',
+        'dept-engineering': 'School of Engineering & Data Science',
+        'dept-ncesb': 'NCESB National Licensing Directorate',
+        'dept-cloud-academy': 'Rapider Cloud & Architecture Academy',
+        'dept-pecei': 'Continuing Education Institute'
+      };
+
+      /* Authentic Domain Preview Dataset aligned with sample-data.json (Non-zero preview IDs) */
+      var PREVIEW_DATA = {
+        issuers: [
+          {
+            id: 'prv-iss-registrar',
+            name: 'Northbridge University — Office of the Registrar',
+            didWebIdentifier: 'did:web:credentials.northbridge.edu:registrar',
+            did: 'did:web:credentials.northbridge.edu:registrar',
+            kmsSigningKeyAlias: 'kms/ed25519/nbu-registrar-2026-v3',
+            signatoryName: 'Dr. Helena Vance',
+            signatoryTitle: 'University Registrar',
+            verificationDeskPhoneE164: '+14155550142',
+            supportEmail: 'registrar-verify@northbridge.edu',
+            statusListUri: 'https://credentials.northbridge.edu/status/2026-list-01.json',
+            status: 'ACTIVE',
+            version: 3,
+            departmentId: 'dept-registrar',
+            isDeleted: false
+          },
+          {
+            id: 'prv-iss-engineering',
+            name: 'Northbridge School of Engineering & Data Science',
+            didWebIdentifier: 'did:web:credentials.northbridge.edu:engineering',
+            did: 'did:web:credentials.northbridge.edu:engineering',
+            kmsSigningKeyAlias: 'kms/ed25519/nbu-eng-2026-v2',
+            signatoryName: 'Prof. Marcus Chen',
+            signatoryTitle: 'Dean of Engineering',
+            verificationDeskPhoneE164: '+14155550148',
+            supportEmail: 'eng-credentials@northbridge.edu',
+            statusListUri: 'https://credentials.northbridge.edu/status/2026-eng-list.json',
+            status: 'ACTIVE',
+            version: 2,
+            departmentId: 'dept-engineering',
+            isDeleted: false
+          },
+          {
+            id: 'prv-iss-ncesb',
+            name: 'National Clinical & Environmental Safety Board (NCESB)',
+            didWebIdentifier: 'did:web:verify.ncesb.org:licensing',
+            did: 'did:web:verify.ncesb.org:licensing',
+            kmsSigningKeyAlias: 'kms/ecdsa-p256/ncesb-board-2026-v1',
+            signatoryName: 'Dr. Priya Subramanian',
+            signatoryTitle: 'Board Chair & Chief Examiner',
+            verificationDeskPhoneE164: '+12025550188',
+            supportEmail: 'licensing@ncesb.org',
+            statusListUri: 'https://verify.ncesb.org/status/2026-licenses.json',
+            status: 'ACTIVE',
+            version: 2,
+            departmentId: 'dept-ncesb',
+            isDeleted: false
+          },
+          {
+            id: 'prv-iss-cloud',
+            name: 'Rapider Cloud & Enterprise Architecture Academy',
+            didWebIdentifier: 'did:web:academy.rapider.io:issuers:cloud',
+            did: 'did:web:academy.rapider.io:issuers:cloud',
+            kmsSigningKeyAlias: 'kms/ed25519/rapider-academy-2026-v4',
+            signatoryName: 'David Kowalczyk',
+            signatoryTitle: 'VP of Technical Education',
+            verificationDeskPhoneE164: '+16505550194',
+            supportEmail: 'academy-badges@rapider.io',
+            statusListUri: 'https://academy.rapider.io/status/2026-badges.json',
+            status: 'ACTIVE',
+            version: 4,
+            departmentId: 'dept-cloud-academy',
+            isDeleted: false
+          },
+          {
+            id: 'prv-iss-pecei',
+            name: 'Pacific Executive Continuing Education Institute',
+            didWebIdentifier: 'did:web:creds.pecei.org:legacy',
+            did: 'did:web:creds.pecei.org:legacy',
+            kmsSigningKeyAlias: 'kms/ed25519/pecei-archived-2024-v1',
+            signatoryName: 'Clara Lindqvist',
+            signatoryTitle: 'Interim Program Director',
+            verificationDeskPhoneE164: '+12065550133',
+            supportEmail: 'records@pecei.org',
+            statusListUri: 'https://creds.pecei.org/status/2024-archived.json',
+            status: 'SUSPENDED',
+            version: 5,
+            departmentId: 'dept-pecei',
+            isDeleted: false
+          }
+        ],
+        artworks: [
+          {
+            id: 'prv-art-ccsbo',
+            name: 'Certified Clinical Safety & Biosafety Officer (CCSBO)',
+            credentialCategory: 'PROFESSIONAL_LICENSE',
+            validityMonths: 24,
+            requiredRenewalCeus: 20,
+            issuerId: 'prv-iss-ncesb',
+            isDeleted: false
+          },
+          {
+            id: 'prv-art-cloud',
+            name: 'Rapider Certified Cloud Builder',
+            credentialCategory: 'COURSE_CERTIFICATE',
+            validityMonths: 24,
+            requiredRenewalCeus: 12,
+            issuerId: 'prv-iss-cloud',
+            isDeleted: false
+          },
+          {
+            id: 'prv-art-de1',
+            name: 'Data Engineering I: Lakehouse Foundations',
+            credentialCategory: 'MICRO_BADGE',
+            validityMonths: 36,
+            requiredRenewalCeus: 6,
+            issuerId: 'prv-iss-engineering',
+            isDeleted: false
+          }
+        ],
+        assertions: [
+          {
+            id: 'prv-asr-943',
+            publicSerialCode: 'CRD-2026-00943',
+            recipientFullName: 'Dr. Amara Okafor',
+            recipientInstitutionalEmail: 'amara.okafor@northbridge.edu',
+            issuedAt: '2025-01-25T12:00:00Z',
+            expiresAt: '2027-01-25T23:59:59Z',
+            assertionStatus: 'EXPIRING_SOON',
+            status: 'EXPIRING_SOON',
+            artworkId: 'prv-art-ccsbo',
+            hrEmployeeId: 'prv-emp-amara',
+            isDeleted: false
+          },
+          {
+            id: 'prv-asr-812',
+            publicSerialCode: 'CRD-2026-00812',
+            recipientFullName: 'Nadia Benali',
+            recipientInstitutionalEmail: 'nadia.benali@metrohealth.org',
+            issuedAt: '2025-02-14T12:00:00Z',
+            expiresAt: '2027-02-14T23:59:59Z',
+            assertionStatus: 'EXPIRING_SOON',
+            status: 'EXPIRING_SOON',
+            artworkId: 'prv-art-ccsbo',
+            hrEmployeeId: null,
+            isDeleted: false
+          },
+          {
+            id: 'prv-asr-188',
+            publicSerialCode: 'CRD-2024-00188',
+            recipientFullName: 'Hannah Lindstrom',
+            recipientInstitutionalEmail: 'h.lindstrom@legacy-alumni.northbridge.edu',
+            issuedAt: '2024-10-01T10:00:00Z',
+            expiresAt: '2026-10-01T23:59:59Z',
+            assertionStatus: 'EXPIRED',
+            status: 'EXPIRED',
+            artworkId: 'prv-art-cloud',
+            hrEmployeeId: null,
+            isDeleted: false
+          },
+          {
+            id: 'prv-asr-942',
+            publicSerialCode: 'CRD-2026-00942',
+            recipientFullName: 'Mateo Alvarez',
+            recipientInstitutionalEmail: 'mateo.alvarez@northbridge.edu',
+            issuedAt: '2026-11-18T14:30:00Z',
+            expiresAt: '2028-11-18T14:30:00Z',
+            assertionStatus: 'ACTIVE_VALID',
+            status: 'ACTIVE_VALID',
+            artworkId: 'prv-art-cloud',
+            hrEmployeeId: 'prv-emp-mateo',
+            isDeleted: false
+          },
+          {
+            id: 'prv-asr-945',
+            publicSerialCode: 'CRD-2026-00945',
+            recipientFullName: "Liam O'Connor",
+            recipientInstitutionalEmail: 'liam.oconnor@northbridge.edu',
+            issuedAt: '2026-10-12T16:00:00Z',
+            expiresAt: '2029-10-12T16:00:00Z',
+            assertionStatus: 'ACTIVE_VALID',
+            status: 'ACTIVE_VALID',
+            artworkId: 'prv-art-de1',
+            hrEmployeeId: 'prv-emp-liam',
+            isDeleted: false
+          },
+          {
+            id: 'prv-asr-419',
+            publicSerialCode: 'CRD-2025-00419',
+            recipientFullName: 'Victor Castellano',
+            recipientInstitutionalEmail: 'v.castellano@hazmat-consult.org',
+            issuedAt: '2025-03-10T10:00:00Z',
+            expiresAt: '2027-03-10T23:59:59Z',
+            assertionStatus: 'REVOKED',
+            revocationReasonCode: 'LICENSE_SUSPENDED_BOARD_ORDER',
+            status: 'REVOKED',
+            artworkId: 'prv-art-ccsbo',
+            hrEmployeeId: null,
+            isDeleted: false
+          }
+        ],
+        renewals: [
+          {
+            id: 'prv-ren-amara',
+            claimedCeuCredits: 22.5,
+            verifiedCeuCredits: 20,
+            evidenceDriveFileIds: [
+              'drv/ceu/amara-cdc-bsl3-workshop-12h.pdf',
+              'drv/ceu/amara-osha-hazmat-symposium-10.5h.pdf'
+            ],
+            activitySummary: 'CDC BSL-3 Containment Refresher (12.00 CEUs) + Annual OSHA Laboratory Hazmat Symposium (10.50 CEUs). AI Pre-Auditor verified 20.00 qualifying hours.',
+            stage: 'UNDER_AUDIT',
+            auditedAt: null,
+            version: 2,
+            status: 'UNDER_AUDIT',
+            assertionId: 'prv-asr-943',
+            auditorEmployeeId: 'prv-emp-priya',
+            renewalFeeInvoiceId: 'prv-inv-0428',
+            isDeleted: false
+          },
+          {
+            id: 'prv-ren-nadia',
+            claimedCeuCredits: 20,
+            verifiedCeuCredits: 0,
+            evidenceDriveFileIds: [
+              'drv/ceu/nadia-metrohealth-audit-practicum-20h.pdf'
+            ],
+            activitySummary: 'MetroHealth Clinical Biosafety Peer Audit Practicum (20.00 CEUs) submitted ahead of Feb 2027 deadline.',
+            stage: 'SUBMITTED',
+            auditedAt: null,
+            version: 1,
+            status: 'SUBMITTED',
+            assertionId: 'prv-asr-812',
+            auditorEmployeeId: null,
+            renewalFeeInvoiceId: 'prv-inv-0459',
+            isDeleted: false
+          },
+          {
+            id: 'prv-ren-hannah',
+            claimedCeuCredits: 12.5,
+            verifiedCeuCredits: 8,
+            evidenceDriveFileIds: [
+              'drv/ceu/hannah-cloud-sec-webinar-8h.pdf'
+            ],
+            activitySummary: 'Submitted 8.00 verifiable cloud security lab hours; remaining 4.50 CEU workshop attendance certificate missing issuer signature.',
+            stage: 'NEEDS_EVIDENCE',
+            auditedAt: '2026-12-01T14:15:00Z',
+            version: 2,
+            status: 'NEEDS_EVIDENCE',
+            assertionId: 'prv-asr-188',
+            auditorEmployeeId: 'prv-emp-priya',
+            renewalFeeInvoiceId: null,
+            isDeleted: false
+          },
+          {
+            id: 'prv-ren-mateo',
+            claimedCeuCredits: 15,
+            verifiedCeuCredits: 15,
+            evidenceDriveFileIds: [
+              'drv/ceu/mateo-kubecon-arch-track-15h.pdf'
+            ],
+            activitySummary: 'CloudNative Architecture Summit & Zero-Trust Workshop (15.00 CEUs >= 12.00 required). Extended validity +24 months and synced to HrEmployee.',
+            stage: 'RENEWED',
+            auditedAt: '2026-11-22T15:10:00Z',
+            version: 3,
+            status: 'RENEWED',
+            assertionId: 'prv-asr-942',
+            auditorEmployeeId: 'prv-emp-priya',
+            renewalFeeInvoiceId: null,
+            isDeleted: false
+          }
+        ],
+        employees: [
+          {
+            id: 'prv-emp-helena',
+            employeeNumber: 'EMP-NBU-0104',
+            preferredName: 'Dr. Helena Vance',
+            jobTitle: 'University Registrar & Chief Credential Officer',
+            email: 'helena.vance@northbridge.edu',
+            phone: '+14155550142',
+            isDeleted: false
+          },
+          {
+            id: 'prv-emp-marcus',
+            employeeNumber: 'EMP-NBU-0118',
+            preferredName: 'Prof. Marcus Chen',
+            jobTitle: 'Dean of Engineering & Data Science',
+            email: 'marcus.chen@northbridge.edu',
+            phone: '+14155550148',
+            isDeleted: false
+          },
+          {
+            id: 'prv-emp-priya',
+            employeeNumber: 'EMP-NCESB-0027',
+            preferredName: 'Dr. Priya Subramanian',
+            jobTitle: 'Lead CEU Recertification Auditor & Board Chair',
+            email: 'priya.subramanian@ncesb.org',
+            phone: '+12025550188',
+            isDeleted: false
+          },
+          {
+            id: 'prv-emp-mateo',
+            employeeNumber: 'EMP-RPD-0412',
+            preferredName: 'Mateo Alvarez',
+            jobTitle: 'Principal Cloud Infrastructure Architect',
+            email: 'mateo.alvarez@northbridge.edu',
+            phone: '+16505550171',
+            isDeleted: false
+          },
+          {
+            id: 'prv-emp-amara',
+            employeeNumber: 'EMP-NBU-0295',
+            preferredName: 'Dr. Amara Okafor',
+            jobTitle: 'Director of Laboratory & Clinical Biosafety',
+            email: 'amara.okafor@northbridge.edu',
+            phone: '+14155550165',
+            isDeleted: false
+          },
+          {
+            id: 'prv-emp-liam',
+            employeeNumber: 'EMP-NBU-0511',
+            preferredName: "Liam O'Connor",
+            jobTitle: 'Staff Data Platform Engineer',
+            email: 'liam.oconnor@northbridge.edu',
+            phone: '+14155550189',
+            isDeleted: false
+          }
+        ],
+        invoices: [
+          {
+            id: 'prv-inv-0428',
+            invoiceNumber: 'FIN-CRD-2026-0428',
+            partnerName: 'Dr. Amara Okafor',
+            totalAmount: 95,
+            currency: 'USD',
+            status: 'PAID',
+            type: 'CEU_RECERTIFICATION_FEE',
+            isDeleted: false
+          },
+          {
+            id: 'prv-inv-0459',
+            invoiceNumber: 'FIN-CRD-2026-0459',
+            partnerName: 'Nadia Benali',
+            totalAmount: 95,
+            currency: 'USD',
+            status: 'PAID',
+            type: 'CEU_RECERTIFICATION_FEE',
+            isDeleted: false
+          }
+        ]
+      };
+
+      var state = {
+        mode: 'issuer',
+        issuers: [],
+        renewals: [],
+        assertions: [],
+        artworks: [],
+        employees: [],
+        invoices: [],
+        editingIssuerId: null,
+        editingRenewalId: null,
+        evidenceFiles: [],
+        renewalStage: 'UNDER_AUDIT',
+        channelMessages: [],
+        confirmCallback: null
+      };
+
+      function clearSwrCache() {
+        try {
+          var removeKeys = [];
+          for (var i = 0; i < sessionStorage.length; i++) {
+            var k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0)) {
+              removeKeys.push(k);
+            }
+          }
+          removeKeys.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      async function swrFetch(entityName, fallbackList) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            var res = await window.rapiderApi.findSWR(entityName, {});
+            if (Array.isArray(res)) {
+              return res.filter(function (r) { return r && r.isDeleted !== true; });
+            }
+          } catch (_) {}
+        }
+        return (fallbackList || []).map(function (item) {
+          return JSON.parse(JSON.stringify(item));
+        });
+      }
+
+      function getDrawerPayloadSafe() {
+        try {
+          if (window.rapiderApi) {
+            if (typeof window.rapiderApi.getDrawerPayload === 'function') {
+              var dp = window.rapiderApi.getDrawerPayload();
+              if (dp && typeof dp === 'object') return dp;
+            }
+            if (typeof window.rapiderApi.getPayload === 'function') {
+              var p = window.rapiderApi.getPayload();
+              if (p && typeof p === 'object') return p;
+            }
+          }
+        } catch (_) {}
+        return {};
+      }
+
+      function getQueryParamSafe(key) {
+        try {
+          var searchParams = new URLSearchParams(window.location.search || '');
+          if (searchParams.get(key)) return searchParams.get(key);
+          var hash = window.location.hash || '';
+          var qIdx = hash.indexOf('?');
+          if (qIdx !== -1) {
+            var hashParams = new URLSearchParams(hash.slice(qIdx + 1));
+            if (hashParams.get(key)) return hashParams.get(key);
+          }
+          if (window.rapiderApi && typeof window.rapiderApi.getRouteParam === 'function') {
+            var rp = window.rapiderApi.getRouteParam(key);
+            if (rp) return rp;
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      function getPathEntityId() {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.getRouteParam === 'function') {
+            var id = window.rapiderApi.getRouteParam('id');
+            if (id) return id;
+          }
+          var hash = (window.location.hash || '').split('?')[0];
+          var parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+          if (parts.length >= 2 && parts[0] === 'issuer-renewal-drawer') {
+            return decodeURIComponent(parts[1]);
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      function safeCloseDrawerOrReturn() {
+        if (window.rapiderApi && typeof window.rapiderApi.closePageDrawer === 'function') {
+          try {
+            window.rapiderApi.closePageDrawer();
+            return;
+          } catch (_) {}
+        }
+        var target = state.mode === 'renewal' ? 'ceu-renewals' : 'issuer-authorities';
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate([target]);
+        } else {
+          window.location.hash = '#/' + target;
+        }
+      }
+
+      function fmtDec(val) {
+        var n = Number(val || 0);
+        return (Number.isFinite(n) ? n : 0).toFixed(2);
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return 'Lifetime (No Expiry)';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return 'Unscheduled';
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function didToHttpsUrl(did) {
+        var raw = String(did || '').trim();
+        if (raw.indexOf('did:web:') !== 0) return 'Enter valid did:web: identifier to resolve HTTPS endpoint';
+        var rest = raw.slice(8);
+        var segments = rest.split(':').filter(Boolean);
+        if (!segments.length) return 'Enter domain after did:web:';
+        var domain = decodeURIComponent(segments[0]);
+        var pathParts = segments.slice(1).map(decodeURIComponent);
+        return 'https://' + domain + (pathParts.length ? '/' + pathParts.join('/') : '') + '/did.json';
+      }
+
+      function inferCipherSuite(alias) {
+        var val = String(alias || '').toLowerCase();
+        if (val.indexOf('ecdsa') !== -1 || val.indexOf('p256') !== -1) {
+          return { label: 'ECDSA P-256', keyType: 'JsonWebKey2020', crv: 'P-256', alg: 'ES256', kty: 'EC' };
+        }
+        return { label: 'Ed25519', keyType: 'Ed25519VerificationKey2020', crv: 'Ed25519', alg: 'EdDSA', kty: 'OKP' };
+      }
+
+      function getAssertionById(id) {
+        return state.assertions.find(function (a) { return a.id === id; }) || null;
+      }
+
+      function getArtworkForAssertion(assertion) {
+        if (!assertion) return null;
+        return state.artworks.find(function (aw) { return aw.id === assertion.artworkId; }) || null;
+      }
+
+      function getEmployeeById(id) {
+        return state.employees.find(function (e) { return e.id === id; }) || null;
+      }
+
+      function getInvoiceById(id) {
+        return state.invoices.find(function (inv) { return inv.id === id; }) || null;
+      }
+
+      /* Confirm Modal Helpers */
+      function openConfirmModal(opts) {
+        var dlg = document.getElementById('rapiderConfirmDialog');
+        document.getElementById('confirmTitle').textContent = opts.title || 'Confirm Action';
+        document.getElementById('confirmMessage').textContent = opts.message || '';
+        var okBtn = document.getElementById('rapiderConfirmOkBtn');
+        okBtn.textContent = opts.okText || 'Confirm';
+        okBtn.className = 'btn ' + (opts.isDanger ? 'danger' : 'primary');
+        okBtn.style.color = '#ffffff';
+        state.confirmCallback = opts.onConfirm || null;
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+        else dlg.setAttribute('open', 'open');
+      }
+
+      function closeConfirmModal() {
+        var dlg = document.getElementById('rapiderConfirmDialog');
+        state.confirmCallback = null;
+        if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+        else dlg.removeAttribute('open');
+      }
+
+      /* Populate Selectors */
+      function populateStaticDropdowns() {
+        /* Signatory preset dropdown */
+        var sigSel = document.getElementById('selectSignatoryPreset');
+        sigSel.innerHTML = '<option value="">Select HrEmployee signatory to autofill...</option>' +
+          state.employees.map(function (emp) {
+            var label = (emp.preferredName || emp.employeeNumber) + ' — ' + (emp.jobTitle || 'Staff');
+            return '<option value="' + esc(emp.id) + '">' + esc(label) + '</option>';
+          }).join('');
+
+        /* Assertion dropdown in Renewal mode */
+        var asrtSel = document.getElementById('renewalAssertionSelect');
+        asrtSel.innerHTML = state.assertions.map(function (a) {
+          var aw = getArtworkForAssertion(a);
+          var awTitle = aw ? aw.name : 'Credential';
+          var st = a.assertionStatus || a.status || 'ACTIVE_VALID';
+          return '<option value="' + esc(a.id) + '">' + esc(a.publicSerialCode + ' · ' + a.recipientFullName + ' — ' + awTitle + ' [' + st + ']') + '</option>';
+        }).join('');
+
+        /* Auditor dropdown */
+        var audSel = document.getElementById('renewalAuditorSelect');
+        audSel.innerHTML = '<option value="">Unassigned (Pending Assignment)</option>' +
+          state.employees.map(function (emp) {
+            var name = emp.preferredName || emp.employeeNumber;
+            return '<option value="' + esc(emp.id) + '">' + esc(emp.employeeNumber + ' · ' + name + ' (' + (emp.jobTitle || 'Auditor') + ')') + '</option>';
+          }).join('');
+
+        /* FinInvoice dropdown */
+        var invSel = document.getElementById('renewalInvoiceSelect');
+        invSel.innerHTML = '<option value="">None / Renewal Fee Waived</option>' +
+          state.invoices.map(function (inv) {
+            var amt = '$' + fmtDec(inv.totalAmount) + ' ' + (inv.currency || 'USD');
+            return '<option value="' + esc(inv.id) + '">' + esc(inv.invoiceNumber + ' · ' + inv.partnerName + ' (' + amt + ' · ' + inv.status + ')') + '</option>';
+          }).join('');
+      }
+
+      function populateRecordSwitcher() {
+        var sel = document.getElementById('selectLoadRecord');
+        if (state.mode === 'issuer') {
+          sel.innerHTML = '<option value="">+ New Issuing Authority</option>' +
+            state.issuers.map(function (iss) {
+              return '<option value="' + esc(iss.id) + '">' + esc(iss.name + ' (' + (iss.status || 'ACTIVE') + ')') + '</option>';
+            }).join('');
+          sel.value = state.editingIssuerId || '';
+        } else {
+          sel.innerHTML = '<option value="">+ New CEU Renewal Submission</option>' +
+            state.renewals.map(function (r) {
+              var a = getAssertionById(r.assertionId);
+              var label = (a ? a.publicSerialCode + ' · ' + a.recipientFullName : 'Submission') + ' [' + (r.stage || 'SUBMITTED') + ']';
+              return '<option value="' + esc(r.id) + '">' + esc(label) + '</option>';
+            }).join('');
+          sel.value = state.editingRenewalId || '';
+        }
+      }
+
+      /* Load Records into Forms */
+      function loadIssuerIntoForm(issuerId) {
+        var iss = issuerId ? state.issuers.find(function (x) { return x.id === issuerId; }) : null;
+        state.editingIssuerId = iss ? iss.id : null;
+
+        document.getElementById('issuerName').value = iss ? (iss.name || '') : '';
+        document.getElementById('issuerDidWeb').value = iss ? (iss.didWebIdentifier || iss.did || '') : '';
+        document.getElementById('issuerKmsAlias').value = iss ? (iss.kmsSigningKeyAlias || '') : 'kms/ed25519/';
+        document.getElementById('issuerDepartment').value = (iss && ORG_UNITS[iss.departmentId]) ? iss.departmentId : 'dept-registrar';
+        document.getElementById('issuerStatus').value = iss ? (iss.status || 'ACTIVE') : 'ACTIVE';
+        document.getElementById('issuerSignatoryName').value = iss ? (iss.signatoryName || '') : '';
+        document.getElementById('issuerSignatoryTitle').value = iss ? (iss.signatoryTitle || '') : '';
+        document.getElementById('issuerSupportEmail').value = iss ? (iss.supportEmail || '') : '';
+        document.getElementById('issuerStatusListUri').value = iss ? (iss.statusListUri || '') : '';
+
+        var phoneEl = document.getElementById('issuerDeskPhone');
+        if (phoneEl) {
+          phoneEl.value = iss ? (iss.verificationDeskPhoneE164 || '+14155550100') : '+14155550100';
+        }
+
+        document.getElementById('issuerFormBadge').textContent = iss
+          ? ('Editing v' + (iss.version || 1))
+          : 'New Issuing Authority';
+        document.getElementById('selectSignatoryPreset').value = '';
+        populateRecordSwitcher();
+        renderIssuerLiveViews();
+      }
+
+      function computeAiPreAudit(assertion, artwork, claimed, verified, files) {
+        var req = artwork ? Number(artwork.requiredRenewalCeus || 0) : 20;
+        var hasFiles = Array.isArray(files) && files.length > 0;
+        var isRevoked = assertion && (assertion.assertionStatus === 'REVOKED' || assertion.assertionStatus === 'SUPERSEDED_NAME_CHANGE');
+        var docsEstimate = verified > 0 ? verified : (hasFiles ? Math.min(claimed, req) : 0);
+        var passes = !isRevoked && hasFiles && docsEstimate >= req;
+        var shortfall = Math.max(0, req - docsEstimate);
+        var summaryMsg = isRevoked
+          ? 'Blocked: Target credential carries ' + (assertion.revocationReasonCode || assertion.assertionStatus) + '. Renewal disallowed.'
+          : !hasFiles
+            ? 'Awaiting Drive evidence PDFs. Claimed ' + fmtDec(claimed) + ' CEUs cannot be grounded without supporting documents.'
+            : passes
+              ? 'AI Pre-Audit PASS: ' + files.length + ' Drive file(s) support ' + fmtDec(docsEstimate) + ' / ' + fmtDec(req) + ' required CEUs.'
+              : 'Shortfall detected: ' + fmtDec(docsEstimate) + ' / ' + fmtDec(req) + ' CEUs documented (' + fmtDec(shortfall) + ' CEUs remaining).';
+        return {
+          required: req,
+          suggestedVerified: docsEstimate,
+          passes: passes,
+          shortfall: shortfall,
+          isRevoked: isRevoked,
+          summaryMsg: summaryMsg
+        };
+      }
+
+      function loadRenewalIntoForm(renewalId, presetAssertionId) {
+        var ren = renewalId ? state.renewals.find(function (x) { return x.id === renewalId; }) : null;
+        state.editingRenewalId = ren ? ren.id : null;
+
+        var targetAssertionId = ren
+          ? ren.assertionId
+          : (presetAssertionId || (state.assertions[0] ? state.assertions[0].id : ''));
+        document.getElementById('renewalAssertionSelect').value = targetAssertionId;
+
+        var claimed = ren ? Number(ren.claimedCeuCredits || 0) : 20;
+        var verified = ren ? Number(ren.verifiedCeuCredits || 0) : 0;
+        document.getElementById('renewalClaimedCeus').value = claimed.toFixed(2);
+        document.getElementById('renewalVerifiedCeus').value = verified.toFixed(2);
+        document.getElementById('renewalActivitySummary').value = ren ? (ren.activitySummary || '') : '';
+        document.getElementById('renewalAuditorSelect').value = ren && ren.auditorEmployeeId ? ren.auditorEmployeeId : '';
+        document.getElementById('renewalInvoiceSelect').value = ren && ren.renewalFeeInvoiceId ? ren.renewalFeeInvoiceId : '';
+
+        state.evidenceFiles = ren && Array.isArray(ren.evidenceDriveFileIds)
+          ? ren.evidenceDriveFileIds.slice()
+          : [];
+        state.renewalStage = ren ? (ren.stage || 'SUBMITTED') : 'SUBMITTED';
+
+        var asrt = getAssertionById(targetAssertionId);
+        var aw = getArtworkForAssertion(asrt);
+        var ai = computeAiPreAudit(asrt, aw, claimed, verified, state.evidenceFiles);
+        state.channelMessages = [
+          {
+            author: 'CRD-020 AI Pre-Auditor',
+            isAi: true,
+            time: 'Grounded check',
+            body: ai.summaryMsg + (state.evidenceFiles.length ? ' Cited: ' + state.evidenceFiles.join(', ') : '')
+          }
+        ];
+        if (ren && ren.auditorEmployeeId) {
+          var aud = getEmployeeById(ren.auditorEmployeeId);
+          if (aud) {
+            state.channelMessages.push({
+              author: aud.preferredName || aud.employeeNumber,
+              isAi: false,
+              time: ren.auditedAt ? fmtDate(ren.auditedAt) : 'Assigned',
+              body: 'Stage ' + state.renewalStage + ' · Verified ' + fmtDec(verified) + ' CEUs against ' + fmtDec(ai.required) + ' required.'
+            });
+          }
+        }
+
+        document.getElementById('renewalFormBadge').textContent = ren
+          ? ('Auditing v' + (ren.version || 1))
+          : 'New CEU Submission';
+
+        populateRecordSwitcher();
+        renderRenewalLiveViews();
+      }
+
+      /* Mode & Header Sync */
+      function syncModeUi() {
+        var isIssuer = state.mode === 'issuer';
+        document.getElementById('issuerModeWorkspace').hidden = !isIssuer;
+        document.getElementById('renewalModeWorkspace').hidden = isIssuer;
+
+        document.getElementById('btnModeIssuer').classList.toggle('active', isIssuer);
+        document.getElementById('btnModeIssuer').setAttribute('aria-selected', isIssuer ? 'true' : 'false');
+        document.getElementById('btnModeRenewal').classList.toggle('active', !isIssuer);
+        document.getElementById('btnModeRenewal').setAttribute('aria-selected', !isIssuer ? 'true' : 'false');
+
+        document.getElementById('issuerCountBadge').textContent = String(state.issuers.length);
+        document.getElementById('renewalCountBadge').textContent = String(state.renewals.length);
+
+        var backLink = document.getElementById('linkBackParent');
+        var backLabel = document.getElementById('backParentLabel');
+        var mobileTag = document.getElementById('mobileContextTag');
+        var modePill = document.getElementById('drawerModePill');
+
+        if (isIssuer) {
+          backLink.setAttribute('href', '#/issuer-authorities');
+          backLabel.textContent = 'Back to Issuer Profiles & did:web';
+          mobileTag.textContent = 'Issuer Authority';
+          modePill.textContent = 'Mode A · EduCredentialIssuer';
+        } else {
+          backLink.setAttribute('href', '#/ceu-renewals');
+          backLabel.textContent = 'Back to CEU & Recertification Board';
+          mobileTag.textContent = 'CEU Renewal Audit';
+          modePill.textContent = 'Mode B · EduRenewalSubmission';
+        }
+
+        document.querySelectorAll('.sidebar .nav-link').forEach(function (a) {
+          var route = a.getAttribute('data-route');
+          a.classList.toggle('active', isIssuer ? route === 'issuer-authorities' : route === 'ceu-renewals');
+        });
+
+        populateRecordSwitcher();
+        if (isIssuer) renderIssuerLiveViews();
+        else renderRenewalLiveViews();
+      }
+
+      function renderHeroTelemetry() {
+        var el = document.getElementById('heroTelemetryStrip');
+        if (state.mode === 'issuer') {
+          var didVal = document.getElementById('issuerDidWeb').value.trim();
+          var kmsVal = document.getElementById('issuerKmsAlias').value.trim();
+          var statusVal = document.getElementById('issuerStatus').value || 'ACTIVE';
+          var didOk = didVal.indexOf('did:web:') === 0 && didVal.length > 10;
+          var kmsOk = kmsVal.indexOf('kms/') === 0;
+          el.innerHTML =
+            '<div class="hero-pill"><span class="hero-pill-lbl">KMS Custody</span><span class="hero-pill-val">' + (kmsOk ? 'Platform KMS Guarded' : 'Check kms/ Alias') + '</span></div>' +
+            '<div class="hero-pill"><span class="hero-pill-lbl">did:web URI</span><span class="hero-pill-val">' + (didOk ? 'Valid did:web Syntax' : 'Needs did:web:') + '</span></div>' +
+            '<div class="hero-pill"><span class="hero-pill-lbl">Authority Gate</span><span class="hero-pill-val">' + esc(statusVal) + '</span></div>';
+        } else {
+          var asrt = getAssertionById(document.getElementById('renewalAssertionSelect').value);
+          var aw = getArtworkForAssertion(asrt);
+          var req = aw ? Number(aw.requiredRenewalCeus || 0) : 20;
+          var ver = Number(document.getElementById('renewalVerifiedCeus').value || 0);
+          var diff = req - ver;
+          var hrLinked = asrt && asrt.hrEmployeeId ? getEmployeeById(asrt.hrEmployeeId) : null;
+          el.innerHTML =
+            '<div class="hero-pill"><span class="hero-pill-lbl">CEU Threshold</span><span class="hero-pill-val tabular-nums">' + fmtDec(ver) + ' / ' + fmtDec(req) + ' CEUs (' + (diff <= 0 ? 'Met' : '-' + fmtDec(diff)) + ')</span></div>' +
+            '<div class="hero-pill"><span class="hero-pill-lbl">License Status</span><span class="hero-pill-val">' + esc(asrt ? (asrt.assertionStatus || asrt.status) : 'Unselected') + '</span></div>' +
+            '<div class="hero-pill"><span class="hero-pill-lbl">Workforce Sync</span><span class="hero-pill-val">' + (hrLinked ? esc(hrLinked.employeeNumber + ' Linked') : 'External Earner') + '</span></div>';
+        }
+      }
+
+      /* Mode A Live Rendering */
+      function buildDidDocument(name, did, kmsAlias, statusUri, supportEmail) {
+        var cleanDid = did || 'did:web:credentials.example.edu:issuer';
+        var cipher = inferCipherSuite(kmsAlias);
+        var keyId = cleanDid + '#keys-2026';
+        return JSON.stringify({
+          '@context': ['https://www.w3.org/ns/did/v1', 'https://w3id.org/security/suites/jws-2020/v1'],
+          id: cleanDid,
+          name: name || 'Issuing Authority',
+          alsoKnownAs: [didToHttpsUrl(cleanDid)],
+          verificationMethod: [
+            {
+              id: keyId,
+              type: cipher.keyType,
+              controller: cleanDid,
+              publicKeyJwk: {
+                kty: cipher.kty,
+                crv: cipher.crv,
+                alg: cipher.alg,
+                use: 'sig',
+                kid: kmsAlias || 'kms/ed25519/default'
+              }
+            }
+          ],
+          assertionMethod: [keyId],
+          service: [
+            { id: cleanDid + '#status-list-2021', type: 'StatusList2021Service', serviceEndpoint: statusUri || '' },
+            { id: cleanDid + '#verification-desk', type: 'VerificationDeskService', serviceEndpoint: 'mailto:' + (supportEmail || '') }
+          ]
+        }, null, 2);
+      }
+
+      function renderIssuerLiveViews() {
+        var name = document.getElementById('issuerName').value.trim();
+        var did = document.getElementById('issuerDidWeb').value.trim();
+        var kms = document.getElementById('issuerKmsAlias').value.trim();
+        var status = document.getElementById('issuerStatus').value;
+        var sigName = document.getElementById('issuerSignatoryName').value.trim();
+        var sigTitle = document.getElementById('issuerSignatoryTitle').value.trim();
+        var email = document.getElementById('issuerSupportEmail').value.trim();
+        var statusUri = document.getElementById('issuerStatusListUri').value.trim();
+        var phoneEl = document.getElementById('issuerDeskPhone');
+        var phoneVal = phoneEl ? phoneEl.value : '';
+
+        document.getElementById('issuerDidHttpsPreview').textContent = 'Resolves to ' + didToHttpsUrl(did);
+        document.getElementById('issuerSuspendedCallout').hidden = status !== 'SUSPENDED';
+
+        var cipher = inferCipherSuite(kms);
+        document.getElementById('railCipherTag').textContent = cipher.label;
+        document.getElementById('railDidJsonPre').textContent = buildDidDocument(name, did, kms, statusUri, email);
+
+        var didOk = did.indexOf('did:web:') === 0 && did.length > 10;
+        var kmsOk = kms.indexOf('kms/') === 0 && kms.indexOf('PRIVATE KEY') === -1;
+        var statusOk = statusUri.indexOf('https://') === 0;
+        var phoneOk = String(phoneVal || '').trim().length >= 8;
+
+        var checks = [
+          { label: 'did:web URI format', ok: didOk },
+          { label: 'Platform KMS key alias', ok: kmsOk },
+          { label: 'StatusList2021 HTTPS endpoint', ok: statusOk },
+          { label: 'E.164 Verification Desk Phone', ok: phoneOk }
+        ];
+        document.getElementById('railIssuerChecks').innerHTML = checks.map(function (c) {
+          return '<div class="check-row"><span>' + esc(c.label) + '</span>' +
+            '<span class="tag ' + (c.ok ? 'tag-success' : 'tag-warning') + '">' + (c.ok ? 'Valid' : 'Check') + '</span></div>';
+        }).join('');
+
+        document.getElementById('railDeskSummary').innerHTML =
+          '<div><strong>' + esc(sigName || 'Signatory Unset') + '</strong> &middot; <span style="color:var(--muted);">' + esc(sigTitle || 'Title Unset') + '</span></div>' +
+          '<div class="tabular-nums"><i class="fas fa-phone" style="color:var(--primary);margin-right:5px;" aria-hidden="true"></i>' + esc(phoneVal || 'No phone entered') + '</div>' +
+          '<div><i class="fas fa-envelope" style="color:var(--primary);margin-right:5px;" aria-hidden="true"></i>' + esc(email || 'No support email') + '</div>';
+
+        document.getElementById('railIssuerListCount').textContent = String(state.issuers.length);
+        document.getElementById('railIssuerQuickList').innerHTML = state.issuers.map(function (iss) {
+          var active = iss.id === state.editingIssuerId;
+          var st = iss.status || 'ACTIVE';
+          return '<button type="button" class="quick-item-btn' + (active ? ' active' : '') + '" data-pick-issuer="' + esc(iss.id) + '">' +
+            '<div style="min-width:0;"><div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(iss.name) + '</div>' +
+            '<div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(iss.didWebIdentifier || iss.did) + '</div></div>' +
+            '<span class="tag ' + (st === 'ACTIVE' ? 'tag-success' : 'tag-warning') + '">' + esc(st) + '</span>' +
+          '</button>';
+        }).join('');
+
+        renderHeroTelemetry();
+      }
+
+      /* Mode B Live Rendering */
+      function renderRenewalLiveViews() {
+        var assertionId = document.getElementById('renewalAssertionSelect').value;
+        var asrt = getAssertionById(assertionId);
+        var aw = getArtworkForAssertion(asrt);
+        var claimed = Number(document.getElementById('renewalClaimedCeus').value || 0);
+        var verified = Number(document.getElementById('renewalVerifiedCeus').value || 0);
+        var req = aw ? Number(aw.requiredRenewalCeus || 0) : 20;
+
+        document.getElementById('requiredCeuBadge').textContent = 'Req: ' + fmtDec(req) + ' CEUs';
+        document.getElementById('stageHeaderTag').textContent = state.renewalStage;
+
+        /* Assertion Context Card */
+        var sumCard = document.getElementById('renewalAssertionSummary');
+        if (!asrt) {
+          sumCard.innerHTML = '<div style="font-size:12.5px;color:var(--muted);">Select an EduVerifiableAssertion to inspect renewal eligibility.</div>';
+        } else {
+          var st = asrt.assertionStatus || asrt.status || 'ACTIVE_VALID';
+          var stClass = st === 'ACTIVE_VALID' ? 'tag-success' : st === 'EXPIRING_SOON' ? 'tag-warning' : st === 'REVOKED' ? 'tag-danger' : 'tag-neutral';
+          var hr = asrt.hrEmployeeId ? getEmployeeById(asrt.hrEmployeeId) : null;
+          sumCard.innerHTML =
+            '<div class="assertion-summary-top">' +
+              '<div>' +
+                '<a class="serial-link" href="#/assertion-verify-detail/' + encodeURIComponent(asrt.id) + '" data-nav-assertion="' + esc(asrt.id) + '">' +
+                  '<span>' + esc(asrt.publicSerialCode) + '</span>' +
+                  '<i class="fas fa-arrow-up-right-from-square" style="font-size:11px;" aria-hidden="true"></i>' +
+                '</a>' +
+                '<div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-top:2px;">' + esc(asrt.recipientFullName) + ' &mdash; ' + esc(aw ? aw.name : 'Credential') + '</div>' +
+              '</div>' +
+              '<span class="tag ' + stClass + '">' + esc(st) + '</span>' +
+            '</div>' +
+            '<div class="meta-kv-row tabular-nums">' +
+              '<div><div class="meta-kv-lbl">Current Expiry</div><div class="meta-kv-val">' + esc(fmtDate(asrt.expiresAt)) + '</div></div>' +
+              '<div><div class="meta-kv-lbl">Renewal Cycle</div><div class="meta-kv-val">' + (aw && aw.validityMonths ? (aw.validityMonths + ' months · ' + fmtDec(req) + ' CEUs') : 'Lifetime') + '</div></div>' +
+              '<div><div class="meta-kv-lbl">HR Compliance</div><div class="meta-kv-val">' + (hr ? esc(hr.employeeNumber + ' · ' + hr.preferredName) : 'External Practitioner') + '</div></div>' +
+            '</div>';
+        }
+
+        var isRevoked = asrt && (asrt.assertionStatus === 'REVOKED' || asrt.assertionStatus === 'SUPERSEDED_NAME_CHANGE');
+        document.getElementById('renewalRevokedBanner').hidden = !isRevoked;
+        if (isRevoked) {
+          document.getElementById('renewalRevokedMsg').textContent =
+            asrt.publicSerialCode + ' carries status ' + asrt.assertionStatus +
+            (asrt.revocationReasonCode ? ' (' + asrt.revocationReasonCode + ')' : '') +
+            '. Board-revoked or superseded credentials cannot be renewed.';
+        }
+
+        /* CEU Progress Meter */
+        var pct = req > 0 ? Math.min(100, Math.round((verified / req) * 100)) : 100;
+        var meetsThreshold = verified >= req;
+        var fillColor = meetsThreshold ? 'var(--success)' : verified > 0 ? 'var(--warning)' : 'var(--danger)';
+        var meterText = meetsThreshold
+          ? ('Threshold Met (' + fmtDec(verified) + ' / ' + fmtDec(req) + ' CEUs)')
+          : ('Shortfall: ' + fmtDec(req - verified) + ' CEUs needed (' + fmtDec(verified) + ' / ' + fmtDec(req) + ' CEUs)');
+        document.getElementById('ceuThresholdMeter').innerHTML =
+          '<div class="meter-head tabular-nums"><span>' + esc(meterText) + '</span><span style="color:' + fillColor + ';">' + pct + '%</span></div>' +
+          '<div class="meter-track"><div class="meter-fill" style="width:' + pct + '%;background:' + fillColor + ';"></div></div>';
+
+        /* Evidence List */
+        document.getElementById('evidenceFileCount').textContent = String(state.evidenceFiles.length);
+        var evList = document.getElementById('renewalEvidenceList');
+        if (state.evidenceFiles.length === 0) {
+          evList.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:6px 0;">No Drive evidence PDFs attached yet. Attach at least 1 supporting certificate before approval.</div>';
+        } else {
+          evList.innerHTML = state.evidenceFiles.map(function (f, idx) {
+            return '<div class="evidence-item">' +
+              '<div style="display:flex;align-items:center;gap:8px;min-width:0;">' +
+                '<i class="fas fa-file-pdf" style="color:var(--danger);" aria-hidden="true"></i>' +
+                '<span class="evidence-path">' + esc(f) + '</span>' +
+              '</div>' +
+              '<button type="button" class="btn xs icon-only" data-rm-evidence="' + idx + '" title="Remove evidence file" aria-label="Remove evidence file">' +
+                '<i class="fas fa-times" aria-hidden="true"></i>' +
+              '</button>' +
+            '</div>';
+          }).join('');
+        }
+
+        /* Stage Buttons */
+        document.querySelectorAll('#renewalStageGrid .stage-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-stage') === state.renewalStage);
+        });
+
+        /* Gate Callout */
+        var gateEl = document.getElementById('renewalGateCallout');
+        if (state.renewalStage === 'RENEWED') {
+          if (isRevoked) {
+            gateEl.className = 'callout danger';
+            gateEl.innerHTML = '<i class="fas fa-ban" style="margin-top:2px;" aria-hidden="true"></i><div><div class="callout-title">Renewal Blocked: Revoked Assertion</div><div>Cannot transition a REVOKED or SUPERSEDED credential to RENEWED.</div></div>';
+          } else if (!meetsThreshold) {
+            gateEl.className = 'callout danger';
+            gateEl.innerHTML = '<i class="fas fa-triangle-exclamation" style="margin-top:2px;" aria-hidden="true"></i><div><div class="callout-title">CEU Threshold Invariant Not Met</div><div>Transitioning to RENEWED requires verified CEUs (' + fmtDec(verified) + ') &ge; required CEUs (' + fmtDec(req) + '). Move to NEEDS_EVIDENCE or verify additional hours first.</div></div>';
+          } else {
+            var extMonths = aw && aw.validityMonths ? aw.validityMonths : 24;
+            gateEl.className = 'callout success';
+            gateEl.innerHTML = '<i class="fas fa-circle-check" style="margin-top:2px;" aria-hidden="true"></i><div><div class="callout-title">Eligible for Renewal &amp; HR Sync</div><div>Verified ' + fmtDec(verified) + ' &ge; ' + fmtDec(req) + ' CEUs. Saving as RENEWED extends ' + esc(asrt ? asrt.publicSerialCode : 'license') + ' validity by +' + extMonths + ' months and syncs compliance to HrEmployee.</div></div>';
+          }
+        } else if (state.renewalStage === 'DECLINED') {
+          gateEl.className = 'callout danger';
+          gateEl.innerHTML = '<i class="fas fa-circle-xmark" style="margin-top:2px;" aria-hidden="true"></i><div><div class="callout-title">Declining CEU Submission</div><div>Declining records an audited decision without extending license expiration.</div></div>';
+        } else {
+          gateEl.className = 'callout info';
+          gateEl.innerHTML = '<i class="fas fa-clipboard-check" style="margin-top:2px;" aria-hidden="true"></i><div><div class="callout-title">Audit In Progress (' + esc(state.renewalStage) + ')</div><div>Claimed ' + fmtDec(claimed) + ' CEUs · Verified ' + fmtDec(verified) + ' / ' + fmtDec(req) + ' CEUs across ' + state.evidenceFiles.length + ' evidence file(s).</div></div>';
+        }
+
+        /* Right Rail: AI Pre-Auditor & Channel Thread */
+        var ai = computeAiPreAudit(asrt, aw, claimed, verified, state.evidenceFiles);
+        var verdictTag = document.getElementById('railAiVerdictTag');
+        verdictTag.textContent = ai.isRevoked ? 'Blocked' : ai.passes ? 'Threshold Met' : 'Review Needed';
+        verdictTag.className = 'tag ' + (ai.isRevoked ? 'tag-danger' : ai.passes ? 'tag-success' : 'tag-warning');
+
+        document.getElementById('railAiPreAuditCard').innerHTML =
+          '<div style="padding:10px 12px;border-radius:9px;background:var(--canvas);border:1px solid var(--border);margin-bottom:8px;">' +
+            '<div style="font-weight:700;color:var(--ink);margin-bottom:4px;">' + esc(ai.summaryMsg) + '</div>' +
+            '<div style="font-size:11.5px;color:var(--muted);">Grounded in ' + state.evidenceFiles.length + ' Drive file(s). AI never approves renewals autonomously.</div>' +
+          '</div>';
+
+        document.getElementById('railChannelThread').innerHTML = state.channelMessages.map(function (m) {
+          return '<div class="channel-msg' + (m.isAi ? ' ai' : '') + '">' +
+            '<div class="channel-msg-head"><span>' + esc(m.author) + '</span><span style="color:var(--muted);font-weight:500;">' + esc(m.time) + '</span></div>' +
+            '<div>' + esc(m.body) + '</div>' +
+          '</div>';
+        }).join('');
+
+        /* Right Rail: Workforce HR & Window Impact */
+        var invId = document.getElementById('renewalInvoiceSelect').value;
+        var inv = invId ? getInvoiceById(invId) : null;
+        var hrEmp = asrt && asrt.hrEmployeeId ? getEmployeeById(asrt.hrEmployeeId) : null;
+        var baseExp = asrt && asrt.expiresAt ? new Date(asrt.expiresAt) : new Date();
+        var nextExp = new Date(baseExp.getTime());
+        nextExp.setUTCMonth(nextExp.getUTCMonth() + (aw && aw.validityMonths ? Number(aw.validityMonths) : 24));
+
+        document.getElementById('railComplianceImpact').innerHTML =
+          '<div class="check-row"><span>Current Expiry</span><strong class="tabular-nums">' + esc(fmtDate(asrt ? asrt.expiresAt : null)) + '</strong></div>' +
+          '<div class="check-row"><span>Post-Renewal Expiry</span><strong class="tabular-nums" style="color:var(--success);">' + esc(fmtDate(nextExp.toISOString())) + '</strong></div>' +
+          '<div class="check-row"><span>HrEmployee Talent Sync</span><span class="tag ' + (hrEmp ? 'tag-success' : 'tag-neutral') + '">' + (hrEmp ? esc(hrEmp.employeeNumber) : 'External') + '</span></div>' +
+          '<div class="check-row"><span>FIN Renewal Fee</span><span class="tag ' + (inv ? (inv.status === 'PAID' ? 'tag-success' : 'tag-warning') : 'tag-neutral') + '">' + (inv ? esc(inv.invoiceNumber + ' · ' + inv.status) : 'Waived / None') + '</span></div>';
+
+        /* Right Rail: Active Queue */
+        document.getElementById('railRenewalListCount').textContent = String(state.renewals.length);
+        document.getElementById('railRenewalQuickList').innerHTML = state.renewals.map(function (r) {
+          var a = getAssertionById(r.assertionId);
+          var rawAw = getArtworkForAssertion(a);
+          var rReq = rawAw ? Number(rawAw.requiredRenewalCeus || 0) : 20;
+          var active = r.id === state.editingRenewalId;
+          var st = r.stage || 'SUBMITTED';
+          var cls = st === 'RENEWED' ? 'tag-success' : st === 'DECLINED' ? 'tag-danger' : st === 'NEEDS_EVIDENCE' ? 'tag-warning' : 'tag-info';
+          return '<button type="button" class="quick-item-btn' + (active ? ' active' : '') + '" data-pick-renewal="' + esc(r.id) + '">' +
+            '<div style="min-width:0;"><div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(a ? a.recipientFullName : 'Submission') + '</div>' +
+            '<div style="font-size:11px;color:var(--muted);" class="tabular-nums">' + esc(a ? a.publicSerialCode : '') + ' · ' + fmtDec(r.verifiedCeuCredits) + ' / ' + fmtDec(rReq) + ' CEUs</div></div>' +
+            '<span class="tag ' + cls + '">' + esc(st) + '</span>' +
+          '</button>';
+        }).join('');
+
+        renderHeroTelemetry();
+      }
+
+      /* Persistence: Mode A (EduCredentialIssuer) */
+      async function persistIssuer() {
+        var name = document.getElementById('issuerName').value.trim();
+        var did = document.getElementById('issuerDidWeb').value.trim();
+        var kms = document.getElementById('issuerKmsAlias').value.trim();
+        var dept = document.getElementById('issuerDepartment').value;
+        var status = document.getElementById('issuerStatus').value || 'ACTIVE';
+        var sigName = document.getElementById('issuerSignatoryName').value.trim();
+        var sigTitle = document.getElementById('issuerSignatoryTitle').value.trim();
+        var email = document.getElementById('issuerSupportEmail').value.trim();
+        var statusUri = document.getElementById('issuerStatusListUri').value.trim();
+        var phoneEl = document.getElementById('issuerDeskPhone');
+        var deskPhone = phoneEl ? String(phoneEl.value || '').trim() : '';
+
+        if (!name || did.indexOf('did:web:') !== 0 || !kms || !sigName || !sigTitle || !email || !statusUri) {
+          toast('Complete Authority Name, valid did:web: URI, KMS alias, signatory details, email, and StatusList2021 URI.', 'warning');
+          return;
+        }
+        if (/PRIVATE KEY|-----BEGIN|SECRET/i.test(kms)) {
+          toast('Security guard: Raw private keys are forbidden. Enter a platform KMS key alias (kms/...).', 'error');
+          return;
+        }
+        if (kms.indexOf('kms/') !== 0) {
+          toast('KMS Signing Key Alias must start with kms/ (e.g., kms/ed25519/nbu-registrar-2026-v3).', 'warning');
+          return;
+        }
+
+        var btn = document.getElementById('btnSaveIssuer');
+        var originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving Authority...</span>';
+
+        try {
+          var existing = state.editingIssuerId
+            ? state.issuers.find(function (x) { return x.id === state.editingIssuerId; })
+            : null;
+          var payload = {
+            name: name,
+            didWebIdentifier: did,
+            did: did,
+            kmsSigningKeyAlias: kms,
+            signatoryName: sigName,
+            signatoryTitle: sigTitle,
+            verificationDeskPhoneE164: deskPhone || '+14155550100',
+            supportEmail: email,
+            statusListUri: statusUri,
+            status: status,
+            departmentId: dept,
+            version: existing ? Number(existing.version || 1) + 1 : 1,
+            isDeleted: false
+          };
+
+          var saved = Object.assign({ id: state.editingIssuerId || ('prv-iss-' + Date.now()) }, payload);
+          if (window.rapiderApi) {
+            if (state.editingIssuerId && typeof window.rapiderApi.updateById === 'function') {
+              var updated = await window.rapiderApi.updateById('EduCredentialIssuer', state.editingIssuerId, payload);
+              if (updated && updated.id) saved = updated;
+            } else if (typeof window.rapiderApi.create === 'function') {
+              var created = await window.rapiderApi.create('EduCredentialIssuer', payload);
+              if (created && created.id) saved = created;
+            }
+          }
+
+          var idx = state.issuers.findIndex(function (x) { return x.id === saved.id; });
+          if (idx > -1) state.issuers[idx] = saved;
+          else state.issuers.unshift(saved);
+          state.editingIssuerId = saved.id;
+
+          clearSwrCache();
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('ISSUER_AUTHORITY_UPDATED', { id: saved.id, status: saved.status });
+            window.rapiderApi.broadcast('ISSUER_RENEWAL_SAVED', { mode: 'issuer', id: saved.id });
+            window.rapiderApi.broadcast('RAPIDER_DATA_REFRESH', { entity: 'EduCredentialIssuer' });
+          }
+
+          var msg = 'Saved issuing authority "' + saved.name + '" (' + saved.status + ').';
+          toast(msg, 'success');
+
+          if (window.rapiderApi && typeof window.rapiderApi.closePageDrawer === 'function') {
+            window.rapiderApi.closePageDrawer();
+            return;
+          }
+
+          document.getElementById('submissionReceipt').hidden = false;
+          document.getElementById('receiptTitle').textContent = saved.name + ' · ' + saved.status;
+          document.getElementById('receiptDesc').textContent = msg + ' Desk: ' + (saved.verificationDeskPhoneE164 || 'Unset') + ' · KMS: ' + saved.kmsSigningKeyAlias;
+          document.getElementById('receiptReturnLink').setAttribute('href', '#/issuer-authorities');
+          document.getElementById('receiptReturnLabel').textContent = 'Open Issuer Profiles & did:web';
+          syncModeUi();
+        } catch (err) {
+          toast('Failed to save issuing authority: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+        }
+      }
+
+      /* Persistence: Mode B (EduRenewalSubmission) */
+      async function persistRenewal() {
+        var assertionId = document.getElementById('renewalAssertionSelect').value;
+        var asrt = getAssertionById(assertionId);
+        var aw = getArtworkForAssertion(asrt);
+        var claimed = Number(document.getElementById('renewalClaimedCeus').value || 0);
+        var verified = Number(document.getElementById('renewalVerifiedCeus').value || 0);
+        var summary = document.getElementById('renewalActivitySummary').value.trim();
+        var auditorId = document.getElementById('renewalAuditorSelect').value || null;
+        var invoiceId = document.getElementById('renewalInvoiceSelect').value || null;
+        var req = aw ? Number(aw.requiredRenewalCeus || 0) : 20;
+
+        if (!asrt || !summary) {
+          toast('Select a target assertion and enter a CEU activity summary before saving.', 'warning');
+          return;
+        }
+        if (state.renewalStage === 'RENEWED') {
+          if (asrt.assertionStatus === 'REVOKED' || asrt.assertionStatus === 'SUPERSEDED_NAME_CHANGE') {
+            toast('Blocked: Revoked or superseded credentials cannot be renewed.', 'error');
+            return;
+          }
+          if (verified < req) {
+            toast('Cannot transition to RENEWED: verified ' + fmtDec(verified) + ' CEUs is below required ' + fmtDec(req) + ' CEUs.', 'error');
+            return;
+          }
+        }
+
+        var btn = document.getElementById('btnSaveRenewal');
+        var originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving CEU Audit...</span>';
+
+        try {
+          var existing = state.editingRenewalId
+            ? state.renewals.find(function (x) { return x.id === state.editingRenewalId; })
+            : null;
+          var isAudited = ['NEEDS_EVIDENCE', 'RENEWED', 'DECLINED'].indexOf(state.renewalStage) !== -1;
+
+          var payload = {
+            claimedCeuCredits: Number(claimed.toFixed(2)),
+            verifiedCeuCredits: Number(verified.toFixed(2)),
+            evidenceDriveFileIds: state.evidenceFiles.slice(),
+            activitySummary: summary,
+            stage: state.renewalStage,
+            status: state.renewalStage,
+            auditedAt: isAudited ? new Date().toISOString() : (existing ? existing.auditedAt : null),
+            version: existing ? Number(existing.version || 1) + 1 : 1,
+            assertionId: asrt.id,
+            auditorEmployeeId: auditorId,
+            renewalFeeInvoiceId: invoiceId,
+            isDeleted: false
+          };
+
+          var saved = Object.assign({ id: state.editingRenewalId || ('prv-ren-' + Date.now()) }, payload);
+          if (window.rapiderApi) {
+            if (state.editingRenewalId && typeof window.rapiderApi.updateById === 'function') {
+              var updated = await window.rapiderApi.updateById('EduRenewalSubmission', state.editingRenewalId, payload);
+              if (updated && updated.id) saved = updated;
+            } else if (typeof window.rapiderApi.create === 'function') {
+              var created = await window.rapiderApi.create('EduRenewalSubmission', payload);
+              if (created && created.id) saved = created;
+            }
+          }
+
+          /* When RENEWED, extend target assertion validity window & sync status */
+          if (state.renewalStage === 'RENEWED') {
+            var baseExp = asrt.expiresAt ? new Date(asrt.expiresAt) : new Date();
+            var nextExp = new Date(baseExp.getTime());
+            nextExp.setUTCMonth(nextExp.getUTCMonth() + (aw && aw.validityMonths ? Number(aw.validityMonths) : 24));
+            var nextExpIso = nextExp.toISOString();
+            asrt.assertionStatus = 'ACTIVE_VALID';
+            asrt.status = 'ACTIVE_VALID';
+            asrt.expiresAt = nextExpIso;
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('EduVerifiableAssertion', asrt.id, {
+                assertionStatus: 'ACTIVE_VALID',
+                status: 'ACTIVE_VALID',
+                expiresAt: nextExpIso,
+                version: Number(asrt.version || 1) + 1
+              });
+            }
+          }
+
+          var idx = state.renewals.findIndex(function (x) { return x.id === saved.id; });
+          if (idx > -1) state.renewals[idx] = saved;
+          else state.renewals.unshift(saved);
+          state.editingRenewalId = saved.id;
+
+          clearSwrCache();
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('CEU_RENEWAL_UPDATED', { id: saved.id, stage: saved.stage, assertionId: asrt.id });
+            window.rapiderApi.broadcast('ISSUER_RENEWAL_SAVED', { mode: 'renewal', id: saved.id });
+            window.rapiderApi.broadcast('RAPIDER_DATA_REFRESH', { entity: 'EduRenewalSubmission' });
+          }
+
+          var msg = 'Saved CEU submission for ' + asrt.publicSerialCode + ' (' + saved.stage + ' · ' + fmtDec(saved.verifiedCeuCredits) + ' CEUs).';
+          toast(msg, 'success');
+
+          if (window.rapiderApi && typeof window.rapiderApi.closePageDrawer === 'function') {
+            window.rapiderApi.closePageDrawer();
+            return;
+          }
+
+          document.getElementById('submissionReceipt').hidden = false;
+          document.getElementById('receiptTitle').textContent = asrt.publicSerialCode + ' · ' + saved.stage;
+          document.getElementById('receiptDesc').textContent = msg;
+          document.getElementById('receiptReturnLink').setAttribute('href', '#/ceu-renewals');
+          document.getElementById('receiptReturnLabel').textContent = 'Open CEU & Recertification Board';
+          syncModeUi();
+        } catch (err) {
+          toast('Failed to save CEU submission: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+        }
+      }
+
+      function buildAskRapiderDigest(prompt) {
+        if (state.mode === 'issuer') {
+          var did = document.getElementById('issuerDidWeb').value.trim();
+          var kms = document.getElementById('issuerKmsAlias').value.trim();
+          var status = document.getElementById('issuerStatus').value;
+          return '<p style="margin:0 0 8px;"><strong>Issuer Authority Audit</strong>' + (prompt ? ' &middot; <em>"' + esc(prompt) + '"</em>' : '') + '</p>' +
+            '<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;">' +
+            '<li><strong>did:web Identifier:</strong> ' + esc(did || 'Unset') + ' (' + esc(status) + ')</li>' +
+            '<li><strong>KMS Custody:</strong> ' + esc(kms || 'Unset') + ' &mdash; private key isolated in KMS.</li>' +
+            '<li><strong>Registry Total:</strong> ' + state.issuers.filter(function (i) { return (i.status || 'ACTIVE') === 'ACTIVE'; }).length + ' ACTIVE / ' + state.issuers.length + ' total issuing authorities.</li>' +
+            '</ul>';
+        }
+        var asrt = getAssertionById(document.getElementById('renewalAssertionSelect').value);
+        var aw = getArtworkForAssertion(asrt);
+        var claimed = Number(document.getElementById('renewalClaimedCeus').value || 0);
+        var verified = Number(document.getElementById('renewalVerifiedCeus').value || 0);
+        var ai = computeAiPreAudit(asrt, aw, claimed, verified, state.evidenceFiles);
+        return '<p style="margin:0 0 8px;"><strong>Grounded AI CEU Pre-Audit (CRD-020)</strong>' + (prompt ? ' &middot; <em>"' + esc(prompt) + '"</em>' : '') + '</p>' +
+          '<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;">' +
+          '<li><strong>Credential:</strong> ' + esc(asrt ? asrt.publicSerialCode + ' (' + asrt.recipientFullName + ')' : 'None') + '</li>' +
+          '<li><strong>Decimal128 CEUs:</strong> Verified ' + fmtDec(verified) + ' / Required ' + fmtDec(ai.required) + ' (Claimed ' + fmtDec(claimed) + ')</li>' +
+          '<li><strong>Finding:</strong> ' + esc(ai.summaryMsg) + '</li>' +
+          '</ul>';
+      }
+
+      function wireEvents() {
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          document.getElementById('suiteSidebar').classList.toggle('open');
+        });
+
+        document.getElementById('btnCloseDrawerTop').addEventListener('click', safeCloseDrawerOrReturn);
+        document.getElementById('btnCancelIssuer').addEventListener('click', safeCloseDrawerOrReturn);
+        document.getElementById('btnCancelRenewal').addEventListener('click', safeCloseDrawerOrReturn);
+
+        document.getElementById('btnModeIssuer').addEventListener('click', function () {
+          state.mode = 'issuer';
+          syncModeUi();
+        });
+        document.getElementById('btnModeRenewal').addEventListener('click', function () {
+          state.mode = 'renewal';
+          syncModeUi();
+        });
+
+        document.getElementById('selectLoadRecord').addEventListener('change', function (e) {
+          var val = e.target.value;
+          if (state.mode === 'issuer') loadIssuerIntoForm(val || null);
+          else loadRenewalIntoForm(val || null);
+        });
+
+        document.getElementById('btnCreateAnother').addEventListener('click', function () {
+          document.getElementById('submissionReceipt').hidden = true;
+          if (state.mode === 'issuer') loadIssuerIntoForm(null);
+          else loadRenewalIntoForm(null);
+        });
+
+        /* Mode A Events */
+        document.getElementById('btnNewBlankIssuer').addEventListener('click', function () {
+          loadIssuerIntoForm(null);
+          toast('Switched to blank EduCredentialIssuer form.', 'info');
+        });
+        document.getElementById('btnResetIssuer').addEventListener('click', function () {
+          loadIssuerIntoForm(state.editingIssuerId);
+        });
+
+        ['issuerName', 'issuerDidWeb', 'issuerKmsAlias', 'issuerDepartment', 'issuerStatus', 'issuerSignatoryName', 'issuerSignatoryTitle', 'issuerSupportEmail', 'issuerStatusListUri'].forEach(function (id) {
+          var el = document.getElementById(id);
+          el.addEventListener('input', renderIssuerLiveViews);
+          el.addEventListener('change', renderIssuerLiveViews);
+        });
+
+        var phoneEl = document.getElementById('issuerDeskPhone');
+        if (phoneEl) {
+          phoneEl.addEventListener('input', renderIssuerLiveViews);
+          phoneEl.addEventListener('change', renderIssuerLiveViews);
+        }
+
+        document.getElementById('selectSignatoryPreset').addEventListener('change', function (e) {
+          var emp = getEmployeeById(e.target.value);
+          if (!emp) return;
+          document.getElementById('issuerSignatoryName').value = emp.preferredName || '';
+          document.getElementById('issuerSignatoryTitle').value = emp.jobTitle || '';
+          document.getElementById('issuerSupportEmail').value = emp.email || '';
+          var pEl = document.getElementById('issuerDeskPhone');
+          if (pEl && emp.phone) pEl.value = emp.phone;
+          renderIssuerLiveViews();
+        });
+
+        document.getElementById('btnGenKmsAlias').addEventListener('click', function () {
+          var did = document.getElementById('issuerDidWeb').value.trim();
+          var slug = (did.split(':').slice(2).join('-') || 'authority').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '');
+          document.getElementById('issuerKmsAlias').value = 'kms/ed25519/' + (slug || 'issuer') + '-2026-v1';
+          renderIssuerLiveViews();
+        });
+
+        document.getElementById('btnDeriveStatusUri').addEventListener('click', function () {
+          var did = document.getElementById('issuerDidWeb').value.trim();
+          if (did.indexOf('did:web:') === 0) {
+            var domain = did.slice(8).split(':')[0];
+            if (domain) {
+              document.getElementById('issuerStatusListUri').value = 'https://' + decodeURIComponent(domain) + '/status/2026-list-01.json';
+              renderIssuerLiveViews();
+              return;
+            }
+          }
+          toast('Enter a valid did:web: identifier first to derive StatusList2021 URI.', 'warning');
+        });
+
+        document.getElementById('btnCopyDidJson').addEventListener('click', function () {
+          var txt = document.getElementById('railDidJsonPre').textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              toast('Copied did:web JSON document.', 'success');
+            }).catch(function () { toast('did.json preview ready.', 'info'); });
+          } else {
+            toast('did.json preview ready.', 'info');
+          }
+        });
+
+        document.getElementById('railIssuerQuickList').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-pick-issuer]');
+          if (btn) loadIssuerIntoForm(btn.getAttribute('data-pick-issuer'));
+        });
+
+        document.getElementById('issuerForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var status = document.getElementById('issuerStatus').value;
+          var name = document.getElementById('issuerName').value.trim();
+          if (status === 'SUSPENDED') {
+            openConfirmModal({
+              title: 'Confirm Authority Suspension',
+              message: 'Suspend issuing authority "' + (name || 'this profile') + '"? New signing will be paused while historical public JWKs stay verifiable.',
+              okText: 'Suspend & Save',
+              isDanger: true,
+              onConfirm: persistIssuer
+            });
+            return;
+          }
+          persistIssuer();
+        });
+
+        /* Mode B Events */
+        document.getElementById('btnNewBlankRenewal').addEventListener('click', function () {
+          loadRenewalIntoForm(null);
+          toast('Started a blank EduRenewalSubmission form.', 'info');
+        });
+
+        document.getElementById('renewalAssertionSelect').addEventListener('change', renderRenewalLiveViews);
+        document.getElementById('renewalClaimedCeus').addEventListener('input', renderRenewalLiveViews);
+        document.getElementById('renewalVerifiedCeus').addEventListener('input', renderRenewalLiveViews);
+        document.getElementById('renewalInvoiceSelect').addEventListener('change', renderRenewalLiveViews);
+
+        document.getElementById('btnMatchClaimedCeus').addEventListener('click', function () {
+          var val = Number(document.getElementById('renewalClaimedCeus').value || 0);
+          document.getElementById('renewalVerifiedCeus').value = val.toFixed(2);
+          renderRenewalLiveViews();
+        });
+
+        document.getElementById('btnApplyAiVerified').addEventListener('click', function () {
+          var asrt = getAssertionById(document.getElementById('renewalAssertionSelect').value);
+          var aw = getArtworkForAssertion(asrt);
+          var claimed = Number(document.getElementById('renewalClaimedCeus').value || 0);
+          var ai = computeAiPreAudit(asrt, aw, claimed, 0, state.evidenceFiles);
+          document.getElementById('renewalVerifiedCeus').value = ai.suggestedVerified.toFixed(2);
+          renderRenewalLiveViews();
+          toast('Applied AI Pre-Auditor verified CEU figure (' + fmtDec(ai.suggestedVerified) + ' CEUs).', 'info');
+        });
+
+        document.getElementById('btnAddEvidenceFile').addEventListener('click', function () {
+          var input = document.getElementById('inputNewEvidenceFile');
+          var val = input.value.trim();
+          if (!val) {
+            toast('Enter a Drive evidence file path (e.g., drv/ceu/workshop-2026.pdf).', 'warning');
+            return;
+          }
+          state.evidenceFiles.push(val);
+          input.value = '';
+          renderRenewalLiveViews();
+          toast('Attached Drive evidence file.', 'success');
+        });
+
+        document.getElementById('renewalEvidenceList').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-rm-evidence]');
+          if (!btn) return;
+          var idx = Number(btn.getAttribute('data-rm-evidence'));
+          state.evidenceFiles.splice(idx, 1);
+          renderRenewalLiveViews();
+        });
+
+        document.getElementById('renewalStageGrid').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-stage]');
+          if (!btn) return;
+          state.renewalStage = btn.getAttribute('data-stage') || 'SUBMITTED';
+          renderRenewalLiveViews();
+        });
+
+        document.getElementById('btnRunAiPreAudit').addEventListener('click', function () {
+          var asrt = getAssertionById(document.getElementById('renewalAssertionSelect').value);
+          var aw = getArtworkForAssertion(asrt);
+          var claimed = Number(document.getElementById('renewalClaimedCeus').value || 0);
+          var verified = Number(document.getElementById('renewalVerifiedCeus').value || 0);
+          var ai = computeAiPreAudit(asrt, aw, claimed, verified, state.evidenceFiles);
+          state.channelMessages.push({
+            author: 'CRD-020 AI Pre-Auditor',
+            isAi: true,
+            time: 'Just now',
+            body: ai.summaryMsg
+          });
+          renderRenewalLiveViews();
+          toast('CRD-020 AI Pre-Auditor updated projectChannelMessage summary.', 'info');
+        });
+
+        document.getElementById('btnPostChannelNote').addEventListener('click', function () {
+          var input = document.getElementById('inputChannelNote');
+          var txt = input.value.trim();
+          if (!txt) return;
+          var aud = getEmployeeById(document.getElementById('renewalAuditorSelect').value);
+          state.channelMessages.push({
+            author: aud ? (aud.preferredName || aud.employeeNumber) : 'Auditor Note',
+            isAi: false,
+            time: 'Just now',
+            body: txt
+          });
+          input.value = '';
+          renderRenewalLiveViews();
+        });
+
+        document.getElementById('railRenewalQuickList').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-pick-renewal]');
+          if (btn) loadRenewalIntoForm(btn.getAttribute('data-pick-renewal'));
+        });
+
+        document.getElementById('renewalAssertionSummary').addEventListener('click', function (e) {
+          var link = e.target.closest('[data-nav-assertion]');
+          if (!link) return;
+          var id = link.getAttribute('data-nav-assertion');
+          if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            e.preventDefault();
+            window.rapiderApi.navigate(['assertion-verify-detail', id]);
+          }
+        });
+
+        document.getElementById('renewalForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var asrt = getAssertionById(document.getElementById('renewalAssertionSelect').value);
+          var verified = Number(document.getElementById('renewalVerifiedCeus').value || 0);
+          if (state.renewalStage === 'RENEWED') {
+            openConfirmModal({
+              title: 'Approve CEU Recertification',
+              message: 'Approve renewal for ' + (asrt ? asrt.publicSerialCode : 'credential') + ' with ' + fmtDec(verified) + ' verified CEUs, extend expiry, and sync HrEmployee compliance?',
+              okText: 'Approve & Sync',
+              isDanger: false,
+              onConfirm: persistRenewal
+            });
+            return;
+          }
+          if (state.renewalStage === 'DECLINED') {
+            openConfirmModal({
+              title: 'Decline CEU Submission',
+              message: 'Mark CEU submission for ' + (asrt ? asrt.publicSerialCode : 'credential') + ' as DECLINED?',
+              okText: 'Decline Submission',
+              isDanger: true,
+              onConfirm: persistRenewal
+            });
+            return;
+          }
+          persistRenewal();
+        });
+
+        /* Confirm & Ask Rapider Modals */
+        document.getElementById('btnCloseConfirmModal').addEventListener('click', closeConfirmModal);
+        document.getElementById('rapiderConfirmCancelBtn').addEventListener('click', closeConfirmModal);
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', function () {
+          var cb = state.confirmCallback;
+          closeConfirmModal();
+          if (typeof cb === 'function') cb();
+        });
+
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          document.getElementById('askRapiderDigest').innerHTML = buildAskRapiderDigest('');
+          var dlg = document.getElementById('askRapiderDialog');
+          if (typeof dlg.showModal === 'function') dlg.showModal();
+          else dlg.setAttribute('open', 'open');
+        });
+        document.getElementById('btnCloseAskModal').addEventListener('click', function () {
+          var dlg = document.getElementById('askRapiderDialog');
+          if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+          else dlg.removeAttribute('open');
+        });
+        document.getElementById('btnCloseAskFooter').addEventListener('click', function () {
+          var dlg = document.getElementById('askRapiderDialog');
+          if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+          else dlg.removeAttribute('open');
+        });
+        document.getElementById('askRapiderForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var q = document.getElementById('askRapiderInput').value.trim();
+          document.getElementById('askRapiderDigest').innerHTML = buildAskRapiderDigest(q);
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'digital-credential-and-certificate-issuance',
+              route: 'issuer-renewal-drawer',
+              mode: state.mode,
+              prompt: q
+            });
+          }
+          toast('Refreshed contextual governance analysis.', 'info');
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            ['rapiderConfirmDialog', 'askRapiderDialog'].forEach(function (id) {
+              var dlg = document.getElementById(id);
+              if (dlg && (dlg.open || dlg.hasAttribute('open'))) {
+                if (typeof dlg.close === 'function') dlg.close();
+                else dlg.removeAttribute('open');
+              }
+            });
+          }
+        });
+      }
+
+      async function init() {
+        var results = await Promise.all([
+          swrFetch('EduCredentialIssuer', PREVIEW_DATA.issuers),
+          swrFetch('EduRenewalSubmission', PREVIEW_DATA.renewals),
+          swrFetch('EduVerifiableAssertion', PREVIEW_DATA.assertions),
+          swrFetch('EduCredentialArtwork', PREVIEW_DATA.artworks),
+          swrFetch('HrEmployee', PREVIEW_DATA.employees),
+          swrFetch('FinInvoice', PREVIEW_DATA.invoices)
+        ]);
+
+        state.issuers = results[0];
+        state.renewals = results[1];
+        state.assertions = results[2];
+        state.artworks = results[3];
+        state.employees = results[4];
+        state.invoices = results[5];
+
+        populateStaticDropdowns();
+
+        var payload = getDrawerPayloadSafe();
+        var modeParam = payload.mode || getQueryParamSafe('mode');
+        var submissionParam = payload.submissionId || getQueryParamSafe('submissionId');
+        var assertionParam = payload.assertionId || getQueryParamSafe('assertionId');
+        var issuerParam = payload.issuerId || payload.id || getQueryParamSafe('issuerId') || getQueryParamSafe('id') || getPathEntityId();
+
+        if (modeParam === 'renewal' || submissionParam || assertionParam) {
+          state.mode = 'renewal';
+        } else {
+          state.mode = 'issuer';
+        }
+
+        var initialIssuerId = null;
+        if (issuerParam && state.issuers.some(function (i) { return i.id === issuerParam; })) {
+          initialIssuerId = issuerParam;
+        } else if (state.mode === 'issuer' && !payload.isNew && state.issuers[0]) {
+          initialIssuerId = state.issuers[0].id;
+        }
+
+        var initialRenewalId = null;
+        if (submissionParam && state.renewals.some(function (r) { return r.id === submissionParam; })) {
+          initialRenewalId = submissionParam;
+        } else if (!assertionParam && state.renewals[0]) {
+          initialRenewalId = state.renewals[0].id;
+        }
+
+        loadIssuerIntoForm(initialIssuerId);
+        loadRenewalIntoForm(initialRenewalId, assertionParam);
+        wireEvents();
+        syncModeUi();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
